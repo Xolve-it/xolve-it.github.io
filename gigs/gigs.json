@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29T16:56:46Z",
- "next": "2026-11-30T00:56:46Z",
+ "updated": "2026-11-30T08:21:18Z",
+ "next": "2026-11-30T16:21:18Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -16520,6 +16520,21 @@
    "pay": "",
    "url": "https://work.turing.com/r/DuhXJRJp0n",
    "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-4fbef81e-2e14-4249-a0a9-7bd8738fec87",
+   "platform": "afterquery",
+   "title": "Research - Benchmarks",
+   "team": "Research",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-11-30",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/4fbef81e-2e14-4249-a0a9-7bd8738fec87",
+   "countries": [
+    "US"
+   ],
    "exclude": []
   },
   {
