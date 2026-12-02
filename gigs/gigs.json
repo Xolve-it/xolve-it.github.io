@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T06:53:13Z",
- "next": "2026-12-01T14:53:13Z",
+ "updated": "2026-12-02T05:47:11Z",
+ "next": "2026-12-02T13:47:11Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -2576,7 +2576,7 @@
   {
    "id": "toloka-5037087101",
    "platform": "toloka",
-   "title": "Senior Acquisition Partner (Contract)",
+   "title": "Talent Acquisition Partner (Contract)",
    "team": "",
    "location": "United States",
    "remote": false,
@@ -16489,6 +16489,111 @@
    "exclude": []
   },
   {
+   "id": "mercor-cbff2229-0bf0-4ca4-a794-fb3ff358e8e6",
+   "platform": "mercor",
+   "title": "Engineering Manager, AI Data Products",
+   "team": "Engineering",
+   "location": "New York City",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-01",
+   "url": "https://jobs.ashbyhq.com/mercor/cbff2229-0bf0-4ca4-a794-fb3ff358e8e6",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-c1dd3fbd-bf0b-45d1-ba27-c15b12269e10",
+   "platform": "handshake",
+   "title": "Account Manager, EMEA",
+   "team": "Employer Revenue",
+   "location": "London, UK",
+   "remote": true,
+   "type": "job",
+   "posted": "2026-12-01",
+   "url": "https://jobs.ashbyhq.com/handshake/c1dd3fbd-bf0b-45d1-ba27-c15b12269e10",
+   "countries": [
+    "GB"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-143b356b-b79d-4fae-a041-42b9a5ed6234",
+   "platform": "handshake",
+   "title": "Marketing & Events Coordinator",
+   "team": "Marketing",
+   "location": "London, UK",
+   "remote": true,
+   "type": "job",
+   "posted": "2026-12-01",
+   "url": "https://jobs.ashbyhq.com/handshake/143b356b-b79d-4fae-a041-42b9a5ed6234",
+   "countries": [
+    "GB"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4758824005",
+   "platform": "scale",
+   "title": "HR Generalist",
+   "team": "",
+   "location": "Dubai, UAE",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-01",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4758824005",
+   "countries": [
+    "AE"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4759479005",
+   "platform": "scale",
+   "title": "HR Ops Generalist",
+   "team": "",
+   "location": "Dubai, UAE",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-01",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4759479005",
+   "countries": [
+    "AE"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4758377005",
+   "platform": "scale",
+   "title": "Senior Quality Software Engineer, Agentic Applications",
+   "team": "",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-01",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4758377005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4759798005",
+   "platform": "scale",
+   "title": "Vice President, Chief of Staff to the CEO",
+   "team": "",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-01",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4759798005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "handshake-32793d99-af94-4966-bdb9-ab6866254e5b",
    "platform": "handshake",
    "title": "Strategic Projects Lead, Coding",
@@ -17293,21 +17398,6 @@
    "type": "job",
    "posted": "2026-11-12",
    "url": "https://jobs.ashbyhq.com/mercor/3750ee8a-64d1-46ac-b4f9-6a823f949034",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-cbff2229-0bf0-4ca4-a794-fb3ff358e8e6",
-   "platform": "mercor",
-   "title": "Engineering Manager, AI Data Products",
-   "team": "Engineering",
-   "location": "New York City",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-11-12",
-   "url": "https://jobs.ashbyhq.com/mercor/cbff2229-0bf0-4ca4-a794-fb3ff358e8e6",
    "countries": [
     "US"
    ],
@@ -19745,21 +19835,6 @@
    "exclude": []
   },
   {
-   "id": "scale-4730851005",
-   "platform": "scale",
-   "title": "Software Engineer - New Grad",
-   "team": "",
-   "location": "Doha, Qatar ",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-14",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
-   "countries": [
-    "QA"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4730862005",
    "platform": "scale",
    "title": "Software Engineer - New Grad",
@@ -19771,6 +19846,21 @@
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
    "countries": [
     "GB"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4730851005",
+   "platform": "scale",
+   "title": "Software Engineer - New Grad",
+   "team": "",
+   "location": "Doha, Qatar ",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-14",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
+   "countries": [
+    "QA"
    ],
    "exclude": []
   },
@@ -19816,21 +19906,6 @@
    "url": "https://jobs.ashbyhq.com/handshake/d01f67e7-5658-4b75-a296-9765c708fbab",
    "countries": [
     "IN"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4732394005",
-   "platform": "scale",
-   "title": "Senior Full-Stack Software Engineer, (Forward deployed), GPS",
-   "team": "",
-   "location": "Riyadh, Saudi Arabia",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-10",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4732394005",
-   "countries": [
-    "SA"
    ],
    "exclude": []
   },
@@ -21337,7 +21412,7 @@
   {
    "id": "scale-4699779005",
    "platform": "scale",
-   "title": "Product Manager, Enterprise Core Platform",
+   "title": "Product Manager, Core Platform",
    "team": "",
    "location": "New York, NY; San Francisco, CA",
    "remote": false,
