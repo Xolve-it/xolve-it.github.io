@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T11:00:51Z",
- "next": "2026-12-03T19:00:51Z",
+ "updated": "2026-12-03T15:00:37Z",
+ "next": "2026-12-03T23:00:37Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,20 @@
   }
  ],
  "gigs": [
+  {
+   "id": "micro1-823d82cc-fdf0-4c6d-9c21-d14241c38f2e",
+   "platform": "micro1",
+   "title": "Materials Science Expert (Coding)",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-03",
+   "pay": "$60–$120/hr",
+   "url": "https://jobs.micro1.ai/post/823d82cc-fdf0-4c6d-9c21-d14241c38f2e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
   {
    "id": "micro1-ff24bfd0-7ba8-431a-851a-3b7ae37c54dc",
    "platform": "micro1",
@@ -6318,6 +6332,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABocH7WsSchpN0-_lM7qeZ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-5f4dd97e-3976-4203-b1c7-9415a9305a98",
+   "platform": "micro1",
+   "title": "AI Trainer (SWE)",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-09",
+   "pay": "$60–$120/hr",
+   "url": "https://jobs.micro1.ai/post/5f4dd97e-3976-4203-b1c7-9415a9305a98?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-897f0ed9-1fec-447a-a48a-7d188823b207",
    "platform": "micro1",
    "title": "AI Trainer (Life Sciences)",
@@ -6554,6 +6582,20 @@
    "posted": "2026-11-09",
    "pay": "$45–$90/hr",
    "url": "https://jobs.micro1.ai/post/6d450cdb-b9d0-4063-95c5-201a384fa906?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-4576465c-1e27-4f52-b18b-be3c85a9fc10",
+   "platform": "micro1",
+   "title": "Senior Software Engineer",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-08",
+   "pay": "$80–$120/hr",
+   "url": "https://jobs.micro1.ai/post/4576465c-1e27-4f52-b18b-be3c85a9fc10?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -22899,51 +22941,6 @@
    "type": "job",
    "posted": "2026-01-27",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4602177005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4644742005",
-   "platform": "scale",
-   "title": "Forward Deployed Product Manager, Enterprise",
-   "team": "",
-   "location": "London, UK",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-19",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4644742005",
-   "countries": [
-    "GB"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4650514005",
-   "platform": "scale",
-   "title": "Product Manager of AI Applications, Global Public Sector",
-   "team": "",
-   "location": "Riyadh, Saudi Arabia",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-16",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4650514005",
-   "countries": [
-    "SA"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4649903005",
-   "platform": "scale",
-   "title": "Staff Software Engineer, Data Platform",
-   "team": "",
-   "location": "San Francisco, CA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-15",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4649903005",
    "countries": [
     "US"
    ],
