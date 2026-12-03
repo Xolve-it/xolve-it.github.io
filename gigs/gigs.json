@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T10:15:36Z",
- "next": "2026-12-03T18:15:36Z",
+ "updated": "2026-12-03T11:00:51Z",
+ "next": "2026-12-03T19:00:51Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -20306,21 +20306,6 @@
    "exclude": []
   },
   {
-   "id": "turing-6192729004",
-   "platform": "turing",
-   "title": "Forward-Deployed AI Engineer",
-   "team": "",
-   "location": "Hyderabad, Telangana, India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-24",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6192729004",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "id": "turing-6192725004",
    "platform": "turing",
    "title": "Forward-Deployed AI Engineer",
@@ -20330,6 +20315,21 @@
    "type": "job",
    "posted": "2026-09-24",
    "url": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-6192729004",
+   "platform": "turing",
+   "title": "Forward-Deployed AI Engineer",
+   "team": "",
+   "location": "Hyderabad, Telangana, India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-24",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6192729004",
    "countries": [
     "IN"
    ],
