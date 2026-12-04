@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T09:46:42Z",
- "next": "2026-12-04T17:46:42Z",
+ "updated": "2026-12-04T15:00:34Z",
+ "next": "2026-12-04T23:00:34Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -83,9 +83,65 @@
  ],
  "gigs": [
   {
+   "id": "micro1-7a9a3982-00c0-4dbf-9d7d-14fb9d83b103",
+   "platform": "micro1",
+   "title": "Derivatives Counsel",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-04",
+   "pay": "$90–$130/hr",
+   "url": "https://jobs.micro1.ai/post/7a9a3982-00c0-4dbf-9d7d-14fb9d83b103?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-1122cd88-bdf7-4289-951d-c5ce2fd67e0f",
+   "platform": "micro1",
+   "title": "Technical Recruiter / Talent Acquisition Specialist",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-04",
+   "pay": "$25–$45/hr",
+   "url": "https://jobs.micro1.ai/post/1122cd88-bdf7-4289-951d-c5ce2fd67e0f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-e7179846-9c79-4c72-bdbd-3c81d0a5e690",
+   "platform": "micro1",
+   "title": "Orthopedic Surgery",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-04",
+   "pay": "$80–$120/hr",
+   "url": "https://jobs.micro1.ai/post/e7179846-9c79-4c72-bdbd-3c81d0a5e690?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-0e96e70f-4be0-4ee3-8ee5-21d028e2d8bc",
+   "platform": "micro1",
+   "title": "Federal Civil Litigation Attorney",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-04",
+   "pay": "$150–$250/hr",
+   "url": "https://jobs.micro1.ai/post/0e96e70f-4be0-4ee3-8ee5-21d028e2d8bc?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-9aefedea-c430-4791-a229-0266c300bcbb",
    "platform": "micro1",
-   "title": "Mental Health Professional",
+   "title": "Remote Licensed Therapist",
    "team": "Medicine",
    "location": "Remote",
    "remote": true,
@@ -266,6 +322,20 @@
    "exclude": []
   },
   {
+   "id": "micro1-bba4fe71-5914-4d83-9d18-b2eb19bcffd6",
+   "platform": "micro1",
+   "title": "Civilian Intelligence Agency Expert – U.S. & Allied Government",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$80–$170/hr",
+   "url": "https://jobs.micro1.ai/post/bba4fe71-5914-4d83-9d18-b2eb19bcffd6?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-8fcb7a1b-6c06-4a7f-98e1-e89199ab0f3a",
    "platform": "micro1",
    "title": "Clinical / Health Domain Expert",
@@ -434,6 +504,62 @@
    "exclude": []
   },
   {
+   "id": "micro1-9cf8e9e5-93f8-4ac6-a2f3-c807fd0601ea",
+   "platform": "micro1",
+   "title": "Intelligence Agency Officer",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$80–$170/hr",
+   "url": "https://jobs.micro1.ai/post/9cf8e9e5-93f8-4ac6-a2f3-c807fd0601ea?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-c926ce49-d57a-4796-9359-ee81df87462a",
+   "platform": "micro1",
+   "title": "Intelligence Operations & Collection Expert",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$80–$170/hr",
+   "url": "https://jobs.micro1.ai/post/c926ce49-d57a-4796-9359-ee81df87462a?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-9d176b25-4fdc-452e-8a49-febf8383c01a",
+   "platform": "micro1",
+   "title": "Humanitarian Aid Representative",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$50–$170/hr",
+   "url": "https://jobs.micro1.ai/post/9d176b25-4fdc-452e-8a49-febf8383c01a?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-60fbba4d-0df7-4327-8d9f-4c0ce993c153",
+   "platform": "micro1",
+   "title": "Defense Analyst",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$90–$170/hr",
+   "url": "https://jobs.micro1.ai/post/60fbba4d-0df7-4327-8d9f-4c0ce993c153?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-3ce5375f-86b5-4fc8-ba93-a45d1953df42",
    "platform": "micro1",
    "title": "Military Operations Expert – UK",
@@ -444,6 +570,76 @@
    "posted": "2026-12-02",
    "pay": "$80–$170/hr",
    "url": "https://jobs.micro1.ai/post/3ce5375f-86b5-4fc8-ba93-a45d1953df42?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-5f27a8ce-2e28-46df-b6c5-59381d8c426a",
+   "platform": "micro1",
+   "title": "Irregular Warfare Expert",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$80–$170/hr",
+   "url": "https://jobs.micro1.ai/post/5f27a8ce-2e28-46df-b6c5-59381d8c426a?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-f23bf90a-1852-4e46-881a-f6069378245e",
+   "platform": "micro1",
+   "title": "NSA / Signals Intelligence (SIGINT) Expert",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$80–$170/hr",
+   "url": "https://jobs.micro1.ai/post/f23bf90a-1852-4e46-881a-f6069378245e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-83a63473-72d7-4949-9f42-c44f2db8f7be",
+   "platform": "micro1",
+   "title": "Military Legal Advisor",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$50–$100/hr",
+   "url": "https://jobs.micro1.ai/post/83a63473-72d7-4949-9f42-c44f2db8f7be?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-05b4eaa2-159e-48da-92d4-16a08852ee26",
+   "platform": "micro1",
+   "title": "Geopolitical Risk Advisor",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$70–$170/hr",
+   "url": "https://jobs.micro1.ai/post/05b4eaa2-159e-48da-92d4-16a08852ee26?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-24bc7951-0a19-436c-b816-d09cc7378202",
+   "platform": "micro1",
+   "title": "Military Training and Readiness Advisor",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$90–$170/hr",
+   "url": "https://jobs.micro1.ai/post/24bc7951-0a19-436c-b816-d09cc7378202?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -686,6 +882,20 @@
    "exclude": []
   },
   {
+   "id": "micro1-9d2e4379-301c-4a12-a400-9da9f99ad293",
+   "platform": "micro1",
+   "title": "National Security Technology Expert",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$80–$170/hr",
+   "url": "https://jobs.micro1.ai/post/9d2e4379-301c-4a12-a400-9da9f99ad293?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-daac54d5-b42f-4cc5-ae82-5a0da117e3e4",
    "platform": "micro1",
    "title": "5-Axis & Mill-Turn CAM Expert (Autodesk Fusion)",
@@ -902,7 +1112,7 @@
   {
    "id": "micro1-cdedef83-de80-4201-a659-7a88496f1212",
    "platform": "micro1",
-   "title": "Funds Attorney",
+   "title": "Investment Funds Attorney",
    "team": "Law",
    "location": "Remote",
    "remote": true,
@@ -11183,34 +11393,6 @@
    "exclude": []
   },
   {
-   "id": "micro1-81bef975-1ec5-404c-a1a6-7efe49dec2a3",
-   "platform": "micro1",
-   "title": "Investment Funds Attorney",
-   "team": "Law",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-09-22",
-   "pay": "$90–$130/hr",
-   "url": "https://jobs.micro1.ai/post/81bef975-1ec5-404c-a1a6-7efe49dec2a3?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-0936cd2a-a0a9-4105-802a-a4ec81cbf466",
-   "platform": "micro1",
-   "title": "In-House Counsel",
-   "team": "Law",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-09-22",
-   "pay": "$90–$130/hr",
-   "url": "https://jobs.micro1.ai/post/0936cd2a-a0a9-4105-802a-a4ec81cbf466?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "afterquery-6f90701a-f9b5-4599-a288-470fcd200640",
    "platform": "afterquery",
    "title": "Technical Content Writer (Contract)",
@@ -11223,20 +11405,6 @@
    "countries": [
     "US"
    ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-4510e771-d8d4-4c2f-8326-4f6de96d2ce8",
-   "platform": "micro1",
-   "title": "Recruiter",
-   "team": "Other",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-09-19",
-   "pay": "$50/hr",
-   "url": "https://jobs.micro1.ai/post/4510e771-d8d4-4c2f-8326-4f6de96d2ce8?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
    "exclude": []
   },
   {
@@ -22770,186 +22938,6 @@
    "type": "job",
    "posted": "2026-02-09",
    "url": "https://jobs.ashbyhq.com/AfterQuery/77022ff0-8e15-46e2-b94f-905d31ca1e8c",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4654382005",
-   "platform": "scale",
-   "title": "Staff Machine Learning Engineer, Public Sector",
-   "team": "",
-   "location": "Denver, CO; Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-30",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4654382005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4602177005",
-   "platform": "scale",
-   "title": "Frontier Agent Engineering Manager, Enterprise",
-   "team": "",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-27",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4602177005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4644742005",
-   "platform": "scale",
-   "title": "Forward Deployed Product Manager, Enterprise",
-   "team": "",
-   "location": "London, UK",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-19",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4644742005",
-   "countries": [
-    "GB"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4650514005",
-   "platform": "scale",
-   "title": "Product Manager of AI Applications, Global Public Sector",
-   "team": "",
-   "location": "Riyadh, Saudi Arabia",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-16",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4650514005",
-   "countries": [
-    "SA"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4649903005",
-   "platform": "scale",
-   "title": "Staff Software Engineer, Data Platform",
-   "team": "",
-   "location": "San Francisco, CA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-15",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4649903005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-b560990b-6743-4db3-8953-98d5f55e4af1",
-   "platform": "mercor",
-   "title": "Strategic Project Associate",
-   "team": "Operations",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-14",
-   "url": "https://jobs.ashbyhq.com/mercor/b560990b-6743-4db3-8953-98d5f55e4af1",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4646888005",
-   "platform": "scale",
-   "title": "Security Engineer, Infrastructure",
-   "team": "",
-   "location": "New York, NY; San Francisco, CA; Seattle, WA; Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-12",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4646888005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4646946005",
-   "platform": "scale",
-   "title": "Enterprise Account Executive",
-   "team": "",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-07",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4646946005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4643029005",
-   "platform": "scale",
-   "title": "Security Engineer, Product Security",
-   "team": "",
-   "location": "New York, NY; San Francisco, CA; Seattle, WA; Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2025-12-22",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4643029005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "handshake-f2ed7bba-e887-474d-9bf2-894a47f0082f",
-   "platform": "handshake",
-   "title": "Engagement Manager",
-   "team": "HAI Delivery Ops",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2025-11-21",
-   "url": "https://jobs.ashbyhq.com/handshake/f2ed7bba-e887-474d-9bf2-894a47f0082f",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4633072005",
-   "platform": "scale",
-   "title": "Technical Program Manager, Public Sector",
-   "team": "",
-   "location": "Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2025-11-21",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4633072005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4631848005",
-   "platform": "scale",
-   "title": "Machine Learning Engineer, Public Sector",
-   "team": "",
-   "location": "Denver, CO; Honolulu, HI; Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2025-11-18",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4631848005",
    "countries": [
     "US"
    ],
