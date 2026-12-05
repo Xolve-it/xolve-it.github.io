@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T23:30:17Z",
- "next": "2026-12-05T07:30:17Z",
+ "updated": "2026-12-05T03:00:29Z",
+ "next": "2026-12-05T11:00:29Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -2850,22 +2850,6 @@
    "url": "https://jobs.micro1.ai/post/f6530d33-347c-4258-9a12-95b52f582b5c?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABog7vaaMr5nj4ulxCxpG4",
-   "platform": "mercor",
-   "title": "Paid Opinion Survey Participant (2 Short Surveys)",
-   "team": "Miscellaneous",
-   "location": "",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-24",
-   "pay": "$50–$60/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABog7vaaMr5nj4ulxCxpG4&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [
@@ -8177,62 +8161,6 @@
    "posted": "2026-11-05",
    "pay": "$70–$90/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoakxrPXaSjQJyZVELrab&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "id": "micro1-d458438a-2d26-465f-93cd-4889bb645e19",
-   "platform": "micro1",
-   "title": "在宅ビデオ撮影スタッフ（日本）",
-   "team": "Robotics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-05",
-   "pay": "$12–$17/hr",
-   "url": "https://jobs.micro1.ai/post/d458438a-2d26-465f-93cd-4889bb645e19?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-526b27c6-df46-441e-b04d-97dbeb4f5904",
-   "platform": "micro1",
-   "title": "Frontend / UI Engineer",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-05",
-   "pay": "$70–$100/hr",
-   "url": "https://jobs.micro1.ai/post/526b27c6-df46-441e-b04d-97dbeb4f5904?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-98885f6c-0276-4d24-a965-76f7520a8975",
-   "platform": "micro1",
-   "title": "Digital Designer",
-   "team": "Generalist",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-05",
-   "pay": "$21–$45/hr",
-   "url": "https://jobs.micro1.ai/post/98885f6c-0276-4d24-a965-76f7520a8975?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-23e1f9ab-ca69-46a4-95a0-f780a96d6cf0",
-   "platform": "micro1",
-   "title": "Tax Preparer, Individual Income Tax (Form 1040), TY2025 (EA/CPA)",
-   "team": "Law",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-05",
-   "pay": "$30–$60/hr",
-   "url": "https://jobs.micro1.ai/post/23e1f9ab-ca69-46a4-95a0-f780a96d6cf0?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
   },
   {
    "id": "turing-118766",
@@ -23045,6 +22973,83 @@
    "type": "job",
    "posted": "2026-05-05",
    "url": "https://jobs.ashbyhq.com/mercor/50a58426-2e97-43a5-99b1-d0d9cdc88100",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4692188005",
+   "platform": "scale",
+   "title": "Engagement Manager, Public Sector",
+   "team": "",
+   "location": "Washington, DC",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-04",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4692188005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4684808005",
+   "platform": "scale",
+   "title": "Support Systems Specialist (Zendesk, Routing & Analytics)",
+   "team": "",
+   "location": "India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-01",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4684808005",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-5985543004",
+   "platform": "turing",
+   "title": "Field Engineer, AI Labs",
+   "team": "",
+   "location": "New York, New York, United States; San Francisco, California, United States; Seattle, Washington, United States",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-30",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/5985543004",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4689947005",
+   "platform": "scale",
+   "title": "SWE Fellow - Human Frontier Collective",
+   "team": "",
+   "location": "Canada; United Kingdom; United States",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-29",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4689947005",
+   "countries": [
+    "CA",
+    "GB",
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4689917005",
+   "platform": "scale",
+   "title": "Enterprise Account Executive (Financial Services)",
+   "team": "",
+   "location": "New York, NY; San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-28",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4689917005",
    "countries": [
     "US"
    ],
