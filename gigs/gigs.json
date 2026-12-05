@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05T07:44:51Z",
- "next": "2026-12-05T15:44:51Z",
+ "updated": "2026-12-05T17:13:18Z",
+ "next": "2026-12-06T01:13:18Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -11812,20 +11812,6 @@
   {
    "countries": [],
    "exclude": [],
-   "id": "mercor-list_AAABoOppU3x5v3XMbLRHP4rK",
-   "platform": "mercor",
-   "title": "Economics Research Expert",
-   "team": "Life, Physical, and Social Science",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-09-28",
-   "pay": "$150–$160/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABoOppU3x5v3XMbLRHP4rK&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [],
-   "exclude": [],
    "id": "mercor-list_AAABoOQ9VHgy1czLdJ5C5574",
    "platform": "mercor",
    "title": "Finance Expert",
@@ -21025,21 +21011,6 @@
    "exclude": []
   },
   {
-   "id": "turing-6192725004",
-   "platform": "turing",
-   "title": "Forward-Deployed AI Engineer",
-   "team": "",
-   "location": "Bengaluru, Karnataka, India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-24",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "id": "turing-6192729004",
    "platform": "turing",
    "title": "Forward-Deployed AI Engineer",
@@ -21049,6 +21020,21 @@
    "type": "job",
    "posted": "2026-09-24",
    "url": "https://job-boards.greenhouse.io/turing/jobs/6192729004",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-6192725004",
+   "platform": "turing",
+   "title": "Forward-Deployed AI Engineer",
+   "team": "",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-24",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
    "countries": [
     "IN"
    ],
@@ -21370,21 +21356,6 @@
    "exclude": []
   },
   {
-   "id": "scale-4730851005",
-   "platform": "scale",
-   "title": "Software Engineer - New Grad",
-   "team": "",
-   "location": "Doha, Qatar ",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-14",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
-   "countries": [
-    "QA"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4730862005",
    "platform": "scale",
    "title": "Software Engineer - New Grad",
@@ -21396,6 +21367,21 @@
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
    "countries": [
     "GB"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4730851005",
+   "platform": "scale",
+   "title": "Software Engineer - New Grad",
+   "team": "",
+   "location": "Doha, Qatar ",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-14",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
+   "countries": [
+    "QA"
    ],
    "exclude": []
   },
@@ -23046,6 +23032,21 @@
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4692188005",
    "countries": [
     "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4684808005",
+   "platform": "scale",
+   "title": "Support Systems Specialist (Zendesk, Routing & Analytics)",
+   "team": "",
+   "location": "India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-01",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4684808005",
+   "countries": [
+    "IN"
    ],
    "exclude": []
   }
