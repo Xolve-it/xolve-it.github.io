@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05T03:00:29Z",
- "next": "2026-12-05T11:00:29Z",
+ "updated": "2026-12-05T07:00:33Z",
+ "next": "2026-12-05T15:00:33Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,62 @@
   }
  ],
  "gigs": [
+  {
+   "id": "micro1-07da9008-03f8-4f36-a0ee-f9f8b43db47b",
+   "platform": "micro1",
+   "title": "Military Operations Expert - Portuguese Speaking",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-05",
+   "pay": "$50–$120/hr",
+   "url": "https://jobs.micro1.ai/post/07da9008-03f8-4f36-a0ee-f9f8b43db47b?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-33615ecc-c41a-4c62-8ae3-4ff28c7fdb4b",
+   "platform": "micro1",
+   "title": "Military Operations Expert - Polish Speaking",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-05",
+   "pay": "$50–$120/hr",
+   "url": "https://jobs.micro1.ai/post/33615ecc-c41a-4c62-8ae3-4ff28c7fdb4b?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-03bfa83a-7b0d-45cc-b749-07507c34d2fe",
+   "platform": "micro1",
+   "title": "Military Operations Expert - Japanese Speaking",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-05",
+   "pay": "$50–$120/hr",
+   "url": "https://jobs.micro1.ai/post/03bfa83a-7b0d-45cc-b749-07507c34d2fe?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-4b9c6a71-7948-49b8-8211-e4251acdc27b",
+   "platform": "micro1",
+   "title": "Military Operations Expert - Spanish Speaking",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-05",
+   "pay": "$50–$120/hr",
+   "url": "https://jobs.micro1.ai/post/4b9c6a71-7948-49b8-8211-e4251acdc27b?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
   {
    "countries": [
     "US"
@@ -277,7 +333,7 @@
   {
    "id": "micro1-3db9fb39-3cb9-4111-bfee-d097e7c8c62d",
    "platform": "micro1",
-   "title": "Military Intelligence & Surveillance Expert Expert",
+   "title": "Military Intelligence & Surveillance Expert",
    "team": "Other",
    "location": "Remote",
    "remote": true,
@@ -22988,68 +23044,6 @@
    "type": "job",
    "posted": "2026-05-04",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4692188005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4684808005",
-   "platform": "scale",
-   "title": "Support Systems Specialist (Zendesk, Routing & Analytics)",
-   "team": "",
-   "location": "India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-01",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4684808005",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "turing-5985543004",
-   "platform": "turing",
-   "title": "Field Engineer, AI Labs",
-   "team": "",
-   "location": "New York, New York, United States; San Francisco, California, United States; Seattle, Washington, United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-30",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/5985543004",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4689947005",
-   "platform": "scale",
-   "title": "SWE Fellow - Human Frontier Collective",
-   "team": "",
-   "location": "Canada; United Kingdom; United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-29",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4689947005",
-   "countries": [
-    "CA",
-    "GB",
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4689917005",
-   "platform": "scale",
-   "title": "Enterprise Account Executive (Financial Services)",
-   "team": "",
-   "location": "New York, NY; San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-28",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4689917005",
    "countries": [
     "US"
    ],
