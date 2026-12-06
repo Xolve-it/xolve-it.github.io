@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05T17:13:18Z",
- "next": "2026-12-06T01:13:18Z",
+ "updated": "2026-12-06T07:31:44Z",
+ "next": "2026-12-06T15:31:44Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,20 @@
   }
  ],
  "gigs": [
+  {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABokUrOdeP5HgYNCNHjICh",
+   "platform": "mercor",
+   "title": "Geophysics Expert — Mineral Exploration Geophysicist",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-05",
+   "pay": "$80–$90/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABokUrOdeP5HgYNCNHjICh&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
   {
    "id": "micro1-07da9008-03f8-4f36-a0ee-f9f8b43db47b",
    "platform": "micro1",
@@ -1876,20 +1890,6 @@
   {
    "countries": [],
    "exclude": [],
-   "id": "mercor-list_AAABoh_5IzK-FjrYsTBDUpmc",
-   "platform": "mercor",
-   "title": "Rubrics Expert - Generalist",
-   "team": "Miscellaneous",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-28",
-   "pay": "$85–$110/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABoh_5IzK-FjrYsTBDUpmc&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [],
-   "exclude": [],
    "id": "mercor-list_AAABoh_4zcXSVbrFJSFOmKTv",
    "platform": "mercor",
    "title": "Rubrics Expert - Legal",
@@ -3471,48 +3471,6 @@
   {
    "countries": [],
    "exclude": [],
-   "id": "mercor-list_AAABofcbjoSEjWGfDGRHbLrd",
-   "platform": "mercor",
-   "title": "Chip Design (EDA, RTL, Analog & FPGA) (Must own MacBook)",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-20",
-   "pay": "$40–$140/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjoSEjWGfDGRHbLrd&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [],
-   "exclude": [],
-   "id": "mercor-list_AAABofcbjzd6DwS3GRRA0bcA",
-   "platform": "mercor",
-   "title": "Cybersecurity & Reverse Engineering (Must own MacBook)",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-20",
-   "pay": "$40–$140/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjzd6DwS3GRRA0bcA&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [],
-   "exclude": [],
-   "id": "mercor-list_AAABofcbjXJZRlgupLdGTpgP",
-   "platform": "mercor",
-   "title": "Audio & Music Production (Must own MacBook)",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-20",
-   "pay": "$40–$140/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjXJZRlgupLdGTpgP&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [],
-   "exclude": [],
    "id": "mercor-list_AAABofcbjuntVWHUFgxC7bY2",
    "platform": "mercor",
    "title": "Product Design & 3D Rendering (Must own MacBook)",
@@ -3527,16 +3485,16 @@
   {
    "countries": [],
    "exclude": [],
-   "id": "mercor-list_AAABofcbjnbKOW0Z6fBLnYxd",
+   "id": "mercor-list_AAABofcbjoSEjWGfDGRHbLrd",
    "platform": "mercor",
-   "title": "Materials Science, Chemistry & Physics Simulation (Must own MacBook)",
+   "title": "Chip Design (EDA, RTL, Analog & FPGA) (Must own MacBook)",
    "team": "Software Engineering",
    "location": "Remote",
    "remote": true,
    "type": "gig",
    "posted": "2026-11-20",
    "pay": "$40–$140/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjnbKOW0Z6fBLnYxd&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjoSEjWGfDGRHbLrd&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [],
@@ -3933,7 +3891,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-11-18",
-   "pay": "$50/hr",
+   "pay": "$50–$70/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoe5-EDcz8NJf_69EcIgl&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -18010,6 +17968,21 @@
    "exclude": []
   },
   {
+   "id": "mercor-35e1923b-3c1c-4bb4-94d6-ef3a529ef871",
+   "platform": "mercor",
+   "title": "Member of Technical Staff, Enterprise Evals Platform",
+   "team": "Engineering",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-05",
+   "url": "https://jobs.ashbyhq.com/mercor/35e1923b-3c1c-4bb4-94d6-ef3a529ef871",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "turing-6276383004",
    "platform": "turing",
    "title": "Research Platform Engineer, Phoenix",
@@ -21011,21 +20984,6 @@
    "exclude": []
   },
   {
-   "id": "turing-6192729004",
-   "platform": "turing",
-   "title": "Forward-Deployed AI Engineer",
-   "team": "",
-   "location": "Hyderabad, Telangana, India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-24",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6192729004",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "id": "turing-6192725004",
    "platform": "turing",
    "title": "Forward-Deployed AI Engineer",
@@ -21035,6 +20993,21 @@
    "type": "job",
    "posted": "2026-09-24",
    "url": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-6192729004",
+   "platform": "turing",
+   "title": "Forward-Deployed AI Engineer",
+   "team": "",
+   "location": "Hyderabad, Telangana, India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-24",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6192729004",
    "countries": [
     "IN"
    ],
@@ -21356,21 +21329,6 @@
    "exclude": []
   },
   {
-   "id": "scale-4730862005",
-   "platform": "scale",
-   "title": "Software Engineer - New Grad",
-   "team": "",
-   "location": "London, UK",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-14",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
-   "countries": [
-    "GB"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4730851005",
    "platform": "scale",
    "title": "Software Engineer - New Grad",
@@ -21382,6 +21340,21 @@
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
    "countries": [
     "QA"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4730862005",
+   "platform": "scale",
+   "title": "Software Engineer - New Grad",
+   "team": "",
+   "location": "London, UK",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-14",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
+   "countries": [
+    "GB"
    ],
    "exclude": []
   },
@@ -23047,6 +23020,38 @@
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4684808005",
    "countries": [
     "IN"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-5985543004",
+   "platform": "turing",
+   "title": "Field Engineer, AI Labs",
+   "team": "",
+   "location": "New York, New York, United States; San Francisco, California, United States; Seattle, Washington, United States",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-30",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/5985543004",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4689947005",
+   "platform": "scale",
+   "title": "SWE Fellow - Human Frontier Collective",
+   "team": "",
+   "location": "Canada; United Kingdom; United States",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-29",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4689947005",
+   "countries": [
+    "CA",
+    "GB",
+    "US"
    ],
    "exclude": []
   }
