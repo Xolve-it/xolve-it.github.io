@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-07T10:27:13Z",
- "next": "2026-12-07T18:27:13Z",
+ "updated": "2026-12-07T11:00:37Z",
+ "next": "2026-12-07T19:00:37Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -2428,20 +2428,6 @@
    "posted": "2026-11-25",
    "pay": "$100–$400/hr",
    "url": "https://jobs.micro1.ai/post/19dd49c8-27c4-4fd7-a171-6f7626c17de1?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-10d08059-db58-47b3-8456-be749e353a08",
-   "platform": "micro1",
-   "title": "Principal Research Scientist (Computer Science / Computational Physics)",
-   "team": "Sciences Research",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-25",
-   "pay": "$100–$400/hr",
-   "url": "https://jobs.micro1.ai/post/10d08059-db58-47b3-8456-be749e353a08?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -22426,6 +22412,21 @@
    "type": "job",
    "posted": "2026-03-08",
    "url": "https://jobs.ashbyhq.com/AfterQuery/c33f01ac-783a-4ab3-9efe-d29a060c4524",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mercor-9c546843-035f-4400-9d0d-d5de5f7205ff",
+   "platform": "mercor",
+   "title": "Research Program Manager",
+   "team": "Research",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-03-07",
+   "url": "https://jobs.ashbyhq.com/mercor/9c546843-035f-4400-9d0d-d5de5f7205ff",
    "countries": [
     "US"
    ],
