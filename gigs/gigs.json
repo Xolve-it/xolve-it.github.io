@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-07T15:00:32Z",
- "next": "2026-12-07T23:00:32Z",
+ "updated": "2026-12-07T19:01:12Z",
+ "next": "2026-12-08T03:01:12Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -2658,6 +2658,20 @@
    "exclude": []
   },
   {
+   "id": "micro1-9f1e63d5-0494-4124-9a1f-94be2378c42b",
+   "platform": "micro1",
+   "title": "Autodesk Fusion CAM Expert",
+   "team": "Skilled Trades Construction",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-23",
+   "pay": "$60–$120/hr",
+   "url": "https://jobs.micro1.ai/post/9f1e63d5-0494-4124-9a1f-94be2378c42b?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-7bb29087-0c94-4f52-a89f-a8932e4894eb",
    "platform": "micro1",
    "title": "Math Programmer (Lean 4)",
@@ -2682,20 +2696,6 @@
    "posted": "2026-11-23",
    "pay": "$60–$120/hr",
    "url": "https://jobs.micro1.ai/post/16a30c0f-7cb0-4587-82e1-0de5c2762cd7?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-9f1e63d5-0494-4124-9a1f-94be2378c42b",
-   "platform": "micro1",
-   "title": "Autodesk Fusion CAM Expert",
-   "team": "Skilled Trades Construction",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-23",
-   "pay": "$60–$120/hr",
-   "url": "https://jobs.micro1.ai/post/9f1e63d5-0494-4124-9a1f-94be2378c42b?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -7065,6 +7065,20 @@
    "exclude": []
   },
   {
+   "id": "micro1-3cc943d0-b584-42ea-8342-3e5f77f9504f",
+   "platform": "micro1",
+   "title": "Generalist",
+   "team": "Arts Design",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-06",
+   "pay": "$21–$45/hr",
+   "url": "https://jobs.micro1.ai/post/3cc943d0-b584-42ea-8342-3e5f77f9504f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "alignerr-558ca50f-363d-4eac-af0f-5f9223ebeb08",
    "platform": "alignerr",
    "title": "Finance Expert: AI Financial Reasoning Review",
@@ -7559,6 +7573,20 @@
    "posted": "2026-11-03",
    "pay": "$50/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoaOWz1A9HHs5C2VDcas_&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "micro1-ab1ebb4a-5a7a-44c3-81e2-226bbcf2ff74",
+   "platform": "micro1",
+   "title": "Graphic Designer",
+   "team": "Arts Design",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-03",
+   "pay": "$21–$45/hr",
+   "url": "https://jobs.micro1.ai/post/ab1ebb4a-5a7a-44c3-81e2-226bbcf2ff74?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-6afa96e2-251a-4c87-b4a7-ad5142b87a8a",
@@ -13659,6 +13687,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABn9frMRn_uyjbOmxIjp8i&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-e511d686-859b-422d-8562-70f7c8257035",
+   "platform": "micro1",
+   "title": "Manufacturing Specialist (Fusion360 CAM)",
+   "team": "Skilled Trades Construction",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-08-06",
+   "pay": "$60–$100/hr",
+   "url": "https://jobs.micro1.ai/post/e511d686-859b-422d-8562-70f7c8257035?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "countries": [
     "GB"
    ],
@@ -17030,6 +17072,21 @@
    "exclude": []
   },
   {
+   "id": "afterquery-38cf9df4-93d0-4b2d-bd01-76e86b53d274",
+   "platform": "afterquery",
+   "title": "Research – NeurIPS 2026",
+   "team": "Research",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-07",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/38cf9df4-93d0-4b2d-bd01-76e86b53d274",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "mercor-35e1923b-3c1c-4bb4-94d6-ef3a529ef871",
    "platform": "mercor",
    "title": "Member of Technical Staff, Enterprise Evals Platform",
@@ -17699,21 +17756,6 @@
    "type": "job",
    "posted": "2026-11-17",
    "url": "https://jobs.ashbyhq.com/handshake/45b712a7-9b9b-4c4d-bc63-99cfb12d65ba",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "handshake-fc042441-b093-4f16-a308-5c6e8baea669",
-   "platform": "handshake",
-   "title": "Senior Applied AI Engineer",
-   "team": "Engineering",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-11-17",
-   "url": "https://jobs.ashbyhq.com/handshake/fc042441-b093-4f16-a308-5c6e8baea669",
    "countries": [
     "US"
    ],
@@ -19288,21 +19330,6 @@
    "exclude": []
   },
   {
-   "id": "mercor-9a012d72-f296-48fa-a9b9-f77ea3ea14b0",
-   "platform": "mercor",
-   "title": "Brand Design Lead",
-   "team": "Engineering",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-10-19",
-   "url": "https://jobs.ashbyhq.com/mercor/9a012d72-f296-48fa-a9b9-f77ea3ea14b0",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4735665005",
    "platform": "scale",
    "title": "Machine Learning Research Intern (Summer 2027)",
@@ -19806,21 +19833,6 @@
    "type": "job",
    "posted": "2026-10-05",
    "url": "https://jobs.ashbyhq.com/AfterQuery/d1236ef8-0030-4cbf-bbec-052c6eed971f",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "handshake-d0920e75-c872-4f73-87a2-c54ee84725bc",
-   "platform": "handshake",
-   "title": "Senior Software Engineer, Annotations",
-   "team": "Engineering",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-10-02",
-   "url": "https://jobs.ashbyhq.com/handshake/d0920e75-c872-4f73-87a2-c54ee84725bc",
    "countries": [
     "US"
    ],
@@ -20394,21 +20406,6 @@
    "exclude": []
   },
   {
-   "id": "scale-4730862005",
-   "platform": "scale",
-   "title": "Software Engineer - New Grad",
-   "team": "",
-   "location": "London, UK",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-14",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
-   "countries": [
-    "GB"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4730851005",
    "platform": "scale",
    "title": "Software Engineer - New Grad",
@@ -20420,6 +20417,21 @@
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
    "countries": [
     "QA"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4730862005",
+   "platform": "scale",
+   "title": "Software Engineer - New Grad",
+   "team": "",
+   "location": "London, UK",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-14",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
+   "countries": [
+    "GB"
    ],
    "exclude": []
   },
@@ -21414,21 +21426,6 @@
    "exclude": []
   },
   {
-   "id": "scale-4717574005",
-   "platform": "scale",
-   "title": "GTM Business Operations Associate",
-   "team": "",
-   "location": "London, UK",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-07-24",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4717574005",
-   "countries": [
-    "GB"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4718431005",
    "platform": "scale",
    "title": "Senior Manager, Research Scientist",
@@ -21530,21 +21527,6 @@
    "url": "https://jobs.ashbyhq.com/mercor/12ef2db7-5a92-417b-b101-8779b6fc71d0",
    "countries": [
     "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "turing-6115695004",
-   "platform": "turing",
-   "title": "Software Engineer",
-   "team": "",
-   "location": "Bengaluru, Karnataka, India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-07-15",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6115695004",
-   "countries": [
-    "IN"
    ],
    "exclude": []
   },
@@ -21693,21 +21675,6 @@
    "type": "job",
    "posted": "2026-07-09",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4713608005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "handshake-e3f93a22-f6dc-4a3a-b055-6bfe6db351c5",
-   "platform": "handshake",
-   "title": "Senior Software Engineer, Operator Experience",
-   "team": "Engineering",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-07-08",
-   "url": "https://jobs.ashbyhq.com/handshake/e3f93a22-f6dc-4a3a-b055-6bfe6db351c5",
    "countries": [
     "US"
    ],
@@ -22445,6 +22412,36 @@
    "type": "job",
    "posted": "2026-03-07",
    "url": "https://jobs.ashbyhq.com/mercor/9c546843-035f-4400-9d0d-d5de5f7205ff",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mercor-60552b99-bf5a-4ccd-ad64-99fd51a83732",
+   "platform": "mercor",
+   "title": "Recruiting Coordinator",
+   "team": "Engineering",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-03-03",
+   "url": "https://jobs.ashbyhq.com/mercor/60552b99-bf5a-4ccd-ad64-99fd51a83732",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-23922db4-3611-4d5f-ab57-15413e5b25ee",
+   "platform": "afterquery",
+   "title": "Marketing Lead",
+   "team": "Revenue",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-02-24",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/23922db4-3611-4d5f-ab57-15413e5b25ee",
    "countries": [
     "US"
    ],
