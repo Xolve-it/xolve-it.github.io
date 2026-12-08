@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-08T11:00:56Z",
- "next": "2026-12-08T19:00:56Z",
+ "updated": "2026-12-08T15:00:34Z",
+ "next": "2026-12-08T23:00:34Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,34 @@
   }
  ],
  "gigs": [
+  {
+   "id": "micro1-7fe94441-482e-4f42-96f7-daf1b1957b54",
+   "platform": "micro1",
+   "title": "Pathologist",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-08",
+   "pay": "$80–$100/hr",
+   "url": "https://jobs.micro1.ai/post/7fe94441-482e-4f42-96f7-daf1b1957b54?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-214bb4e7-e5e4-40a6-b1fa-857ca9ecc4cc",
+   "platform": "micro1",
+   "title": "Hospitalist Physician | Locum Tenens",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-08",
+   "pay": "$100–$120/hr",
+   "url": "https://jobs.micro1.ai/post/214bb4e7-e5e4-40a6-b1fa-857ca9ecc4cc?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
   {
    "id": "micro1-4eaceca8-77fd-4953-bab2-4f046c6f8f47",
    "platform": "micro1",
@@ -239,6 +267,48 @@
    "posted": "2026-12-05",
    "pay": "$6/hr",
    "url": "https://jobs.micro1.ai/post/f4dab48c-a48b-4093-8c37-33033afd173f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-e33fe0f2-be2c-4bd7-ae0e-e7ea089aa2cc",
+   "platform": "micro1",
+   "title": "Pharmacovigilance Expert",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-05",
+   "pay": "$70–$80/hr",
+   "url": "https://jobs.micro1.ai/post/e33fe0f2-be2c-4bd7-ae0e-e7ea089aa2cc?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-18d9175c-50bc-4a35-9ad5-a8e508dcedf2",
+   "platform": "micro1",
+   "title": "Regulatory Affairs Specialist",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-05",
+   "pay": "$50–$80/hr",
+   "url": "https://jobs.micro1.ai/post/18d9175c-50bc-4a35-9ad5-a8e508dcedf2?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-b0ff1da1-ffb8-4f7e-b3b5-0a05c8d19db4",
+   "platform": "micro1",
+   "title": "Biostatistician",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-05",
+   "pay": "$60–$65/hr",
+   "url": "https://jobs.micro1.ai/post/b0ff1da1-ffb8-4f7e-b3b5-0a05c8d19db4?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -2174,36 +2244,6 @@
    "exclude": []
   },
   {
-   "id": "micro1-0e33ea1f-c688-4d5e-a6c0-609aa8a2db27",
-   "platform": "micro1",
-   "title": "Image Evaluation (US only)",
-   "team": "Generalist",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-27",
-   "pay": "$21–$45/hr",
-   "url": "https://jobs.micro1.ai/post/0e33ea1f-c688-4d5e-a6c0-609aa8a2db27?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-d5a85608-940b-47b8-9b48-0c81944867cf",
-   "platform": "micro1",
-   "title": "Image Annotator",
-   "team": "Generalist",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-26",
-   "pay": "$21–$45/hr",
-   "url": "https://jobs.micro1.ai/post/d5a85608-940b-47b8-9b48-0c81944867cf?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-b98b37ac-2973-4d90-97cb-673fc91d8eb9",
    "platform": "micro1",
    "title": "Senior Tax Reviewer",
@@ -3801,22 +3841,6 @@
    "pay": "$60–$120/hr",
    "url": "https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-2c46e489-6e77-42a6-a4f3-750ebb7ace5f",
-   "platform": "micro1",
-   "title": "Generalist (US Only)",
-   "team": "Arts Design",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-16",
-   "pay": "$21–$45/hr",
-   "url": "https://jobs.micro1.ai/post/2c46e489-6e77-42a6-a4f3-750ebb7ace5f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "US"
-   ],
    "exclude": []
   },
   {
@@ -6094,22 +6118,6 @@
    "pay": "$35–$85/hr",
    "url": "https://jobs.micro1.ai/post/4e0beed7-fd35-4d80-8392-0d3531784fc2?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-f6804ec4-4927-4cf7-a08d-fa49b327ed7e",
-   "platform": "micro1",
-   "title": "Senior AI Trainer (US Based)",
-   "team": "Generalist",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-09",
-   "pay": "$20–$40/hr",
-   "url": "https://jobs.micro1.ai/post/f6804ec4-4927-4cf7-a08d-fa49b327ed7e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "US"
-   ],
    "exclude": []
   },
   {
@@ -12423,6 +12431,20 @@
    "posted": "2026-07-27",
    "pay": "$50–$60/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABn6TCgs826CBSyVRP6L2k&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "micro1-ed7e3327-b2bb-4cc5-8cd1-150b1399bd29",
+   "platform": "micro1",
+   "title": "Data Annotator",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-07-27",
+   "pay": "$6–$10/hr",
+   "url": "https://jobs.micro1.ai/post/ed7e3327-b2bb-4cc5-8cd1-150b1399bd29?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-0f435bd2-e7f0-4d24-9e32-de34b71c2a97",
