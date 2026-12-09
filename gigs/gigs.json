@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-09T01:51:38Z",
- "next": "2026-12-09T09:51:38Z",
+ "updated": "2026-12-09T07:59:00Z",
+ "next": "2026-12-09T15:59:00Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,70 @@
   }
  ],
  "gigs": [
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABolkjFFcbW5RZMJVG85hL",
+   "platform": "mercor",
+   "title": "SDR / BDR – AI Agent Evaluation",
+   "team": "",
+   "location": "United States (remote)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-09",
+   "pay": "$55–$70/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABolkjFFcbW5RZMJVG85hL&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABolki_mxwcmq12SFK8ZTs",
+   "platform": "mercor",
+   "title": "Sales Leader – AI Agent Evaluation",
+   "team": "",
+   "location": "United States (remote)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-09",
+   "pay": "$120–$140/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABolki_mxwcmq12SFK8ZTs&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABolki41Gt1aMT_bVKI6NK",
+   "platform": "mercor",
+   "title": "Revenue Operations Expert – AI Agent Evaluation",
+   "team": "",
+   "location": "United States (remote)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-09",
+   "pay": "$100–$120/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABolki41Gt1aMT_bVKI6NK&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABolkis8fvSQ5YadlDJL9A",
+   "platform": "mercor",
+   "title": "GTM Engineer / Growth Operator – AI Agent Evaluation",
+   "team": "",
+   "location": "United States (remote)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-09",
+   "pay": "$110–$130/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABolkis8fvSQ5YadlDJL9A&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
   {
    "id": "micro1-7fe94441-482e-4f42-96f7-daf1b1957b54",
    "platform": "micro1",
@@ -5521,246 +5585,6 @@
    "exclude": []
   },
   {
-   "id": "alignerr-66eb9815-1e16-4a5e-b8d3-0a2f6ecba359",
-   "platform": "alignerr",
-   "title": "Portuguese (Portugal) Google Workspace AI Evaluator",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/66eb9815-1e16-4a5e-b8d3-0a2f6ecba359",
-   "countries": [
-    "PT"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-279104ab-2e8d-4902-8198-61100068975a",
-   "platform": "alignerr",
-   "title": "Portuguese (Portugal) Workspace AI Evaluator — Remote Contract",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/279104ab-2e8d-4902-8198-61100068975a",
-   "countries": [
-    "PT"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-4bdf97e0-67d9-484a-b8a3-660e5eb826c3",
-   "platform": "alignerr",
-   "title": "Portuguese (Portugal) Google Workspace AI Reviewer",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/4bdf97e0-67d9-484a-b8a3-660e5eb826c3",
-   "countries": [
-    "PT"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-07b72634-528f-43a6-8b46-f76c9a335232",
-   "platform": "alignerr",
-   "title": "Spanish Workspace Evaluator – Gmail & Google AI Review",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/07b72634-528f-43a6-8b46-f76c9a335232",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-b506a15a-6f6c-4268-8a48-3b298fb7f65b",
-   "platform": "alignerr",
-   "title": "Spanish Workspace Evaluator – Gmail & Google AI Reviewer",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/b506a15a-6f6c-4268-8a48-3b298fb7f65b",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-562fa900-511e-4799-8945-d94ee02963d4",
-   "platform": "alignerr",
-   "title": "French Workspace Evaluator – Gmail & Google AI Review",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/562fa900-511e-4799-8945-d94ee02963d4",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-14c9dbd1-e721-4780-86fc-8d552940e24c",
-   "platform": "alignerr",
-   "title": "German-Speaking Google Workspace AI Reviewer – London",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/14c9dbd1-e721-4780-86fc-8d552940e24c",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-9f497d5c-ece8-4ebd-8e6f-eda82aeb88cd",
-   "platform": "alignerr",
-   "title": "German Language AI Evaluator – Google Workspace (Remote, NYC)",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/9f497d5c-ece8-4ebd-8e6f-eda82aeb88cd",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-5f712a08-7577-45e4-8e53-bd0f926a61bd",
-   "platform": "alignerr",
-   "title": "German-Speaking Workspace AI Evaluator – Zurich",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/5f712a08-7577-45e4-8e53-bd0f926a61bd",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-d6db9586-9bfa-4533-83cc-7c5daa8b8903",
-   "platform": "alignerr",
-   "title": "German Workspace AI Reviewer – Vienna",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/d6db9586-9bfa-4533-83cc-7c5daa8b8903",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-b3c6b38f-c690-4abe-8940-ce1ff79d9b00",
-   "platform": "alignerr",
-   "title": "German Language Evaluator – Gmail & Google Workspace AI",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/b3c6b38f-c690-4abe-8940-ce1ff79d9b00",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-b44c9fc5-4ae1-4ab4-a189-fab7fd115d9a",
-   "platform": "alignerr",
-   "title": "Italian-Speaking Google Workspace AI Evaluator (London)",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/b44c9fc5-4ae1-4ab4-a189-fab7fd115d9a",
-   "countries": [
-    "GB"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-54c752dd-4cf0-4ab6-8767-5f73755ba094",
-   "platform": "alignerr",
-   "title": "Italian Language Expert: Gmail & Google Workspace AI Reviewer (NYC)",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/54c752dd-4cf0-4ab6-8767-5f73755ba094",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-dae7516c-12da-4a3e-9fbd-d362cc70c5c7",
-   "platform": "alignerr",
-   "title": "Italian-Speaking Google Workspace AI Evaluator (Switzerland)",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/dae7516c-12da-4a3e-9fbd-d362cc70c5c7",
-   "countries": [
-    "CH"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-acaa7af1-4e82-4ff4-8869-496db347f3c4",
-   "platform": "alignerr",
-   "title": "Italian-Speaking Google Workspace AI Reviewer (Remote, Germany)",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/acaa7af1-4e82-4ff4-8869-496db347f3c4",
-   "countries": [
-    "DE"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-b3c71b0a-5054-432a-9b91-f706e067eaf2",
-   "platform": "alignerr",
-   "title": "Italian Language Expert: Google Workspace AI Evaluator",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$15-35/hr",
-   "url": "https://www.alignerr.com/jobs/b3c71b0a-5054-432a-9b91-f706e067eaf2",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-69ce4f10-b0cc-4ca0-93d4-ad306254e0cc",
    "platform": "micro1",
    "title": "Counterintelligence Technology & Program SME — AI Evaluation (Contract)",
@@ -6323,7 +6147,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-11-07",
-   "pay": "$60-100/hr",
+   "pay": "$60-90/hr",
    "url": "https://www.alignerr.com/jobs/fd47d84e-2bdb-4f9d-808b-d539a718249f",
    "countries": [],
    "exclude": []
@@ -8485,7 +8309,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-10-16",
-   "pay": "$65-100/hr",
+   "pay": "$70-90/hr",
    "url": "https://www.alignerr.com/jobs/8ce1d6e1-f11e-4bab-95ed-6bab6acf6b12",
    "countries": [],
    "exclude": []
@@ -16998,21 +16822,6 @@
    "exclude": []
   },
   {
-   "id": "scale-4730862005",
-   "platform": "scale",
-   "title": "Software Engineer - New Grad",
-   "team": "",
-   "location": "London, UK",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-14",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
-   "countries": [
-    "GB"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4730851005",
    "platform": "scale",
    "title": "Software Engineer - New Grad",
@@ -17024,6 +16833,21 @@
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
    "countries": [
     "QA"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4730862005",
+   "platform": "scale",
+   "title": "Software Engineer - New Grad",
+   "team": "",
+   "location": "London, UK",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-14",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
+   "countries": [
+    "GB"
    ],
    "exclude": []
   },
@@ -17562,21 +17386,6 @@
    "type": "job",
    "posted": "2026-08-19",
    "url": "https://jobs.ashbyhq.com/mercor/11516609-e54b-4087-87c2-e84a8bafbb5a",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4725451005",
-   "platform": "scale",
-   "title": "Enterprise Pricing Manager",
-   "team": "",
-   "location": "San Francisco, CA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-08-19",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4725451005",
    "countries": [
     "US"
    ],
