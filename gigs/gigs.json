@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-09T15:00:23Z",
- "next": "2026-12-09T23:00:23Z",
+ "updated": "2026-12-09T23:27:49Z",
+ "next": "2026-12-10T07:27:49Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -259,22 +259,6 @@
    "url": "https://jobs.micro1.ai/post/791239c6-d495-4ad0-bbce-d07bd41bfc73?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABoke9AO-GUfXFyONDeJGR",
-   "platform": "mercor",
-   "title": "Private Credit Investment Professional (Senior Associate / VP)",
-   "team": "",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-05",
-   "pay": "$150/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABoke9AO-GUfXFyONDeJGR&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [],
@@ -7688,6 +7672,26 @@
   },
   {
    "countries": [
+    "AT",
+    "AU",
+    "BE",
+    "CA",
+    "CH",
+    "DE",
+    "DK",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "IE",
+    "IS",
+    "IT",
+    "LU",
+    "NL",
+    "NO",
+    "NZ",
+    "PT",
+    "SE",
     "US"
    ],
    "exclude": [],
@@ -7695,7 +7699,7 @@
    "platform": "mercor",
    "title": "Retail Trader",
    "team": "Finance",
-   "location": "United States (remote)",
+   "location": "US, UK, Canada, Australia, NZ & EU (remote)",
    "remote": true,
    "type": "gig",
    "posted": "2026-10-23",
@@ -13473,6 +13477,21 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABlzI3p6G_LDaGWuNNEa6l&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "scale-4761957005",
+   "platform": "scale",
+   "title": "Growth Strategy & Operations Manager",
+   "team": "",
+   "location": "San Francisco, CA; New York, NY",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-09",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4761957005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "mercor-7c3fce04-c4e6-424d-9a53-60a2b4102209",
    "platform": "mercor",
    "title": "Frontier Data Operations",
@@ -15551,21 +15570,6 @@
    "exclude": []
   },
   {
-   "id": "handshake-1045844d-e392-4e27-b810-70b7e71313fc",
-   "platform": "handshake",
-   "title": "Senior Enterprise Customer Success Manager",
-   "team": "Employer Revenue",
-   "location": "New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-10-27",
-   "url": "https://jobs.ashbyhq.com/handshake/1045844d-e392-4e27-b810-70b7e71313fc",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "handshake-53a37e39-57d4-40d5-8f44-4d1afb93f0c9",
    "platform": "handshake",
    "title": "Senior Recruiter",
@@ -16477,21 +16481,6 @@
    "exclude": []
   },
   {
-   "id": "turing-6192729004",
-   "platform": "turing",
-   "title": "Forward-Deployed AI Engineer",
-   "team": "",
-   "location": "Hyderabad, Telangana, India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-24",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6192729004",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "id": "turing-6192725004",
    "platform": "turing",
    "title": "Forward-Deployed AI Engineer",
@@ -16501,6 +16490,21 @@
    "type": "job",
    "posted": "2026-09-24",
    "url": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-6192729004",
+   "platform": "turing",
+   "title": "Forward-Deployed AI Engineer",
+   "team": "",
+   "location": "Hyderabad, Telangana, India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-24",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6192729004",
    "countries": [
     "IN"
    ],
@@ -17424,7 +17428,7 @@
   {
    "id": "mercor-57c3adbf-a7cd-4bb4-a6fc-779cc81d1daf",
    "platform": "mercor",
-   "title": "Tech Lead, Applied AI - Search",
+   "title": "AI Data Systems Tech Lead",
    "team": "Engineering",
    "location": "San Francisco",
    "remote": false,
