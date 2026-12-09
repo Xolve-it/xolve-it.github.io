@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-09T11:01:41Z",
- "next": "2026-12-09T19:01:41Z",
+ "updated": "2026-12-09T15:00:23Z",
+ "next": "2026-12-09T23:00:23Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -805,21 +805,6 @@
    "exclude": []
   },
   {
-   "id": "handshake-e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
-   "platform": "handshake",
-   "title": "Support Specialist, Contract",
-   "team": "Global Support",
-   "location": "Remote (USA)",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-03",
-   "url": "https://jobs.ashbyhq.com/handshake/e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "countries": [],
    "exclude": [],
    "id": "mercor-list_AAABojwioFcegDgjE-hJ7JVx",
@@ -878,6 +863,21 @@
    "posted": "2026-12-03",
    "pay": "$158/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABojpFe6G80y4H_-lPTrhv&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "handshake-e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
+   "platform": "handshake",
+   "title": "Support Specialist, Contract",
+   "team": "Global Support",
+   "location": "Remote (USA)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-03",
+   "url": "https://jobs.ashbyhq.com/handshake/e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
   },
   {
    "id": "micro1-d4fe336c-9063-4171-889a-726c00db127a",
@@ -3309,6 +3309,26 @@
    "exclude": []
   },
   {
+   "countries": [
+    "DE",
+    "ES",
+    "FR",
+    "JP",
+    "KR"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABofHGD07UlwjpJg5AyIFY",
+   "platform": "mercor",
+   "title": "Practising Lawyer (Korea, Spain, Germany, France, Japan) — AI Legal Writing Survey",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-19",
+   "pay": "$120–$150/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABofHGD07UlwjpJg5AyIFY&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
    "id": "alignerr-ee0e4b0a-eab3-4c80-a74a-6e68d11fb982",
    "platform": "alignerr",
    "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Dallas)",
@@ -3387,26 +3407,6 @@
     "US"
    ],
    "exclude": []
-  },
-  {
-   "countries": [
-    "DE",
-    "ES",
-    "FR",
-    "JP",
-    "KR"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABofHGD07UlwjpJg5AyIFY",
-   "platform": "mercor",
-   "title": "Practising Lawyer (Korea, Spain, Germany, France, Japan) — AI Legal Writing Survey",
-   "team": "Law",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-19",
-   "pay": "$120–$150/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABofHGD07UlwjpJg5AyIFY&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [],
@@ -3490,35 +3490,6 @@
    "pay": "$20–$44/hr",
    "url": "https://jobs.micro1.ai/post/9a74b7b0-b1c3-4aae-b673-b821f7731daa?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
-   "platform": "alignerr",
-   "title": "Customer Support & Success Expert: AI Workflow Review",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-17",
-   "pay": "$55-75/hr",
-   "url": "https://www.alignerr.com/jobs/0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "toloka-5037087101",
-   "platform": "toloka",
-   "title": "Talent Acquisition Partner (Contract)",
-   "team": "",
-   "location": "United States",
-   "remote": false,
-   "type": "gig",
-   "posted": "2026-11-17",
-   "url": "https://toloka.ai/careers/info?jid=5037087101&gh_jid=5037087101",
-   "countries": [
-    "US"
-   ],
    "exclude": []
   },
   {
@@ -3708,6 +3679,35 @@
    "posted": "2026-11-17",
    "pay": "$70–$100/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoeb5OZKJV5XRwMBNPbUW&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "alignerr-0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
+   "platform": "alignerr",
+   "title": "Customer Support & Success Expert: AI Workflow Review",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-17",
+   "pay": "$55-75/hr",
+   "url": "https://www.alignerr.com/jobs/0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "toloka-5037087101",
+   "platform": "toloka",
+   "title": "Talent Acquisition Partner (Contract)",
+   "team": "",
+   "location": "United States",
+   "remote": false,
+   "type": "gig",
+   "posted": "2026-11-17",
+   "url": "https://toloka.ai/careers/info?jid=5037087101&gh_jid=5037087101",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
   },
   {
    "id": "micro1-f6225bb8-4009-4135-8c21-8ae5db9b9324",
@@ -4496,20 +4496,6 @@
    "exclude": []
   },
   {
-   "id": "alignerr-d8f63140-c532-48a6-8b2a-f6894bc36a86",
-   "platform": "alignerr",
-   "title": "Data Acquisition Director",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-13",
-   "pay": "$20/hr",
-   "url": "https://www.alignerr.com/jobs/d8f63140-c532-48a6-8b2a-f6894bc36a86",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "countries": [],
    "exclude": [],
    "id": "mercor-list_AAABodVEHAaAjmbH4iJCT7ME",
@@ -5163,6 +5149,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABodU7lw8bP6UCpLRNx5DM&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "alignerr-d8f63140-c532-48a6-8b2a-f6894bc36a86",
+   "platform": "alignerr",
+   "title": "Data Acquisition Director",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-13",
+   "pay": "$20/hr",
+   "url": "https://www.alignerr.com/jobs/d8f63140-c532-48a6-8b2a-f6894bc36a86",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-7f7715e0-d3ca-4518-8f1a-2b922fa7ecc8",
    "platform": "micro1",
    "title": "English Language Expert (Ireland)",
@@ -5465,6 +5465,54 @@
    "exclude": []
   },
   {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABocYnVCQtatrGQj5G4767",
+   "platform": "mercor",
+   "title": "Customer Support & Success Domain Expert",
+   "team": "Business Operations",
+   "location": "United States",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$55–$80/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABocYnVCQtatrGQj5G4767&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABocYnLzYgfj-BoRdL-rIt",
+   "platform": "mercor",
+   "title": "Enterprise Marketing Domain Expert",
+   "team": "Business Operations",
+   "location": "United States",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$60–$90/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABocYnLzYgfj-BoRdL-rIt&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABocQXRHSLD4MqX_hGVZVy",
+   "platform": "mercor",
+   "title": "Individual Tax Professional (CPA / EA)",
+   "team": "Finance",
+   "location": "Remote (United States)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$110–$130/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABocQXRHSLD4MqX_hGVZVy&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
    "id": "alignerr-92f161da-0887-4c52-895f-b43d2bfa79ba",
    "platform": "alignerr",
    "title": "Russian-Speaking Gmail & Google Workspace AI Evaluator",
@@ -5535,54 +5583,6 @@
    "url": "https://www.alignerr.com/jobs/df274557-6ec4-41db-a8dd-4a8971cf654c",
    "countries": [],
    "exclude": []
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABocYnVCQtatrGQj5G4767",
-   "platform": "mercor",
-   "title": "Customer Support & Success Domain Expert",
-   "team": "Business Operations",
-   "location": "United States",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$55–$80/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABocYnVCQtatrGQj5G4767&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABocYnLzYgfj-BoRdL-rIt",
-   "platform": "mercor",
-   "title": "Enterprise Marketing Domain Expert",
-   "team": "Business Operations",
-   "location": "United States",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$60–$90/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABocYnLzYgfj-BoRdL-rIt&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABocQXRHSLD4MqX_hGVZVy",
-   "platform": "mercor",
-   "title": "Individual Tax Professional (CPA / EA)",
-   "team": "Finance",
-   "location": "Remote (United States)",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-10",
-   "pay": "$110–$130/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABocQXRHSLD4MqX_hGVZVy&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "id": "micro1-69ce4f10-b0cc-4ca0-93d4-ad306254e0cc",
@@ -6523,20 +6523,6 @@
    "exclude": []
   },
   {
-   "id": "alignerr-f1e68ec7-e0f2-40b3-a105-0d87f5724969",
-   "platform": "alignerr",
-   "title": "Talent Acquisition Specialist: Recruiting and Talent Sourcing",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-02",
-   "pay": "$15-25/hr",
-   "url": "https://www.alignerr.com/jobs/f1e68ec7-e0f2-40b3-a105-0d87f5724969",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "countries": [
     "AD",
     "AL",
@@ -6610,6 +6596,20 @@
    "posted": "2026-11-02",
    "pay": "$120/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoZp0wzuyh1qXnV5ADJMG&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "alignerr-f1e68ec7-e0f2-40b3-a105-0d87f5724969",
+   "platform": "alignerr",
+   "title": "Talent Acquisition Specialist: Recruiting and Talent Sourcing",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-02",
+   "pay": "$15-25/hr",
+   "url": "https://www.alignerr.com/jobs/f1e68ec7-e0f2-40b3-a105-0d87f5724969",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-fc778864-9bfa-4750-95da-4859df2e8caf",
@@ -7042,119 +7042,6 @@
    "exclude": []
   },
   {
-   "id": "alignerr-7b1a6994-7503-4bd6-b374-500c1a91850d",
-   "platform": "alignerr",
-   "title": "Frontier Data Lead – AI Client Delivery & Growth",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-26",
-   "pay": "$85-120/hr",
-   "url": "https://www.alignerr.com/jobs/7b1a6994-7503-4bd6-b374-500c1a91850d",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-eabe7d69-748f-4b49-b36b-62129a2fb06f",
-   "platform": "alignerr",
-   "title": "Frontier Data Lead – Strategic AI Program Management",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-26",
-   "pay": "$85-120/hr",
-   "url": "https://www.alignerr.com/jobs/eabe7d69-748f-4b49-b36b-62129a2fb06f",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-bf60f213-e18d-49dd-b7d5-26e627fff9e0",
-   "platform": "alignerr",
-   "title": "Frontier Data Lead – Client Success & AI Partnerships",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-26",
-   "pay": "$85-120/hr",
-   "url": "https://www.alignerr.com/jobs/bf60f213-e18d-49dd-b7d5-26e627fff9e0",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-50ad7a42-6475-41e6-86f2-976273b18cd3",
-   "platform": "alignerr",
-   "title": "Frontier Data Lead – AI Program & Account Management",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-26",
-   "pay": "$85-120/hr",
-   "url": "https://www.alignerr.com/jobs/50ad7a42-6475-41e6-86f2-976273b18cd3",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-61f8b637-4f4e-4839-af5e-c14ba3d3c84c",
-   "platform": "alignerr",
-   "title": "Frontier Data Lead – Client Delivery & Account Growth",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-26",
-   "pay": "$85-120/hr",
-   "url": "https://www.alignerr.com/jobs/61f8b637-4f4e-4839-af5e-c14ba3d3c84c",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-4964811c-78e6-4296-9ffe-951ce64c1e97",
-   "platform": "alignerr",
-   "title": "Growth Operations Manager",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-26",
-   "pay": "$40-60/hr",
-   "url": "https://www.alignerr.com/jobs/4964811c-78e6-4296-9ffe-951ce64c1e97",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-55e834af-281d-402d-aaef-b208d66e5d5d",
-   "platform": "alignerr",
-   "title": "Frontier Data Lead (FDL) – Client Programs & AI Delivery",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-26",
-   "pay": "$85-120/hr",
-   "url": "https://www.alignerr.com/jobs/55e834af-281d-402d-aaef-b208d66e5d5d",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "handshake-ce0e36f5-66b1-4ffe-8a89-47cd6ccc2c95",
-   "platform": "handshake",
-   "title": "Workplace Experience Coordinator, India (Contract)",
-   "team": "General & Administrative",
-   "location": "India",
-   "remote": false,
-   "type": "gig",
-   "posted": "2026-10-26",
-   "url": "https://jobs.ashbyhq.com/handshake/ce0e36f5-66b1-4ffe-8a89-47cd6ccc2c95",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "countries": [],
    "exclude": [],
    "id": "mercor-list_AAABoXlzElsOghL6D6NMkrR1",
@@ -7349,6 +7236,119 @@
    "posted": "2026-10-26",
    "pay": "$50/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoXlvyUH1tzlT-IpJg6wm&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "alignerr-7b1a6994-7503-4bd6-b374-500c1a91850d",
+   "platform": "alignerr",
+   "title": "Frontier Data Lead – AI Client Delivery & Growth",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-26",
+   "pay": "$85-120/hr",
+   "url": "https://www.alignerr.com/jobs/7b1a6994-7503-4bd6-b374-500c1a91850d",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-eabe7d69-748f-4b49-b36b-62129a2fb06f",
+   "platform": "alignerr",
+   "title": "Frontier Data Lead – Strategic AI Program Management",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-26",
+   "pay": "$85-120/hr",
+   "url": "https://www.alignerr.com/jobs/eabe7d69-748f-4b49-b36b-62129a2fb06f",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-bf60f213-e18d-49dd-b7d5-26e627fff9e0",
+   "platform": "alignerr",
+   "title": "Frontier Data Lead – Client Success & AI Partnerships",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-26",
+   "pay": "$85-120/hr",
+   "url": "https://www.alignerr.com/jobs/bf60f213-e18d-49dd-b7d5-26e627fff9e0",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-50ad7a42-6475-41e6-86f2-976273b18cd3",
+   "platform": "alignerr",
+   "title": "Frontier Data Lead – AI Program & Account Management",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-26",
+   "pay": "$85-120/hr",
+   "url": "https://www.alignerr.com/jobs/50ad7a42-6475-41e6-86f2-976273b18cd3",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-61f8b637-4f4e-4839-af5e-c14ba3d3c84c",
+   "platform": "alignerr",
+   "title": "Frontier Data Lead – Client Delivery & Account Growth",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-26",
+   "pay": "$85-120/hr",
+   "url": "https://www.alignerr.com/jobs/61f8b637-4f4e-4839-af5e-c14ba3d3c84c",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-4964811c-78e6-4296-9ffe-951ce64c1e97",
+   "platform": "alignerr",
+   "title": "Growth Operations Manager",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-26",
+   "pay": "$40-60/hr",
+   "url": "https://www.alignerr.com/jobs/4964811c-78e6-4296-9ffe-951ce64c1e97",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-55e834af-281d-402d-aaef-b208d66e5d5d",
+   "platform": "alignerr",
+   "title": "Frontier Data Lead (FDL) – Client Programs & AI Delivery",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-26",
+   "pay": "$85-120/hr",
+   "url": "https://www.alignerr.com/jobs/55e834af-281d-402d-aaef-b208d66e5d5d",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "handshake-ce0e36f5-66b1-4ffe-8a89-47cd6ccc2c95",
+   "platform": "handshake",
+   "title": "Workplace Experience Coordinator, India (Contract)",
+   "team": "General & Administrative",
+   "location": "India",
+   "remote": false,
+   "type": "gig",
+   "posted": "2026-10-26",
+   "url": "https://jobs.ashbyhq.com/handshake/ce0e36f5-66b1-4ffe-8a89-47cd6ccc2c95",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
   },
   {
    "countries": [],
@@ -7687,34 +7687,6 @@
    "exclude": []
   },
   {
-   "id": "alignerr-432d6a9f-da3c-4fe3-b0bf-cf17eb4fca90",
-   "platform": "alignerr",
-   "title": "Especialista en Adquisición de Talento – Reclutamiento y Sourcing (Contrato Remoto)",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-23",
-   "pay": "$15-25/hr",
-   "url": "https://www.alignerr.com/jobs/432d6a9f-da3c-4fe3-b0bf-cf17eb4fca90",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-62eb97fa-c5aa-4af4-8d71-2ebb8f7e1077",
-   "platform": "alignerr",
-   "title": "Especialista em Talent Acquisition – Recrutamento e Sourcing (Contrato Remoto)",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-23",
-   "pay": "$15-25/hr",
-   "url": "https://www.alignerr.com/jobs/62eb97fa-c5aa-4af4-8d71-2ebb8f7e1077",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "countries": [
     "US"
    ],
@@ -7843,6 +7815,34 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoWa5lPEq7jlqhxZNLqEJ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "alignerr-432d6a9f-da3c-4fe3-b0bf-cf17eb4fca90",
+   "platform": "alignerr",
+   "title": "Especialista en Adquisición de Talento – Reclutamiento y Sourcing (Contrato Remoto)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-23",
+   "pay": "$15-25/hr",
+   "url": "https://www.alignerr.com/jobs/432d6a9f-da3c-4fe3-b0bf-cf17eb4fca90",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-62eb97fa-c5aa-4af4-8d71-2ebb8f7e1077",
+   "platform": "alignerr",
+   "title": "Especialista em Talent Acquisition – Recrutamento e Sourcing (Contrato Remoto)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-23",
+   "pay": "$15-25/hr",
+   "url": "https://www.alignerr.com/jobs/62eb97fa-c5aa-4af4-8d71-2ebb8f7e1077",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-6ea926f9-3711-40d7-ba08-6b53367ebbb5",
    "platform": "micro1",
    "title": "Humanitarian Aid Representative",
@@ -7881,20 +7881,6 @@
    "posted": "2026-10-23",
    "pay": "$80–$170/hr",
    "url": "https://jobs.micro1.ai/post/21bb587d-cd06-407b-95eb-44a44a5dc803?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
-   "platform": "alignerr",
-   "title": "Civil Engineering Expert: Building Design and Quality Review",
-   "team": "Coding",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-22",
-   "pay": "$80-90/hr",
-   "url": "https://www.alignerr.com/jobs/4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
    "countries": [],
    "exclude": []
   },
@@ -8026,6 +8012,20 @@
    "posted": "2026-10-22",
    "pay": "$70–$110/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoWTgIFc6PljFQHhBDpYR&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "alignerr-4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
+   "platform": "alignerr",
+   "title": "Civil Engineering Expert: Building Design and Quality Review",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-22",
+   "pay": "$80-90/hr",
+   "url": "https://www.alignerr.com/jobs/4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-fd986cf9-2c5e-4945-ba63-da6b5b9e06d4",
@@ -8287,6 +8287,20 @@
    "exclude": []
   },
   {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABoUYJgC6FFGQLBmRFJZvf",
+   "platform": "mercor",
+   "title": "Film & Video Craft Expert (Camera, VFX, Editing & Performance)",
+   "team": "Arts & Design",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-16",
+   "pay": "$70–$100/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABoUYJgC6FFGQLBmRFJZvf&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
    "id": "alignerr-8ce1d6e1-f11e-4bab-95ed-6bab6acf6b12",
    "platform": "alignerr",
    "title": "Software Developer — Get Paid to Build Your Own Project with an AI Coding Assistant",
@@ -8301,18 +8315,36 @@
    "exclude": []
   },
   {
-   "countries": [],
+   "countries": [
+    "US"
+   ],
    "exclude": [],
-   "id": "mercor-list_AAABoUYJgC6FFGQLBmRFJZvf",
+   "id": "mercor-list_AAABoUCyCieEKxAsNFtGkabI",
    "platform": "mercor",
-   "title": "Film & Video Craft Expert (Camera, VFX, Editing & Performance)",
-   "team": "Arts & Design",
+   "title": "Electrical Engineer",
+   "team": "Other Engineering",
+   "location": "United States",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-15",
+   "pay": "$80–$120/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABoUCyCieEKxAsNFtGkabI&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABoT1vGd94TFFDINNPm6-H",
+   "platform": "mercor",
+   "title": "Pediatrician (MD)",
+   "team": "Medicine",
    "location": "Remote",
    "remote": true,
    "type": "gig",
-   "posted": "2026-10-16",
-   "pay": "$70–$100/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABoUYJgC6FFGQLBmRFJZvf&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+   "posted": "2026-10-15",
+   "pay": "$150/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABoT1vGd94TFFDINNPm6-H&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "id": "alignerr-1ce88e5e-34bd-4a55-b726-395343ba3396",
@@ -8375,32 +8407,16 @@
     "US"
    ],
    "exclude": [],
-   "id": "mercor-list_AAABoUCyCieEKxAsNFtGkabI",
+   "id": "mercor-list_AAABoTw2X50MatW_D09FdpXK",
    "platform": "mercor",
-   "title": "Electrical Engineer",
-   "team": "Other Engineering",
-   "location": "United States",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-15",
-   "pay": "$80–$120/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABoUCyCieEKxAsNFtGkabI&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABoT1vGd94TFFDINNPm6-H",
-   "platform": "mercor",
-   "title": "Pediatrician (MD)",
+   "title": "Pediatric Emergency / Urgent Care Physician (MD)",
    "team": "Medicine",
    "location": "Remote",
    "remote": true,
    "type": "gig",
-   "posted": "2026-10-15",
+   "posted": "2026-10-14",
    "pay": "$150/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABoT1vGd94TFFDINNPm6-H&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+   "url": "https://work.mercor.com/explore?listingId=list_AAABoTw2X50MatW_D09FdpXK&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "id": "alignerr-7b9f3fb0-fb68-43db-959a-f11bba31f499",
@@ -8597,22 +8613,6 @@
    "url": "https://www.alignerr.com/jobs/2526b714-c2f0-4cbf-aefd-289c7fca925f",
    "countries": [],
    "exclude": []
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABoTw2X50MatW_D09FdpXK",
-   "platform": "mercor",
-   "title": "Pediatric Emergency / Urgent Care Physician (MD)",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-14",
-   "pay": "$150/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABoTw2X50MatW_D09FdpXK&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "id": "micro1-47ae77fa-cc3b-40f5-bdc6-eca4d11cc73e",
@@ -9567,21 +9567,6 @@
    "exclude": []
   },
   {
-   "id": "mercor-1d59ce50-4207-4d95-b7fd-5a01e90b0897",
-   "platform": "mercor",
-   "title": "Mercor AI Safety Fund Grants",
-   "team": "Research",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "gig",
-   "posted": "2026-09-15",
-   "url": "https://jobs.ashbyhq.com/mercor/1d59ce50-4207-4d95-b7fd-5a01e90b0897",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "countries": [],
    "exclude": [],
    "id": "mercor-list_AAABoKORCF2dakrez4FCAo_G",
@@ -9986,6 +9971,21 @@
    "posted": "2026-09-15",
    "pay": "$100–$130/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoKMhfQur1DCRx9tAD7Jq&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "mercor-1d59ce50-4207-4d95-b7fd-5a01e90b0897",
+   "platform": "mercor",
+   "title": "Mercor AI Safety Fund Grants",
+   "team": "Research",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "gig",
+   "posted": "2026-09-15",
+   "url": "https://jobs.ashbyhq.com/mercor/1d59ce50-4207-4d95-b7fd-5a01e90b0897",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
   },
   {
    "countries": [],
@@ -19508,8 +19508,7 @@
   }
  ],
  "errors": [
-  "Mercor (mercor_market:referral): <urlopen error [Errno 11001] getaddrinfo failed>",
   "micro1 (micro1_referral:referral): HTTP Error 403: Forbidden",
-  "kept 757 listings from the last good run for: mercor, micro1"
+  "kept 370 listings from the last good run for: micro1"
  ]
 }
