@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-10T14:28:09Z",
- "next": "2026-12-10T22:28:09Z",
+ "updated": "2026-12-10T15:00:35Z",
+ "next": "2026-12-10T23:00:35Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -83,6 +83,34 @@
  ],
  "gigs": [
   {
+   "id": "micro1-64ecfbe6-a2a6-4068-999a-1791df3eedf8",
+   "platform": "micro1",
+   "title": "Photographer – Sony A1 II or a7R VI (Remote, Project-Based)",
+   "team": "Arts Design",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-10",
+   "pay": "",
+   "url": "https://jobs.micro1.ai/post/64ecfbe6-a2a6-4068-999a-1791df3eedf8?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-edac2757-9ad0-4e2e-a6f1-9f4f9f1f198d",
+   "platform": "micro1",
+   "title": "Video Data Collector (Insta360 X-series)",
+   "team": "Robotics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-10",
+   "pay": "$10–$25/hr",
+   "url": "https://jobs.micro1.ai/post/edac2757-9ad0-4e2e-a6f1-9f4f9f1f198d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-2e4e5490-4b29-4033-af81-742f034c6509",
    "platform": "micro1",
    "title": "Spectrum Auction Strategist (Auction Expert)",
@@ -109,118 +137,6 @@
    "url": "https://jobs.micro1.ai/post/f6a86c2f-7f2e-4dc4-af3e-544bdf67cbee?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [
     "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-bab8d49e-b3b0-48be-bb76-0a6eda0e206a",
-   "platform": "micro1",
-   "title": "Mandarin-Speaking iPhone Video Recorder (US)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "$16–$20/hr",
-   "url": "https://jobs.micro1.ai/post/bab8d49e-b3b0-48be-bb76-0a6eda0e206a?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-fbc5ae69-ad90-4616-b456-b899606e760c",
-   "platform": "micro1",
-   "title": "Korean-Speaking iPhone Video Recorder (US)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "$16–$20/hr",
-   "url": "https://jobs.micro1.ai/post/fbc5ae69-ad90-4616-b456-b899606e760c?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-7df72d14-dc73-41c3-85fc-4dd6d3204b6e",
-   "platform": "micro1",
-   "title": "iPhone Video Recorder (Mexico)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "$10–$12/hr",
-   "url": "https://jobs.micro1.ai/post/7df72d14-dc73-41c3-85fc-4dd6d3204b6e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "MX"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-e81c13af-3979-45e7-9533-cb0d8415bd20",
-   "platform": "micro1",
-   "title": "iPhone Video Recorder (Vietnam)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "$10–$12/hr",
-   "url": "https://jobs.micro1.ai/post/e81c13af-3979-45e7-9533-cb0d8415bd20?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "VN"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-f14fd71b-35c8-46b5-9812-a75c18f1d0a6",
-   "platform": "micro1",
-   "title": "iPhone Video Recorder (Japan)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "$10–$12/hr",
-   "url": "https://jobs.micro1.ai/post/f14fd71b-35c8-46b5-9812-a75c18f1d0a6?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "JP"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-9f80d029-a6dd-4141-a2f0-82722a41a29b",
-   "platform": "micro1",
-   "title": "iPhone Video Recorder (France)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "$16–$20/hr",
-   "url": "https://jobs.micro1.ai/post/9f80d029-a6dd-4141-a2f0-82722a41a29b?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "FR"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-9372a0bf-7521-4362-8dbf-a27799790cf7",
-   "platform": "micro1",
-   "title": "iPhone Video Recorder (UK)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "$16–$20/hr",
-   "url": "https://jobs.micro1.ai/post/9372a0bf-7521-4362-8dbf-a27799790cf7?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "GB"
    ],
    "exclude": []
   },
@@ -335,86 +251,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABolkis8fvSQ5YadlDJL9A&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "micro1-82811629-f923-4376-94ec-34a5b7b6aaf1",
-   "platform": "micro1",
-   "title": "iPhone Video Recorder (South Africa)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-09",
-   "pay": "$10–$12/hr",
-   "url": "https://jobs.micro1.ai/post/82811629-f923-4376-94ec-34a5b7b6aaf1?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "ZA"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-a56a8f2a-5adc-46b6-84ad-df7c83e2957e",
-   "platform": "micro1",
-   "title": "iPhone Video Recorder (Thailand)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-09",
-   "pay": "$10–$12/hr",
-   "url": "https://jobs.micro1.ai/post/a56a8f2a-5adc-46b6-84ad-df7c83e2957e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "TH"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-dd9126a2-ea43-4e40-b425-d96f5652fcb2",
-   "platform": "micro1",
-   "title": "iPhone Video Recorder (Germany)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-09",
-   "pay": "$16–$20/hr",
-   "url": "https://jobs.micro1.ai/post/dd9126a2-ea43-4e40-b425-d96f5652fcb2?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "DE"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-88264573-ef2b-4cc1-9f9d-ae57ca095569",
-   "platform": "micro1",
-   "title": "iPhone Video Recorder (US)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-09",
-   "pay": "$16–$20/hr",
-   "url": "https://jobs.micro1.ai/post/88264573-ef2b-4cc1-9f9d-ae57ca095569?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-c79730d7-b0f0-4fcc-8721-cd2d22f8c9b2",
-   "platform": "micro1",
-   "title": "iPhone Video Recorder (India)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-09",
-   "pay": "$10–$12/hr",
-   "url": "https://jobs.micro1.ai/post/c79730d7-b0f0-4fcc-8721-cd2d22f8c9b2?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "id": "micro1-1ced5129-9994-4722-bfb7-44752ea7106e",
    "platform": "micro1",
    "title": "Neurologist",
@@ -454,36 +290,6 @@
    "pay": "$100–$150/hr",
    "url": "https://jobs.micro1.ai/post/41239985-e4a4-4e17-878f-a87744c8c744?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-6dc3d0be-d535-449a-a7cb-613fa3736434",
-   "platform": "micro1",
-   "title": "Musician",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-09",
-   "pay": "$25–$40/hr",
-   "url": "https://jobs.micro1.ai/post/6dc3d0be-d535-449a-a7cb-613fa3736434?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-45ba82e2-4ad5-40c8-8f49-6d3aeeccbfe6",
-   "platform": "micro1",
-   "title": "iPhone Video Recorder (Spain)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-09",
-   "pay": "$15–$20/hr",
-   "url": "https://jobs.micro1.ai/post/45ba82e2-4ad5-40c8-8f49-6d3aeeccbfe6?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "ES"
-   ],
    "exclude": []
   },
   {
@@ -545,7 +351,7 @@
   {
    "id": "micro1-a9d87539-9cc4-41b6-81a5-febe3cdeeefb",
    "platform": "micro1",
-   "title": "Military Operations Expert –  Veterans",
+   "title": "Military Operations Expert –  USFK Veterans",
    "team": "Other",
    "location": "Remote",
    "remote": true,
@@ -559,7 +365,7 @@
   {
    "id": "micro1-8fc43d65-04db-48b4-aef4-cfb0bddc2707",
    "platform": "micro1",
-   "title": "Military Analysis Expert – Veterans",
+   "title": "Military Analysis Expert – USFK Veterans",
    "team": "Other",
    "location": "Remote",
    "remote": true,
@@ -1301,21 +1107,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABojpFe6G80y4H_-lPTrhv&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "handshake-e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
-   "platform": "handshake",
-   "title": "Support Specialist, Contract",
-   "team": "Global Support",
-   "location": "Remote (USA)",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-03",
-   "url": "https://jobs.ashbyhq.com/handshake/e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "micro1-d4fe336c-9063-4171-889a-726c00db127a",
    "platform": "micro1",
    "title": "Protective Coatings Inspector",
@@ -1456,6 +1247,21 @@
    "exclude": []
   },
   {
+   "id": "handshake-e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
+   "platform": "handshake",
+   "title": "Support Specialist, Contract",
+   "team": "Global Support",
+   "location": "Remote (USA)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-03",
+   "url": "https://jobs.ashbyhq.com/handshake/e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "countries": [],
    "exclude": [],
    "id": "mercor-list_AAABojjquXzJTqjkjn9BJq65",
@@ -1580,6 +1386,20 @@
    "posted": "2026-12-02",
    "pay": "$75–$100/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABojhC4wmMY7LH4qBA9JFT&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "micro1-90426ef5-787d-4778-86b8-d8e1c03ba51f",
+   "platform": "micro1",
+   "title": "군사정보 및 국가안보 정보 전문가 – 대한민국 | Military & National Security Expert – Korean speaker",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$80–$170/hr",
+   "url": "https://jobs.micro1.ai/post/90426ef5-787d-4778-86b8-d8e1c03ba51f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-daac54d5-b42f-4cc5-ae82-5a0da117e3e4",
@@ -3000,21 +2820,6 @@
    "exclude": []
   },
   {
-   "id": "handshake-fbb20e50-434b-4ffd-82b5-33e4c92d7aec",
-   "platform": "handshake",
-   "title": "Recruiting Coordinator (Contract)",
-   "team": "General & Administrative",
-   "location": "India",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-23",
-   "url": "https://jobs.ashbyhq.com/handshake/fbb20e50-434b-4ffd-82b5-33e4c92d7aec",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "id": "micro1-9f1e63d5-0494-4124-9a1f-94be2378c42b",
    "platform": "micro1",
    "title": "Autodesk Fusion CAM Expert",
@@ -3180,6 +2985,21 @@
    "pay": "$30–$70/hr",
    "url": "https://jobs.micro1.ai/post/aa257e80-a3d6-48a6-9f66-c4cd3c76443d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "handshake-fbb20e50-434b-4ffd-82b5-33e4c92d7aec",
+   "platform": "handshake",
+   "title": "Recruiting Coordinator (Contract)",
+   "team": "General & Administrative",
+   "location": "India",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-23",
+   "url": "https://jobs.ashbyhq.com/handshake/fbb20e50-434b-4ffd-82b5-33e4c92d7aec",
+   "countries": [
+    "IN"
+   ],
    "exclude": []
   },
   {
@@ -3991,35 +3811,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoeb5OZKJV5XRwMBNPbUW&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "alignerr-0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
-   "platform": "alignerr",
-   "title": "Customer Support & Success Expert: AI Workflow Review",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-17",
-   "pay": "$55-75/hr",
-   "url": "https://www.alignerr.com/jobs/0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "toloka-5037087101",
-   "platform": "toloka",
-   "title": "Talent Acquisition Partner (Contract)",
-   "team": "",
-   "location": "United States",
-   "remote": false,
-   "type": "gig",
-   "posted": "2026-11-17",
-   "url": "https://toloka.ai/careers/info?jid=5037087101&gh_jid=5037087101",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "micro1-f6225bb8-4009-4135-8c21-8ae5db9b9324",
    "platform": "micro1",
    "title": "Veterans Combat and Defense Expert",
@@ -4104,43 +3895,31 @@
    "exclude": []
   },
   {
-   "id": "toloka-5035830101",
+   "id": "alignerr-0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
+   "platform": "alignerr",
+   "title": "Customer Support & Success Expert: AI Workflow Review",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-17",
+   "pay": "$55-75/hr",
+   "url": "https://www.alignerr.com/jobs/0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "toloka-5037087101",
    "platform": "toloka",
-   "title": "Freelance ML Researcher (Part-Time)",
+   "title": "Talent Acquisition Partner (Contract)",
    "team": "",
-   "location": "European Union",
+   "location": "United States",
    "remote": false,
    "type": "gig",
-   "posted": "2026-11-16",
-   "url": "https://toloka.ai/careers/info?jid=5035830101&gh_jid=5035830101",
+   "posted": "2026-11-17",
+   "url": "https://toloka.ai/careers/info?jid=5037087101&gh_jid=5037087101",
    "countries": [
-    "AT",
-    "BE",
-    "BG",
-    "CY",
-    "CZ",
-    "DE",
-    "DK",
-    "EE",
-    "ES",
-    "FI",
-    "FR",
-    "GR",
-    "HR",
-    "HU",
-    "IE",
-    "IT",
-    "LT",
-    "LU",
-    "LV",
-    "MT",
-    "NL",
-    "PL",
-    "PT",
-    "RO",
-    "SE",
-    "SI",
-    "SK"
+    "US"
    ],
    "exclude": []
   },
@@ -4429,6 +4208,47 @@
    "url": "https://jobs.micro1.ai/post/efc79050-7290-4a01-b946-e245bda8be47?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [
     "ES"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "toloka-5035830101",
+   "platform": "toloka",
+   "title": "Freelance ML Researcher (Part-Time)",
+   "team": "",
+   "location": "European Union",
+   "remote": false,
+   "type": "gig",
+   "posted": "2026-11-16",
+   "url": "https://toloka.ai/careers/info?jid=5035830101&gh_jid=5035830101",
+   "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
    ],
    "exclude": []
   },
@@ -5487,20 +5307,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABodU7lw8bP6UCpLRNx5DM&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "alignerr-d8f63140-c532-48a6-8b2a-f6894bc36a86",
-   "platform": "alignerr",
-   "title": "Data Acquisition Director",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-13",
-   "pay": "$20/hr",
-   "url": "https://www.alignerr.com/jobs/d8f63140-c532-48a6-8b2a-f6894bc36a86",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-7f7715e0-d3ca-4518-8f1a-2b922fa7ecc8",
    "platform": "micro1",
    "title": "English Language Expert (Ireland)",
@@ -5573,6 +5379,20 @@
    "posted": "2026-11-13",
    "pay": "$7–$8/hr",
    "url": "https://jobs.micro1.ai/post/92adefba-ef8c-4d8f-8eee-ed78c1c663b8?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-d8f63140-c532-48a6-8b2a-f6894bc36a86",
+   "platform": "alignerr",
+   "title": "Data Acquisition Director",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-13",
+   "pay": "$20/hr",
+   "url": "https://www.alignerr.com/jobs/d8f63140-c532-48a6-8b2a-f6894bc36a86",
    "countries": [],
    "exclude": []
   },
@@ -6183,20 +6003,6 @@
    "exclude": []
   },
   {
-   "id": "alignerr-fd47d84e-2bdb-4f9d-808b-d539a718249f",
-   "platform": "alignerr",
-   "title": "Software Engineer - Project Creation",
-   "team": "Coding",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-07",
-   "pay": "$60-90/hr",
-   "url": "https://www.alignerr.com/jobs/fd47d84e-2bdb-4f9d-808b-d539a718249f",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-8f4f015b-1e88-4b4a-b66b-fb4a3d78b13a",
    "platform": "micro1",
    "title": "Computational Bioscience Expert (Python)",
@@ -6211,16 +6017,30 @@
    "exclude": []
   },
   {
-   "id": "alignerr-558ca50f-363d-4eac-af0f-5f9223ebeb08",
+   "id": "alignerr-fd47d84e-2bdb-4f9d-808b-d539a718249f",
    "platform": "alignerr",
-   "title": "Finance Expert: AI Financial Reasoning Review",
-   "team": "General",
+   "title": "Software Engineer - Project Creation",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-07",
+   "pay": "$60-90/hr",
+   "url": "https://www.alignerr.com/jobs/fd47d84e-2bdb-4f9d-808b-d539a718249f",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-3cc943d0-b584-42ea-8342-3e5f77f9504f",
+   "platform": "micro1",
+   "title": "Generalist",
+   "team": "Arts Design",
    "location": "Remote",
    "remote": true,
    "type": "gig",
    "posted": "2026-11-06",
-   "pay": "$60-80/hr",
-   "url": "https://www.alignerr.com/jobs/558ca50f-363d-4eac-af0f-5f9223ebeb08",
+   "pay": "$21–$45/hr",
+   "url": "https://jobs.micro1.ai/post/3cc943d0-b584-42ea-8342-3e5f77f9504f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -6265,20 +6085,6 @@
    "posted": "2026-11-06",
    "pay": "$60-80/hr",
    "url": "https://www.alignerr.com/jobs/f4e30ced-d6ac-4f83-a6cb-71fc1af68122",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-3cc943d0-b584-42ea-8342-3e5f77f9504f",
-   "platform": "micro1",
-   "title": "Generalist",
-   "team": "Arts Design",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-06",
-   "pay": "$21–$45/hr",
-   "url": "https://jobs.micro1.ai/post/3cc943d0-b584-42ea-8342-3e5f77f9504f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -6521,6 +6327,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoakxrPXaSjQJyZVELrab&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-98885f6c-0276-4d24-a965-76f7520a8975",
+   "platform": "micro1",
+   "title": "Digital Designer",
+   "team": "Generalist",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-05",
+   "pay": "$21–$45/hr",
+   "url": "https://jobs.micro1.ai/post/98885f6c-0276-4d24-a965-76f7520a8975?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "countries": [
     "US"
    ],
@@ -6642,20 +6462,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoZp0wzuyh1qXnV5ADJMG&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "alignerr-f1e68ec7-e0f2-40b3-a105-0d87f5724969",
-   "platform": "alignerr",
-   "title": "Talent Acquisition Specialist: Recruiting and Talent Sourcing",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-02",
-   "pay": "$15-25/hr",
-   "url": "https://www.alignerr.com/jobs/f1e68ec7-e0f2-40b3-a105-0d87f5724969",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-fc778864-9bfa-4750-95da-4859df2e8caf",
    "platform": "micro1",
    "title": "Godot Game Developer",
@@ -6666,6 +6472,20 @@
    "posted": "2026-11-02",
    "pay": "$20–$60/hr",
    "url": "https://jobs.micro1.ai/post/fc778864-9bfa-4750-95da-4859df2e8caf?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-f1e68ec7-e0f2-40b3-a105-0d87f5724969",
+   "platform": "alignerr",
+   "title": "Talent Acquisition Specialist: Recruiting and Talent Sourcing",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-02",
+   "pay": "$15-25/hr",
+   "url": "https://www.alignerr.com/jobs/f1e68ec7-e0f2-40b3-a105-0d87f5724969",
    "countries": [],
    "exclude": []
   },
@@ -7703,34 +7523,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoWa5lPEq7jlqhxZNLqEJ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "alignerr-432d6a9f-da3c-4fe3-b0bf-cf17eb4fca90",
-   "platform": "alignerr",
-   "title": "Especialista en Adquisición de Talento – Reclutamiento y Sourcing (Contrato Remoto)",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-23",
-   "pay": "$15-25/hr",
-   "url": "https://www.alignerr.com/jobs/432d6a9f-da3c-4fe3-b0bf-cf17eb4fca90",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-62eb97fa-c5aa-4af4-8d71-2ebb8f7e1077",
-   "platform": "alignerr",
-   "title": "Especialista em Talent Acquisition – Recrutamento e Sourcing (Contrato Remoto)",
-   "team": "General",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-23",
-   "pay": "$15-25/hr",
-   "url": "https://www.alignerr.com/jobs/62eb97fa-c5aa-4af4-8d71-2ebb8f7e1077",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-6ea926f9-3711-40d7-ba08-6b53367ebbb5",
    "platform": "micro1",
    "title": "Humanitarian Aid Representative",
@@ -7755,6 +7547,34 @@
    "posted": "2026-10-23",
    "pay": "$80–$170/hr",
    "url": "https://jobs.micro1.ai/post/21bb587d-cd06-407b-95eb-44a44a5dc803?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-432d6a9f-da3c-4fe3-b0bf-cf17eb4fca90",
+   "platform": "alignerr",
+   "title": "Especialista en Adquisición de Talento – Reclutamiento y Sourcing (Contrato Remoto)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-23",
+   "pay": "$15-25/hr",
+   "url": "https://www.alignerr.com/jobs/432d6a9f-da3c-4fe3-b0bf-cf17eb4fca90",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-62eb97fa-c5aa-4af4-8d71-2ebb8f7e1077",
+   "platform": "alignerr",
+   "title": "Especialista em Talent Acquisition – Recrutamento e Sourcing (Contrato Remoto)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-23",
+   "pay": "$15-25/hr",
+   "url": "https://www.alignerr.com/jobs/62eb97fa-c5aa-4af4-8d71-2ebb8f7e1077",
    "countries": [],
    "exclude": []
   },
@@ -7888,20 +7708,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoWTgIFc6PljFQHhBDpYR&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "alignerr-4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
-   "platform": "alignerr",
-   "title": "Civil Engineering Expert: Building Design and Quality Review",
-   "team": "Coding",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-22",
-   "pay": "$80-90/hr",
-   "url": "https://www.alignerr.com/jobs/4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-fd986cf9-2c5e-4945-ba63-da6b5b9e06d4",
    "platform": "micro1",
    "title": "Senior Insurance Claims Expert (Liability, Property, Contents)",
@@ -8024,6 +7830,20 @@
    "posted": "2026-10-22",
    "pay": "$60–$120/hr",
    "url": "https://jobs.micro1.ai/post/9701abf9-febd-4f13-9183-80257478f22a?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
+   "platform": "alignerr",
+   "title": "Civil Engineering Expert: Building Design and Quality Review",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-22",
+   "pay": "$80-90/hr",
+   "url": "https://www.alignerr.com/jobs/4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
    "countries": [],
    "exclude": []
   },
@@ -8293,6 +8113,62 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoTw2X50MatW_D09FdpXK&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-47ae77fa-cc3b-40f5-bdc6-eca4d11cc73e",
+   "platform": "micro1",
+   "title": "Personal Injury Lawyer",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$100–$170/hr",
+   "url": "https://jobs.micro1.ai/post/47ae77fa-cc3b-40f5-bdc6-eca4d11cc73e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-68d31799-41cb-4899-987b-527eba2ef40a",
+   "platform": "micro1",
+   "title": "Employment Lawyer",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$100–$170/hr",
+   "url": "https://jobs.micro1.ai/post/68d31799-41cb-4899-987b-527eba2ef40a?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-abdb5807-b650-4eb8-b4e4-20a5a834301d",
+   "platform": "micro1",
+   "title": "Tax Attorney",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$100–$170/hr",
+   "url": "https://jobs.micro1.ai/post/abdb5807-b650-4eb8-b4e4-20a5a834301d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-d484ab8c-eb8b-4b2f-b742-3d00719ca143",
+   "platform": "micro1",
+   "title": "Lawyer",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$100–$170/hr",
+   "url": "https://jobs.micro1.ai/post/d484ab8c-eb8b-4b2f-b742-3d00719ca143?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "alignerr-7b9f3fb0-fb68-43db-959a-f11bba31f499",
    "platform": "alignerr",
    "title": "Japanese Voice AI Evaluator (Healthcare Conversations)",
@@ -8303,6 +8179,132 @@
    "posted": "2026-10-14",
    "pay": "$12-40/hr",
    "url": "https://www.alignerr.com/jobs/7b9f3fb0-fb68-43db-959a-f11bba31f499",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-65c949ae-474b-40f2-96f7-289792d2cec6",
+   "platform": "alignerr",
+   "title": "Mandarin Chinese Voice AI Evaluator (Healthcare Conversations)",
+   "team": "Audio",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$12-40/hr",
+   "url": "https://www.alignerr.com/jobs/65c949ae-474b-40f2-96f7-289792d2cec6",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-9d288eae-1d01-49e0-b85a-b501326e874e",
+   "platform": "alignerr",
+   "title": "Dutch Voice AI Evaluator (Healthcare Conversations)",
+   "team": "Audio",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$12-40/hr",
+   "url": "https://www.alignerr.com/jobs/9d288eae-1d01-49e0-b85a-b501326e874e",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-32ae9e06-f5c4-4dfd-9ac1-c630ab0844a9",
+   "platform": "alignerr",
+   "title": "Dutch Voice AI Evaluator – Healthcare Conversations",
+   "team": "Audio",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$12-40/hr",
+   "url": "https://www.alignerr.com/jobs/32ae9e06-f5c4-4dfd-9ac1-c630ab0844a9",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-837ea2d0-17b6-4b66-800d-166cc2453280",
+   "platform": "alignerr",
+   "title": "Korean Voice AI Evaluator (AI Training, Remote)",
+   "team": "Audio",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$12-40/hr",
+   "url": "https://www.alignerr.com/jobs/837ea2d0-17b6-4b66-800d-166cc2453280",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-591d4fbe-c777-454f-adcb-a720e23f753b",
+   "platform": "alignerr",
+   "title": "Korean Voice AI Evaluator – Native Korean Speakers",
+   "team": "Audio",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$12-40/hr",
+   "url": "https://www.alignerr.com/jobs/591d4fbe-c777-454f-adcb-a720e23f753b",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-f59baceb-a4d4-46d9-be43-07efbe9f0bad",
+   "platform": "alignerr",
+   "title": "Korean Voice AI Evaluator (Remote, Flexible)",
+   "team": "Audio",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$12-40/hr",
+   "url": "https://www.alignerr.com/jobs/f59baceb-a4d4-46d9-be43-07efbe9f0bad",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-d078c4c8-cb75-4ceb-acca-76b16c6c5dc8",
+   "platform": "alignerr",
+   "title": "Korean Voice AI Evaluator – Native Speakers Wanted",
+   "team": "Audio",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$12-40/hr",
+   "url": "https://www.alignerr.com/jobs/d078c4c8-cb75-4ceb-acca-76b16c6c5dc8",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-9efb19d5-9b1a-4902-8142-8c1d66f5c49a",
+   "platform": "alignerr",
+   "title": "Korean Voice AI Evaluator (Healthcare Conversations)",
+   "team": "Audio",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$12-40/hr",
+   "url": "https://www.alignerr.com/jobs/9efb19d5-9b1a-4902-8142-8c1d66f5c49a",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-7545d8c9-b750-42f4-8d59-468b82bcbb96",
+   "platform": "alignerr",
+   "title": "German Voice AI Evaluator (Healthcare Conversations) – New York",
+   "team": "Audio",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-14",
+   "pay": "$12-40/hr",
+   "url": "https://www.alignerr.com/jobs/7545d8c9-b750-42f4-8d59-468b82bcbb96",
    "countries": [],
    "exclude": []
   },
@@ -8359,62 +8361,6 @@
    "posted": "2026-10-14",
    "pay": "$12-40/hr",
    "url": "https://www.alignerr.com/jobs/2526b714-c2f0-4cbf-aefd-289c7fca925f",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-47ae77fa-cc3b-40f5-bdc6-eca4d11cc73e",
-   "platform": "micro1",
-   "title": "Personal Injury Lawyer",
-   "team": "Law",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-14",
-   "pay": "$100–$170/hr",
-   "url": "https://jobs.micro1.ai/post/47ae77fa-cc3b-40f5-bdc6-eca4d11cc73e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-68d31799-41cb-4899-987b-527eba2ef40a",
-   "platform": "micro1",
-   "title": "Employment Lawyer",
-   "team": "Law",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-14",
-   "pay": "$100–$170/hr",
-   "url": "https://jobs.micro1.ai/post/68d31799-41cb-4899-987b-527eba2ef40a?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-abdb5807-b650-4eb8-b4e4-20a5a834301d",
-   "platform": "micro1",
-   "title": "Tax Attorney",
-   "team": "Law",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-14",
-   "pay": "$100–$170/hr",
-   "url": "https://jobs.micro1.ai/post/abdb5807-b650-4eb8-b4e4-20a5a834301d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-d484ab8c-eb8b-4b2f-b742-3d00719ca143",
-   "platform": "micro1",
-   "title": "Lawyer",
-   "team": "Law",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-14",
-   "pay": "$100–$170/hr",
-   "url": "https://jobs.micro1.ai/post/d484ab8c-eb8b-4b2f-b742-3d00719ca143?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -10241,20 +10187,6 @@
    "exclude": []
   },
   {
-   "id": "micro1-c521aa20-bf54-41b2-9285-8a470b50593d",
-   "platform": "micro1",
-   "title": "Video Data Collector (Insta360 X-series)",
-   "team": "Robotics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-09-10",
-   "pay": "$10–$17/hr",
-   "url": "https://jobs.micro1.ai/post/c521aa20-bf54-41b2-9285-8a470b50593d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "handshake-7f607c0b-291d-4c17-9897-6d8c5d35eb00",
    "platform": "handshake",
    "title": "AI Red Teamer, Cybersecurity (Remote)",
@@ -11217,6 +11149,22 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoDrLTtVzOBh5_cNK5rFh&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-c4289f4e-1884-4dd0-bdae-af3757d84daf",
+   "platform": "micro1",
+   "title": "Member of Technical Staff, Forward Deployed (US Gov)",
+   "team": "Ai Machine Learning",
+   "location": "Hybrid",
+   "remote": false,
+   "type": "gig",
+   "posted": "2026-08-25",
+   "pay": "$40–$60/hr",
+   "url": "https://jobs.micro1.ai/post/c4289f4e-1884-4dd0-bdae-af3757d84daf?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "micro1-01f86047-2c74-46bb-a6fc-a00e1be3dd5b",
    "platform": "micro1",
    "title": "Product Owner",
@@ -11794,6 +11742,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABn8s_5pBqtFNJEKBJyrdM&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-07d29f55-367b-48a5-a5d8-6f993006d4be",
+   "platform": "micro1",
+   "title": "AI Training Data Contributor (College Students)",
+   "team": "Robotics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-08-03",
+   "pay": "$10–$15/hr",
+   "url": "https://jobs.micro1.ai/post/07d29f55-367b-48a5-a5d8-6f993006d4be?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "scale-4720975005",
    "platform": "scale",
    "title": "Growth Recruiter, High Volume - Contract",
@@ -11821,20 +11783,6 @@
    "countries": [
     "US"
    ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-07d29f55-367b-48a5-a5d8-6f993006d4be",
-   "platform": "micro1",
-   "title": "AI Training Data Contributor (College Students)",
-   "team": "Robotics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-08-03",
-   "pay": "$10–$15/hr",
-   "url": "https://jobs.micro1.ai/post/07d29f55-367b-48a5-a5d8-6f993006d4be?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
    "exclude": []
   },
   {
@@ -12016,6 +11964,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABn2445JJgOdUpk4dC65kk&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-6a56a90b-6a8b-4f88-863e-378f334cb06d",
+   "platform": "micro1",
+   "title": "Gravador(a) de Vídeos em Casa",
+   "team": "Robotics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-07-15",
+   "pay": "$6/hr",
+   "url": "https://jobs.micro1.ai/post/6a56a90b-6a8b-4f88-863e-378f334cb06d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "toloka-4924523101",
    "platform": "toloka",
    "title": "Freelance Forward Deployed AI Engineer",
@@ -12028,20 +11990,6 @@
    "countries": [
     "US"
    ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-6a56a90b-6a8b-4f88-863e-378f334cb06d",
-   "platform": "micro1",
-   "title": "Gravador(a) de Vídeos em Casa",
-   "team": "Robotics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-07-15",
-   "pay": "$6/hr",
-   "url": "https://jobs.micro1.ai/post/6a56a90b-6a8b-4f88-863e-378f334cb06d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
    "exclude": []
   },
   {
@@ -19320,8 +19268,5 @@
    "exclude": []
   }
  ],
- "errors": [
-  "micro1 (micro1_referral:referral): HTTP Error 403: Forbidden",
-  "kept 366 listings from the last good run for: micro1"
- ]
+ "errors": []
 }
