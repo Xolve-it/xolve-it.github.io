@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-10T08:08:51Z",
- "next": "2026-12-10T16:08:51Z",
+ "updated": "2026-12-10T11:00:28Z",
+ "next": "2026-12-10T19:00:28Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -6099,6 +6099,48 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABocH7WsSchpN0-_lM7qeZ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-0e0727e3-482b-4c4a-a26e-ef8ade369688",
+   "platform": "micro1",
+   "title": "AI Trainer (Engineering Sciences)",
+   "team": "Applied Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-09",
+   "pay": "$60–$120/hr",
+   "url": "https://jobs.micro1.ai/post/0e0727e3-482b-4c4a-a26e-ef8ade369688?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-7d277cc0-9dff-4c17-b08e-2ae37a72c9c8",
+   "platform": "micro1",
+   "title": "AI Trainer (Physical Sciences)",
+   "team": "Sciences Research",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-09",
+   "pay": "$60–$120/hr",
+   "url": "https://jobs.micro1.ai/post/7d277cc0-9dff-4c17-b08e-2ae37a72c9c8?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-68fc2230-56cf-4d7f-a4d0-037b4515b01b",
+   "platform": "micro1",
+   "title": "AI Trainer (Earth & Environmental Sciences)",
+   "team": "Sciences Research",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-09",
+   "pay": "$60–$120/hr",
+   "url": "https://jobs.micro1.ai/post/68fc2230-56cf-4d7f-a4d0-037b4515b01b?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-5f4dd97e-3976-4203-b1c7-9415a9305a98",
    "platform": "micro1",
    "title": "AI Trainer (SWE)",
@@ -10352,6 +10394,20 @@
    "posted": "2026-09-11",
    "pay": "$6–$8/hr",
    "url": "https://jobs.micro1.ai/post/d2321880-8435-45d5-98c6-c8340aae8c9f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-c521aa20-bf54-41b2-9285-8a470b50593d",
+   "platform": "micro1",
+   "title": "Video Data Collector (Insta360 X-series)",
+   "team": "Robotics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-09-10",
+   "pay": "$10–$17/hr",
+   "url": "https://jobs.micro1.ai/post/c521aa20-bf54-41b2-9285-8a470b50593d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
