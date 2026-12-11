@@ -1,5 +1,5 @@
 {
- "captured": "2026-11-23T17:35:00Z",
+ "captured": "2026-12-11T08:40:41Z",
  "source": "Xolve's signed-in Turing account (work.turing.com/jobs), one referral link per role",
  "roles": [
   {
@@ -247,7 +247,7 @@
   },
   {
    "id": 81498,
-   "title": "Senior JavaScript/React Engineer – AI Training (US-based)",
+   "title": "Senior Software Engineer – AI Training (US-based)",
    "roleGroup": "Software development",
    "locationType": "remote",
    "createdDate": "2026-06-01",
@@ -283,7 +283,7 @@
   },
   {
    "id": 73119,
-   "title": "Software Engineer – ($200/hr)",
+   "title": "Software Engineer",
    "roleGroup": "Software development",
    "locationType": "remote",
    "createdDate": "2026-04-09",
@@ -346,7 +346,7 @@
   },
   {
    "id": 80173,
-   "title": "CAD & Simulation Consultant | Engineering Design and Simulation – Aerospace / Mechanical / Electrical Engineering",
+   "title": "CAD & Simulation Engineer (Aerospace / Mechanical / Electrical)",
    "roleGroup": "Engineering",
    "locationType": "remote",
    "createdDate": "2026-05-20",
@@ -399,15 +399,6 @@
    "link": "https://work.turing.com/r/JxWUEwyx1J"
   },
   {
-   "id": 117358,
-   "title": "Audio/Voice/Annotation Trainer - French Language",
-   "roleGroup": "Linguistics",
-   "locationType": "remote",
-   "createdDate": "2026-10-30",
-   "pay": "",
-   "link": "https://work.turing.com/r/qN9dOdcC8f"
-  },
-  {
    "id": 74561,
    "title": "Audio/Voice/Annotation Trainer - Arabic Language",
    "roleGroup": "Linguistics",
@@ -415,24 +406,6 @@
    "createdDate": "2026-04-16",
    "pay": "",
    "link": "https://work.turing.com/r/vlCckaIzp5"
-  },
-  {
-   "id": 116827,
-   "title": "Audio/Voice/Annotation Trainer - Japanese Language",
-   "roleGroup": "Linguistics",
-   "locationType": "remote",
-   "createdDate": "2026-10-27",
-   "pay": "",
-   "link": "https://work.turing.com/r/lBvRmliEuS"
-  },
-  {
-   "id": 116813,
-   "title": "Audio/Voice/Annotation Trainer - Korean Language",
-   "roleGroup": "Linguistics",
-   "locationType": "remote",
-   "createdDate": "2026-10-27",
-   "pay": "",
-   "link": "https://work.turing.com/r/nVIrMNHQ35"
   },
   {
    "id": 62130,
@@ -856,15 +829,6 @@
    "createdDate": "2026-09-25",
    "pay": "",
    "link": "https://work.turing.com/r/7O1ttLC5oT"
-  },
-  {
-   "id": 116327,
-   "title": "Agentic Life Science Expert",
-   "roleGroup": "Science",
-   "locationType": "remote",
-   "createdDate": "2026-10-26",
-   "pay": "",
-   "link": "https://work.turing.com/r/G2FR9XbjqQ"
   },
   {
    "id": 97288,
@@ -1425,15 +1389,6 @@
    "link": "https://work.turing.com/r/0wOrHDds3r"
   },
   {
-   "id": 118678,
-   "title": "ML Engineer - LLM & Agentic Evaluations",
-   "roleGroup": "Software development",
-   "locationType": "remote",
-   "createdDate": "2026-11-05",
-   "pay": "",
-   "link": "https://work.turing.com/r/NJWgA1NWx3"
-  },
-  {
    "id": 120826,
    "title": "Domain Expert: Python",
    "roleGroup": "Software development",
@@ -1444,7 +1399,7 @@
   },
   {
    "id": 120227,
-   "title": "Domain Expert – Python",
+   "title": "Senior Python Software Engineer – Coding Agent Evaluation",
    "roleGroup": "Software development",
    "locationType": "remote",
    "createdDate": "2026-11-18",
@@ -1470,53 +1425,8 @@
    "link": "https://work.turing.com/r/g4qp5DC-Uf"
   },
   {
-   "id": 119121,
-   "title": "Code Reviewer - Javascript",
-   "roleGroup": "Software development",
-   "locationType": "remote",
-   "createdDate": "2026-11-10",
-   "pay": "",
-   "link": "https://work.turing.com/r/9nSSg3H9gP"
-  },
-  {
-   "id": 119120,
-   "title": "Code Reviewer - Python",
-   "roleGroup": "Software development",
-   "locationType": "remote",
-   "createdDate": "2026-11-10",
-   "pay": "",
-   "link": "https://work.turing.com/r/QlKlP7j3A4"
-  },
-  {
-   "id": 117575,
-   "title": "Software Engineer - Code",
-   "roleGroup": "Science",
-   "locationType": "remote",
-   "createdDate": "2026-11-01",
-   "pay": "",
-   "link": "https://work.turing.com/r/CVTxCMw9P-"
-  },
-  {
-   "id": 116163,
-   "title": "AI Trainer - Data Annotation Specialist (Safety)",
-   "roleGroup": "Other",
-   "locationType": "remote",
-   "createdDate": "2026-10-26",
-   "pay": "",
-   "link": "https://work.turing.com/r/Et7ki3GAxl"
-  },
-  {
-   "id": 116357,
-   "title": "Senior Accountants & Auditors (APAC/MEA & NA)",
-   "roleGroup": "Business",
-   "locationType": "remote",
-   "createdDate": "2026-10-26",
-   "pay": "",
-   "link": "https://work.turing.com/r/JY_NgUP5sV"
-  },
-  {
    "id": 120146,
-   "title": "Scientific Computing / Research Engineering Expert — Engineering",
+   "title": "Research Engineering Expert (Scientific Computing)",
    "roleGroup": "Engineering",
    "locationType": "remote",
    "createdDate": "2026-11-17",
@@ -1533,24 +1443,6 @@
    "link": "https://work.turing.com/r/otZ7Znl8KL"
   },
   {
-   "id": 117620,
-   "title": "Front End Design Engineer",
-   "roleGroup": "Software development",
-   "locationType": "remote",
-   "createdDate": "2026-11-02",
-   "pay": "",
-   "link": "https://work.turing.com/r/i_1_7tYRR1"
-  },
-  {
-   "id": 119117,
-   "title": "GenAI Security Evaluation Engineer",
-   "roleGroup": "Cloud & Infrastructure",
-   "locationType": "remote",
-   "createdDate": "2026-11-10",
-   "pay": "",
-   "link": "https://work.turing.com/r/b3UHbACnxr"
-  },
-  {
    "id": 120265,
    "title": "Video Annotator",
    "roleGroup": "Media & Communication",
@@ -1558,51 +1450,6 @@
    "createdDate": "2026-11-18",
    "pay": "",
    "link": "https://work.turing.com/r/kwEnzsX54-"
-  },
-  {
-   "id": 118064,
-   "title": "Audio/Voice/Annotation Trainer - Portuguese (Brazil) Language",
-   "roleGroup": "Linguistics",
-   "locationType": "remote",
-   "createdDate": "2026-11-03",
-   "pay": "",
-   "link": "https://work.turing.com/r/apMkZK_q2y"
-  },
-  {
-   "id": 116842,
-   "title": "Audio/Voice/Annotation Trainer - Russian Language",
-   "roleGroup": "Linguistics",
-   "locationType": "remote",
-   "createdDate": "2026-10-27",
-   "pay": "",
-   "link": "https://work.turing.com/r/KdWF1rKsTL"
-  },
-  {
-   "id": 116837,
-   "title": "Audio/Voice/Annotation Trainer - German Language",
-   "roleGroup": "Linguistics",
-   "locationType": "remote",
-   "createdDate": "2026-10-27",
-   "pay": "",
-   "link": "https://work.turing.com/r/xBzxJ5qtjt"
-  },
-  {
-   "id": 116836,
-   "title": "Audio/Voice/Annotation Trainer - Italian Language",
-   "roleGroup": "Linguistics",
-   "locationType": "remote",
-   "createdDate": "2026-10-27",
-   "pay": "",
-   "link": "https://work.turing.com/r/cBJec8-EB2"
-  },
-  {
-   "id": 117002,
-   "title": "Senior Quality Lead",
-   "roleGroup": "Analyst",
-   "locationType": "remote",
-   "createdDate": "2026-10-29",
-   "pay": "",
-   "link": "https://work.turing.com/r/CqKKUFDPko"
   },
   {
    "id": 119209,
@@ -1615,7 +1462,7 @@
   },
   {
    "id": 120071,
-   "title": "Mental Health Experts",
+   "title": "Clinical Psychology & Behavioral Health Expert",
    "roleGroup": "Healthcare & Medical",
    "locationType": "remote",
    "createdDate": "2026-11-17",
@@ -1623,35 +1470,8 @@
    "link": "https://work.turing.com/r/Vi5TLadZ4v"
   },
   {
-   "id": 118294,
-   "title": "Medical Doctors - US",
-   "roleGroup": "Healthcare & Medical",
-   "locationType": "remote",
-   "createdDate": "2026-11-04",
-   "pay": "",
-   "link": "https://work.turing.com/r/YqlYug4gzn"
-  },
-  {
-   "id": 116917,
-   "title": "Clinical & Health Specialist",
-   "roleGroup": "Healthcare & Medical",
-   "locationType": "remote",
-   "createdDate": "2026-10-28",
-   "pay": "",
-   "link": "https://work.turing.com/r/M2tiFt2xK7"
-  },
-  {
-   "id": 116360,
-   "title": "Political Scientists / Policy Analysts — Senior Expert",
-   "roleGroup": "Legal & Law Services",
-   "locationType": "remote",
-   "createdDate": "2026-10-26",
-   "pay": "",
-   "link": "https://work.turing.com/r/7FdUMw_M9V"
-  },
-  {
    "id": 120297,
-   "title": "Freelance Technical Recruiter",
+   "title": "Freelance Technical Recruiter (US)",
    "roleGroup": "Business",
    "locationType": "remote",
    "createdDate": "2026-11-18",
@@ -1666,15 +1486,6 @@
    "createdDate": "2026-11-17",
    "pay": "",
    "link": "https://work.turing.com/r/z-GcjhLcih"
-  },
-  {
-   "id": 116349,
-   "title": "Marketing, Media & Content Specialist",
-   "roleGroup": "Analyst",
-   "locationType": "remote",
-   "createdDate": "2026-10-26",
-   "pay": "",
-   "link": "https://work.turing.com/r/KhyN30dx1x"
   },
   {
    "id": 120772,
@@ -1704,24 +1515,6 @@
    "link": "https://work.turing.com/r/9VO8icBR1z"
   },
   {
-   "id": 118302,
-   "title": "Computer Science (STEM)",
-   "roleGroup": "Software development",
-   "locationType": "remote",
-   "createdDate": "2026-11-04",
-   "pay": "",
-   "link": "https://work.turing.com/r/tFDT8UD4p9"
-  },
-  {
-   "id": 116990,
-   "title": "Hardware Design Engineer – KiCad, PCB Design and Verification Expert",
-   "roleGroup": "Engineering",
-   "locationType": "remote",
-   "createdDate": "2026-10-29",
-   "pay": "",
-   "link": "https://work.turing.com/r/WwgcwKEtA5"
-  },
-  {
    "id": 119718,
    "title": "Music Annotator",
    "roleGroup": "Humanities & Interdisciplinary Studies",
@@ -1732,7 +1525,7 @@
   },
   {
    "id": 119705,
-   "title": "US Medical Expert – Dermatology",
+   "title": "US-Based Nutrition Domain Expert",
    "roleGroup": "Healthcare & Medical",
    "locationType": "remote",
    "createdDate": "2026-11-13",
@@ -1741,7 +1534,7 @@
   },
   {
    "id": 119704,
-   "title": "Domain Expert: Biology",
+   "title": "Nutrition Domain Expert",
    "roleGroup": "Healthcare & Medical",
    "locationType": "remote",
    "createdDate": "2026-11-13",
@@ -1750,7 +1543,7 @@
   },
   {
    "id": 119699,
-   "title": "DataGen & Evals",
+   "title": "Japanese Clinicians (Japan Only)",
    "roleGroup": "Healthcare & Medical",
    "locationType": "remote",
    "createdDate": "2026-11-13",
@@ -1774,33 +1567,6 @@
    "createdDate": "2026-11-11",
    "pay": "",
    "link": "https://work.turing.com/r/d_RJnoARUb"
-  },
-  {
-   "id": 119106,
-   "title": "Signal Integrity and Electromagnetic Simulation Engineer (PCB Design)",
-   "roleGroup": "Engineering",
-   "locationType": "remote",
-   "createdDate": "2026-11-10",
-   "pay": "",
-   "link": "https://work.turing.com/r/H4Su71dNKQ"
-  },
-  {
-   "id": 116350,
-   "title": "Merchandising / Category Managers Specialist",
-   "roleGroup": "Business",
-   "locationType": "remote",
-   "createdDate": "2026-10-26",
-   "pay": "",
-   "link": "https://work.turing.com/r/kzQlfqPs85"
-  },
-  {
-   "id": 116258,
-   "title": "Commercial / Go-to-Market Specialist",
-   "roleGroup": "Business",
-   "locationType": "remote",
-   "createdDate": "2026-10-26",
-   "pay": "",
-   "link": "https://work.turing.com/r/XsZbnDyQE4"
   },
   {
    "id": 120825,
@@ -1858,7 +1624,7 @@
   },
   {
    "id": 120388,
-   "title": "AI Assistant Raters - US Based",
+   "title": "AI Assistant Rater – US Based",
    "roleGroup": "Other",
    "locationType": "remote",
    "createdDate": "2026-11-19",
@@ -1867,7 +1633,7 @@
   },
   {
    "id": 120118,
-   "title": "BA - Generalist (English + Creative data annotation) - II",
+   "title": "Human-AI Interaction Evaluator – Creative Writing",
    "roleGroup": "Analyst",
    "locationType": "remote",
    "createdDate": "2026-11-17",
@@ -1876,7 +1642,7 @@
   },
   {
    "id": 120074,
-   "title": "BA - Generalist (English + Creative data annotation)",
+   "title": "Human-AI Interaction Evaluator – Creative Writing",
    "roleGroup": "Analyst",
    "locationType": "remote",
    "createdDate": "2026-11-17",
@@ -1885,7 +1651,7 @@
   },
   {
    "id": 120050,
-   "title": "BA - Generalist (English + Creative data annotation) - III",
+   "title": "Human-AI Interaction Evaluator – Creative Writing",
    "roleGroup": "Analyst",
    "locationType": "remote",
    "createdDate": "2026-11-17",
@@ -1894,7 +1660,7 @@
   },
   {
    "id": 119872,
-   "title": "QC Packaging Engineer",
+   "title": "Quality Control Engineer – AI Data & Model Evaluation",
    "roleGroup": "ML/Data Engineering",
    "locationType": "remote",
    "createdDate": "2026-11-13",
@@ -1903,7 +1669,7 @@
   },
   {
    "id": 119338,
-   "title": "Domain Experts -Task Executors : Specialist Software Operator",
+   "title": "Specialist Software Operator (Domain Tasks)",
    "roleGroup": "Cloud & Infrastructure",
    "locationType": "remote",
    "createdDate": "2026-11-12",
@@ -1938,238 +1704,516 @@
    "link": "https://work.turing.com/r/ABJ01hUUS9"
   },
   {
-   "id": 119163,
-   "title": "Life Sciences Subject Matter Expert - Biology",
-   "roleGroup": "Science",
+   "id": 74566,
+   "title": "Audio/Voice/Annotation Trainer - French Language",
+   "roleGroup": "Linguistics",
    "locationType": "remote",
-   "createdDate": "2026-11-11",
-   "pay": "",
-   "link": "https://work.turing.com/r/BxKMuRtAGm"
+   "createdDate": "2026-04-16",
+   "link": "https://work.turing.com/r/UDWelZR9nP"
   },
   {
-   "id": 119147,
-   "title": "SWE Bench Engineer - Rust",
-   "roleGroup": "Software development",
+   "id": 74560,
+   "title": "Audio/Voice/Annotation Trainer - Japanese Language",
+   "roleGroup": "Linguistics",
    "locationType": "remote",
-   "createdDate": "2026-11-10",
-   "pay": "",
-   "link": "https://work.turing.com/r/fHtY-T_dxd"
+   "createdDate": "2026-04-16",
+   "link": "https://work.turing.com/r/3_Nzvxo0Tr"
   },
   {
-   "id": 119142,
-   "title": "SWE Bench Engineer - C#",
-   "roleGroup": "Software development",
+   "id": 74559,
+   "title": "Audio/Voice/Annotation Trainer - Korean Language",
+   "roleGroup": "Linguistics",
    "locationType": "remote",
-   "createdDate": "2026-11-10",
-   "pay": "",
-   "link": "https://work.turing.com/r/0xG_dDOpFS"
+   "createdDate": "2026-04-16",
+   "link": "https://work.turing.com/r/tz5Y_5-I8i"
   },
   {
-   "id": 119124,
-   "title": "SWE Bench Engineer - Golang",
-   "roleGroup": "Software development",
+   "id": 50892,
+   "title": "Securities, Commodities & Financial Services Sales Agent",
+   "roleGroup": "Finance",
    "locationType": "remote",
-   "createdDate": "2026-11-10",
-   "pay": "",
-   "link": "https://work.turing.com/r/KA7DXoq9eA"
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/ws3RN-bVMv"
   },
   {
-   "id": 119122,
-   "title": "SWE Bench Engineer - JAVA",
-   "roleGroup": "Software development",
+   "id": 50891,
+   "title": "Personal Financial Advisor",
+   "roleGroup": "Finance",
    "locationType": "remote",
-   "createdDate": "2026-11-10",
-   "pay": "",
-   "link": "https://work.turing.com/r/59psE5WU9X"
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/QWQAq-hb2O"
   },
   {
-   "id": 119097,
-   "title": "Lead Engineer - Analog IC Design Engineer",
+   "id": 50890,
+   "title": "Finance Manager",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/GHUBOduWw4"
+  },
+  {
+   "id": 50879,
+   "title": "Accountants & Auditors",
+   "roleGroup": "Finance",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/E9bnmcMoXS"
+  },
+  {
+   "id": 50898,
+   "title": "Wholesale Order Clerk",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/R5hoL4_yjK"
+  },
+  {
+   "id": 50888,
+   "title": "Customer Service Specialist (Finance & Insurance)",
+   "roleGroup": "Other",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/Q7JQuRNssr"
+  },
+  {
+   "id": 50887,
+   "title": "Medical Secretary & Administrative Assistant",
+   "roleGroup": "Other",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/SH851MEc2z"
+  },
+  {
+   "id": 50867,
+   "title": "Industrial Engineer (Manufacturing)",
    "roleGroup": "Engineering",
    "locationType": "remote",
-   "createdDate": "2026-11-10",
-   "pay": "",
-   "link": "https://work.turing.com/r/W2F_MwG5Xz"
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/rqo6-GpAK2"
   },
   {
-   "id": 119091,
-   "title": "Professional Writing Human Data Collection",
-   "roleGroup": "Design",
+   "id": 50906,
+   "title": "Editorial Content Specialist",
+   "roleGroup": "Media & Communication",
    "locationType": "remote",
-   "createdDate": "2026-11-10",
-   "pay": "",
-   "link": "https://work.turing.com/r/dxC345OHNu"
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/thX69Mk0wz"
   },
   {
-   "id": 118765,
-   "title": "Digital Imaging Specialist / Digital Artist",
-   "roleGroup": "Design",
+   "id": 50904,
+   "title": "News Analyst, Reporter & Journalist",
+   "roleGroup": "Media & Communication",
    "locationType": "remote",
-   "createdDate": "2026-11-05",
-   "pay": "",
-   "link": "https://work.turing.com/r/hdyprBIGV8"
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/k41XOXn4C9"
   },
   {
-   "id": 118751,
-   "title": "Senior Software Engineer – C++(LLM Evaluation & Repository Validation)",
+   "id": 50903,
+   "title": "Producers & Director",
+   "roleGroup": "Media & Communication",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/842LsKG2xI"
+  },
+  {
+   "id": 50902,
+   "title": "Broadcast & AV Technician",
+   "roleGroup": "Media & Communication",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/6ws7s2C6CP"
+  },
+  {
+   "id": 50901,
+   "title": "Technical & Scientific Sales Representative",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/AJrWVOsFrT"
+  },
+  {
+   "id": 50899,
+   "title": "Sales Supervisor (Wholesale)",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/FirpuAGGCt"
+  },
+  {
+   "id": 50897,
+   "title": "Wholesale Sales Manager",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/0Q9Cu3bMWX"
+  },
+  {
+   "id": 50896,
+   "title": "Retail Private Investigator",
+   "roleGroup": "Other",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/ew5tW08XqH"
+  },
+  {
+   "id": 50895,
+   "title": "Retail Operations Manager (US based)",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/76lUr_5TU_"
+  },
+  {
+   "id": 50894,
+   "title": "Retail Operations Supervisor",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/hb9KAmlZFS"
+  },
+  {
+   "id": 50893,
+   "title": "Retail Pharmacist",
+   "roleGroup": "Healthcare & Medical",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/0Ev9pEB27t"
+  },
+  {
+   "id": 50885,
+   "title": "Healthcare Services Manager",
+   "roleGroup": "Healthcare & Medical",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/knmAuHAMV6"
+  },
+  {
+   "id": 50884,
+   "title": "Nurse Practitioner",
+   "roleGroup": "Healthcare & Medical",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/xCTMKrErSa"
+  },
+  {
+   "id": 50883,
+   "title": "Registered Nurse",
+   "roleGroup": "Healthcare & Medical",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/rRk90hJ32z"
+  },
+  {
+   "id": 50880,
+   "title": "IT System Manager",
    "roleGroup": "Software development",
    "locationType": "remote",
-   "createdDate": "2026-11-05",
-   "pay": "",
-   "link": "https://work.turing.com/r/LRlAosgYuU"
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/5Kh5aRITtR"
   },
   {
-   "id": 118680,
-   "title": "Mathematics Expert",
+   "id": 50876,
+   "title": "Production & Operations Supervisors (Manufacturing)",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/4WoOCTF1Er"
+  },
+  {
+   "id": 50875,
+   "title": "Shipping, Receiving & Inventory Clerks (Manufacturing)",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/uvXipD0zzj"
+  },
+  {
+   "id": 50874,
+   "title": "Buyers & Purchasing Agents (Manufacturing)",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/00uJFciJ0E"
+  },
+  {
+   "id": 50866,
+   "title": "Mechanical Engineer (Manufacturing)",
+   "roleGroup": "Engineering",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/bxV7lb_VRa"
+  },
+  {
+   "id": 50865,
+   "title": "Public Social Worker (Child & Family)",
+   "roleGroup": "Other",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/8AR_-E5itR"
+  },
+  {
+   "id": 50864,
+   "title": "Public Administrative Services Manager",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/qUPzAMqzLh"
+  },
+  {
+   "id": 50863,
+   "title": "Police Sergeants and Supervisors",
+   "roleGroup": "Other",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/lsoMs3kdYq"
+  },
+  {
+   "id": 50862,
+   "title": "Public Compliance Officer",
+   "roleGroup": "Legal & Law Services",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/ZnwVbtW5BN"
+  },
+  {
+   "id": 50861,
+   "title": "Public Recreation Workers",
+   "roleGroup": "Other",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/bW-hv6ILdE"
+  },
+  {
+   "id": 50859,
+   "title": "Counter and Rental Clerk (Real Estate & Leasing)",
+   "roleGroup": "Other",
+   "locationType": "remote",
+   "createdDate": "2025-11-07",
+   "link": "https://work.turing.com/r/Wp_DYMr3rX"
+  },
+  {
+   "id": 107711,
+   "title": "Agentic Life Science Expert",
    "roleGroup": "Science",
    "locationType": "remote",
-   "createdDate": "2026-11-05",
-   "pay": "",
-   "link": "https://work.turing.com/r/LNBr6peztl"
+   "createdDate": "2026-09-21",
+   "link": "https://work.turing.com/r/3ROLmIYfts"
   },
   {
-   "id": 118647,
-   "title": "Personal Account Raters (Google Account)",
-   "roleGroup": "Other",
-   "locationType": "remote",
-   "createdDate": "2026-11-05",
-   "pay": "",
-   "link": "https://work.turing.com/r/FLT4zIQiby"
-  },
-  {
-   "id": 118288,
-   "title": "Personal Account Generalists (Samsung - Android Smartphone Users)",
-   "roleGroup": "Other",
-   "locationType": "remote",
-   "createdDate": "2026-11-04",
-   "pay": "",
-   "link": "https://work.turing.com/r/HxCa9bpcV2"
-  },
-  {
-   "id": 118287,
-   "title": "Nurse Practitioner / Physician Assistant - US",
-   "roleGroup": "Healthcare & Medical",
-   "locationType": "remote",
-   "createdDate": "2026-11-04",
-   "pay": "",
-   "link": "https://work.turing.com/r/XArZ3hUjZn"
-  },
-  {
-   "id": 118286,
-   "title": "Nurse Practitioner / Physician Assistant - India",
-   "roleGroup": "Healthcare & Medical",
-   "locationType": "remote",
-   "createdDate": "2026-11-04",
-   "pay": "",
-   "link": "https://work.turing.com/r/HSp819bUFr"
-  },
-  {
-   "id": 118285,
-   "title": "Medical Doctors - India",
-   "roleGroup": "Healthcare & Medical",
-   "locationType": "remote",
-   "createdDate": "2026-11-04",
-   "pay": "",
-   "link": "https://work.turing.com/r/KWdmEe-SVQ"
-  },
-  {
-   "id": 117709,
-   "title": "Business Management Consultant",
-   "roleGroup": "Other",
-   "locationType": "remote",
-   "createdDate": "2026-11-02",
-   "pay": "",
-   "link": "https://work.turing.com/r/qU9wwWpdvC"
-  },
-  {
-   "id": 117705,
-   "title": "PhD Biology Expert / Life Sciences Expert",
-   "roleGroup": "Science",
-   "locationType": "remote",
-   "createdDate": "2026-11-02",
-   "pay": "",
-   "link": "https://work.turing.com/r/nvD4uf3Jom"
-  },
-  {
-   "id": 117375,
-   "title": "Domain Expert: Earth Science",
-   "roleGroup": "Healthcare & Medical",
-   "locationType": "remote",
-   "createdDate": "2026-10-30",
-   "pay": "",
-   "link": "https://work.turing.com/r/Ruv11Lqz07"
-  },
-  {
-   "id": 117194,
-   "title": "Audio Video Annotator",
-   "roleGroup": "Analyst",
-   "locationType": "remote",
-   "createdDate": "2026-10-30",
-   "pay": "",
-   "link": "https://work.turing.com/r/eWIvRPtt4o"
-  },
-  {
-   "id": 116967,
-   "title": "Context Elicitation & Conversation Evaluation Specialists",
-   "roleGroup": "Analyst",
-   "locationType": "remote",
-   "createdDate": "2026-10-28",
-   "pay": "",
-   "link": "https://work.turing.com/r/qO4cOnTGc5"
-  },
-  {
-   "id": 116957,
-   "title": "SWE Bench Engineer - C++",
+   "id": 73105,
+   "title": "Senior JavaScript/React Engineer – AI Training (US-based)",
    "roleGroup": "Software development",
    "locationType": "remote",
-   "createdDate": "2026-10-28",
-   "pay": "",
-   "link": "https://work.turing.com/r/Ds9-M9Fh09"
+   "createdDate": "2026-04-09",
+   "link": "https://work.turing.com/r/dlbZzZcKnj"
   },
   {
-   "id": 116934,
-   "title": "Computational Protein Design Expert",
-   "roleGroup": "Science",
+   "id": 122587,
+   "title": "Logistic Operations : SME",
+   "roleGroup": "Business",
    "locationType": "remote",
-   "createdDate": "2026-10-28",
-   "pay": "",
-   "link": "https://work.turing.com/r/BreeOD9r0A"
+   "createdDate": "2026-12-08",
+   "link": "https://work.turing.com/r/_mdo2-Xpnw"
   },
   {
-   "id": 116914,
-   "title": "Senior DevOps Engineer (Cloud Infrastructure, CI/CD, LLMOps)",
-   "roleGroup": "Cloud & Infrastructure",
-   "locationType": "on-site",
-   "createdDate": "2026-10-28",
-   "pay": "",
-   "link": "https://work.turing.com/r/a58BiUHNZJ"
-  },
-  {
-   "id": 116879,
-   "title": "Personal Account Generalist Raters (US)",
+   "id": 122021,
+   "title": "AI Assistant Raters - US Based",
    "roleGroup": "Other",
    "locationType": "remote",
-   "createdDate": "2026-10-27",
-   "pay": "",
-   "link": "https://work.turing.com/r/V46BAeTpdq"
+   "createdDate": "2026-12-03",
+   "link": "https://work.turing.com/r/sx6a93czMO"
   },
   {
-   "id": 116841,
-   "title": "Academic - Subject Matter Expert",
+   "id": 122917,
+   "title": "Audio/Voice/Annotation Trainer - English (US) Language",
+   "roleGroup": "Linguistics",
+   "locationType": "remote",
+   "createdDate": "2026-12-10",
+   "link": "https://work.turing.com/r/HQ8xnwC6BZ"
+  },
+  {
+   "id": 122492,
+   "title": "Management Consultant",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2026-12-07",
+   "link": "https://work.turing.com/r/6WIYA3u_IG"
+  },
+  {
+   "id": 122922,
+   "title": "Audio Transcribers - Audio Annotation & Diarization (French)",
+   "roleGroup": "Linguistics",
+   "locationType": "remote",
+   "createdDate": "2026-12-11",
+   "link": "https://work.turing.com/r/jVkoQtrILU"
+  },
+  {
+   "id": 122920,
+   "title": "Audio Transcribers - Audio Annotation & Diarization (Arabic)",
+   "roleGroup": "Linguistics",
+   "locationType": "remote",
+   "createdDate": "2026-12-11",
+   "link": "https://work.turing.com/r/jmXeBVB7sj"
+  },
+  {
+   "id": 122925,
+   "title": "Audio Transcribers - Audio Annotation & Diarization (Japanese)",
+   "roleGroup": "Linguistics",
+   "locationType": "remote",
+   "createdDate": "2026-12-11",
+   "link": "https://work.turing.com/r/3Ax_3AtZ7J"
+  },
+  {
+   "id": 122924,
+   "title": "Audio Transcribers - Audio Annotation & Diarization (Italian)",
+   "roleGroup": "Linguistics",
+   "locationType": "remote",
+   "createdDate": "2026-12-11",
+   "link": "https://work.turing.com/r/vT_tg046_0"
+  },
+  {
+   "id": 122921,
+   "title": "Audio Transcribers - Audio Annotation & Diarization (English)",
+   "roleGroup": "Linguistics",
+   "locationType": "remote",
+   "createdDate": "2026-12-11",
+   "link": "https://work.turing.com/r/g6mqIGcSVc"
+  },
+  {
+   "id": 122583,
+   "title": "Health Insurance Card Annotator - USA",
+   "roleGroup": "Analyst",
+   "locationType": "remote",
+   "createdDate": "2026-12-08",
+   "link": "https://work.turing.com/r/p4gaUVoZAV"
+  },
+  {
+   "id": 122923,
+   "title": "Audio Transcribers - Audio Annotation & Diarization (German)",
+   "roleGroup": "Linguistics",
+   "locationType": "remote",
+   "createdDate": "2026-12-11",
+   "link": "https://work.turing.com/r/t1n7PVzZDM"
+  },
+  {
+   "id": 122019,
+   "title": "Software Engineer – Agentic AI / Data Cloud (Python/Go)",
+   "roleGroup": "Software development",
+   "locationType": "remote",
+   "createdDate": "2026-12-02",
+   "link": "https://work.turing.com/r/mxnjEMT42m"
+  },
+  {
+   "id": 120873,
+   "title": "Engineering Expert - Pod Lead",
+   "roleGroup": "Engineering",
+   "locationType": "remote",
+   "createdDate": "2026-11-23",
+   "link": "https://work.turing.com/r/bsywAnADSj"
+  },
+  {
+   "id": 122853,
+   "title": "Project lead · Pod Lead / Reviewer (Terminal Bench) · Hourly",
+   "roleGroup": "Business",
+   "locationType": "remote",
+   "createdDate": "2026-12-10",
+   "link": "https://work.turing.com/r/M3F9kzE5g6"
+  },
+  {
+   "id": 122809,
+   "title": "Senior Quality Lead",
+   "roleGroup": "Analyst",
+   "locationType": "remote",
+   "createdDate": "2026-12-10",
+   "link": "https://work.turing.com/r/C3LZwRyj-1"
+  },
+  {
+   "id": 122744,
+   "title": "SWE Bench Engineer - Python",
+   "roleGroup": "Software development",
+   "locationType": "remote",
+   "createdDate": "2026-12-09",
+   "link": "https://work.turing.com/r/bwz5mwWsjM"
+  },
+  {
+   "id": 122681,
+   "title": "3D Motion Evaluator",
    "roleGroup": "Design",
    "locationType": "remote",
-   "createdDate": "2026-10-27",
-   "pay": "",
-   "link": "https://work.turing.com/r/qgRF8jGIqR"
+   "createdDate": "2026-12-08",
+   "link": "https://work.turing.com/r/ijo0blRP7v"
   },
   {
-   "id": 116814,
-   "title": "Gemini App Experts (Education Domain)",
-   "roleGroup": "Other",
+   "id": 122658,
+   "title": "Data Operations & Evaluations Team Lead",
+   "roleGroup": "Linguistics",
    "locationType": "remote",
-   "createdDate": "2026-10-27",
-   "pay": "",
-   "link": "https://work.turing.com/r/lgJiFRFh0k"
+   "createdDate": "2026-12-08",
+   "link": "https://work.turing.com/r/RZU2IIrX8F"
+  },
+  {
+   "id": 122588,
+   "title": "Trainer - Packagin",
+   "roleGroup": "Education & Training",
+   "locationType": "remote",
+   "createdDate": "2026-12-08",
+   "link": "https://work.turing.com/r/F71e26HZBq"
+  },
+  {
+   "id": 122504,
+   "title": "Agentic Life Sciences Expert",
+   "roleGroup": "Science",
+   "locationType": "remote",
+   "createdDate": "2026-12-07",
+   "link": "https://work.turing.com/r/ENbJjVNdVa"
+  },
+  {
+   "id": 122373,
+   "title": "Medical Experts - Medical Doctor USA",
+   "roleGroup": "Healthcare & Medical",
+   "locationType": "remote",
+   "createdDate": "2026-12-07",
+   "link": "https://work.turing.com/r/4i5UQZK9Ih"
+  },
+  {
+   "id": 122280,
+   "title": "Medicine Practitioner",
+   "roleGroup": "Healthcare & Medical",
+   "locationType": "remote",
+   "createdDate": "2026-12-04",
+   "link": "https://work.turing.com/r/Bqf6bN2Zjk"
+  },
+  {
+   "id": 121174,
+   "title": "Senior PCB Design & Simulation Engineer",
+   "roleGroup": "Engineering",
+   "locationType": "remote",
+   "createdDate": "2026-11-25",
+   "link": "https://work.turing.com/r/g4doXsNCg8"
+  },
+  {
+   "id": 121130,
+   "title": "Philosophical Logic QA Lead",
+   "roleGroup": "Humanities & Interdisciplinary Studies",
+   "locationType": "remote",
+   "createdDate": "2026-11-24",
+   "link": "https://work.turing.com/r/r2Tgf1t--2"
+  },
+  {
+   "id": 120870,
+   "title": "Biology Subject Matter Expert",
+   "roleGroup": "Science",
+   "locationType": "remote",
+   "createdDate": "2026-11-23",
+   "link": "https://work.turing.com/r/Vh5w0F5ckZ"
+  },
+  {
+   "id": 119712,
+   "title": "Senior CAD & Simulation Engineer (Python Scripting)",
+   "roleGroup": "Engineering",
+   "locationType": "remote",
+   "createdDate": "2026-11-13",
+   "link": "https://work.turing.com/r/Kx82wY17Vs"
   }
  ]
 }
