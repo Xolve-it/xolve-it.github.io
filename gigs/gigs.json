@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11T11:00:21Z",
- "next": "2026-12-11T19:00:21Z",
+ "updated": "2026-12-11T15:01:31Z",
+ "next": "2026-12-11T23:01:31Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -95,6 +95,62 @@
    "posted": "2026-12-11",
    "pay": "$40–$50/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABomLwFrz2T7Zz35JM4oQz&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "micro1-ab6eec0b-faa8-434f-94e0-14ae08cc8be5",
+   "platform": "micro1",
+   "title": "Legal Expert (Local Public Agency)",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "$80–$180/hr",
+   "url": "https://jobs.micro1.ai/post/ab6eec0b-faa8-434f-94e0-14ae08cc8be5?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-62979b65-0cd5-4478-89c3-46079e0d81fe",
+   "platform": "micro1",
+   "title": "Legal Expert (Public International Law)",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "$80–$180/hr",
+   "url": "https://jobs.micro1.ai/post/62979b65-0cd5-4478-89c3-46079e0d81fe?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-1ef1edc3-26fd-4524-8d10-fa40a5a0de87",
+   "platform": "micro1",
+   "title": "Legal Expert (Legal Ethics)",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "$80–$180/hr",
+   "url": "https://jobs.micro1.ai/post/1ef1edc3-26fd-4524-8d10-fa40a5a0de87?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-e58d5dc5-f949-4816-8a80-cdb0664efdc3",
+   "platform": "micro1",
+   "title": "Legal Expert (American Indian Law)",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "$80–$180/hr",
+   "url": "https://jobs.micro1.ai/post/e58d5dc5-f949-4816-8a80-cdb0664efdc3?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-2593bd3a-74d1-4934-8121-1e1f5b30b5ca",
@@ -1345,7 +1401,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-12-05",
-   "pay": "$70–$80/hr",
+   "pay": "$50–$80/hr",
    "url": "https://jobs.micro1.ai/post/e33fe0f2-be2c-4bd7-ae0e-e7ea089aa2cc?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
@@ -1373,7 +1429,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-12-05",
-   "pay": "$60–$65/hr",
+   "pay": "$50–$80/hr",
    "url": "https://jobs.micro1.ai/post/b0ff1da1-ffb8-4f7e-b3b5-0a05c8d19db4?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
@@ -2138,7 +2194,7 @@
   {
    "id": "micro1-97f9565e-9b91-45f3-82f4-ef9bb38af1d3",
    "platform": "micro1",
-   "title": "Senior Frontend Engineer, Design & Marketing",
+   "title": "Creative Developer, Frontend",
    "team": "Software Engineering",
    "location": "Remote",
    "remote": true,
@@ -2244,6 +2300,20 @@
    "posted": "2026-12-02",
    "pay": "$240–$280/hr",
    "url": "https://jobs.micro1.ai/post/a1730c95-d49f-4274-8121-68d1f63c3a57?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-e159f047-4fe1-4298-bac0-5c9da1a9c755",
+   "platform": "micro1",
+   "title": "Data Science Specialist",
+   "team": "Data Analysis",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-02",
+   "pay": "$150–$300/hr",
+   "url": "https://jobs.micro1.ai/post/e159f047-4fe1-4298-bac0-5c9da1a9c755?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -8679,6 +8749,48 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoaOWz1A9HHs5C2VDcas_&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-68b0ec9c-7b52-4675-b05b-2aef41f54ce3",
+   "platform": "micro1",
+   "title": "Coding Author",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-03",
+   "pay": "$50–$70/hr",
+   "url": "https://jobs.micro1.ai/post/68b0ec9c-7b52-4675-b05b-2aef41f54ce3?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-964398f8-9537-46b3-94a6-1623cebde5ec",
+   "platform": "micro1",
+   "title": "Medical Records Coder",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-03",
+   "pay": "$50–$70/hr",
+   "url": "https://jobs.micro1.ai/post/964398f8-9537-46b3-94a6-1623cebde5ec?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-cf3c106c-d085-4a9c-b640-7ebe6828db7f",
+   "platform": "micro1",
+   "title": "Medical Chart Reviewer",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-03",
+   "pay": "$50–$70/hr",
+   "url": "https://jobs.micro1.ai/post/cf3c106c-d085-4a9c-b640-7ebe6828db7f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-ab1ebb4a-5a7a-44c3-81e2-226bbcf2ff74",
    "platform": "micro1",
    "title": "Graphic Designer",
@@ -10248,6 +10360,20 @@
    "posted": "2026-10-21",
    "pay": "",
    "url": "https://work.turing.com/r/y95G9NsHVP",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-44e3c54b-c818-43f9-aa68-5d692cdcb257",
+   "platform": "micro1",
+   "title": "Inpatient Coder (CCS / CIC)",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-20",
+   "pay": "$50–$70/hr",
+   "url": "https://jobs.micro1.ai/post/44e3c54b-c818-43f9-aa68-5d692cdcb257?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -14667,7 +14793,7 @@
   {
    "id": "micro1-f013d7ae-8c68-4316-a2a9-fd5bf4a8bc37",
    "platform": "micro1",
-   "title": "Senior Webflow Developer",
+   "title": "Creative developer, Webflow",
    "team": "Software Engineering",
    "location": "Remote",
    "remote": true,
@@ -18167,6 +18293,21 @@
    "exclude": []
   },
   {
+   "id": "handshake-62a9e281-5362-4063-b3b1-9c368d6593e8",
+   "platform": "handshake",
+   "title": "Pay Operations Manager",
+   "team": "General & Administrative",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-11",
+   "url": "https://jobs.ashbyhq.com/handshake/62a9e281-5362-4063-b3b1-9c368d6593e8",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "mercor-c3e10088-dd50-43bc-ab9d-ea73ee91b26e",
    "platform": "mercor",
    "title": "Product Manager, Frontier Data",
@@ -18437,21 +18578,6 @@
    "exclude": []
   },
   {
-   "id": "afterquery-0af4401f-0b21-404e-b701-2e5f90ae2548",
-   "platform": "afterquery",
-   "title": "Account Executive",
-   "team": "Revenue",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-12-03",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/0af4401f-0b21-404e-b701-2e5f90ae2548",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4760481005",
    "platform": "scale",
    "title": "NeurIPS 2026 - Job Application",
@@ -18461,6 +18587,21 @@
    "type": "job",
    "posted": "2026-12-03",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4760481005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-0af4401f-0b21-404e-b701-2e5f90ae2548",
+   "platform": "afterquery",
+   "title": "Account Executive",
+   "team": "Revenue",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-03",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/0af4401f-0b21-404e-b701-2e5f90ae2548",
    "countries": [
     "US"
    ],
@@ -18634,7 +18775,7 @@
   {
    "id": "handshake-ecfa0ef0-1ea9-48c9-a2c5-792f1187e620",
    "platform": "handshake",
-   "title": "Senior Platform Engineer, Data & Reliability",
+   "title": "Senior Software Engineer, Platform (Data & Reliability)",
    "team": "Engineering",
    "location": "Sofia, Bulgaria",
    "remote": true,
@@ -18649,7 +18790,7 @@
   {
    "id": "handshake-750f5aaf-0e97-4aa0-8778-418d5e0c9e86",
    "platform": "handshake",
-   "title": "Platform Engineer",
+   "title": "Software Engineer (Platform)",
    "team": "Engineering",
    "location": "Sofia, Bulgaria",
    "remote": true,
@@ -18872,21 +19013,6 @@
    "exclude": []
   },
   {
-   "id": "afterquery-df6785c8-17ed-43cd-bee7-3d7fe750361b",
-   "platform": "afterquery",
-   "title": "Social Media & Community Manager",
-   "team": "Growth",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-11-20",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/df6785c8-17ed-43cd-bee7-3d7fe750361b",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4757137005",
    "platform": "scale",
    "title": "Director & AGC, U.S. Public Sector",
@@ -18911,6 +19037,21 @@
    "type": "job",
    "posted": "2026-11-20",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4757344005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-df6785c8-17ed-43cd-bee7-3d7fe750361b",
+   "platform": "afterquery",
+   "title": "Social Media & Community Manager",
+   "team": "Growth",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-11-20",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/df6785c8-17ed-43cd-bee7-3d7fe750361b",
    "countries": [
     "US"
    ],
@@ -19562,36 +19703,6 @@
    "exclude": []
   },
   {
-   "id": "afterquery-99afbbe0-5ad1-4f25-a00a-049f14428ac6",
-   "platform": "afterquery",
-   "title": "Senior Software Engineer - Security/Infrastructure",
-   "team": "Engineering",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-11-09",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/99afbbe0-5ad1-4f25-a00a-049f14428ac6",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-d7e6b9ac-7592-4900-8df7-bbedbec662cb",
-   "platform": "afterquery",
-   "title": "Head of Enterprise GTM",
-   "team": "Revenue",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-11-09",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/d7e6b9ac-7592-4900-8df7-bbedbec662cb",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4752554005",
    "platform": "scale",
    "title": "AI Policy Lead",
@@ -19622,6 +19733,36 @@
    "exclude": []
   },
   {
+   "id": "afterquery-99afbbe0-5ad1-4f25-a00a-049f14428ac6",
+   "platform": "afterquery",
+   "title": "Senior Software Engineer - Security/Infrastructure",
+   "team": "Engineering",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-11-09",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/99afbbe0-5ad1-4f25-a00a-049f14428ac6",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-d7e6b9ac-7592-4900-8df7-bbedbec662cb",
+   "platform": "afterquery",
+   "title": "Head of Enterprise GTM",
+   "team": "Revenue",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-11-09",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/d7e6b9ac-7592-4900-8df7-bbedbec662cb",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "mercor-1a63b2be-1b21-4837-a3ef-2a88090c2db8",
    "platform": "mercor",
    "title": "Partnerships Lead, Consulting & SI Partners",
@@ -19646,21 +19787,6 @@
    "type": "job",
    "posted": "2026-11-06",
    "url": "https://jobs.ashbyhq.com/mercor/a0c11121-8ffd-4c1d-9faf-bcdb9e8ca481",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-2482b2df-d6aa-46f1-a39e-706c26f483e1",
-   "platform": "afterquery",
-   "title": "Strategic Projects Lead - Engineering (Life Sciences & Chemical)",
-   "team": "Operations",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-11-06",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/2482b2df-d6aa-46f1-a39e-706c26f483e1",
    "countries": [
     "US"
    ],
@@ -19766,6 +19892,21 @@
    "type": "job",
    "posted": "2026-11-06",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4751693005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-2482b2df-d6aa-46f1-a39e-706c26f483e1",
+   "platform": "afterquery",
+   "title": "Strategic Projects Lead - Engineering (Life Sciences & Chemical)",
+   "team": "Operations",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-11-06",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/2482b2df-d6aa-46f1-a39e-706c26f483e1",
    "countries": [
     "US"
    ],
@@ -20414,21 +20555,6 @@
    "exclude": []
   },
   {
-   "id": "afterquery-b91c6a17-211e-4acd-8164-4e7d50b57c02",
-   "platform": "afterquery",
-   "title": "Talent Coordinator",
-   "team": "Internal Ops",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-10-16",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/b91c6a17-211e-4acd-8164-4e7d50b57c02",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4744402005",
    "platform": "scale",
    "title": "AI Safety Residency — Scale Labs Preparedness & Policy (SLPreP)",
@@ -20468,6 +20594,21 @@
    "type": "job",
    "posted": "2026-10-16",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4743989005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-b91c6a17-211e-4acd-8164-4e7d50b57c02",
+   "platform": "afterquery",
+   "title": "Talent Coordinator",
+   "team": "Internal Ops",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-10-16",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/b91c6a17-211e-4acd-8164-4e7d50b57c02",
    "countries": [
     "US"
    ],
@@ -21370,6 +21511,21 @@
    "exclude": []
   },
   {
+   "id": "scale-4733702005",
+   "platform": "scale",
+   "title": "Engineering Manager, Customer Platform (GenAI)",
+   "team": "",
+   "location": "New York, NY",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-15",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4733702005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "afterquery-68053d93-6d15-4b4a-8a04-65aa5646feb2",
    "platform": "afterquery",
    "title": "Research Scholar",
@@ -21394,21 +21550,6 @@
    "type": "job",
    "posted": "2026-09-15",
    "url": "https://jobs.ashbyhq.com/AfterQuery/b1794d2c-fdbf-4165-a244-9e3ccc9cc800",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4733702005",
-   "platform": "scale",
-   "title": "Engineering Manager, Customer Platform (GenAI)",
-   "team": "",
-   "location": "New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-15",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4733702005",
    "countries": [
     "US"
    ],
@@ -21580,21 +21721,6 @@
    "exclude": []
   },
   {
-   "id": "afterquery-9f549938-e137-4b8c-8f29-6760ca938a7c",
-   "platform": "afterquery",
-   "title": "Strategic Projects Lead - STEM",
-   "team": "Operations",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-04",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/9f549938-e137-4b8c-8f29-6760ca938a7c",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4730845005",
    "platform": "scale",
    "title": "Software Engineering Intern (Summer 2027)",
@@ -21619,6 +21745,21 @@
    "type": "job",
    "posted": "2026-09-04",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730836005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-9f549938-e137-4b8c-8f29-6760ca938a7c",
+   "platform": "afterquery",
+   "title": "Strategic Projects Lead - STEM",
+   "team": "Operations",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-04",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/9f549938-e137-4b8c-8f29-6760ca938a7c",
    "countries": [
     "US"
    ],
@@ -22165,21 +22306,6 @@
    "exclude": []
   },
   {
-   "id": "afterquery-79185014-f08f-4520-923f-e6bb67d31973",
-   "platform": "afterquery",
-   "title": "Engagement Manager",
-   "team": "Revenue",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-08-06",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/79185014-f08f-4520-923f-e6bb67d31973",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4721008005",
    "platform": "scale",
    "title": "Senior Product Design Manager, Enterprise",
@@ -22189,6 +22315,21 @@
    "type": "job",
    "posted": "2026-08-06",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4721008005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-79185014-f08f-4520-923f-e6bb67d31973",
+   "platform": "afterquery",
+   "title": "Engagement Manager",
+   "team": "Revenue",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-08-06",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/79185014-f08f-4520-923f-e6bb67d31973",
    "countries": [
     "US"
    ],
@@ -22315,21 +22456,6 @@
    "exclude": []
   },
   {
-   "id": "afterquery-1e712fda-1c31-475b-86b3-62c3684e455c",
-   "platform": "afterquery",
-   "title": "GTM Operations Lead",
-   "team": "Revenue",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-07-30",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/1e712fda-1c31-475b-86b3-62c3684e455c",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4720050005",
    "platform": "scale",
    "title": "Staff Applied AI Engineer",
@@ -22345,15 +22471,15 @@
    "exclude": []
   },
   {
-   "id": "afterquery-01049819-8f86-414b-9573-4f9a2bc987f5",
+   "id": "afterquery-1e712fda-1c31-475b-86b3-62c3684e455c",
    "platform": "afterquery",
-   "title": "Head of Growth",
-   "team": "Growth",
+   "title": "GTM Operations Lead",
+   "team": "Revenue",
    "location": "San Francisco",
    "remote": false,
    "type": "job",
-   "posted": "2026-07-29",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/01049819-8f86-414b-9573-4f9a2bc987f5",
+   "posted": "2026-07-30",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/1e712fda-1c31-475b-86b3-62c3684e455c",
    "countries": [
     "US"
    ],
@@ -22369,6 +22495,21 @@
    "type": "job",
    "posted": "2026-07-29",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4718917005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-01049819-8f86-414b-9573-4f9a2bc987f5",
+   "platform": "afterquery",
+   "title": "Head of Growth",
+   "team": "Growth",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-07-29",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/01049819-8f86-414b-9573-4f9a2bc987f5",
    "countries": [
     "US"
    ],
@@ -23140,157 +23281,10 @@
     "US"
    ],
    "exclude": []
-  },
-  {
-   "id": "afterquery-f9055979-9c2d-4b5d-a0ec-f248205b1d16",
-   "platform": "afterquery",
-   "title": "Software Engineer - Applied AI",
-   "team": "Engineering",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-14",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/f9055979-9c2d-4b5d-a0ec-f248205b1d16",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-96bad96c-d7ad-4dca-9f9d-a8ae3e6f2794",
-   "platform": "afterquery",
-   "title": "Software Engineer - RL Environments",
-   "team": "Engineering",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-14",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/96bad96c-d7ad-4dca-9f9d-a8ae3e6f2794",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-41a7fe68-6892-4d98-bb0e-857d63bd721d",
-   "platform": "afterquery",
-   "title": "Research Scientist - Post Training",
-   "team": "Research",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-14",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/41a7fe68-6892-4d98-bb0e-857d63bd721d",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4674913005",
-   "platform": "scale",
-   "title": "Staff Software Engineer, Public Sector",
-   "team": "",
-   "location": "San Francisco, CA; St. Louis, MO; New York, NY; Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-31",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4674913005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-97b8c17e-e438-4b61-bab1-9ae18e2c3f34",
-   "platform": "mercor",
-   "title": "Research Engineer - Environments, Data and Post-Training",
-   "team": "Research",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-25",
-   "url": "https://jobs.ashbyhq.com/mercor/97b8c17e-e438-4b61-bab1-9ae18e2c3f34",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4673310005",
-   "platform": "scale",
-   "title": "Senior Full-Stack Software Engineer, (Forward Deployed), GPS",
-   "team": "",
-   "location": "London, UK",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-24",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4673310005",
-   "countries": [
-    "GB"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "turing-5819904004",
-   "platform": "turing",
-   "title": "Research Engineer, Frontier Data",
-   "team": "",
-   "location": "Brazil",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-23",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/5819904004",
-   "countries": [
-    "BR"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "handshake-9c1fe075-be13-468f-bc0f-c8cfb5d62581",
-   "platform": "handshake",
-   "title": "Staff Software Engineer, Consumer Experience",
-   "team": "Engineering",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-20",
-   "url": "https://jobs.ashbyhq.com/handshake/9c1fe075-be13-468f-bc0f-c8cfb5d62581",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4675684005",
-   "platform": "scale",
-   "title": "Research Scientist, AI Safety and Alignment",
-   "team": "",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-20",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4675684005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4674863005",
-   "platform": "scale",
-   "title": "DevOps Engineer, Infrastructure & Security",
-   "team": "",
-   "location": "Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-18",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4674863005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
   }
  ],
- "errors": []
+ "errors": [
+  "AfterQuery (ashby:afterquery): The read operation timed out",
+  "kept 36 listings from the last good run for: afterquery"
+ ]
 }
