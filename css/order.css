@@ -1,0 +1,106 @@
+/* Xolve order box (js/order.js) and the folded "More details" section. Loaded after style.css and brief.css. */
+.obox {
+  margin-top: 36px; background: var(--paper); border: 1px solid var(--rule); border-radius: 20px;
+  padding: 30px 32px 22px; box-shadow: 0 1px 2px rgba(10, 10, 10, .04), 0 18px 40px -24px rgba(10, 10, 10, .25);
+}
+.obox:empty { min-height: 420px; }
+.obox [hidden] { display: none !important; }
+
+/* price + what's included */
+.obox__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px 32px; align-items: start; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.obox__label { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.obox__from { font-size: clamp(32px, 4.6vw, 44px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; margin-top: 6px; }
+.obox__meta { color: var(--muted); font-size: 15px; font-weight: 600; margin-top: 8px; }
+.obox__incl { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.obox__incl li { position: relative; padding-left: 30px; font-size: 15.5px; font-weight: 600; line-height: 1.45; }
+.obox__incl li::before {
+  content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--ink); color: var(--neon); font-size: 12px; font-weight: 800; display: grid; place-items: center;
+}
+
+/* tabs: quote | talk to a person */
+.obox__tabs { display: inline-flex; padding: 4px; margin: 24px 0 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--rule); max-width: 100%; }
+.otab { font: inherit; font-weight: 700; font-size: 15px; border: 0; background: none; padding: 10px 18px; border-radius: 999px; cursor: pointer; color: var(--muted); }
+.otab.is-on { background: var(--ink); color: var(--paper); }
+.otab:focus-visible { outline: 3px solid var(--neon); outline-offset: 2px; }
+
+/* fields */
+.oform { display: grid; gap: 16px; }
+.olead { color: #2A2E33; font-size: 16px; }
+.ogrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.ofield { display: grid; gap: 7px; font-size: 15.5px; font-weight: 700; }
+.ofield--big { font-size: 18px; letter-spacing: -.01em; }
+.ofield input, .ofield textarea {
+  font: inherit; font-size: 16px; font-weight: 500; color: var(--ink); width: 100%;
+  background: var(--paper); border: 1.5px solid #C9CDD2; border-radius: 12px; padding: 13px 15px;
+}
+.ofield textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+.ofield input:focus, .ofield textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(0, 240, 122, .35); }
+.ofield [aria-invalid="true"] { border-color: #B42318; box-shadow: 0 0 0 3px rgba(180, 35, 24, .12); }
+.ohelp { color: var(--muted); font-size: 14px; font-weight: 500; }
+.ohelp--inline { font-size: 13.5px; }
+.ochips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ochip { position: relative; cursor: pointer; }
+.ochip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ochip span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border: 1.5px solid #C9CDD2; border-radius: 999px; font-size: 15px; font-weight: 600; background: var(--paper); }
+.ochip input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); box-shadow: inset 0 -3px 0 var(--neon); }
+.ochip input:focus-visible + span { outline: 3px solid var(--neon); outline-offset: 2px; }
+.ochips--via { margin-top: -4px; }
+.ohp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* the optional extras toggle */
+.omore { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.omore__btn {
+  font: inherit; font-size: 15.5px; font-weight: 700; color: var(--ink); background: var(--surface);
+  border: 1.5px dashed #B7BCC2; border-radius: 999px; padding: 10px 18px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center;
+}
+.omore__btn:hover { border-color: var(--ink); }
+.omore__btn span[aria-hidden] { font-size: 18px; line-height: 1; width: 14px; text-align: center; }
+.omore__opt { color: var(--muted); font-weight: 600; }
+.omore .ohelp { margin: 0; }
+
+.oerr { color: #B42318; font-weight: 600; background: #FEF3F2; border: 1px solid #FBD5D0; border-radius: 12px; padding: 12px 16px; }
+.obtn { justify-self: start; font-size: 17px; padding: 16px 28px; }
+.obtn[disabled] { opacity: .7; cursor: progress; }
+.onote { color: var(--muted); font-size: 14.5px; font-weight: 600; margin-top: -6px; }
+
+/* sent */
+.odone { text-align: center; padding: 30px 10px 18px; outline: none; }
+.odone__tick { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--ink); color: var(--neon); font-size: 32px; font-weight: 800; display: grid; place-items: center; }
+.odone__title { font-size: clamp(26px, 3.4vw, 34px); font-weight: 700; letter-spacing: -0.03em; }
+.odone__ref { margin-top: 10px; font-size: 17px; }
+.odone__ref b { font-family: ui-monospace, Consolas, monospace; background: var(--surface); padding: 2px 8px; border-radius: 6px; }
+.odone__next { color: #2A2E33; max-width: 34em; margin: 12px auto 22px; }
+
+.ofoot { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.ocur { font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); border: 1px solid #C9CDD2; border-radius: 8px; padding: 3px 6px; background: var(--paper); margin-left: 4px; }
+
+/* "More details (optional)": folded inside the quote form */
+.more { margin: 4px 0 0; }
+.more > summary { display: none; }
+.more[open] { border-left: 3px solid var(--neon); padding-left: 18px; }
+.more__lead { color: var(--muted); font-size: 15px; margin: 6px 0 -18px; }
+.more .bform { margin-top: 30px; }
+.more .bcard { padding: 22px 22px 24px; }
+.more .bcard legend { font-size: 18px; }
+.pro { margin-top: 20px; padding: 22px; border-radius: var(--radius); background: var(--ink); color: var(--paper); display: grid; gap: 10px; justify-items: start; }
+.pro__k { font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--neon); }
+.pro__t { color: #C9CDD2; max-width: 40em; }
+.pro .btn--outline { border-color: var(--paper); color: var(--paper); }
+.pro .btn--outline:hover { background: var(--paper); color: var(--ink); }
+
+/* home page prices */
+.xol__price { font-size: 15px; font-weight: 800; margin: 4px 0 2px; }
+.xol__price span { font-size: 20px; letter-spacing: -.02em; }
+.xol__price small { color: var(--muted); font-weight: 600; font-size: 13px; }
+
+@media (max-width: 720px) {
+  .obox { padding: 22px 18px 18px; border-radius: 16px; }
+  .obox__top, .ogrid { grid-template-columns: minmax(0, 1fr); }
+  .obox__tabs { display: flex; }
+  .otab { flex: 1; padding: 10px 10px; font-size: 14.5px; }
+  .obtn { justify-self: stretch; justify-content: center; }
+  .more[open] { padding-left: 12px; }
+  .more .bcard { padding: 18px 14px 20px; }
+  .more .grid2 { grid-template-columns: minmax(0, 1fr); }
+}

@@ -5,7 +5,7 @@
 <!-- The GitHub Pages copy forwards visitors to the main Cloudflare address (some mobile carriers block GitHub Pages). -->
 <script>if (location.hostname === "xolve-it.github.io") location.replace("https://xolve-it.pages.dev" + location.pathname + location.search + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cloud Xolution brief — Xolve</title>
+<title>Cloud — Xolve</title>
 <meta name="description" content="Tell Xolve about your website, app or cloud problem. Every problem has a Xolution.">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/brief.css">
+<link rel="stylesheet" href="/css/order.css?v=1">
 <link rel="stylesheet" href="/css/bulb.css">
 </head>
 <body class="brief-page">
@@ -35,27 +36,23 @@
 
 <main class="wrap brief" id="main">
   <div class="brief__intro">
-    <p class="kicker">Cloud Xolution brief</p>
+    <p class="kicker">Cloud Xolution</p>
     <h1>Tell us the problem. We'll Xolve it.</h1>
-    <p class="section__lead">A few minutes is enough. Answer what you know and skip what you don't. Your answers are kept in this browser until you send them.</p>
+    <p class="section__lead">Tell us what's going on in your own words. No technical knowledge needed. We'll reply with a plan and a clear quote, and you'll agree the price before any work starts.</p>
   </div>
 
-  <form class="bform" id="cloudForm" novalidate>
+  <section class="obox" id="order" data-xolution="cloud"></section>
+
+  <details class="more" id="more">
+    <summary>More details (optional)</summary>
+    <p class="more__lead">Answer any of these if you like. Skip the rest; we'll cover them on a short call.</p>
+  <form class="bform" id="cloudForm" novalidate data-brief data-key="xolve-cloud-details-v2" data-title="CLOUD DETAILS">
     <!-- 1 -->
     <fieldset class="bcard">
-      <legend><span class="bcard__n">1</span> About you</legend>
+      <legend><span class="bcard__n">1</span> About you and your business</legend>
       <div class="grid2">
-        <label class="field">Your name <b class="req" aria-hidden="true">*</b>
-          <input name="name" autocomplete="name" required>
-        </label>
-        <label class="field">Email <b class="req" aria-hidden="true">*</b>
-          <input name="email" type="email" autocomplete="email" required>
-        </label>
         <label class="field">Company or project
           <input name="company" autocomplete="organization">
-        </label>
-        <label class="field">Phone or WhatsApp <span class="opt">optional</span>
-          <input name="phone" type="tel" autocomplete="tel">
         </label>
         <label class="field">Country
           <input name="country" autocomplete="country-name">
@@ -68,9 +65,9 @@
 
     <!-- 2 -->
     <fieldset class="bcard" id="needsSet">
-      <legend><span class="bcard__n">2</span> What do you need? <b class="req" aria-hidden="true">*</b></legend>
+      <legend><span class="bcard__n">2</span> What do you need?</legend>
       <p class="help">Pick everything that applies.</p>
-      <div class="chips">
+      <div class="chips" data-q="What you need">
         <label class="chipbox"><input type="checkbox" name="needs" value="A new website or web hosting"><span>New website or hosting</span></label>
         <label class="chipbox"><input type="checkbox" name="needs" value="Connect my own domain"><span>Connect my domain</span></label>
         <label class="chipbox"><input type="checkbox" name="needs" value="Move to the cloud"><span>Move to the cloud</span></label>
@@ -90,7 +87,7 @@
     <fieldset class="bcard">
       <legend><span class="bcard__n">3</span> Where are you now?</legend>
       <p class="help">Where does your website or system run today?</p>
-      <div class="chips">
+      <div class="chips" data-q="Where it runs today">
         <label class="chipbox"><input type="radio" name="current" value="Nothing set up yet"><span>Nothing yet</span></label>
         <label class="chipbox"><input type="radio" name="current" value="Website builder or shared hosting"><span>Website builder / shared hosting</span></label>
         <label class="chipbox"><input type="radio" name="current" value="AWS"><span>AWS</span></label>
@@ -99,7 +96,7 @@
         <label class="chipbox"><input type="radio" name="current" value="Other or not sure"><span>Other / not sure</span></label>
       </div>
       <p class="help help--gap">Do you have a domain name (e.g. yourcompany.com)?</p>
-      <div class="chips">
+      <div class="chips" data-q="Domain">
         <label class="chipbox"><input type="radio" name="domain" value="Yes"><span>Yes</span></label>
         <label class="chipbox"><input type="radio" name="domain" value="No, I need one"><span>No, I need one</span></label>
         <label class="chipbox"><input type="radio" name="domain" value="Not sure"><span>Not sure</span></label>
@@ -112,8 +109,8 @@
     <!-- 4 -->
     <fieldset class="bcard">
       <legend><span class="bcard__n">4</span> The problem</legend>
-      <label class="field">What problem are you trying to solve? <b class="req" aria-hidden="true">*</b>
-        <textarea name="problem" rows="5" required placeholder="e.g. Our site goes down when traffic spikes, and we don't know until customers tell us."></textarea>
+      <label class="field">What problem are you trying to solve?
+        <textarea name="problem" rows="5" placeholder="e.g. Our site goes down when traffic spikes, and we don't know until customers tell us."></textarea>
       </label>
       <label class="field field--gap">What would success look like?
         <textarea name="success" rows="3" placeholder="e.g. The site stays up, we get an alert if anything breaks, and hosting costs under $20 a month."></textarea>
@@ -133,41 +130,13 @@
             <option>Flexible</option>
           </select>
         </label>
-        <label class="field">Rough budget
-          <select name="budget">
-            <option value="">Choose…</option>
-            <option>Not sure yet</option>
-            <option>Under $500</option>
-            <option>$500 – $2,000</option>
-            <option>$2,000 – $5,000</option>
-            <option>Over $5,000</option>
-          </select>
-          <span class="help">In US dollars or the equivalent in your currency.</span>
+        <label class="field">Do you have a budget in mind?
+          <input name="budget" data-money-placeholder="Amount in {c}, or leave blank if you are not sure">
         </label>
       </div>
     </fieldset>
-
-    <p class="berror" id="cloudError" role="alert" hidden></p>
-    <div class="bactions">
-      <button class="btn btn--neon" type="submit">Xolve it <span aria-hidden="true">→</span></button>
-      <button class="btn btn--outline" type="button" id="cloudReset">Start again</button>
-      <span class="bsaved" id="cloudSaved" aria-live="polite"></span>
-    </div>
   </form>
-
-  <!-- shown after a valid submit -->
-  <section class="bdone" id="cloudDone" hidden aria-labelledby="doneTitle" tabindex="-1">
-    <p class="kicker">Brief ready</p>
-    <h2 id="doneTitle">One last step: send it to us.</h2>
-    <p>Your email app should open with the brief filled in, addressed to <a class="link" href="mailto:get.xolutions@gmail.com">get.xolutions@gmail.com</a>. Press send and we'll reply by email. If nothing opened, copy or download the brief and email it to us.</p>
-    <div class="bactions">
-      <a class="btn btn--neon" id="doneMail" href="mailto:get.xolutions@gmail.com">Open email again</a>
-      <button class="btn btn--outline" type="button" id="doneCopy">Copy brief</button>
-      <button class="btn btn--outline" type="button" id="doneDownload">Download (.txt)</button>
-      <button class="btn btn--outline" type="button" id="doneEdit">Edit answers</button>
-    </div>
-    <pre class="bpreview" id="donePreview"></pre>
-  </section>
+  </details>
 </main>
 
 <footer class="foot foot--slim" data-xfield>
@@ -177,7 +146,9 @@
   </div>
 </footer>
 
-<script src="/js/cloud-brief.js"></script>
+<script src="/js/pricing.js?v=1"></script>
+<script src="/js/brief.js?v=2"></script>
+<script src="/js/order.js?v=1"></script>
 <script src="/js/xfield.js?v=3"></script>
 <script src="/js/bulb.js"></script>
 </body>

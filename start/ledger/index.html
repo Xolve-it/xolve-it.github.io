@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if (location.hostname === "xolve-it.github.io") location.replace("https://xolve-it.pages.dev" + location.pathname + location.search + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ledger Terminal Xolution brief — Xolve</title>
+<title>Ledger Terminal — Xolve</title>
 <meta name="description" content="Tell Xolve how your business runs and get a custom ledger terminal: stock, sales, debtors, cash flow and reports in one secure database. Every problem has a Xolution.">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
@@ -18,6 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/brief.css?v=2">
+<link rel="stylesheet" href="/css/order.css?v=1">
 <link rel="stylesheet" href="/css/bulb.css">
 </head>
 <body class="brief-page">
@@ -34,27 +35,23 @@
 
 <main class="wrap brief" id="main">
   <div class="brief__intro">
-    <p class="kicker">Ledger Terminal Xolution brief</p>
+    <p class="kicker">Ledger Terminal Xolution</p>
     <h1>Run your business from one screen. We'll Xolve it.</h1>
-    <p class="section__lead">A Ledger Terminal is a secure database app built around how your business actually runs: stock, sales, receipts, who owes you, cash in and out, and the reports you need. Tell us how you work today and we'll come back with a plan and a quote. Your answers are kept in this browser until you send them.</p>
+    <p class="section__lead">A Ledger Terminal keeps your stock, sales, receipts, who owes you and your cash in one secure app, with reports at the click of a button. Tell us a little about your business and we'll come back with a plan and a clear quote.</p>
   </div>
 
-  <form class="bform" id="ledgerForm" novalidate data-brief data-key="xolve-ledger-brief-v1" data-title="LEDGER TERMINAL XOLUTION BRIEF" data-subject="Ledger Terminal Xolution request">
+  <section class="obox" id="order" data-xolution="ledger"></section>
+
+  <details class="more" id="more">
+    <summary>More details (optional)</summary>
+    <p class="more__lead">Answer any of these if you like. Skip the rest; we'll cover them on a short call.</p>
+  <form class="bform" id="ledgerForm" novalidate data-brief data-key="xolve-ledger-brief-v1" data-title="LEDGER TERMINAL DETAILS">
     <!-- 1 -->
     <fieldset class="bcard">
-      <legend><span class="bcard__n">1</span> About you and the business</legend>
+      <legend><span class="bcard__n">1</span> About you and your business</legend>
       <div class="grid2">
-        <label class="field">Your name <b class="req" aria-hidden="true">*</b>
-          <input name="name" autocomplete="name" required data-msg="your name">
-        </label>
-        <label class="field">Email <b class="req" aria-hidden="true">*</b>
-          <input name="email" type="email" autocomplete="email" required>
-        </label>
         <label class="field">Business name
           <input name="org" autocomplete="organization">
-        </label>
-        <label class="field">Phone or WhatsApp <span class="opt">optional</span>
-          <input name="phone" type="tel" autocomplete="tel">
         </label>
         <label class="field">What does the business do?
           <input name="industry" placeholder="e.g. wholesale of clothing, pharmacy, hardware store">
@@ -67,9 +64,9 @@
 
     <!-- 2 -->
     <fieldset class="bcard">
-      <legend><span class="bcard__n">2</span> What should it keep track of? <b class="req" aria-hidden="true">*</b></legend>
+      <legend><span class="bcard__n">2</span> What should it keep track of?</legend>
       <p class="help">Tick everything that applies.</p>
-      <div class="chips" data-q="Track" data-required data-msg="at least one thing to track">
+      <div class="chips" data-q="Track">
         <label class="chipbox"><input type="checkbox" name="track" value="Products and stock levels"><span>Products and stock</span></label>
         <label class="chipbox"><input type="checkbox" name="track" value="Sales and receipts"><span>Sales and receipts</span></label>
         <label class="chipbox"><input type="checkbox" name="track" value="Customers and money owed (debtors)"><span>Customers and who owes me</span></label>
@@ -171,43 +168,16 @@
             <option>Flexible</option>
           </select>
         </label>
-        <label class="field">Rough budget
-          <select name="budget">
-            <option value="">Choose…</option>
-            <option>Not sure yet</option>
-            <option>Under $500</option>
-            <option>$500 – $1,500</option>
-            <option>$1,500 – $4,000</option>
-            <option>Over $4,000</option>
-          </select>
-          <span class="help">In US dollars or the equivalent in your currency.</span>
+        <label class="field">Do you have a budget in mind?
+          <input name="budget" data-money-placeholder="Amount in {c}, or leave blank if you are not sure">
         </label>
       </div>
       <label class="field field--gap">Anything else?
         <textarea name="notes" rows="3" placeholder="Training for staff, printers you use, anything we should know…"></textarea>
       </label>
     </fieldset>
-
-    <p class="berror" id="briefError" role="alert" hidden></p>
-    <div class="bactions">
-      <button class="btn btn--neon" type="submit">Xolve it: get my quote <span aria-hidden="true">→</span></button>
-      <button class="btn btn--outline" type="button" id="briefReset">Start again</button>
-      <span class="bsaved" id="briefSaved" aria-live="polite"></span>
-    </div>
   </form>
-
-  <section class="bdone" id="briefDone" hidden aria-labelledby="doneTitle" tabindex="-1">
-    <p class="kicker">Brief ready</p>
-    <h2 id="doneTitle">One last step: send it to us.</h2>
-    <p>Your email app should open with the brief filled in, addressed to <a class="link" href="mailto:get.xolutions@gmail.com">get.xolutions@gmail.com</a>. Press send and we'll reply to arrange a short call. If nothing opened, copy or download the brief and email it to us.</p>
-    <div class="bactions">
-      <a class="btn btn--neon" id="briefMail" href="mailto:get.xolutions@gmail.com">Open email again</a>
-      <button class="btn btn--outline" type="button" id="briefCopy">Copy brief</button>
-      <button class="btn btn--outline" type="button" id="briefDownload">Download (.txt)</button>
-      <button class="btn btn--outline" type="button" id="briefEdit">Edit answers</button>
-    </div>
-    <pre class="bpreview" id="briefPreview"></pre>
-  </section>
+  </details>
 </main>
 
 <footer class="foot foot--slim" data-xfield>
@@ -217,7 +187,9 @@
   </div>
 </footer>
 
-<script src="/js/brief.js?v=1"></script>
+<script src="/js/pricing.js?v=1"></script>
+<script src="/js/brief.js?v=2"></script>
+<script src="/js/order.js?v=1"></script>
 <script src="/js/xfield.js?v=3"></script>
 <script src="/js/bulb.js?v=2"></script>
 </body>

@@ -52,32 +52,53 @@
   const form = document.getElementById("quickForm");
   if (form) {
     const err = document.getElementById("quickError");
-    form.addEventListener("submit", (e) => {
+    // Sends straight to Xolve's inbox (same order API as the /start/ pages); no email app needed.
+    const API = "https://jpcontact-api-1621e5.azurewebsites.net/api/order";
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = form.elements;
+      const reach = f.email.value.trim();
+      const isEmail = reach.includes("@");
+      const reachOk = isEmail ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reach) : (reach.match(/\d/g) || []).length >= 7;
       const missing = [];
-      [f.name, f.email, f.problem].forEach((el) => {
-        const bad = !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
-        el.setAttribute("aria-invalid", String(bad));
-        if (bad) missing.push(el);
+      [[f.name, !!f.name.value.trim()], [f.email, reachOk], [f.problem, f.problem.value.trim().length >= 3]].forEach(([el, ok]) => {
+        el.setAttribute("aria-invalid", String(!ok));
+        if (!ok) missing.push(el);
       });
       if (missing.length) {
-        err.textContent = "Please add your name, a valid email and a few lines about the problem.";
+        err.textContent = "Please add your name, an email or WhatsApp number, and a few words about the problem.";
         err.hidden = false;
         missing[0].focus();
         return;
       }
       err.hidden = true;
-      const subject = `Custom Xolution request from ${f.name.value.trim()}`;
-      const body = [
-        f.problem.value.trim(),
-        "",
-        "—",
-        `Name: ${f.name.value.trim()}`,
-        `Email: ${f.email.value.trim()}`,
-        "Sent from the Xolve website",
-      ].join("\n");
-      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const btn = form.querySelector("button[type=submit]");
+      const label = btn.innerHTML;
+      btn.disabled = true; btn.textContent = "Sending…";
+      const P = window.XolvePricing;
+      try {
+        const r = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            kind: "order", service: "Not sure yet",
+            name: f.name.value.trim(),
+            email: isEmail ? reach : "", phone: isEmail ? "" : reach,
+            contactBy: isEmail ? "email" : "whatsapp",
+            summary: f.problem.value.trim(),
+            country: (P && P.country) || "", currency: (P && P.currency) || "",
+            website: f.website ? f.website.value : "",
+          }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.ok) throw new Error(d.errors ? Object.values(d.errors).join(" ") : d.error || `the server answered ${r.status}`);
+        form.innerHTML = `<h3>Sent. Thank you!</h3>
+          <p class="qform__hint">Your reference: <b>${d.reference}</b>. We'll get back to you ${d.responseTime || "within 2 working days"} (Monday to Friday)${isEmail ? ", and we've emailed you a confirmation (check spam if you can't see it)" : " on WhatsApp"}.</p>`;
+      } catch (ex) {
+        err.innerHTML = `Sorry, we couldn't send that just now. Please try again, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.`;
+        err.hidden = false;
+        btn.disabled = false; btn.innerHTML = label;
+      }
     });
   }
 })();

@@ -415,3 +415,9 @@
   .lg-rows g rect, .wb-b, .gg-rows g { transform: none; opacity: 1; transition: none; }
   .cr-pulse, .gg-rows .gg-new { animation: none; }
 }
+
+/* "From" prices on the Xolution cards (js/pricing.js) */
+.xol__price { font-size: 21px; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 2px; }
+.xol__price:empty { min-height: 1.3em; }
+.xprices { color: var(--muted); font-size: 13.5px; line-height: 1.55; margin-top: 26px; max-width: 60em; }
+.xprices .ocur { font: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink); border: 1px solid #C9CDD2; border-radius: 8px; padding: 3px 6px; background: var(--paper); margin-left: 4px; }
