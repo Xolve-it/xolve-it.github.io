@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12T01:31:00Z",
- "next": "2026-12-12T09:31:00Z",
+ "updated": "2026-12-13T00:07:44Z",
+ "next": "2026-12-13T08:07:44Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,20 @@
   }
  ],
  "gigs": [
+  {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABomgRF59flVqLTIFJi5oc",
+   "platform": "mercor",
+   "title": "Parrhasius – Creative Professionals Survey",
+   "team": "",
+   "location": "Remote (worldwide)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-12",
+   "pay": "$20/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABomgRF59flVqLTIFJi5oc&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
   {
    "countries": [
     "US"
@@ -2136,20 +2150,6 @@
    "url": "https://jobs.micro1.ai/post/ff24bfd0-7ba8-431a-851a-3b7ae37c54dc?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
-  },
-  {
-   "countries": [],
-   "exclude": [],
-   "id": "mercor-list_AAABojhWMEiZElrt4-lAIqvV",
-   "platform": "mercor",
-   "title": "Finance Expert",
-   "team": "",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-02",
-   "pay": "$120–$150/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABojhWMEiZElrt4-lAIqvV&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [],
@@ -8211,22 +8211,6 @@
     "US"
    ],
    "exclude": [],
-   "id": "mercor-list_AAABocIgpV2Ws9LcFgtFJ6u9",
-   "platform": "mercor",
-   "title": "Responsible AI / Security Specialist",
-   "team": "Software Engineering",
-   "location": "United States",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-09",
-   "pay": "$90–$140/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABocIgpV2Ws9LcFgtFJ6u9&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
    "id": "mercor-list_AAABocIgpgg_Jh7V5E5AiJx-",
    "platform": "mercor",
    "title": "DevOps / Infrastructure Engineer",
@@ -8237,6 +8221,22 @@
    "posted": "2026-11-09",
    "pay": "$80–$120/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABocIgpgg_Jh7V5E5AiJx-&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABocIgpV2Ws9LcFgtFJ6u9",
+   "platform": "mercor",
+   "title": "Responsible AI / Security Specialist",
+   "team": "Software Engineering",
+   "location": "United States",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-09",
+   "pay": "$90–$140/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABocIgpV2Ws9LcFgtFJ6u9&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [
@@ -8731,22 +8731,6 @@
    "url": "https://jobs.micro1.ai/post/98885f6c-0276-4d24-a965-76f7520a8975?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABoaeNrWp59rmBuyZIepKI",
-   "platform": "mercor",
-   "title": "Lifestyle & Travel Concierge Expert",
-   "team": "Business Operations",
-   "location": "Remote (US)",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-04",
-   "pay": "$65/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABoaeNrWp59rmBuyZIepKI&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [
@@ -14052,20 +14036,6 @@
    "url": "https://jobs.micro1.ai/post/d866e9e9-6de8-41f1-8d33-77616b95b099?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
-  },
-  {
-   "countries": [],
-   "exclude": [],
-   "id": "mercor-list_AAABn_hJu3e9hgqimAtByK05",
-   "platform": "mercor",
-   "title": "Agent Engineer",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-08-12",
-   "pay": "$100–$500/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABn_hJu3e9hgqimAtByK05&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [
@@ -23278,6 +23248,36 @@
    "type": "job",
    "posted": "2026-04-28",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4689919005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4689909005",
+   "platform": "scale",
+   "title": "Staff Solutions Architect, Enterprise",
+   "team": "",
+   "location": "New York, NY; San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-28",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4689909005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mercor-cae88190-a2fd-4d04-9352-9f48fedb56a7",
+   "platform": "mercor",
+   "title": "Software Engineer, Applied AI - Frontier Engineering",
+   "team": "Engineering",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-21",
+   "url": "https://jobs.ashbyhq.com/mercor/cae88190-a2fd-4d04-9352-9f48fedb56a7",
    "countries": [
     "US"
    ],
