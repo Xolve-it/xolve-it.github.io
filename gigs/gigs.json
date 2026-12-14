@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14T11:01:38Z",
- "next": "2026-12-14T19:01:38Z",
+ "updated": "2026-12-14T15:01:45Z",
+ "next": "2026-12-14T23:01:45Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,62 @@
   }
  ],
  "gigs": [
+  {
+   "id": "micro1-0e31c42e-5173-40d6-8953-5d53ca13bf82",
+   "platform": "micro1",
+   "title": "Cryptanalysis Expert",
+   "team": "Cybersecurity",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "",
+   "url": "https://jobs.micro1.ai/post/0e31c42e-5173-40d6-8953-5d53ca13bf82?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-0694bce2-f061-46f5-926c-71cd98618224",
+   "platform": "micro1",
+   "title": "English & Literature Education Specialist",
+   "team": "Education",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$80–$130/hr",
+   "url": "https://jobs.micro1.ai/post/0694bce2-f061-46f5-926c-71cd98618224?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-9f808efd-d40b-40ba-a93c-dc84316fdfe4",
+   "platform": "micro1",
+   "title": "Arts & Humanities Education Specialist",
+   "team": "Education",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$80–$130/hr",
+   "url": "https://jobs.micro1.ai/post/9f808efd-d40b-40ba-a93c-dc84316fdfe4?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-c4f3a7d0-2f70-489a-b7d8-e4a4bb7afc14",
+   "platform": "micro1",
+   "title": "Natural Sciences Education Specialist",
+   "team": "Education",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$80–$130/hr",
+   "url": "https://jobs.micro1.ai/post/c4f3a7d0-2f70-489a-b7d8-e4a4bb7afc14?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
   {
    "id": "micro1-d3772eed-33ab-404e-b149-772de1d21bf3",
    "platform": "micro1",
@@ -239,20 +295,6 @@
    "exclude": []
   },
   {
-   "id": "micro1-ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
-   "platform": "micro1",
-   "title": "Backend Engineer",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-11",
-   "pay": "$65–$120/hr",
-   "url": "https://jobs.micro1.ai/post/ef9ab42f-cf16-4df0-9ce5-83027f2be57e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-52aa43d8-136f-49e9-878b-8d2c0294cfbd",
    "platform": "micro1",
    "title": "Software Developer",
@@ -263,6 +305,20 @@
    "posted": "2026-12-11",
    "pay": "$65–$120/hr",
    "url": "https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
+   "platform": "micro1",
+   "title": "Backend Engineer",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "$65–$120/hr",
+   "url": "https://jobs.micro1.ai/post/ef9ab42f-cf16-4df0-9ce5-83027f2be57e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -4580,6 +4636,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABohP5Jqaj1-rfqpJFXrRD&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-53b35cc0-377e-4c11-b23f-289b0cf02a72",
+   "platform": "micro1",
+   "title": "Engineering Education Practitioner – Learning & Assessment Specialist",
+   "team": "Education",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-25",
+   "pay": "$90–$130/hr",
+   "url": "https://jobs.micro1.ai/post/53b35cc0-377e-4c11-b23f-289b0cf02a72?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-313ccd2b-f8ef-4b33-a51b-6aed0715e19e",
    "platform": "micro1",
    "title": "Imagery Analyst (Drone & Maritime)",
@@ -4632,20 +4702,6 @@
    "posted": "2026-11-25",
    "pay": "$100–$150/hr",
    "url": "https://jobs.micro1.ai/post/9edded39-4798-484c-9973-1b1a5628cd19?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-53b35cc0-377e-4c11-b23f-289b0cf02a72",
-   "platform": "micro1",
-   "title": "Engineering Education Practitioner – Learning & Assessment Specialist",
-   "team": "Education",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-25",
-   "pay": "$90–$130/hr",
-   "url": "https://jobs.micro1.ai/post/53b35cc0-377e-4c11-b23f-289b0cf02a72?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -7784,6 +7840,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABodU7lw8bP6UCpLRNx5DM&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-92adefba-ef8c-4d8f-8eee-ed78c1c663b8",
+   "platform": "micro1",
+   "title": "Software Engineer (Staff), Financial Platform & Infra",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-13",
+   "pay": "$7–$8/hr",
+   "url": "https://jobs.micro1.ai/post/92adefba-ef8c-4d8f-8eee-ed78c1c663b8?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-22682b99-ae27-4f3b-be90-188da60d44d2",
    "platform": "micro1",
    "title": "Legal Expert (Entertainment Law)",
@@ -8500,6 +8570,20 @@
    "posted": "2026-11-09",
    "pay": "$60–$120/hr",
    "url": "https://jobs.micro1.ai/post/897f0ed9-1fec-447a-a48a-7d188823b207?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-5102a3a2-6a92-4464-a9f9-22fcc7bce5b7",
+   "platform": "micro1",
+   "title": "Softwood Lumber Grader / Sawmill Quality Supervisor (Visual Grading)",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-08",
+   "pay": "$20–$60/hr",
+   "url": "https://jobs.micro1.ai/post/5102a3a2-6a92-4464-a9f9-22fcc7bce5b7?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -9389,6 +9473,20 @@
    "posted": "2026-10-27",
    "pay": "$70/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoXuE96XzQVNYx-VDPpQa&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "micro1-f0a479de-d301-42c3-93ec-b68b0074ce6e",
+   "platform": "micro1",
+   "title": "Registered Nurse",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-27",
+   "pay": "$60–$70/hr",
+   "url": "https://jobs.micro1.ai/post/f0a479de-d301-42c3-93ec-b68b0074ce6e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-0a40f373-eb85-4269-a115-07d75e7e59a2",
@@ -10700,20 +10798,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoT1vGd94TFFDINNPm6-H&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "micro1-c3af6520-9ea8-4717-b8c6-2b9dee8ee470",
-   "platform": "micro1",
-   "title": "Education Practitioner - Learning & Assessment Specialist",
-   "team": "Education",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-15",
-   "pay": "$90–$130/hr",
-   "url": "https://jobs.micro1.ai/post/c3af6520-9ea8-4717-b8c6-2b9dee8ee470?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "alignerr-1ce88e5e-34bd-4a55-b726-395343ba3396",
    "platform": "alignerr",
    "title": "Dutch Audio Transcriptionist (AI Training) — Remote",
@@ -11208,20 +11292,6 @@
    "posted": "2026-10-08",
    "pay": "$150/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoRnCSK6MhF7a8UVK85GA&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "id": "micro1-c25ab1f0-c287-4061-b30b-e13c32372fc2",
-   "platform": "micro1",
-   "title": "Registered Nurse",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-08",
-   "pay": "$60–$70/hr",
-   "url": "https://jobs.micro1.ai/post/c25ab1f0-c287-4061-b30b-e13c32372fc2?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
   },
   {
    "id": "micro1-9461932b-7cfe-41c8-b7db-4d0b0d599187",
@@ -22068,6 +22138,22 @@
    "exclude": []
   },
   {
+   "id": "scale-4713429005",
+   "platform": "scale",
+   "title": "Head of Solutions Engineering, EMEA",
+   "team": "",
+   "location": "Doha, Qatar ; Dubai, UAE; Riyadh, Saudia Arabia; Doha, Qatar",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-08-27",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4713429005",
+   "countries": [
+    "AE",
+    "QA"
+   ],
+   "exclude": []
+  },
+  {
    "id": "scale-4728014005",
    "platform": "scale",
    "title": "Machine Learning Research Scientist, Evaluations",
@@ -23172,98 +23258,6 @@
    "type": "job",
    "posted": "2026-05-12",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4688021005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4693078005",
-   "platform": "scale",
-   "title": "Research Advisor - Human Frontier Collective",
-   "team": "",
-   "location": "United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-08",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4693078005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-50a58426-2e97-43a5-99b1-d0d9cdc88100",
-   "platform": "mercor",
-   "title": "Enterprise AI Associate",
-   "team": "Enterprise Agents",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-05",
-   "url": "https://jobs.ashbyhq.com/mercor/50a58426-2e97-43a5-99b1-d0d9cdc88100",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4692188005",
-   "platform": "scale",
-   "title": "Engagement Manager, Public Sector",
-   "team": "",
-   "location": "Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-04",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4692188005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4684808005",
-   "platform": "scale",
-   "title": "Support Systems Specialist (Zendesk, Routing & Analytics)",
-   "team": "",
-   "location": "India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-01",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4684808005",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4689947005",
-   "platform": "scale",
-   "title": "SWE Fellow - Human Frontier Collective",
-   "team": "",
-   "location": "Canada; United Kingdom; United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-29",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4689947005",
-   "countries": [
-    "CA",
-    "GB",
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4689917005",
-   "platform": "scale",
-   "title": "Enterprise Account Executive (Financial Services)",
-   "team": "",
-   "location": "New York, NY; San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-28",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4689917005",
    "countries": [
     "US"
    ],
