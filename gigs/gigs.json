@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14T08:58:44Z",
- "next": "2026-12-14T16:58:44Z",
+ "updated": "2026-12-14T11:01:38Z",
+ "next": "2026-12-14T19:01:38Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -21663,21 +21663,6 @@
    "exclude": []
   },
   {
-   "id": "scale-4730862005",
-   "platform": "scale",
-   "title": "Software Engineer - New Grad",
-   "team": "",
-   "location": "London, UK",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-14",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
-   "countries": [
-    "GB"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4730851005",
    "platform": "scale",
    "title": "Software Engineer - New Grad",
@@ -21689,6 +21674,21 @@
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
    "countries": [
     "QA"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4730862005",
+   "platform": "scale",
+   "title": "Software Engineer - New Grad",
+   "team": "",
+   "location": "London, UK",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-14",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
+   "countries": [
+    "GB"
    ],
    "exclude": []
   },
