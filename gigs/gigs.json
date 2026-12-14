@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-13T23:00:32Z",
- "next": "2026-12-14T07:00:32Z",
+ "updated": "2026-12-14T06:26:58Z",
+ "next": "2026-12-14T14:26:58Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -239,20 +239,6 @@
    "exclude": []
   },
   {
-   "id": "micro1-52aa43d8-136f-49e9-878b-8d2c0294cfbd",
-   "platform": "micro1",
-   "title": "Software Developer",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-11",
-   "pay": "$65–$120/hr",
-   "url": "https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
    "platform": "micro1",
    "title": "Backend Engineer",
@@ -263,6 +249,20 @@
    "posted": "2026-12-11",
    "pay": "$65–$120/hr",
    "url": "https://jobs.micro1.ai/post/ef9ab42f-cf16-4df0-9ce5-83027f2be57e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-52aa43d8-136f-49e9-878b-8d2c0294cfbd",
+   "platform": "micro1",
+   "title": "Software Developer",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "$65–$120/hr",
+   "url": "https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -1163,7 +1163,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-12-10",
-   "pay": "$120–$200/hr",
+   "pay": "$120–$250/hr",
    "url": "https://jobs.micro1.ai/post/2e4e5490-4b29-4033-af81-742f034c6509?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
@@ -4580,6 +4580,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABohP5Jqaj1-rfqpJFXrRD&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-313ccd2b-f8ef-4b33-a51b-6aed0715e19e",
+   "platform": "micro1",
+   "title": "Imagery Analyst (Drone & Maritime)",
+   "team": "Generalist",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-25",
+   "pay": "$35–$85/hr",
+   "url": "https://jobs.micro1.ai/post/313ccd2b-f8ef-4b33-a51b-6aed0715e19e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-0e974b30-6b11-4670-b70d-b18075b08793",
    "platform": "micro1",
    "title": "Optomechanical Design Engineer — Precision CNC Parts (Remote)",
@@ -7115,145 +7129,6 @@
    "posted": "2026-11-14",
    "pay": "$95/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoddartrKlmqr13pC7I-j&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "id": "micro1-6051f146-9e74-44ba-bd0e-6558aab95afa",
-   "platform": "micro1",
-   "title": "Physics Expert (Gravity and Holography)",
-   "team": "Sciences Research",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-14",
-   "pay": "$100–$170/hr",
-   "url": "https://jobs.micro1.ai/post/6051f146-9e74-44ba-bd0e-6558aab95afa?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-72c41508-c619-471f-acb1-3ea0c5231254",
-   "platform": "micro1",
-   "title": "Physics Expert (Quantum Optics and Atomic Physics)",
-   "team": "Sciences Research",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-14",
-   "pay": "$100–$170/hr",
-   "url": "https://jobs.micro1.ai/post/72c41508-c619-471f-acb1-3ea0c5231254?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-94cc73a6-b8fe-496a-a8ad-4a3466db76f4",
-   "platform": "micro1",
-   "title": "Physics Expert (PhD / Postdoc)",
-   "team": "Sciences Research",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-14",
-   "pay": "$100–$170/hr",
-   "url": "https://jobs.micro1.ai/post/94cc73a6-b8fe-496a-a8ad-4a3466db76f4?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-8b528fff-055b-47ca-8cdc-184739ba9699",
-   "platform": "micro1",
-   "title": "English Language Expert (Philippines)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-14",
-   "pay": "$20–$45/hr",
-   "url": "https://jobs.micro1.ai/post/8b528fff-055b-47ca-8cdc-184739ba9699?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "PH"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-b6d7fe1e-a497-44cc-8127-710cc96c1cc2",
-   "platform": "micro1",
-   "title": "English Language Expert (Australia & New Zealand)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-14",
-   "pay": "$15–$45/hr",
-   "url": "https://jobs.micro1.ai/post/b6d7fe1e-a497-44cc-8127-710cc96c1cc2?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "AU",
-    "NZ"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-c2ec9f9e-295f-4d28-97c1-718d98167faa",
-   "platform": "micro1",
-   "title": "English Language Expert (Nigeria)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-14",
-   "pay": "$15–$45/hr",
-   "url": "https://jobs.micro1.ai/post/c2ec9f9e-295f-4d28-97c1-718d98167faa?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "NG"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-d092dbbf-f5e8-4fe7-8372-fdce57e183f4",
-   "platform": "micro1",
-   "title": "English Language Expert (India)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-14",
-   "pay": "$15–$45/hr",
-   "url": "https://jobs.micro1.ai/post/d092dbbf-f5e8-4fe7-8372-fdce57e183f4?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-ec03eb79-d9bd-49f3-a84b-c8a0f2a004cf",
-   "platform": "micro1",
-   "title": "English Language Expert (South Africa)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-14",
-   "pay": "$20–$45/hr",
-   "url": "https://jobs.micro1.ai/post/ec03eb79-d9bd-49f3-a84b-c8a0f2a004cf?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "ZA"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-8f706310-56b8-4dec-acac-8101def703ab",
-   "platform": "micro1",
-   "title": "English Language Expert (Canada)",
-   "team": "Language Audio",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-14",
-   "pay": "$20–$45/hr",
-   "url": "https://jobs.micro1.ai/post/8f706310-56b8-4dec-acac-8101def703ab?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "CA"
-   ],
-   "exclude": []
   },
   {
    "countries": [],
@@ -11580,20 +11455,6 @@
    "posted": "2026-10-01",
    "pay": "$150–$200/hr",
    "url": "https://jobs.micro1.ai/post/ca43d8de-7ded-4a6d-a8e1-bfc294d42914?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-36e1b1f6-b8bf-4273-a09a-94116a1f4b39",
-   "platform": "micro1",
-   "title": "Car-Mounted 360° Video Recorder",
-   "team": "Robotics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-01",
-   "pay": "$15–$30/hr",
-   "url": "https://jobs.micro1.ai/post/36e1b1f6-b8bf-4273-a09a-94116a1f4b39?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -23274,6 +23135,141 @@
    "url": "https://jobs.ashbyhq.com/AfterQuery/433457a8-2b1c-440c-89b9-9f5109d3c143",
    "countries": [
     "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4694861005",
+   "platform": "scale",
+   "title": "Frontier Agents Engineer (Forward Deployed Engineering)",
+   "team": "",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-15",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4694861005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4694863005",
+   "platform": "scale",
+   "title": "Senior Frontier Agents Engineer (Forward Deployed Engineering)",
+   "team": "",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-15",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4694863005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4694869005",
+   "platform": "scale",
+   "title": "Senior Staff Frontier Agents Engineer",
+   "team": "",
+   "location": "San Francisco, CA; New York, NY",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-15",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4694869005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4694865005",
+   "platform": "scale",
+   "title": "Staff Frontier Agents Engineer (Forward Deployed Engineering)",
+   "team": "",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-15",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4694865005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4688021005",
+   "platform": "scale",
+   "title": "Finance Systems Integration Lead",
+   "team": "",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-12",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4688021005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4693078005",
+   "platform": "scale",
+   "title": "Research Advisor - Human Frontier Collective",
+   "team": "",
+   "location": "United States",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-08",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4693078005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mercor-50a58426-2e97-43a5-99b1-d0d9cdc88100",
+   "platform": "mercor",
+   "title": "Enterprise AI Associate",
+   "team": "Enterprise Agents",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-05",
+   "url": "https://jobs.ashbyhq.com/mercor/50a58426-2e97-43a5-99b1-d0d9cdc88100",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4692188005",
+   "platform": "scale",
+   "title": "Engagement Manager, Public Sector",
+   "team": "",
+   "location": "Washington, DC",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-04",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4692188005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4684808005",
+   "platform": "scale",
+   "title": "Support Systems Specialist (Zendesk, Routing & Analytics)",
+   "team": "",
+   "location": "India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-01",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4684808005",
+   "countries": [
+    "IN"
    ],
    "exclude": []
   }
