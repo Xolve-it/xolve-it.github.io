@@ -36,7 +36,7 @@
     website: {
       service: "Website", price: "website", title: "Website",
       delivery: "usually 1–2 weeks",
-      includes: ["A professional website that works on every phone", "A starter site of up to 5 pages, with a contact form and WhatsApp button", "Set up on your own web address"],
+      includes: ["A professional website that works on every phone", "A starter site with your services, contact form and WhatsApp button", "Free hosting; your own web address (.com.ng) costs about ₦7,000 a year"],
       ask: "Tell us what you do, and what the website should do for you",
       example: "e.g. I'm a caterer. I want a simple website where people can see my menu and message me on WhatsApp.",
     },
@@ -159,7 +159,7 @@
     </div>
 
     <p class="ofoot">*Starting price for a simple ${esc(X.title.toLowerCase())} project. Your exact quote depends on what you need, and you'll see and agree it before any work begins. Asking is free.
-      Prices in <select class="ocur" data-currency-pick aria-label="Currency"></select></p>
+      <span data-offer-note hidden>Launch offer prices are for a limited time. </span>Prices in <select class="ocur" data-currency-pick aria-label="Currency"></select></p>
   `;
 
   const quote = box.querySelector("#quoteForm");

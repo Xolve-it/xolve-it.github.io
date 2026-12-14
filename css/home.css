@@ -421,3 +421,5 @@
 .xol__price:empty { min-height: 1.3em; }
 .xprices { color: var(--muted); font-size: 13.5px; line-height: 1.55; margin-top: 26px; max-width: 60em; }
 .xprices .ocur { font: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink); border: 1px solid #C9CDD2; border-radius: 8px; padding: 3px 6px; background: var(--paper); margin-left: 4px; }
+.xol__price .price-was { color: var(--muted); font-weight: 600; font-size: .75em; text-decoration-thickness: 2px; }
+.xol__price .price-tag { display: inline-block; vertical-align: .2em; margin-left: 4px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--neon); border-radius: 999px; padding: 3px 8px; }

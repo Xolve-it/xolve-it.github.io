@@ -1,0 +1,912 @@
+/* =====================================================================
+   XOLVE OPS: the team's operating dashboard.
+   Same administrative idea as the Ledger Terminal: staff sign in, their
+   level decides what they can see and do, every change is logged, and
+   money owed is always worked out from the records.
+   All data lives behind the Xolve API (/api/ops); this page only shows it.
+   ===================================================================== */
+(() => {
+  "use strict";
+  const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const API = LOCAL ? "http://localhost:7199/api/ops/" : "https://jpcontact-api-1621e5.azurewebsites.net/api/ops/";
+  const TOKEN_KEY = "xolve-ops-token";
+
+  const S = { token: sessionStorage.getItem(TOKEN_KEY) || "", me: null, d: null, filters: {}, report: null };
+  const app = document.getElementById("app");
+
+  // ---------------------------------------------------------------- helpers
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const SYM = { NGN: "₦", USD: "$", GBP: "£", EUR: "€" };
+  const money = (n, cur) => (Number(n) < 0 ? "−" : "") + (SYM[cur] || (cur ? cur + " " : "")) +
+    Math.abs(Number(n || 0)).toLocaleString("en-US", { minimumFractionDigits: Number(n) % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const can = (a) => !!S.me && S.me.can.includes(a);
+  const localDay = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const fmtWhen = (iso) => (iso ? new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "");
+  const fmtDay = (ymd) => (ymd ? new Date(ymd + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "");
+  const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z]+/g, "-");
+  const pill = (s) => `<span class="pill pill--${slug(s)}">${esc(s)}</span>`;
+  const staffName = (u) => (S.d && S.d.staff.find((s) => s.username === u) || {}).displayName || u || "";
+  const clientOf = (id) => (S.d && S.d.clients.find((c) => c.id === id)) || null;
+  const jobOf = (id) => (S.d && S.d.jobs.find((j) => j.id === id)) || null;
+  const digits = (s) => String(s || "").replace(/\D/g, "");
+
+  function ago(iso) {
+    const mins = Math.round((Date.now() - new Date(iso)) / 60000);
+    if (mins < 60) return `${Math.max(1, mins)} min ago`;
+    const h = Math.round(mins / 60);
+    if (h < 24) return `${h} h ago`;
+    const d = Math.round(h / 24);
+    return `${d} day${d === 1 ? "" : "s"} ago`;
+  }
+
+  /** Working days (Mon to Fri) since a moment: we promise customers a reply within 2. */
+  function workingDaysSince(iso) {
+    const start = new Date(iso), now = new Date();
+    let days = 0;
+    for (const d = new Date(start); d < now; d.setDate(d.getDate() + 1)) {
+      const wd = d.getDay();
+      if (wd !== 0 && wd !== 6 && d.toDateString() !== start.toDateString()) days++;
+    }
+    return days;
+  }
+
+  function waLink(phone) {
+    let n = digits(phone);
+    if (n.startsWith("0") && n.length === 11) n = "234" + n.slice(1); // Nigerian local number
+    return n.length >= 7 ? `https://wa.me/${n}` : "";
+  }
+
+  function toast(msg, bad = false) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.className = bad ? "is-bad" : "";
+    t.hidden = false;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => { t.hidden = true; }, bad ? 6000 : 3000);
+  }
+
+  function sumBy(list, cur) {
+    const out = {};
+    list.forEach((x) => { const c = cur(x); out[c[0]] = (out[c[0]] || 0) + c[1]; });
+    return out;
+  }
+  const moneyList = (obj) => Object.keys(obj).length ? Object.entries(obj).map(([c, v]) => money(v, c)).join(" · ") : money(0, "NGN");
+
+  // ---------------------------------------------------------------- API
+  async function api(method, path, body) {
+    const headers = { Accept: "application/json" };
+    if (S.token) headers.Authorization = "Bearer " + S.token;
+    if (body) headers["Content-Type"] = "application/json";
+    let r;
+    try { r = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: "no-store" }); }
+    catch (e) { throw new Error("Can't reach the Xolve server. Check your internet connection and try again."); }
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 401 && !["login", "setup", "me/password"].includes(path)) { signOut("Your session ended. Please sign in again."); throw new Error("Signed out"); }
+    if (r.status === 403 && data.mustChangePassword) { S.me = S.me || {}; S.me.mustChangePassword = true; renderPasswordGate(); throw new Error(data.error); }
+    if (!r.ok || data.ok === false) throw new Error(data.error || `Something went wrong (${r.status}).`);
+    return data;
+  }
+
+  function setToken(t) { S.token = t; sessionStorage.setItem(TOKEN_KEY, t); }
+
+  function signOut(msg) {
+    S.token = ""; S.me = null; S.d = null;
+    sessionStorage.removeItem(TOKEN_KEY);
+    history.replaceState(null, "", location.pathname + location.search);
+    renderLogin(msg);
+  }
+
+  async function load() {
+    S.d = await api("GET", "data");
+    S.me = S.d.me;
+  }
+
+  /** Run a change, reload everything, redraw; show the result. */
+  async function act(btn, fn, okMsg) {
+    if (btn) btn.disabled = true;
+    try {
+      const res = await fn();
+      await load();
+      route();
+      if (okMsg) toast(okMsg);
+      return res;
+    } catch (e) {
+      if (e.message !== "Signed out") toast(e.message, true);
+    } finally { if (btn) btn.disabled = false; }
+  }
+
+  const formData = (form) => Object.fromEntries(new FormData(form).entries());
+  const num = (v) => (v === "" || v == null ? null : Number(String(v).replace(/[^\d.]/g, "")));
+
+  // ---------------------------------------------------------------- gates
+  function gate(inner) {
+    app.innerHTML = `<div class="gate"><div class="gate__card">
+      <div class="gate__logo"><img src="/assets/brand/xolve-wordmark-on-white.svg" alt="Xolve"> <span>Ops</span></div>${inner}</div></div>`;
+  }
+
+  function renderLogin(msg) {
+    gate(`<h1>Sign in</h1>
+      <p>The Xolve team dashboard.</p>
+      ${msg ? `<p class="err">${esc(msg)}</p>` : ""}
+      <form class="form" id="loginForm">
+        <label class="fld">Username <input name="username" autocomplete="username" autocapitalize="none" required></label>
+        <label class="fld">Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="err" id="formErr" hidden></p>
+        <button class="btn btn--neon" type="submit">Sign in</button>
+      </form>
+      <p class="small">Forgot your password? Ask an administrator to reset it.</p>`);
+    const f = document.getElementById("loginForm");
+    f.username.focus();
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = f.querySelector("button");
+      btn.disabled = true;
+      try {
+        const r = await api("POST", "login", formData(f));
+        setToken(r.token); S.me = r.me;
+        if (r.me.mustChangePassword) return renderPasswordGate();
+        await load(); start();
+      } catch (err) { showErr(err.message); btn.disabled = false; }
+    });
+  }
+
+  function renderSetup() {
+    gate(`<h1>Set up Xolve Ops</h1>
+      <p>Create the owner account. You'll need the one-time setup code from the server settings.</p>
+      <form class="form" id="setupForm">
+        <label class="fld">Setup code <input name="code" autocomplete="off" required></label>
+        <label class="fld">Your name <input name="displayName" autocomplete="name" required></label>
+        <label class="fld">Username <span class="hint">Small letters and numbers, e.g. jp</span><input name="username" autocomplete="username" autocapitalize="none" required></label>
+        <label class="fld">Password <span class="hint">At least 10 characters</span><input name="password" type="password" autocomplete="new-password" required></label>
+        <label class="fld">Password again <input name="password2" type="password" autocomplete="new-password" required></label>
+        <p class="err" id="formErr" hidden></p>
+        <button class="btn btn--neon" type="submit">Create owner account</button>
+      </form>`);
+    const f = document.getElementById("setupForm");
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const v = formData(f);
+      if (v.password !== v.password2) return showErr("The two passwords are different.");
+      const btn = f.querySelector("button");
+      btn.disabled = true;
+      try {
+        const r = await api("POST", "setup", { code: v.code, displayName: v.displayName, username: v.username, password: v.password });
+        setToken(r.token); await load(); start(); toast("Xolve Ops is ready. Welcome!");
+      } catch (err) { showErr(err.message); btn.disabled = false; }
+    });
+  }
+
+  function renderPasswordGate() {
+    gate(`<h1>Choose your password</h1>
+      <p>You signed in with a temporary password. Choose your own to continue.</p>
+      ${passwordForm()}`);
+    bindPasswordForm(async () => { await load(); start(); });
+  }
+
+  const passwordForm = () => `<form class="form" id="pwForm">
+      <label class="fld">Current password <input name="current" type="password" autocomplete="current-password" required></label>
+      <label class="fld">New password <span class="hint">At least 10 characters</span><input name="new" type="password" autocomplete="new-password" required></label>
+      <label class="fld">New password again <input name="new2" type="password" autocomplete="new-password" required></label>
+      <p class="err" id="formErr" hidden></p>
+      <button class="btn btn--neon" type="submit">Save password</button>
+    </form>`;
+
+  function bindPasswordForm(after) {
+    const f = document.getElementById("pwForm");
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const v = formData(f);
+      if (v.new !== v.new2) return showErr("The two new passwords are different.");
+      const btn = f.querySelector("button");
+      btn.disabled = true;
+      try {
+        const r = await api("POST", "me/password", { current: v.current, new: v.new });
+        setToken(r.token);
+        toast("Password changed. Your other devices were signed out.");
+        await after();
+      } catch (err) { showErr(err.message); btn.disabled = false; }
+    });
+  }
+
+  function showErr(msg) {
+    const el = document.getElementById("formErr");
+    if (!el) return toast(msg, true);
+    el.textContent = msg; el.hidden = false;
+  }
+
+  // ---------------------------------------------------------------- shell
+  const NAV = [
+    ["home", "Overview", () => true],
+    ["leads", "Leads", () => can("leads.view")],
+    ["jobs", "Jobs", () => can("jobs.view")],
+    ["clients", "Clients", () => can("jobs.view") || can("leads.view")],
+    ["money", "Money", () => can("money.view")],
+    ["reports", "Reports", () => can("money.view")],
+    ["team", "Team", () => can("staff.manage") || can("settings.manage")],
+    ["log", "Audit log", () => can("audit.view")],
+    ["account", "My account", () => true],
+  ];
+
+  function start() {
+    if (!location.hash) location.hash = "#home";
+    route();
+  }
+
+  function shell(view, inner) {
+    const newLeads = S.d.leads.filter((l) => l.status === "New").length;
+    app.innerHTML = `<div class="shell">
+      <aside class="side">
+        <div class="side__brand"><img src="/assets/brand/xolve-wordmark-reversed.svg" alt="Xolve"><span>Ops</span></div>
+        ${NAV.filter((n) => n[2]()).map(([id, label]) => `<a class="nav${id === view ? " is-on" : ""}" href="#${id}">${label}${id === "leads" && newLeads ? `<b>${newLeads}</b>` : ""}</a>`).join("")}
+        <div class="side__me"><strong>${esc(S.me.displayName)}</strong><span>${esc(S.me.levelName)} · @${esc(S.me.username)}</span>
+          <button type="button" id="signOut">Sign out</button></div>
+      </aside>
+      <main class="main" id="main">${inner}</main>
+    </div><div id="print"></div>`;
+    document.getElementById("signOut").addEventListener("click", () => signOut("You have signed out."));
+  }
+
+  function route() {
+    if (!S.d) return;
+    const [view, ...rest] = location.hash.slice(1).split("/");
+    const id = decodeURIComponent(rest.join("/"));
+    const views = { home, leads, lead, jobs, job, clients, client, money: money_, reports, team, log, account };
+    const navItem = NAV.find((n) => n[0] === view);
+    const detail = { lead: () => can("leads.view"), job: () => can("jobs.view"), client: () => can("jobs.view") || can("leads.view") };
+    const allowed = navItem ? navItem[2]() : !!(detail[view] && detail[view]());
+    const fn = views[view] && allowed ? views[view] : home;
+    if (fn === home && view !== "home") history.replaceState(null, "", "#home");
+    try { fn(id); } catch (e) { console.error(e); shell(view, `<p class="err">This page could not be shown: ${esc(e.message)}</p>`); }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  // Clicking a table row opens its record.
+  document.addEventListener("click", (e) => {
+    const tr = e.target.closest("tr[data-go]");
+    if (tr && !e.target.closest("a, button, input, select")) location.hash = tr.dataset.go;
+  });
+
+  const options = (list, sel, blank) => (blank != null ? `<option value="">${esc(blank)}</option>` : "") +
+    list.map((v) => { const [val, lab] = Array.isArray(v) ? v : [v, v]; return `<option value="${esc(val)}"${String(val) === String(sel ?? "") ? " selected" : ""}>${esc(lab)}</option>`; }).join("");
+  const staffOptions = (sel) => options(S.d.staff.filter((s) => s.active).map((s) => [s.username, s.displayName]), sel, "Nobody yet");
+  const clientOptions = (sel) => options(S.d.clients.map((c) => [c.id, c.name + (c.company ? ` (${c.company})` : "")]), sel, "Choose a client…");
+
+  // ---------------------------------------------------------------- overview
+  function home() {
+    const L = S.d.leads, J = S.d.jobs;
+    const waiting = L.filter((l) => l.status === "New").sort((a, b) => new Date(a.receivedAt) - new Date(b.receivedAt));
+    const late = waiting.filter((l) => workingDaysSince(l.receivedAt) >= 2);
+    const open = J.filter((j) => !["Closed", "Cancelled", "Delivered"].includes(j.status));
+    const today = localDay();
+    const soon = open.filter((j) => j.dueDate).sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 6);
+    const month = today.slice(0, 7);
+    let moneyKpis = "";
+    if (can("money.view")) {
+      const owed = sumBy(J.filter((j) => j.owed > 0 && j.status !== "Cancelled"), (j) => [j.currency, j.owed]);
+      const inM = sumBy(S.d.payments.filter((p) => p.date.startsWith(month)), (p) => [p.currency, p.amount]);
+      const outM = sumBy(S.d.expenses.filter((x) => x.date.startsWith(month)), (x) => [x.currency, x.amount]);
+      moneyKpis = `<a class="kpi" href="#reports"><span>Owed to us</span><strong>${esc(moneyList(owed))}</strong><small>Across all open jobs</small></a>
+        <a class="kpi" href="#money"><span>Cash in this month</span><strong>${esc(moneyList(inM))}</strong></a>
+        <a class="kpi" href="#money/expenses"><span>Cash out this month</span><strong>${esc(moneyList(outM))}</strong></a>`;
+    }
+    shell("home", `
+      <div class="head"><div><h1>Good ${new Date().getHours() < 12 ? "morning" : new Date().getHours() < 17 ? "afternoon" : "evening"}, ${esc(S.me.displayName.split(" ")[0])}</h1>
+        <p>${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div>
+        ${can("leads.edit") ? `<a class="btn btn--neon" href="#leads/new">+ Add a lead</a>` : ""}</div>
+      <div class="kpis">
+        ${can("leads.view") ? `<a class="kpi${late.length ? " kpi--alert" : ""}" href="#leads"><span>New leads</span><strong>${waiting.length}</strong><small>${late.length ? `${late.length} past our 2-working-day promise` : "All within our reply promise"}</small></a>` : ""}
+        ${can("jobs.view") ? `<a class="kpi" href="#jobs"><span>Open jobs</span><strong>${open.length}</strong><small>${open.filter((j) => j.dueDate && j.dueDate < today).length} overdue</small></a>` : ""}
+        ${moneyKpis}
+      </div>
+      <div class="cols2">
+        ${can("leads.view") ? `<section class="card"><h2>Waiting for a reply</h2>${waiting.length ? `<div class="table-wrap"><table><tbody>
+          ${waiting.slice(0, 8).map((l) => `<tr data-go="#lead/${esc(l.id)}"><td><strong>${esc(l.name)}</strong><br><span class="muted small">${esc(l.service)}${l.kind === "callback" ? " · call-back" : ""}</span></td>
+            <td class="num">${workingDaysSince(l.receivedAt) >= 2 ? `<span class="pill pill--late">${ago(l.receivedAt)}</span>` : `<span class="muted small">${ago(l.receivedAt)}</span>`}</td></tr>`).join("")}
+          </tbody></table></div>` : `<p class="empty">Nobody is waiting. Nice work.</p>`}</section>` : ""}
+        ${can("jobs.view") ? `<section class="card"><h2>Due soon</h2>${soon.length ? `<div class="table-wrap"><table><tbody>
+          ${soon.map((j) => `<tr data-go="#job/${esc(j.id)}"><td><strong>${esc(j.title)}</strong><br><span class="muted small">${esc((clientOf(j.clientId) || {}).name || "")}</span></td>
+            <td class="num">${j.dueDate < today ? `<span class="pill pill--late">${fmtDay(j.dueDate)}</span>` : fmtDay(j.dueDate)}</td></tr>`).join("")}
+          </tbody></table></div>` : `<p class="empty">No open jobs with a due date.</p>`}</section>` : ""}
+      </div>`);
+  }
+
+  // ---------------------------------------------------------------- leads
+  function leads(id) {
+    if (id === "new") return leadForm();
+    const f = S.filters.leads || (S.filters.leads = { status: "Open", q: "", mine: false });
+    const q = f.q.toLowerCase();
+    const list = S.d.leads.filter((l) =>
+      (f.status === "All" || (f.status === "Open" ? ["New", "Contacted", "Quoted"].includes(l.status) : l.status === f.status)) &&
+      (!f.mine || l.assignedTo === S.me.username) &&
+      (!q || [l.id, l.name, l.email, l.phone, l.service, l.summary].join(" ").toLowerCase().includes(q)));
+    shell("leads", `
+      <div class="head"><div><h1>Leads</h1><p>Website orders, call-back requests, and walk-ins or calls you add yourself.</p></div>
+        ${can("leads.edit") ? `<a class="btn btn--neon" href="#leads/new">+ Add a lead</a>` : ""}</div>
+      <div class="filters">
+        ${["Open", "New", "Contacted", "Quoted", "Won", "Lost", "All"].map((s) => `<button class="chip${f.status === s ? " is-on" : ""}" data-status="${s}">${s}</button>`).join("")}
+        <label class="check small"><input type="checkbox" id="mine"${f.mine ? " checked" : ""}> Only mine</label>
+        <input class="search" id="q" type="search" placeholder="Search name, phone, reference…" value="${esc(f.q)}">
+      </div>
+      <section class="card"><div class="table-wrap"><table>
+        <thead><tr><th>Received</th><th>Customer</th><th>Xolution</th><th>Status</th><th>With</th></tr></thead>
+        <tbody>${list.map((l) => `<tr data-go="#lead/${esc(l.id)}">
+          <td><span class="mono">${esc(l.id)}</span><br><span class="muted small">${ago(l.receivedAt)}${l.source === "Manual" ? " · added by hand" : ""}</span></td>
+          <td><strong>${esc(l.name)}</strong><br><span class="muted small">${esc(l.phone || l.email)}</span></td>
+          <td>${esc(l.service)}${l.kind === "callback" ? ` <span class="pill pill--call">Call me</span>` : ""}<br><span class="muted small">${esc(l.priceShown)}</span></td>
+          <td>${pill(l.status)}${l.status === "New" && workingDaysSince(l.receivedAt) >= 2 ? ` <span class="pill pill--late">late</span>` : ""}</td>
+          <td>${esc(staffName(l.assignedTo))}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">No leads here.</td></tr>`}</tbody>
+      </table></div></section>`);
+    document.querySelectorAll("[data-status]").forEach((b) => b.addEventListener("click", () => { f.status = b.dataset.status; leads(); }));
+    document.getElementById("mine").addEventListener("change", (e) => { f.mine = e.target.checked; leads(); });
+    const qi = document.getElementById("q");
+    qi.addEventListener("input", () => { f.q = qi.value; clearTimeout(leads.t); leads.t = setTimeout(() => { leads(); const n = document.getElementById("q"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
+  }
+
+  function leadForm() {
+    shell("leads", `<a class="crumb" href="#leads">← Leads</a>
+      <div class="head"><div><h1>Add a lead</h1><p>For walk-ins, phone calls, WhatsApp messages and referrals.</p></div></div>
+      <section class="card"><form class="form" id="leadForm">
+        <div class="f2">
+          <label class="fld">Customer's name <input name="name" required></label>
+          <label class="fld">Xolution <select name="service">${options(S.d.lists.services, "Not sure yet")}</select></label>
+          <label class="fld">Phone or WhatsApp <input name="phone" inputmode="tel"></label>
+          <label class="fld">Email <input name="email" type="email"></label>
+          <label class="fld">How do they want to hear from us? <select name="contactBy">${options(["WhatsApp", "Phone call", "Email"], "WhatsApp")}</select></label>
+          <label class="fld">Who will handle it? <select name="assignedTo">${staffOptions(S.me.username)}</select></label>
+        </div>
+        <label class="fld">What do they need? <textarea name="summary" rows="4" placeholder="In their words"></textarea></label>
+        <p class="err" id="formErr" hidden></p>
+        <div class="row"><button class="btn btn--neon" type="submit">Save lead</button><a class="btn btn--line" href="#leads">Cancel</a></div>
+      </form></section>`);
+    const f = document.getElementById("leadForm");
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      act(f.querySelector("button"), async () => {
+        const r = await api("POST", "lead/save", formData(f));
+        location.hash = "#lead/" + r.lead.id;
+      }, "Lead saved.");
+    });
+  }
+
+  function lead(id) {
+    const l = S.d.leads.find((x) => x.id === id);
+    if (!l) return shell("leads", `<a class="crumb" href="#leads">← Leads</a><p class="err">That lead no longer exists.</p>`);
+    const wa = waLink(l.phone);
+    const late = l.status === "New" && workingDaysSince(l.receivedAt) >= 2;
+    const editable = can("leads.edit");
+    const job = l.jobId && jobOf(l.jobId);
+    shell("leads", `<a class="crumb" href="#leads">← Leads</a>
+      <div class="head"><div><h1>${esc(l.name)}</h1>
+        <p><span class="mono">${esc(l.id)}</span> · ${esc(l.service)}${l.kind === "callback" ? " · asked for a call" : ""} · received ${fmtWhen(l.receivedAt)} ${late ? `<span class="pill pill--late">past our reply promise</span>` : ""}</p></div>
+        ${pill(l.status)}</div>
+      <div class="cols2">
+        <div class="grid">
+          <section class="card"><h2>What they need</h2>
+            <p class="pre">${esc(l.summary) || `<span class="muted">They asked us to call them.</span>`}</p>
+            ${l.details ? `<details style="margin-top:12px"><summary><strong>Extra details they gave</strong></summary><p class="pre small" style="margin-top:8px">${esc(l.details)}</p></details>` : ""}
+          </section>
+          <section class="card"><h2>Notes</h2>
+            <div class="notes">${l.notes.map((n) => `<div class="note"><small>${esc(staffName(n.by))} · ${fmtWhen(n.at)}</small><span class="pre">${esc(n.text)}</span></div>`).join("") || `<p class="muted">No notes yet. Write down every call and promise here.</p>`}</div>
+            ${editable ? `<form class="form" id="noteForm"><label class="fld">Add a note <textarea name="text" rows="2" placeholder="e.g. Called her, she wants a quote by Friday"></textarea></label><div><button class="btn btn--ink btn--small" type="submit">Add note</button></div></form>` : ""}
+          </section>
+        </div>
+        <div class="grid">
+          <section class="card"><h2>Contact</h2>
+            <dl class="facts">
+              ${l.phone ? `<dt>Phone</dt><dd>${esc(l.phone)}</dd>` : ""}
+              ${l.email ? `<dt>Email</dt><dd>${esc(l.email)}</dd>` : ""}
+              <dt>Prefers</dt><dd>${esc(l.contactBy || "Not said")}</dd>
+              ${l.country ? `<dt>Country</dt><dd>${esc(l.country)}</dd>` : ""}
+              ${l.priceShown ? `<dt>Price seen</dt><dd>${esc(l.priceShown)}</dd>` : ""}
+              <dt>Came from</dt><dd>${l.source === "Manual" ? "Added by hand" : "The website"}</dd>
+            </dl>
+            <div class="quick" style="margin-top:12px">
+              ${wa ? `<a class="btn btn--neon btn--small" href="${esc(wa)}?text=${encodeURIComponent(`Hello ${l.name.split(" ")[0]}, this is Xolve about your request ${l.id}.`)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+              ${l.phone ? `<a class="btn btn--line btn--small" href="tel:${esc(l.phone.replace(/[^\d+]/g, ""))}">Call</a>` : ""}
+              ${l.email ? `<a class="btn btn--line btn--small" href="mailto:${esc(l.email)}?subject=${encodeURIComponent(`Your Xolve request ${l.id}`)}">Email</a>` : ""}
+            </div>
+          </section>
+          ${editable ? `<section class="card"><h2>Progress</h2><form class="form" id="statusForm">
+            <label class="fld">Status <select name="status">${options(S.d.lists.leadStatuses, l.status)}</select></label>
+            <label class="fld">Handled by <select name="assignedTo">${staffOptions(l.assignedTo)}</select></label>
+            <div><button class="btn btn--ink btn--small" type="submit">Save</button></div></form></section>` : ""}
+          ${job ? `<section class="card"><h2>Job</h2><p>This lead became <a href="#job/${esc(job.id)}"><strong>${esc(job.title)}</strong></a>.</p></section>`
+            : editable && can("jobs.edit") ? `<section class="card"><h2>They said yes?</h2>
+            <p class="muted small" style="margin-bottom:10px">Turn this lead into a job. We'll add them as a client (or match them to an existing one by email or phone).</p>
+            <form class="form" id="convertForm">
+              <label class="fld">Job name <input name="title" value="${esc(l.service)} for ${esc(l.name)}"></label>
+              ${can("money.edit") ? `<div class="f3"><label class="fld">Currency <select name="currency">${options(S.d.lists.currencies, l.currency || "NGN")}</select></label>
+                <label class="fld">Agreed price <input name="price" inputmode="decimal"></label>
+                <label class="fld">Discount <input name="discount" inputmode="decimal" placeholder="0"></label></div>
+                <label class="fld">Payment plan <input name="paymentPlan" placeholder="e.g. 50% now, 50% on delivery"></label>` : `<p class="muted small">An administrator will set the price.</p>`}
+              <div class="f2"><label class="fld">Due date <input name="dueDate" type="date"></label>
+                <label class="fld">Handled by <select name="assignedTo">${staffOptions(l.assignedTo || S.me.username)}</select></label></div>
+              <div><button class="btn btn--neon" type="submit">Create the job</button></div>
+            </form></section>` : ""}
+          ${can("records.delete") && !l.jobId ? `<div><button class="btn btn--danger btn--small" id="delLead">Delete this lead</button></div>` : ""}
+        </div>
+      </div>`);
+
+    const nf = document.getElementById("noteForm");
+    nf && nf.addEventListener("submit", (e) => { e.preventDefault(); act(nf.querySelector("button"), () => api("POST", "lead/note", { id: l.id, text: nf.text.value }), "Note added."); });
+    const sf = document.getElementById("statusForm");
+    sf && sf.addEventListener("submit", (e) => { e.preventDefault(); act(sf.querySelector("button"), () => api("POST", "lead/save", { id: l.id, ...formData(sf) }), "Saved."); });
+    const cf = document.getElementById("convertForm");
+    cf && cf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = formData(cf);
+      act(cf.querySelector("button"), async () => {
+        const r = await api("POST", "lead/convert", { leadId: l.id, title: v.title, currency: v.currency, price: num(v.price), discount: num(v.discount), paymentPlan: v.paymentPlan, dueDate: v.dueDate, assignedTo: v.assignedTo });
+        location.hash = "#job/" + r.job.id;
+      }, "Job created.");
+    });
+    const del = document.getElementById("delLead");
+    del && del.addEventListener("click", () => {
+      if (!confirm(`Delete lead ${l.id} from ${l.name}? This can't be undone.`)) return;
+      act(del, async () => { await api("POST", "lead/delete", { id: l.id }); location.hash = "#leads"; }, "Lead deleted.");
+    });
+  }
+
+  // ---------------------------------------------------------------- jobs
+  function jobs(id) {
+    if (id === "new") return jobForm(null);
+    const f = S.filters.jobs || (S.filters.jobs = { status: "Open", q: "" });
+    const q = f.q.toLowerCase();
+    const showMoney = can("money.view");
+    const list = S.d.jobs.filter((j) =>
+      (f.status === "All" || (f.status === "Open" ? ["Not started", "In progress"].includes(j.status) : f.status === "Owing" ? j.owed > 0 && j.status !== "Cancelled" : j.status === f.status)) &&
+      (!q || [j.id, j.title, j.service, (clientOf(j.clientId) || {}).name].join(" ").toLowerCase().includes(q)));
+    const today = localDay();
+    shell("jobs", `
+      <div class="head"><div><h1>Jobs</h1><p>Work we've agreed to do, from start to payment.</p></div>
+        ${can("jobs.edit") ? `<a class="btn btn--neon" href="#jobs/new">+ New job</a>` : ""}</div>
+      <div class="filters">
+        ${["Open", "Delivered", "Closed", "Cancelled", ...(showMoney ? ["Owing"] : []), "All"].map((s) => `<button class="chip${f.status === s ? " is-on" : ""}" data-status="${s}">${s === "Owing" ? "Still owing" : s}</button>`).join("")}
+        <input class="search" id="q" type="search" placeholder="Search job, client…" value="${esc(f.q)}">
+      </div>
+      <section class="card"><div class="table-wrap"><table>
+        <thead><tr><th>Job</th><th>Client</th><th>Status</th><th>With</th><th>Due</th>${showMoney ? `<th class="num">Price</th><th class="num">Owed</th>` : ""}</tr></thead>
+        <tbody>${list.map((j) => `<tr data-go="#job/${esc(j.id)}">
+          <td><strong>${esc(j.title)}</strong><br><span class="mono muted">${esc(j.id)}</span></td>
+          <td>${esc((clientOf(j.clientId) || {}).name || "")}</td>
+          <td>${pill(j.status)}</td><td>${esc(staffName(j.assignedTo))}</td>
+          <td>${j.dueDate ? (j.dueDate < today && ["Not started", "In progress"].includes(j.status) ? `<span class="pill pill--late">${fmtDay(j.dueDate)}</span>` : fmtDay(j.dueDate)) : ""}</td>
+          ${showMoney ? `<td class="num">${money(j.invoiced, j.currency)}</td><td class="num">${j.owed > 0 ? `<strong>${money(j.owed, j.currency)}</strong>` : `<span class="muted">Paid</span>`}</td>` : ""}
+        </tr>`).join("") || `<tr><td colspan="7" class="empty">No jobs here.</td></tr>`}</tbody>
+      </table></div></section>`);
+    document.querySelectorAll("[data-status]").forEach((b) => b.addEventListener("click", () => { f.status = b.dataset.status; jobs(); }));
+    const qi = document.getElementById("q");
+    qi.addEventListener("input", () => { f.q = qi.value; clearTimeout(jobs.t); jobs.t = setTimeout(() => { jobs(); const n = document.getElementById("q"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
+  }
+
+  function jobFields(j) {
+    const m = can("money.edit");
+    return `<div class="f2">
+        <label class="fld">Client <select name="clientId" required>${clientOptions(j ? j.clientId : (S.filters.newJobClient || ""))}</select></label>
+        <label class="fld">Xolution <select name="service">${options(S.d.lists.services, j ? j.service : "Website")}</select></label>
+      </div>
+      <label class="fld">Job name <input name="title" value="${esc(j ? j.title : "")}" placeholder="e.g. Bakery bank-loan model"></label>
+      <div class="f3">
+        <label class="fld">Status <select name="status">${options(S.d.lists.jobStatuses, j ? j.status : "Not started")}</select></label>
+        <label class="fld">Start date <input name="startDate" type="date" value="${esc(j ? j.startDate : localDay())}"></label>
+        <label class="fld">Due date <input name="dueDate" type="date" value="${esc(j ? j.dueDate : "")}"></label>
+      </div>
+      <label class="fld">Handled by <select name="assignedTo">${staffOptions(j ? j.assignedTo : S.me.username)}</select></label>
+      ${m ? `<div class="f3">
+        <label class="fld">Currency <select name="currency">${options(S.d.lists.currencies, j ? j.currency : "NGN")}</select></label>
+        <label class="fld">Agreed price <input name="price" inputmode="decimal" value="${j && j.price != null ? esc(j.price) : ""}"></label>
+        <label class="fld">Discount <input name="discount" inputmode="decimal" value="${j && j.discount ? esc(j.discount) : ""}" placeholder="0"></label>
+      </div>
+      <label class="fld">Payment plan <input name="paymentPlan" value="${esc(j ? j.paymentPlan || "" : "")}" placeholder="e.g. 50% now, 50% on delivery"></label>` : ""}`;
+  }
+
+  function jobPayload(form, id) {
+    const v = formData(form);
+    const out = { id: id || null, clientId: v.clientId, service: v.service, title: v.title, status: v.status, startDate: v.startDate, dueDate: v.dueDate, assignedTo: v.assignedTo };
+    if (can("money.edit")) Object.assign(out, { currency: v.currency, price: num(v.price) ?? 0, discount: num(v.discount) ?? 0, paymentPlan: v.paymentPlan });
+    return out;
+  }
+
+  function jobForm() {
+    if (!S.d.clients.length) {
+      return shell("jobs", `<a class="crumb" href="#jobs">← Jobs</a><div class="head"><h1>New job</h1></div>
+        <section class="card"><p>Add the client first, then create the job from their page.</p><p style="margin-top:12px"><a class="btn btn--neon" href="#clients/new">+ Add a client</a></p></section>`);
+    }
+    shell("jobs", `<a class="crumb" href="#jobs">← Jobs</a><div class="head"><div><h1>New job</h1><p>For work agreed outside the website. Website orders become jobs from their lead.</p></div></div>
+      <section class="card"><form class="form" id="jobForm">${jobFields(null)}
+        <div class="row"><button class="btn btn--neon" type="submit">Create job</button><a class="btn btn--line" href="#jobs">Cancel</a></div></form></section>`);
+    S.filters.newJobClient = "";
+    const f = document.getElementById("jobForm");
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      act(f.querySelector("button"), async () => { const r = await api("POST", "job/save", jobPayload(f)); location.hash = "#job/" + r.id; }, "Job created.");
+    });
+  }
+
+  function job(id) {
+    const j = jobOf(id);
+    if (!j) return shell("jobs", `<a class="crumb" href="#jobs">← Jobs</a><p class="err">That job no longer exists.</p>`);
+    const c = clientOf(j.clientId) || {};
+    const pays = S.d.payments.filter((p) => p.jobId === j.id);
+    const showMoney = can("money.view");
+    shell("jobs", `<a class="crumb" href="#jobs">← Jobs</a>
+      <div class="head"><div><h1>${esc(j.title)}</h1>
+        <p><span class="mono">${esc(j.id)}</span> · ${esc(j.service)} · for <a href="#client/${esc(c.id || "")}">${esc(c.name || "unknown client")}</a>${j.leadId ? ` · from lead <a href="#lead/${esc(j.leadId)}">${esc(j.leadId)}</a>` : ""}</p></div>
+        <div class="row">${pill(j.status)}${showMoney ? `<button class="btn btn--line btn--small" id="printInv">Print invoice</button>` : ""}</div></div>
+      <div class="cols2">
+        <div class="grid">
+          ${showMoney ? `<section class="card"><h2>Money</h2>
+            <div class="money3"><div><span>Invoice</span><strong>${money(j.invoiced, j.currency)}</strong></div>
+              <div><span>Paid</span><strong>${money(j.received, j.currency)}</strong></div>
+              <div class="${j.owed > 0 ? "owed" : ""}"><span>Owed</span><strong>${money(j.owed, j.currency)}</strong></div></div>
+            ${j.discount ? `<p class="muted small">Price ${money(j.price, j.currency)} less discount ${money(j.discount, j.currency)}.</p>` : ""}
+            ${j.paymentPlan ? `<p class="small"><strong>Payment plan:</strong> ${esc(j.paymentPlan)}</p>` : ""}
+            <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Date</th><th>How</th><th>Reference</th><th class="num">Amount</th><th></th></tr></thead><tbody>
+              ${pays.map((p) => `<tr><td>${fmtDay(p.date)}</td><td>${esc(p.method)}</td><td>${esc(p.reference)}<br><span class="muted small">by ${esc(staffName(p.recordedBy))}</span></td><td class="num">${money(p.amount, p.currency)}</td>
+                <td class="num">${can("records.delete") && can("money.edit") ? `<button class="btn btn--danger btn--small" data-delpay="${esc(p.id)}">Delete</button>` : ""}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">No payments yet.</td></tr>`}
+            </tbody></table></div>
+            ${can("money.edit") && j.owed > 0 ? `<form class="form" id="payForm" style="margin-top:14px"><h2 style="margin:0">Record a payment</h2>
+              <div class="f2"><label class="fld">Amount (${esc(j.currency)}) <input name="amount" inputmode="decimal" value="${esc(j.owed)}" required></label>
+                <label class="fld">Date received <input name="date" type="date" value="${localDay()}" required></label>
+                <label class="fld">How <select name="method">${options(S.d.lists.paymentMethods, "Bank transfer")}</select></label>
+                <label class="fld">Reference <input name="reference" placeholder="Bank or POS reference"></label></div>
+              <div><button class="btn btn--neon" type="submit">Record payment</button></div></form>` : ""}
+          </section>` : ""}
+          <section class="card"><h2>Notes</h2>
+            <div class="notes">${j.notes.map((n) => `<div class="note"><small>${esc(staffName(n.by))} · ${fmtWhen(n.at)}</small><span class="pre">${esc(n.text)}</span></div>`).join("") || `<p class="muted">No notes yet.</p>`}</div>
+            ${can("jobs.edit") ? `<form class="form" id="noteForm"><label class="fld">Add a note <textarea name="text" rows="2" placeholder="Progress, decisions, files sent…"></textarea></label><div><button class="btn btn--ink btn--small" type="submit">Add note</button></div></form>` : ""}
+          </section>
+        </div>
+        <div class="grid">
+          ${can("jobs.edit") ? `<section class="card"><h2>Details</h2><form class="form" id="jobForm">${jobFields(j)}<div><button class="btn btn--ink" type="submit">Save changes</button></div></form></section>`
+            : `<section class="card"><h2>Details</h2><dl class="facts"><dt>Status</dt><dd>${esc(j.status)}</dd><dt>With</dt><dd>${esc(staffName(j.assignedTo))}</dd><dt>Start</dt><dd>${fmtDay(j.startDate)}</dd><dt>Due</dt><dd>${fmtDay(j.dueDate)}</dd></dl></section>`}
+          ${can("records.delete") && !pays.length ? `<div><button class="btn btn--danger btn--small" id="delJob">Delete this job</button></div>` : ""}
+        </div>
+      </div>`);
+
+    const jf = document.getElementById("jobForm");
+    jf && jf.addEventListener("submit", (e) => { e.preventDefault(); act(jf.querySelector("button"), () => api("POST", "job/save", jobPayload(jf, j.id)), "Job saved."); });
+    const nf = document.getElementById("noteForm");
+    nf && nf.addEventListener("submit", (e) => { e.preventDefault(); act(nf.querySelector("button"), () => api("POST", "job/note", { id: j.id, text: nf.text.value }), "Note added."); });
+    const pf = document.getElementById("payForm");
+    pf && pf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = formData(pf);
+      act(pf.querySelector("button"), () => api("POST", "payment/add", { jobId: j.id, amount: num(v.amount), date: v.date, method: v.method, reference: v.reference }), "Payment recorded.");
+    });
+    document.querySelectorAll("[data-delpay]").forEach((b) => b.addEventListener("click", () => {
+      if (confirm("Delete this payment? Only do this if it was recorded by mistake.")) act(b, () => api("POST", "payment/delete", { id: b.dataset.delpay }), "Payment deleted.");
+    }));
+    const dj = document.getElementById("delJob");
+    dj && dj.addEventListener("click", () => {
+      if (confirm(`Delete job "${j.title}"? This can't be undone.`)) act(dj, async () => { await api("POST", "job/delete", { id: j.id }); location.hash = "#jobs"; }, "Job deleted.");
+    });
+    const pi = document.getElementById("printInv");
+    pi && pi.addEventListener("click", () => printInvoice(j, c, pays));
+  }
+
+  function printInvoice(j, c, pays) {
+    const box = document.getElementById("print");
+    box.innerHTML = `<div class="inv-head"><div><img src="/assets/brand/xolve-wordmark-on-white.svg" alt="Xolve"><p>Every problem has a Xolution<br>get.xolutions@gmail.com · xolve-it.pages.dev</p></div>
+      <div style="text-align:right"><h1>${j.owed > 0 ? "Invoice" : "Receipt"}</h1><p>${esc(j.id)}<br>${fmtDay(localDay())}</p></div></div>
+      <p><strong>Bill to:</strong> ${esc(c.name || "")}${c.company ? `, ${esc(c.company)}` : ""}<br>${esc(c.phone || "")} ${esc(c.email || "")}</p>
+      <table><thead><tr><th>Description</th><th class="num">Amount</th></tr></thead><tbody>
+        <tr><td>${esc(j.title)} (${esc(j.service)})</td><td class="num">${money(j.price, j.currency)}</td></tr>
+        ${j.discount ? `<tr><td>Discount</td><td class="num">−${money(j.discount, j.currency)}</td></tr>` : ""}
+        <tr class="tot"><td>Total</td><td class="num">${money(j.invoiced, j.currency)}</td></tr>
+        ${pays.map((p) => `<tr><td>Paid ${fmtDay(p.date)} by ${esc(p.method.toLowerCase())}${p.reference ? ` (${esc(p.reference)})` : ""}</td><td class="num">−${money(p.amount, p.currency)}</td></tr>`).join("")}
+        <tr class="tot"><td>${j.owed > 0 ? "Balance due" : "Paid in full"}</td><td class="num">${money(j.owed, j.currency)}</td></tr>
+      </tbody></table>
+      ${j.paymentPlan ? `<p style="margin-top:6mm"><strong>Payment plan:</strong> ${esc(j.paymentPlan)}</p>` : ""}
+      <p style="margin-top:10mm">Thank you for choosing Xolve.</p>`;
+    window.print();
+  }
+
+  // ---------------------------------------------------------------- clients
+  function clientTotals(cid) {
+    const js = S.d.jobs.filter((j) => j.clientId === cid);
+    return {
+      jobs: js,
+      owed: can("money.view") ? sumBy(js.filter((j) => j.owed > 0 && j.status !== "Cancelled"), (j) => [j.currency, j.owed]) : {},
+      paid: can("money.view") ? sumBy(S.d.payments.filter((p) => p.clientId === cid), (p) => [p.currency, p.amount]) : {},
+    };
+  }
+
+  function clients(id) {
+    if (id === "new") return clientForm(null);
+    const f = S.filters.clients || (S.filters.clients = { q: "" });
+    const q = f.q.toLowerCase();
+    const list = S.d.clients.filter((c) => !q || [c.name, c.company, c.email, c.phone].join(" ").toLowerCase().includes(q));
+    const showMoney = can("money.view");
+    shell("clients", `
+      <div class="head"><div><h1>Clients</h1><p>Everyone we've done work for. Totals are worked out from jobs and payments.</p></div>
+        ${can("clients.edit") ? `<a class="btn btn--neon" href="#clients/new">+ Add a client</a>` : ""}</div>
+      <div class="filters"><input class="search" id="q" type="search" placeholder="Search name, company, phone…" value="${esc(f.q)}"></div>
+      <section class="card"><div class="table-wrap"><table>
+        <thead><tr><th>Client</th><th>Contact</th><th class="num">Jobs</th>${showMoney ? `<th class="num">Paid</th><th class="num">Owed</th>` : ""}</tr></thead>
+        <tbody>${list.map((c) => { const t = clientTotals(c.id); return `<tr data-go="#client/${esc(c.id)}">
+          <td><strong>${esc(c.name)}</strong>${c.company ? `<br><span class="muted small">${esc(c.company)}</span>` : ""}</td>
+          <td>${esc(c.phone)}<br><span class="muted small">${esc(c.email)}</span></td><td class="num">${t.jobs.length}</td>
+          ${showMoney ? `<td class="num">${Object.keys(t.paid).length ? esc(moneyList(t.paid)) : "—"}</td><td class="num">${Object.keys(t.owed).length ? `<strong>${esc(moneyList(t.owed))}</strong>` : "—"}</td>` : ""}</tr>`; }).join("") || `<tr><td colspan="5" class="empty">No clients yet. They're added when a lead becomes a job.</td></tr>`}</tbody>
+      </table></div></section>`);
+    const qi = document.getElementById("q");
+    qi.addEventListener("input", () => { f.q = qi.value; clearTimeout(clients.t); clients.t = setTimeout(() => { clients(); const n = document.getElementById("q"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
+  }
+
+  const clientFields = (c) => `<div class="f2">
+      <label class="fld">Name <input name="name" value="${esc(c ? c.name : "")}" required></label>
+      <label class="fld">Business name <input name="company" value="${esc(c ? c.company : "")}"></label>
+      <label class="fld">Phone or WhatsApp <input name="phone" inputmode="tel" value="${esc(c ? c.phone : "")}"></label>
+      <label class="fld">Email <input name="email" type="email" value="${esc(c ? c.email : "")}"></label>
+      <label class="fld">Country <input name="country" value="${esc(c ? c.country : "Nigeria")}"></label>
+    </div>
+    <label class="fld">Notes <textarea name="notes" rows="3">${esc(c ? c.notes : "")}</textarea></label>`;
+
+  function clientForm() {
+    shell("clients", `<a class="crumb" href="#clients">← Clients</a><div class="head"><h1>Add a client</h1></div>
+      <section class="card"><form class="form" id="clientForm">${clientFields(null)}
+        <div class="row"><button class="btn btn--neon" type="submit">Save client</button><a class="btn btn--line" href="#clients">Cancel</a></div></form></section>`);
+    const f = document.getElementById("clientForm");
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      act(f.querySelector("button"), async () => { const r = await api("POST", "client/save", formData(f)); location.hash = "#client/" + r.client.id; }, "Client saved.");
+    });
+  }
+
+  function client(id) {
+    const c = clientOf(id);
+    if (!c) return shell("clients", `<a class="crumb" href="#clients">← Clients</a><p class="err">That client no longer exists.</p>`);
+    const t = clientTotals(c.id);
+    const showMoney = can("money.view");
+    shell("clients", `<a class="crumb" href="#clients">← Clients</a>
+      <div class="head"><div><h1>${esc(c.name)}</h1><p>${esc(c.company || "")}${c.company ? " · " : ""}client since ${fmtWhen(c.createdAt).split(",")[0]}</p></div>
+        ${can("jobs.edit") ? `<button class="btn btn--neon" id="newJob">+ New job for ${esc(c.name.split(" ")[0])}</button>` : ""}</div>
+      ${showMoney ? `<div class="kpis"><div class="kpi"><span>Paid to date</span><strong>${esc(moneyList(t.paid))}</strong></div><div class="kpi${Object.keys(t.owed).length ? " kpi--alert" : ""}"><span>Still owes</span><strong>${esc(moneyList(t.owed))}</strong></div></div>` : ""}
+      <div class="cols2">
+        <section class="card"><h2>Jobs</h2><div class="table-wrap"><table><tbody>
+          ${t.jobs.map((j) => `<tr data-go="#job/${esc(j.id)}"><td><strong>${esc(j.title)}</strong><br><span class="muted small">${esc(j.service)}</span></td><td>${pill(j.status)}</td>
+            ${showMoney ? `<td class="num">${money(j.invoiced, j.currency)}${j.owed > 0 ? `<br><span class="small" style="color:var(--red)">owes ${money(j.owed, j.currency)}</span>` : ""}</td>` : ""}</tr>`).join("") || `<tr><td class="empty">No jobs yet.</td></tr>`}
+        </tbody></table></div></section>
+        <section class="card"><h2>Details</h2>${can("clients.edit") ? `<form class="form" id="clientForm">${clientFields(c)}<div class="row"><button class="btn btn--ink" type="submit">Save</button>
+          ${can("records.delete") && !t.jobs.length ? `<button class="btn btn--danger btn--small" type="button" id="delClient">Delete client</button>` : ""}</div></form>`
+          : `<dl class="facts"><dt>Phone</dt><dd>${esc(c.phone)}</dd><dt>Email</dt><dd>${esc(c.email)}</dd><dt>Country</dt><dd>${esc(c.country)}</dd><dt>Notes</dt><dd class="pre">${esc(c.notes)}</dd></dl>`}</section>
+      </div>`);
+    const f = document.getElementById("clientForm");
+    f && f.addEventListener("submit", (e) => { e.preventDefault(); act(f.querySelector("button"), () => api("POST", "client/save", { id: c.id, ...formData(f) }), "Client saved."); });
+    const nj = document.getElementById("newJob");
+    nj && nj.addEventListener("click", () => { S.filters.newJobClient = c.id; location.hash = "#jobs/new"; });
+    const dc = document.getElementById("delClient");
+    dc && dc.addEventListener("click", () => { if (confirm(`Delete ${c.name}? This can't be undone.`)) act(dc, async () => { await api("POST", "client/delete", { id: c.id }); location.hash = "#clients"; }, "Client deleted."); });
+  }
+
+  // ---------------------------------------------------------------- money
+  function money_(tab) {
+    tab = tab === "expenses" ? "expenses" : "payments";
+    const f = S.filters.money || (S.filters.money = { month: localDay().slice(0, 7) });
+    const inMonth = (d) => !f.month || d.startsWith(f.month);
+    const pays = S.d.payments.filter((p) => inMonth(p.date));
+    const exps = S.d.expenses.filter((x) => inMonth(x.date));
+    const months = [...new Set([localDay().slice(0, 7), ...S.d.payments.map((p) => p.date.slice(0, 7)), ...S.d.expenses.map((x) => x.date.slice(0, 7))])].sort().reverse();
+    shell("money", `
+      <div class="head"><div><h1>Money</h1><p>Cash in (payments on jobs) and cash out (expenses).</p></div>
+        <select class="sel" id="month" style="width:auto">${options([["", "All time"], ...months.map((m) => [m, new Date(m + "-01T00:00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" })])], f.month)}</select></div>
+      <div class="kpis"><div class="kpi"><span>Cash in</span><strong>${esc(moneyList(sumBy(pays, (p) => [p.currency, p.amount])))}</strong></div>
+        <div class="kpi"><span>Cash out</span><strong>${esc(moneyList(sumBy(exps, (x) => [x.currency, x.amount])))}</strong></div></div>
+      <div class="filters"><a class="chip${tab === "payments" ? " is-on" : ""}" href="#money">Payments in</a><a class="chip${tab === "expenses" ? " is-on" : ""}" href="#money/expenses">Expenses out</a></div>
+      ${tab === "payments" ? `<section class="card"><div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Client and job</th><th>How</th><th class="num">Amount</th></tr></thead>
+        <tbody>${pays.map((p) => { const j = jobOf(p.jobId) || {}; return `<tr data-go="#job/${esc(p.jobId)}"><td>${fmtDay(p.date)}</td>
+          <td><strong>${esc((clientOf(p.clientId) || {}).name || "")}</strong><br><span class="muted small">${esc(j.title || p.jobId)}</span></td>
+          <td>${esc(p.method)}<br><span class="muted small">${esc(p.reference)}</span></td><td class="num">${money(p.amount, p.currency)}</td></tr>`; }).join("") || `<tr><td colspan="4" class="empty">No payments in this period. Record payments from a job's page.</td></tr>`}</tbody>
+      </table></div></section>`
+      : `<div class="cols2"><section class="card"><div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>What</th><th class="num">Amount</th><th></th></tr></thead>
+        <tbody>${exps.map((x) => `<tr><td>${fmtDay(x.date)}</td><td><strong>${esc(x.description)}</strong><br><span class="muted small">${esc(x.category)}${x.paidBy ? ` · paid by ${esc(x.paidBy)}` : ""}${x.jobId ? ` · for ${esc((jobOf(x.jobId) || {}).title || x.jobId)}` : ""}</span></td>
+          <td class="num">${money(x.amount, x.currency)}</td>
+          <td class="num">${can("money.edit") ? `<button class="btn btn--line btn--small" data-editexp="${esc(x.id)}">Edit</button>` : ""} ${can("records.delete") && can("money.edit") ? `<button class="btn btn--danger btn--small" data-delexp="${esc(x.id)}">Delete</button>` : ""}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">No expenses in this period.</td></tr>`}</tbody>
+      </table></div></section>
+      ${can("money.edit") ? `<section class="card"><h2 id="expTitle">Record an expense</h2><form class="form" id="expForm">
+        <input type="hidden" name="id">
+        <label class="fld">What was it for? <input name="description" placeholder="e.g. Domain for Mama Ngozi's website" required></label>
+        <div class="f2"><label class="fld">Category <select name="category">${options(S.d.lists.expenseCategories, "Software and hosting")}</select></label>
+          <label class="fld">Date <input name="date" type="date" value="${localDay()}" required></label>
+          <label class="fld">Currency <select name="currency">${options(S.d.lists.currencies, "NGN")}</select></label>
+          <label class="fld">Amount <input name="amount" inputmode="decimal" required></label>
+          <label class="fld">Paid by <input name="paidBy" placeholder="Who paid"></label>
+          <label class="fld">For a job? <select name="jobId">${options(S.d.jobs.map((j) => [j.id, j.title]), "", "Not for a job")}</select></label></div>
+        <div class="row"><button class="btn btn--neon" type="submit">Save expense</button><button class="btn btn--line" type="reset">Clear</button></div>
+      </form></section>` : ""}</div>`}`);
+    document.getElementById("month").addEventListener("change", (e) => { f.month = e.target.value; money_(tab); });
+    const ef = document.getElementById("expForm");
+    if (ef) {
+      ef.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = formData(ef);
+        act(ef.querySelector("button"), () => api("POST", "expense/save", { ...v, id: v.id || null, amount: num(v.amount) }), "Expense saved.");
+      });
+      ef.addEventListener("reset", () => { document.getElementById("expTitle").textContent = "Record an expense"; });
+      document.querySelectorAll("[data-editexp]").forEach((b) => b.addEventListener("click", () => {
+        const x = S.d.expenses.find((e) => e.id === b.dataset.editexp);
+        ["id", "description", "category", "date", "currency", "amount", "paidBy", "jobId"].forEach((k) => { ef.elements[k].value = x[k] ?? ""; });
+        document.getElementById("expTitle").textContent = "Edit expense";
+        ef.scrollIntoView({ behavior: "smooth" });
+      }));
+    }
+    document.querySelectorAll("[data-delexp]").forEach((b) => b.addEventListener("click", () => {
+      if (confirm("Delete this expense?")) act(b, () => api("POST", "expense/delete", { id: b.dataset.delexp }), "Expense deleted.");
+    }));
+  }
+
+  // ---------------------------------------------------------------- reports
+  function reports() {
+    const today = localDay();
+    const r = S.report || (S.report = { from: today.slice(0, 8) + "01", to: today });
+    const inR = (d) => d >= r.from && d <= r.to;
+    const pays = S.d.payments.filter((p) => inR(p.date));
+    const exps = S.d.expenses.filter((x) => inR(x.date));
+    const leadsR = S.d.leads.filter((l) => inR(localDay(new Date(l.receivedAt))));
+    const cur = [...new Set([...pays.map((p) => p.currency), ...exps.map((x) => x.currency)])];
+    if (!cur.length) cur.push("NGN");
+    const inByCur = sumBy(pays, (p) => [p.currency, p.amount]);
+    const outByCur = sumBy(exps, (x) => [x.currency, x.amount]);
+    const byService = {};
+    pays.forEach((p) => { const s = (jobOf(p.jobId) || {}).service || "Other"; const k = s + "|" + p.currency; byService[k] = (byService[k] || 0) + p.amount; });
+    const byCat = {};
+    exps.forEach((x) => { const k = x.category + "|" + x.currency; byCat[k] = (byCat[k] || 0) + x.amount; });
+    const debtors = S.d.jobs.filter((j) => j.owed > 0 && j.status !== "Cancelled").sort((a, b) => b.owed - a.owed);
+    const funnel = S.d.lists.leadStatuses.map((s) => [s, leadsR.filter((l) => l.status === s).length]);
+    const won = leadsR.filter((l) => l.status === "Won").length;
+    const decided = leadsR.filter((l) => ["Won", "Lost"].includes(l.status)).length;
+    const preset = (a, b) => `${a}|${b}`;
+    const y = new Date().getFullYear(), m = new Date().getMonth();
+    const lastStart = localDay(new Date(y, m - 1, 1)), lastEnd = localDay(new Date(y, m, 0));
+    shell("reports", `
+      <div class="head"><div><h1>Reports</h1><p>Cash flow, what sells, who owes us, and how leads turn into work.</p></div>
+        <div class="row"><button class="btn btn--line btn--small" id="csv">Download payments and expenses (CSV)</button><button class="btn btn--line btn--small" id="printRep">Print</button></div></div>
+      <div class="filters">
+        <select class="sel" id="preset" style="width:auto">${options([[preset(today.slice(0, 8) + "01", today), "This month"], [preset(lastStart, lastEnd), "Last month"], [preset(y + "-01-01", today), "This year"], [preset("2020-01-01", today), "All time"]], preset(r.from, r.to), "Custom dates")}</select>
+        <label class="check small">From <input class="sel" type="date" id="from" value="${r.from}" style="width:auto"></label>
+        <label class="check small">To <input class="sel" type="date" id="to" value="${r.to}" style="width:auto"></label>
+      </div>
+      <div class="kpis">${cur.map((c) => `<div class="kpi"><span>${esc(c)} net cash</span><strong>${money((inByCur[c] || 0) - (outByCur[c] || 0), c)}</strong>
+        <small>In ${money(inByCur[c] || 0, c)} · out ${money(outByCur[c] || 0, c)}</small></div>`).join("")}
+        <div class="kpi"><span>Leads in period</span><strong>${leadsR.length}</strong><small>${decided ? `${Math.round((won / decided) * 100)}% of decided leads won` : "None decided yet"}</small></div></div>
+      <div class="cols2">
+        <section class="card"><h2>Cash in by Xolution</h2><table><tbody>${Object.entries(byService).sort((a, b) => b[1] - a[1]).map(([k, v]) => { const [s, c] = k.split("|"); return `<tr><td>${esc(s)}</td><td class="num">${money(v, c)}</td></tr>`; }).join("") || `<tr><td class="empty">No payments in this period.</td></tr>`}</tbody></table></section>
+        <section class="card"><h2>Cash out by category</h2><table><tbody>${Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([k, v]) => { const [s, c] = k.split("|"); return `<tr><td>${esc(s)}</td><td class="num">${money(v, c)}</td></tr>`; }).join("") || `<tr><td class="empty">No expenses in this period.</td></tr>`}</tbody></table></section>
+        <section class="card"><h2>Who owes us (today)</h2><table><tbody>${debtors.map((j) => `<tr data-go="#job/${esc(j.id)}"><td><strong>${esc((clientOf(j.clientId) || {}).name || "")}</strong><br><span class="muted small">${esc(j.title)}</span></td><td class="num"><strong>${money(j.owed, j.currency)}</strong></td></tr>`).join("") || `<tr><td class="empty">Nobody owes us anything.</td></tr>`}</tbody></table></section>
+        <section class="card"><h2>Leads in period</h2><table><tbody>${funnel.map(([s, n]) => `<tr><td>${pill(s)}</td><td class="num">${n}</td></tr>`).join("")}</tbody></table>
+          <p class="muted small" style="margin-top:8px">By Xolution: ${esc(Object.entries(sumBy(leadsR, (l) => [l.service, 1])).map(([s, n]) => `${s} ${n}`).join(", ") || "none")}</p></section>
+      </div>`);
+    const setR = () => { S.report = { from: document.getElementById("from").value || "2020-01-01", to: document.getElementById("to").value || today }; reports(); };
+    document.getElementById("from").addEventListener("change", setR);
+    document.getElementById("to").addEventListener("change", setR);
+    document.getElementById("preset").addEventListener("change", (e) => { if (!e.target.value) return; const [a, b] = e.target.value.split("|"); S.report = { from: a, to: b }; reports(); });
+    document.getElementById("printRep").addEventListener("click", () => {
+      document.getElementById("print").innerHTML = `<h1>Xolve report: ${fmtDay(r.from)} to ${fmtDay(r.to)}</h1>` + document.getElementById("main").innerHTML;
+      window.print();
+    });
+    document.getElementById("csv").addEventListener("click", () => {
+      const rows = [["Type", "Date", "Client or category", "Job or description", "Currency", "Amount", "Method", "Reference"]];
+      pays.forEach((p) => rows.push(["Payment in", p.date, (clientOf(p.clientId) || {}).name || "", (jobOf(p.jobId) || {}).title || p.jobId, p.currency, p.amount, p.method, p.reference]));
+      exps.forEach((x) => rows.push(["Expense out", x.date, x.category, x.description, x.currency, -x.amount, "", x.paidBy]));
+      const csv = "﻿" + rows.map((row) => row.map((v) => { const s = String(v ?? ""); return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? `"${s.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : s; }).join(",")).join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = `xolve-cash-${r.from}-to-${r.to}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+  }
+
+  // ---------------------------------------------------------------- team
+  function team() {
+    const levelName = (n) => (S.d.levels.find((l) => l.id === n) || {}).name || n;
+    const levelChoices = S.d.levels.filter((l) => l.id !== 0 || S.me.level === 0).map((l) => [l.id, l.name]);
+    shell("team", `
+      <div class="head"><div><h1>Team</h1><p>Who can sign in, and what each level may do. Owners can always do everything.</p></div></div>
+      ${can("staff.manage") ? `<div class="cols2">
+        <section class="card"><h2>Staff</h2><div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>Level</th><th>Last sign-in</th><th></th></tr></thead>
+          <tbody>${S.d.staff.map((s) => `<tr><td><strong>${esc(s.displayName)}</strong><br><span class="muted small">@${esc(s.username)}${s.active ? "" : " · switched off"}${s.locked ? " · locked" : ""}${s.mustChangePassword ? " · must set password" : ""}</span></td>
+            <td>${esc(levelName(s.level))}</td><td class="small">${s.lastLoginAt ? ago(s.lastLoginAt) : "Never"}</td>
+            <td class="num">${s.username !== S.me.username && (s.level !== 0 || S.me.level === 0) ? `<button class="btn btn--line btn--small" data-editstaff="${esc(s.username)}">Change</button>` : ""}</td></tr>`).join("")}</tbody>
+        </table></div></section>
+        <section class="card"><h2 id="staffTitle">Add someone</h2><form class="form" id="staffForm">
+          <div class="f2"><label class="fld">Their name <input name="displayName" required></label>
+            <label class="fld">Username <input name="username" autocapitalize="none" placeholder="e.g. ada" required></label>
+            <label class="fld">Level <select name="level">${options(levelChoices, 1)}</select></label>
+            <label class="fld" id="activeFld" hidden>Account <select name="active">${options([["true", "Switched on"], ["false", "Switched off"]], "true")}</select></label>
+            <label class="fld">Phone <input name="phone" inputmode="tel"></label>
+            <label class="fld">Email <input name="email" type="email"></label></div>
+          <label class="fld"><span id="pwLabel">Temporary password</span> <span class="hint">At least 10 characters. Give it to them in person or by phone; they'll choose their own when they sign in.</span><input name="password" type="text" autocomplete="off"></label>
+          <div class="row"><button class="btn btn--neon" type="submit">Save</button><button class="btn btn--line" type="reset">Clear</button><button class="btn btn--line" type="button" id="resetPw" hidden>Reset their password</button></div>
+        </form></section>
+      </div>` : ""}
+      ${can("settings.manage") ? `<section class="card" style="margin-top:18px"><h2>What each level may do</h2>
+        <form id="permForm"><div class="table-wrap"><table class="perm"><thead><tr><th>Permission</th>${S.d.levels.map((l) => `<th>${esc(l.name)}</th>`).join("")}</tr></thead>
+          <tbody>${S.d.actions.map((a) => `<tr><td>${esc(a.label)}</td>${S.d.levels.map((l) => l.id === 0 ? `<td>✓</td>`
+            : `<td><input type="checkbox" name="${l.id}" value="${esc(a.id)}"${(S.d.permissions[String(l.id)] || []).includes(a.id) ? " checked" : ""} aria-label="${esc(l.name)}: ${esc(a.label)}"></td>`).join("")}</tr>`).join("")}</tbody></table></div>
+          <div style="margin-top:12px"><button class="btn btn--ink" type="submit">Save permissions</button></div></form></section>` : ""}`);
+
+    const sf = document.getElementById("staffForm");
+    if (sf) {
+      let editing = "";
+      sf.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = formData(sf);
+        const body = editing
+          ? { username: editing, displayName: v.displayName, level: Number(v.level), active: v.active === "true", phone: v.phone, email: v.email }
+          : { username: v.username, displayName: v.displayName, level: Number(v.level), phone: v.phone, email: v.email, password: v.password };
+        act(sf.querySelector("button"), () => api("POST", "staff/save", body), editing ? "Saved." : "Added. Give them their username and temporary password.");
+      });
+      sf.addEventListener("reset", () => {
+        editing = "";
+        sf.username.readOnly = false;
+        document.getElementById("staffTitle").textContent = "Add someone";
+        document.getElementById("activeFld").hidden = true;
+        document.getElementById("resetPw").hidden = true;
+        document.getElementById("pwLabel").textContent = "Temporary password";
+      });
+      document.querySelectorAll("[data-editstaff]").forEach((b) => b.addEventListener("click", () => {
+        const s = S.d.staff.find((x) => x.username === b.dataset.editstaff);
+        editing = s.username;
+        sf.displayName.value = s.displayName; sf.username.value = s.username; sf.username.readOnly = true;
+        sf.level.value = s.level; sf.active.value = String(s.active); sf.phone.value = s.phone || ""; sf.email.value = s.email || ""; sf.password.value = "";
+        document.getElementById("staffTitle").textContent = "Change " + s.displayName;
+        document.getElementById("activeFld").hidden = false;
+        document.getElementById("resetPw").hidden = false;
+        document.getElementById("pwLabel").textContent = "New temporary password (only for a reset)";
+        sf.scrollIntoView({ behavior: "smooth" });
+      }));
+      document.getElementById("resetPw").addEventListener("click", (e) => {
+        if (!editing) return;
+        if (!sf.password.value) return toast("Type a new temporary password first.", true);
+        act(e.currentTarget, () => api("POST", "staff/password", { username: editing, password: sf.password.value }), "Password reset. They'll choose a new one when they sign in.");
+      });
+    }
+    const pf = document.getElementById("permForm");
+    pf && pf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const perms = {};
+      S.d.levels.filter((l) => l.id !== 0).forEach((l) => { perms[String(l.id)] = [...pf.querySelectorAll(`input[name="${l.id}"]:checked`)].map((i) => i.value); });
+      act(pf.querySelector("button"), () => api("POST", "permissions/save", { permissions: perms }), "Permissions saved.");
+    });
+  }
+
+  // ---------------------------------------------------------------- audit log
+  async function log() {
+    shell("log", `<div class="head"><div><h1>Audit log</h1><p>Every sign-in and change, newest first.</p></div></div><section class="card"><p class="muted">Loading…</p></section>`);
+    try {
+      const r = await api("GET", "log?max=500");
+      document.querySelector("#main .card").innerHTML = `<div class="table-wrap"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Record</th><th>Detail</th></tr></thead><tbody>
+        ${r.entries.map((e) => `<tr><td class="small">${fmtWhen(e.at)}</td><td>${esc(e.by === "website" ? "Website" : staffName(e.by))}</td><td>${esc(e.action)}</td>
+          <td class="mono">${/^(XO|J|C)-/.test(e.target) ? `<a href="#${e.target.startsWith("J-") ? "job" : e.target.startsWith("C-") ? "client" : "lead"}/${esc(e.target)}">${esc(e.target)}</a>` : esc(e.target)}</td><td class="small">${esc(e.detail)}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">Nothing yet.</td></tr>`}</tbody></table></div>`;
+    } catch (e) { if (e.message !== "Signed out") toast(e.message, true); }
+  }
+
+  // ---------------------------------------------------------------- my account
+  function account() {
+    shell("account", `<div class="head"><div><h1>My account</h1><p>${esc(S.me.displayName)} · ${esc(S.me.levelName)} · @${esc(S.me.username)}</p></div></div>
+      <div class="cols2"><section class="card"><h2>Change my password</h2>${passwordForm()}</section>
+      <section class="card"><h2>What I can do</h2><ul>${S.d.actions.filter((a) => can(a.id)).map((a) => `<li>${esc(a.label)}</li>`).join("")}</ul></section></div>`);
+    bindPasswordForm(async () => { await load(); route(); });
+  }
+
+  // ---------------------------------------------------------------- boot
+  async function boot() {
+    try {
+      if (S.token) {
+        try { await load(); return start(); } catch (e) { if (e.message === "Signed out" || S.me && S.me.mustChangePassword) return; }
+      }
+      const st = await api("GET", "status");
+      if (st.setupNeeded) renderSetup(); else renderLogin();
+    } catch (e) {
+      app.innerHTML = `<div class="gate"><div class="gate__card"><h1>Can't reach Xolve Ops</h1><p class="err">${esc(e.message)}</p><button class="btn btn--neon" id="retry">Try again</button></div></div>`;
+      document.getElementById("retry").addEventListener("click", () => location.reload());
+    }
+  }
+
+  boot();
+})();

@@ -13,17 +13,22 @@
    choice is remembered in their browser. Add ?currency=NGN to a link to
    force one (handy for testing).
 
-   Use in a page:  <span data-price="website"></span>  ->  "From ₦120,000*"
-                   <span data-price="care" data-plain></span> -> "₦15,000/month"
+   Use in a page:  <span data-price="website"></span>  ->  "From ~₦35,000~ ₦15,000* Launch offer"
+                   <span data-price="care" data-plain></span> -> "₦3,000/month"
    ===================================================================== */
 (() => {
+  // Launch offer: in naira, "now" is what customers pay and "was" is the regular
+  // price shown struck through. Remove a "was" (or set it equal) to end the offer.
+  // Naira prices are set for Nigerian small businesses: almost half take in under
+  // ₦100,000 a month, so entry prices stay within a week or two of their takings.
+  // Other currencies: one competitive international price (no offer).
   const PRICES = {
-    //            NGN         USD     GBP     EUR      per
-    finance: { NGN: 150000, USD: 250, GBP: 200, EUR: 230 },
-    ledger:  { NGN: 250000, USD: 400, GBP: 320, EUR: 370 },
-    website: { NGN: 120000, USD: 300, GBP: 240, EUR: 280 },
-    care:    { NGN: 15000,  USD: 25,  GBP: 20,  EUR: 23,  per: "month" },
-    cloud:   { NGN: 100000, USD: 200, GBP: 160, EUR: 185 },
+    //            NGN now      NGN was       USD     GBP     EUR      per
+    finance: { NGN: 10000, was: { NGN: 25000 }, USD: 199, GBP: 159, EUR: 179 },
+    ledger:  { NGN: 20000, was: { NGN: 45000 }, USD: 349, GBP: 279, EUR: 319 },
+    website: { NGN: 15000, was: { NGN: 35000 }, USD: 249, GBP: 199, EUR: 229 },
+    care:    { NGN: 3000,  was: { NGN: 5000 },  USD: 19,  GBP: 15,  EUR: 17,  per: "month" },
+    cloud:   { NGN: 10000, was: { NGN: 20000 }, USD: 149, GBP: 119, EUR: 139 },
   };
 
   const SYMBOL = { NGN: "₦", USD: "$", GBP: "£", EUR: "€" };
@@ -43,17 +48,36 @@
     return SYMBOL[cur] + Math.round(amount).toLocaleString("en-US");
   }
 
-  /** "From ₦120,000*" (or "₦15,000/month*" for monthly plans). */
+  const wasOf = (p, cur) => (p.was && p.was[cur] > p[cur] ? p.was[cur] : 0);
+
+  /** Plain text, e.g. "From ₦10,000* (launch offer, usually ₦25,000)" or "From $199*". */
   function label(key, { plain = false, cur = currency } = {}) {
     const p = PRICES[key];
     if (!p || !cur) return "";
-    const amount = format(p[cur], cur) + (p.per ? `/${p.per}` : "");
-    return (plain ? "" : "From ") + amount + (plain ? "" : "*");
+    const per = p.per ? `/${p.per}` : "";
+    const amount = format(p[cur], cur) + per;
+    if (plain) return amount;
+    const was = wasOf(p, cur);
+    return "From " + amount + "*" + (was ? ` (launch offer, usually ${format(was, cur)}${per})` : "");
+  }
+
+  /** The same price as HTML: the regular price struck through before the offer. */
+  function html(key, cur = currency) {
+    const p = PRICES[key];
+    if (!p || !cur) return "";
+    const per = p.per ? `/${p.per}` : "";
+    const was = wasOf(p, cur);
+    return "From " + (was ? `<s class="price-was" aria-label="usually ${format(was, cur)}${per}">${format(was, cur)}</s> ` : "") +
+      `<b class="price-now">${format(p[cur], cur)}${per}*</b>` + (was ? ' <span class="price-tag">Launch offer</span>' : "");
   }
 
   function paint(root = document) {
     root.querySelectorAll("[data-price]").forEach((el) => {
-      el.textContent = label(el.dataset.price, { plain: el.hasAttribute("data-plain") });
+      if (el.hasAttribute("data-plain")) el.textContent = label(el.dataset.price, { plain: true });
+      else el.innerHTML = html(el.dataset.price);
+    });
+    root.querySelectorAll("[data-offer-note]").forEach((el) => {
+      el.hidden = !Object.values(PRICES).some((p) => wasOf(p, currency));
     });
     root.querySelectorAll("[data-currency-name]").forEach((el) => { el.textContent = NAME[currency] || currency; });
     root.querySelectorAll("select[data-currency-pick]").forEach((s) => { s.value = currency; });
@@ -99,6 +123,8 @@
   window.XolvePricing = {
     ready,
     label,
+    html,
+    hasOffer: (key) => !!(PRICES[key] && wasOf(PRICES[key], currency)),
     format: (key) => label(key),
     get currency() { return currency; },
     get country() { return country && guessed ? country + " (guessed from browser language)" : country; },
