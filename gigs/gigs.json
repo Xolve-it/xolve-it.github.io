@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14T15:01:45Z",
- "next": "2026-12-14T23:01:45Z",
+ "updated": "2026-12-14T19:02:02Z",
+ "next": "2026-12-15T03:02:02Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,20 @@
   }
  ],
  "gigs": [
+  {
+   "id": "micro1-d1dac21b-632e-4403-9383-bee5830ecdac",
+   "platform": "micro1",
+   "title": "Foreign Language Education Specialist",
+   "team": "Education",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$80–$130/hr",
+   "url": "https://jobs.micro1.ai/post/d1dac21b-632e-4403-9383-bee5830ecdac?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
   {
    "id": "micro1-0e31c42e-5173-40d6-8953-5d53ca13bf82",
    "platform": "micro1",
@@ -295,20 +309,6 @@
    "exclude": []
   },
   {
-   "id": "micro1-52aa43d8-136f-49e9-878b-8d2c0294cfbd",
-   "platform": "micro1",
-   "title": "Software Developer",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-11",
-   "pay": "$65–$120/hr",
-   "url": "https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
    "platform": "micro1",
    "title": "Backend Engineer",
@@ -319,6 +319,20 @@
    "posted": "2026-12-11",
    "pay": "$65–$120/hr",
    "url": "https://jobs.micro1.ai/post/ef9ab42f-cf16-4df0-9ce5-83027f2be57e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-52aa43d8-136f-49e9-878b-8d2c0294cfbd",
+   "platform": "micro1",
+   "title": "Software Developer",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "$65–$120/hr",
+   "url": "https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -8026,6 +8040,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABocs4xIYqLBlbNtRKf6Mm&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-87b7c0e5-84ca-4d0f-aa7f-db24abf3bb20",
+   "platform": "micro1",
+   "title": "Emergency Medicine Physician",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-11",
+   "pay": "$50–$90/hr",
+   "url": "https://jobs.micro1.ai/post/87b7c0e5-84ca-4d0f-aa7f-db24abf3bb20?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "turing-119196",
    "platform": "turing",
    "title": "ML/AI Systems Engineer",
@@ -9183,22 +9211,6 @@
    "url": "https://www.alignerr.com/jobs/f1e68ec7-e0f2-40b3-a105-0d87f5724969",
    "countries": [],
    "exclude": []
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABoZQFI1_FwyFlEzJGgZW-",
-   "platform": "mercor",
-   "title": "US Patent Attorney — Prosecution & Litigation",
-   "team": "",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-31",
-   "pay": "$180/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABoZQFI1_FwyFlEzJGgZW-&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "id": "micro1-b07a34c5-1ab7-48f1-b819-de71092f4886",
@@ -10796,6 +10808,20 @@
    "posted": "2026-10-15",
    "pay": "$150/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoT1vGd94TFFDINNPm6-H&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "micro1-c3af6520-9ea8-4717-b8c6-2b9dee8ee470",
+   "platform": "micro1",
+   "title": "Education Practitioner - Learning & Assessment Specialist",
+   "team": "Education",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-15",
+   "pay": "$90–$130/hr",
+   "url": "https://jobs.micro1.ai/post/c3af6520-9ea8-4717-b8c6-2b9dee8ee470?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "alignerr-1ce88e5e-34bd-4a55-b726-395343ba3396",
@@ -14749,20 +14775,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABn6cbz1DVowHS5z1HsIWl&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "countries": [],
-   "exclude": [],
-   "id": "mercor-list_AAABn6TCgs826CBSyVRP6L2k",
-   "platform": "mercor",
-   "title": "Expert Project Manager",
-   "team": "Business Operations",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-07-27",
-   "pay": "$50–$60/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABn6TCgs826CBSyVRP6L2k&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
    "id": "micro1-ed7e3327-b2bb-4cc5-8cd1-150b1399bd29",
    "platform": "micro1",
    "title": "Data Annotator",
@@ -18380,6 +18392,51 @@
    "exclude": []
   },
   {
+   "id": "handshake-b153259e-1c23-4822-a768-e14142f4218b",
+   "platform": "handshake",
+   "title": "Senior Security Engineer",
+   "team": "Engineering",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-14",
+   "url": "https://jobs.ashbyhq.com/handshake/b153259e-1c23-4822-a768-e14142f4218b",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-0c8bf209-317f-4c01-ae18-c9a97ab70de9",
+   "platform": "handshake",
+   "title": "Senior Staff Software Engineer, AI Developer Platform",
+   "team": "Engineering",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-14",
+   "url": "https://jobs.ashbyhq.com/handshake/0c8bf209-317f-4c01-ae18-c9a97ab70de9",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-541a8ccf-6148-4762-a110-fb92066806d8",
+   "platform": "handshake",
+   "title": "Head of Business Operations",
+   "team": "Customer Success",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-14",
+   "url": "https://jobs.ashbyhq.com/handshake/541a8ccf-6148-4762-a110-fb92066806d8",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "handshake-7e52439a-ce4f-48f9-95ea-f263f248823b",
    "platform": "handshake",
    "title": "Strategic Projects Lead, Benchmarks",
@@ -20492,21 +20549,6 @@
    "exclude": []
   },
   {
-   "id": "scale-4748330005",
-   "platform": "scale",
-   "title": "Director of Partner Marketing",
-   "team": "",
-   "location": "San Francisco, CA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-10-28",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4748330005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4748328005",
    "platform": "scale",
    "title": "Product Marketing Lead, Enterprise",
@@ -21744,21 +21786,6 @@
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
    "countries": [
     "QA"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4730862005",
-   "platform": "scale",
-   "title": "Software Engineer - New Grad",
-   "team": "",
-   "location": "London, UK",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-14",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730862005",
-   "countries": [
-    "GB"
    ],
    "exclude": []
   },
@@ -23228,36 +23255,6 @@
    "type": "job",
    "posted": "2026-05-15",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4694869005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4694865005",
-   "platform": "scale",
-   "title": "Staff Frontier Agents Engineer (Forward Deployed Engineering)",
-   "team": "",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-15",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4694865005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4688021005",
-   "platform": "scale",
-   "title": "Finance Systems Integration Lead",
-   "team": "",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-12",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4688021005",
    "countries": [
     "US"
    ],
