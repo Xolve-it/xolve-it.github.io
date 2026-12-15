@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-15T05:07:05Z",
- "next": "2026-12-15T13:07:05Z",
+ "updated": "2026-12-15T09:08:16Z",
+ "next": "2026-12-15T17:08:16Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,20 @@
   }
  ],
  "gigs": [
+  {
+   "id": "micro1-b5c8db0a-2baa-44f0-b00b-19d768c5496f",
+   "platform": "micro1",
+   "title": "Automotive Design Lead, Machined Parts and GD&T",
+   "team": "Applied Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-15",
+   "pay": "$100–$200/hr",
+   "url": "https://jobs.micro1.ai/post/b5c8db0a-2baa-44f0-b00b-19d768c5496f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
   {
    "id": "micro1-c8d7cd3e-29fd-4f75-882f-92274b9012f2",
    "platform": "micro1",
@@ -471,7 +485,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-12-11",
-   "pay": "$90–$155/hr",
+   "pay": "$100–$200/hr",
    "url": "https://jobs.micro1.ai/post/b197f7bc-5840-405b-955e-84a96d681e4c?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
@@ -485,7 +499,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-12-11",
-   "pay": "$90–$155/hr",
+   "pay": "$100–$200/hr",
    "url": "https://jobs.micro1.ai/post/6636ac1f-eae3-472d-827a-aaf8ac136413?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
@@ -499,7 +513,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-12-11",
-   "pay": "$90–$155/hr",
+   "pay": "$100–$200/hr",
    "url": "https://jobs.micro1.ai/post/e482f83a-5df2-4982-aefa-d8c6afec173e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
@@ -5561,16 +5575,16 @@
   {
    "countries": [],
    "exclude": [],
-   "id": "mercor-list_AAABofcbjupzaGdCqQVJCZcf",
+   "id": "mercor-list_AAABofcbjXJZRlgupLdGTpgP",
    "platform": "mercor",
-   "title": "Alignment & Enterprise SaaS Operations (Must own MacBook)",
+   "title": "Audio & Music Production (Must own MacBook)",
    "team": "Software Engineering",
    "location": "Remote",
    "remote": true,
    "type": "gig",
    "posted": "2026-11-20",
    "pay": "$40–$140/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjupzaGdCqQVJCZcf&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjXJZRlgupLdGTpgP&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [],
@@ -5589,16 +5603,16 @@
   {
    "countries": [],
    "exclude": [],
-   "id": "mercor-list_AAABofcbjXJZRlgupLdGTpgP",
+   "id": "mercor-list_AAABofcbjupzaGdCqQVJCZcf",
    "platform": "mercor",
-   "title": "Audio & Music Production (Must own MacBook)",
+   "title": "Alignment & Enterprise SaaS Operations (Must own MacBook)",
    "team": "Software Engineering",
    "location": "Remote",
    "remote": true,
    "type": "gig",
    "posted": "2026-11-20",
    "pay": "$40–$140/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjXJZRlgupLdGTpgP&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjupzaGdCqQVJCZcf&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [],
@@ -5739,20 +5753,6 @@
    "posted": "2026-11-20",
    "pay": "$40–$140/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjf0kkd8nl9lPk7_M&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [],
-   "exclude": [],
-   "id": "mercor-list_AAABofcbjc-ERYffi41N_LGL",
-   "platform": "mercor",
-   "title": "Game Dev, NFT/AR/VR & Game Art (Must own MacBook)",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-20",
-   "pay": "$40–$140/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjc-ERYffi41N_LGL&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "id": "micro1-a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba",
@@ -8094,6 +8094,48 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABocs4xIYqLBlbNtRKf6Mm&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-ff8a1e9d-e311-4cae-a30c-2d6de88401b0",
+   "platform": "micro1",
+   "title": "Family Medicine Physician",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-11",
+   "pay": "$20–$35/hr",
+   "url": "https://jobs.micro1.ai/post/ff8a1e9d-e311-4cae-a30c-2d6de88401b0?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-d6e056af-2b3b-4e7c-bfac-4da0c473f551",
+   "platform": "micro1",
+   "title": "Radiologist",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-11",
+   "pay": "$50–$90/hr",
+   "url": "https://jobs.micro1.ai/post/d6e056af-2b3b-4e7c-bfac-4da0c473f551?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-c05fd04c-2a07-44b0-973c-9271f7f4d5d2",
+   "platform": "micro1",
+   "title": "Medical Doctor",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-11",
+   "pay": "$40–$90/hr",
+   "url": "https://jobs.micro1.ai/post/c05fd04c-2a07-44b0-973c-9271f7f4d5d2?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-87b7c0e5-84ca-4d0f-aa7f-db24abf3bb20",
    "platform": "micro1",
    "title": "Emergency Medicine Physician",
@@ -8542,20 +8584,6 @@
    "posted": "2026-11-09",
    "pay": "$80–$120/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABocIcueulJNT7JWJBlZPV&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [],
-   "exclude": [],
-   "id": "mercor-list_AAABocH7WsSchpN0-_lM7qeZ",
-   "platform": "mercor",
-   "title": "Fab Safety and Emergency Response Expert (Japanese)",
-   "team": "Other Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-09",
-   "pay": "$85/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABocH7WsSchpN0-_lM7qeZ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "id": "micro1-36e76ca9-8c78-4508-ad3a-817e9a12dfea",
@@ -21346,21 +21374,6 @@
    "exclude": []
   },
   {
-   "id": "turing-6192725004",
-   "platform": "turing",
-   "title": "Forward-Deployed AI Engineer",
-   "team": "",
-   "location": "Bengaluru, Karnataka, India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-24",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "id": "turing-6192729004",
    "platform": "turing",
    "title": "Forward-Deployed AI Engineer",
@@ -21370,6 +21383,21 @@
    "type": "job",
    "posted": "2026-09-24",
    "url": "https://job-boards.greenhouse.io/turing/jobs/6192729004",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-6192725004",
+   "platform": "turing",
+   "title": "Forward-Deployed AI Engineer",
+   "team": "",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-24",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
    "countries": [
     "IN"
    ],
@@ -23233,36 +23261,6 @@
    "url": "https://jobs.ashbyhq.com/mercor/50a58426-2e97-43a5-99b1-d0d9cdc88100",
    "countries": [
     "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4692188005",
-   "platform": "scale",
-   "title": "Engagement Manager, Public Sector",
-   "team": "",
-   "location": "Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-04",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4692188005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4684808005",
-   "platform": "scale",
-   "title": "Support Systems Specialist (Zendesk, Routing & Analytics)",
-   "team": "",
-   "location": "India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-01",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4684808005",
-   "countries": [
-    "IN"
    ],
    "exclude": []
   }
