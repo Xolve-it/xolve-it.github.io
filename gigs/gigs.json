@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-15T09:08:16Z",
- "next": "2026-12-15T17:08:16Z",
+ "updated": "2026-12-15T11:01:10Z",
+ "next": "2026-12-15T19:01:10Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -6632,21 +6632,6 @@
    "pay": "$55-75/hr",
    "url": "https://www.alignerr.com/jobs/0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
    "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "toloka-5037087101",
-   "platform": "toloka",
-   "title": "Talent Acquisition Partner (Contract)",
-   "team": "",
-   "location": "United States",
-   "remote": false,
-   "type": "gig",
-   "posted": "2026-11-17",
-   "url": "https://toloka.ai/careers/info?jid=5037087101&gh_jid=5037087101",
-   "countries": [
-    "US"
-   ],
    "exclude": []
   },
   {
@@ -21227,6 +21212,21 @@
    "exclude": []
   },
   {
+   "id": "toloka-4990730101",
+   "platform": "toloka",
+   "title": "Program Director — Enterprise Fine-Tuning",
+   "team": "",
+   "location": "United States",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-30",
+   "url": "https://toloka.ai/careers/info?jid=4990730101&gh_jid=4990730101",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "toloka-4989372101",
    "platform": "toloka",
    "title": "Program Director — Enterprise Fine-Tuning",
@@ -21264,21 +21264,6 @@
     "SE",
     "SI",
     "SK"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "toloka-4990730101",
-   "platform": "toloka",
-   "title": "Program Director — Enterprise Fine-Tuning",
-   "team": "",
-   "location": "United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-30",
-   "url": "https://toloka.ai/careers/info?jid=4990730101&gh_jid=4990730101",
-   "countries": [
-    "US"
    ],
    "exclude": []
   },
@@ -23259,6 +23244,21 @@
    "type": "job",
    "posted": "2026-05-05",
    "url": "https://jobs.ashbyhq.com/mercor/50a58426-2e97-43a5-99b1-d0d9cdc88100",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4692188005",
+   "platform": "scale",
+   "title": "Engagement Manager, Public Sector",
+   "team": "",
+   "location": "Washington, DC",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-05-04",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4692188005",
    "countries": [
     "US"
    ],
