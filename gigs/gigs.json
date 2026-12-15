@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-15T11:01:10Z",
- "next": "2026-12-15T19:01:10Z",
+ "updated": "2026-12-15T15:01:26Z",
+ "next": "2026-12-15T23:01:26Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,116 @@
   }
  ],
  "gigs": [
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABonn4Op3Yj3saeb9BIZGK",
+   "platform": "mercor",
+   "title": "Sports Law Experts",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-15",
+   "pay": "$110–$140/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABonn4Op3Yj3saeb9BIZGK&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABonn4GM14gbPYcZNNoIeC",
+   "platform": "mercor",
+   "title": "Federal Indian Law Experts",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-15",
+   "pay": "$115–$150/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABonn4GM14gbPYcZNNoIeC&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABonn38zdOmfyPN-ZOKYLO",
+   "platform": "mercor",
+   "title": "Legal Ethics Law Experts",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-15",
+   "pay": "$120–$150/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABonn38zdOmfyPN-ZOKYLO&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABonn3zp1AtbZnZplIK5Sz",
+   "platform": "mercor",
+   "title": "Space Law Experts",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-15",
+   "pay": "$130–$175/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABonn3zp1AtbZnZplIK5Sz&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABonn3qyZ1CvPQ3s1P-4SA",
+   "platform": "mercor",
+   "title": "Commodities Trading Law Experts",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-15",
+   "pay": "$140–$185/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABonn3qyZ1CvPQ3s1P-4SA&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABonn3arUknHlfMNNAebFV",
+   "platform": "mercor",
+   "title": "Antitrust Law Experts",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-15",
+   "pay": "$140–$185/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABonn3arUknHlfMNNAebFV&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "micro1-82a6e637-08cb-400e-ae95-f1b9f17c5d4b",
+   "platform": "micro1",
+   "title": "Sr. GPU Programmer",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-15",
+   "pay": "$60–$120/hr",
+   "url": "https://jobs.micro1.ai/post/82a6e637-08cb-400e-ae95-f1b9f17c5d4b?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
   {
    "id": "micro1-b5c8db0a-2baa-44f0-b00b-19d768c5496f",
    "platform": "micro1",
@@ -5771,20 +5881,6 @@
    "exclude": []
   },
   {
-   "id": "micro1-32f53086-51ef-4e17-8865-0b8f0bf8a6fa",
-   "platform": "micro1",
-   "title": "GPU Programming Software Engineer",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-20",
-   "pay": "$50–$120/hr",
-   "url": "https://jobs.micro1.ai/post/32f53086-51ef-4e17-8865-0b8f0bf8a6fa?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-76b0e621-b4f4-4fa4-bd7b-c4fe96f96610",
    "platform": "micro1",
    "title": "CUDA Engineering Expert",
@@ -6497,7 +6593,7 @@
   {
    "id": "micro1-e4103061-f0e7-49a2-8fb2-e1a81e762cd0",
    "platform": "micro1",
-   "title": "Generalist AI trainer (Visual Evaluator)",
+   "title": "Generalist AI trainer",
    "team": "Generalist",
    "location": "Remote",
    "remote": true,
@@ -8763,20 +8859,6 @@
    "posted": "2026-11-07",
    "pay": "$60-90/hr",
    "url": "https://www.alignerr.com/jobs/fd47d84e-2bdb-4f9d-808b-d539a718249f",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-3cc943d0-b584-42ea-8342-3e5f77f9504f",
-   "platform": "micro1",
-   "title": "Generalist",
-   "team": "Arts Design",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-06",
-   "pay": "$21–$45/hr",
-   "url": "https://jobs.micro1.ai/post/3cc943d0-b584-42ea-8342-3e5f77f9504f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -23184,81 +23266,6 @@
    "type": "job",
    "posted": "2026-05-15",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4694869005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4694865005",
-   "platform": "scale",
-   "title": "Staff Frontier Agents Engineer (Forward Deployed Engineering)",
-   "team": "",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-15",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4694865005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4688021005",
-   "platform": "scale",
-   "title": "Finance Systems Integration Lead",
-   "team": "",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-12",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4688021005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4693078005",
-   "platform": "scale",
-   "title": "Research Advisor - Human Frontier Collective",
-   "team": "",
-   "location": "United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-08",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4693078005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-50a58426-2e97-43a5-99b1-d0d9cdc88100",
-   "platform": "mercor",
-   "title": "Enterprise AI Associate",
-   "team": "Enterprise Agents",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-05",
-   "url": "https://jobs.ashbyhq.com/mercor/50a58426-2e97-43a5-99b1-d0d9cdc88100",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4692188005",
-   "platform": "scale",
-   "title": "Engagement Manager, Public Sector",
-   "team": "",
-   "location": "Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-04",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4692188005",
    "countries": [
     "US"
    ],
