@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T11:00:33Z",
- "next": "2026-12-16T19:00:33Z",
+ "updated": "2026-12-16T15:02:21Z",
+ "next": "2026-12-16T23:02:21Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,20 @@
   }
  ],
  "gigs": [
+  {
+   "id": "micro1-adfc1ac5-60c6-4976-93f2-9dfac654a41b",
+   "platform": "micro1",
+   "title": "Robotics Data Collection Specialist (U.S Based)",
+   "team": "Robotics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-16",
+   "pay": "$20–$40/hr",
+   "url": "https://jobs.micro1.ai/post/adfc1ac5-60c6-4976-93f2-9dfac654a41b?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
   {
    "id": "micro1-1acf4c88-0465-478a-9f26-5a1c6be1a6af",
    "platform": "micro1",
@@ -5687,20 +5701,6 @@
    "posted": "2026-11-21",
    "pay": "$130/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABofvfl94SAaye36JOwo-t&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "id": "micro1-b9160cd0-6896-4788-9935-596c225594b7",
-   "platform": "micro1",
-   "title": "Robotics Data Collection Specialist (U.S Based)",
-   "team": "Robotics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-21",
-   "pay": "$20–$40/hr",
-   "url": "https://jobs.micro1.ai/post/b9160cd0-6896-4788-9935-596c225594b7?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
   },
   {
    "id": "micro1-a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba",
