@@ -889,6 +889,7 @@
 
   // ---------------------------------------------------------------- Budget Planner users
   const APP_NAME = { web: "Website", pwa: "Installed app", windows: "Windows app", mac: "Mac app" };
+  const VIA_NAME = { google: "Google", microsoft: "Microsoft", form: "Typed details" };
   const WHERE_NAME = {
     "forecast-danger": "Forecast: cash runs short", "insights-business": "Insights: loan or investor", "pots-loan": "Pots: loan for a big buy",
     "plan-milestone": "Plan: 3 months tracked", "settings-model": "Settings: financial model", other: "Other",
@@ -907,7 +908,7 @@
         <div class="kpi"><span>All users</span><strong>${r.total}</strong><small>${r.new7} new this week · ${r.new30} this month</small></div>
         <div class="kpi"><span>Active this week</span><strong>${r.active7}</strong><small>${r.active30} in the last 30 days</small></div>
         <div class="kpi"><span>Came back</span><strong>${r.returning}</strong><small>${pct(r.returning, r.total)} used it on 2+ days</small></div>
-        <div class="kpi"><span>Signed up</span><strong>${r.signedUp}</strong><small>${pct(r.signedUp, r.total)} of users · ${r.tips} want tips</small></div>
+        <div class="kpi"><span>Signed up</span><strong>${r.signedUp}</strong><small>${pct(r.signedUp, r.total)} of users · ${r.tips} want tips${(r.byProvider || []).length ? "<br>" + r.byProvider.map((b) => `${b.people} ${esc(VIA_NAME[b.provider] || b.provider)}`).join(" · ") : ""}</small></div>
         <div class="kpi"><span>Tapped an offer</span><strong>${r.upsellClickers}</strong><small>${pct(r.upsellClickers, r.total)} of users</small></div>
         <div class="kpi"><span>Sent figures to us</span><strong>${r.figuresSent}</strong><small>Look for these in Leads</small></div>
       </div>
@@ -929,24 +930,25 @@
       </section>`;
     const paint = () => {
       const ppl = r.people.filter((p) => only === "all" || p.tips);
-      document.getElementById("people").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Name</th><th>Contact</th><th>Budget</th><th>Uses</th><th>Signed up</th><th>Last used</th><th class="num">Days used</th><th class="num">Offers</th></tr></thead><tbody>
+      document.getElementById("people").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Name</th><th>Contact</th><th>Signed up with</th><th>Budget</th><th>Uses</th><th>Signed up</th><th>Last used</th><th class="num">Days used</th><th class="num">Offers</th></tr></thead><tbody>
         ${ppl.map((p) => {
           const phone = digits(p.phone);
           const wa = phone ? `https://wa.me/${phone.startsWith("0") ? "234" + phone.slice(1) : phone}` : "";
           return `<tr><td><b>${esc(p.name)}</b>${p.tips ? ` <span class="pill pill--won">tips</span>` : ""}</td>
             <td>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ""}${phone ? `<a href="${wa}" target="_blank" rel="noopener">${esc(p.phone)}</a>` : ""}</td>
-            <td>${esc(p.kind || "")}${p.country ? " · " + esc(p.country) : ""}</td><td>${esc(APP_NAME[p.app] || p.app)}</td>
+            <td>${esc(VIA_NAME[p.provider] || p.provider || "")}</td>
+            <td>${esc(p.kind || "")}${p.country ? " · " + esc(p.country) : ""}</td><td>${esc(APP_NAME[p.app] || p.app)}${p.devices > 1 ? ` <span class="small muted">+${p.devices - 1} more</span>` : ""}</td>
             <td class="small">${fmtWhen(p.signedUpAt)}</td><td class="small">${ago(p.lastSeen)}</td><td class="num">${p.daysActive}</td>
             <td class="num">${p.upsellClicks}${p.figuresSent ? " · sent figures" : ""}</td></tr>`;
-        }).join("") || `<tr><td colspan="8" class="empty">Nobody has signed up yet.</td></tr>`}</tbody></table></div>`;
+        }).join("") || `<tr><td colspan="9" class="empty">Nobody has signed up yet.</td></tr>`}</tbody></table></div>`;
     };
     paint();
     main.querySelectorAll("[data-only]").forEach((b) => b.addEventListener("click", () => {
       only = b.dataset.only; main.querySelectorAll("[data-only]").forEach((x) => x.classList.toggle("is-on", x === b)); paint();
     }));
     document.getElementById("peopleCsv").addEventListener("click", () => {
-      const rows = [["Name", "Email", "Phone", "Wants tips", "Budget", "Country", "Uses", "Signed up", "Last used", "Days used", "Months tracked", "Offer taps", "Sent figures"]];
-      r.people.filter((p) => only === "all" || p.tips).forEach((p) => rows.push([p.name, p.email, p.phone, p.tips ? "Yes" : "No", p.kind, p.country, APP_NAME[p.app] || p.app,
+      const rows = [["Name", "Email", "Phone", "Signed up with", "Wants tips", "Budget", "Country", "Uses", "Signed up", "Last used", "Days used", "Months tracked", "Offer taps", "Sent figures"]];
+      r.people.filter((p) => only === "all" || p.tips).forEach((p) => rows.push([p.name, p.email, p.phone, VIA_NAME[p.provider] || p.provider, p.tips ? "Yes" : "No", p.kind, p.country, APP_NAME[p.app] || p.app,
         (p.signedUpAt || "").slice(0, 10), (p.lastSeen || "").slice(0, 10), p.daysActive, p.monthsTracked, p.upsellClicks, p.figuresSent]));
       const csv = "\ufeff" + rows.map((row) => row.map((v) => { const t = String(v ?? ""); return /[",\n]/.test(t) || /^[=+\-@]/.test(t) ? `"${t.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : t; }).join(",")).join("\r\n");
       const a = document.createElement("a");
