@@ -423,3 +423,15 @@
 .xprices .ocur { font: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink); border: 1px solid #C9CDD2; border-radius: 8px; padding: 3px 6px; background: var(--paper); margin-left: 4px; }
 .xol__price .price-was { color: var(--muted); font-weight: 600; font-size: .75em; text-decoration-thickness: 2px; }
 .xol__price .price-tag { display: inline-block; vertical-align: .2em; margin-left: 4px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--neon); border-radius: 999px; padding: 3px 8px; }
+
+/* Budget Planner card */
+.bd-track { fill: #2A2E33; }
+.bd-fill { fill: var(--neon); transform-origin: 0 50%; transform-box: fill-box; transform: scaleX(.05); transition: transform 1s cubic-bezier(.2, .7, .1, 1); }
+.bd-rows .bd-fill:nth-of-type(4) { transition-delay: .12s; } .bd-rows .bd-fill:nth-of-type(6) { transition-delay: .24s; }
+.bd-fill--warn { fill: #F79009; }
+.is-in .bd-fill { transform: none; }
+.bd-pot { fill: none; stroke: #2A2E33; stroke-width: 10; }
+.bd-potfill { fill: none; stroke: var(--neon); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transform: rotate(-90deg); transform-origin: 268px 68px; transition: stroke-dashoffset 1.4s .4s ease; }
+.is-in .bd-potfill { stroke-dashoffset: 35; }
+.bd-naira { fill: #C9CDD2; font: 800 28px var(--font); }
+@media (prefers-reduced-motion: reduce) { .bd-fill, .bd-potfill { transition: none; } }

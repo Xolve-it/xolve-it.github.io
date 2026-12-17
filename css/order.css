@@ -109,3 +109,10 @@
 .price-was { color: var(--muted); font-weight: 600; text-decoration-thickness: 2px; font-size: .62em; vertical-align: .18em; }
 .price-now { font-weight: 800; }
 .price-tag { display: inline-block; vertical-align: .3em; margin-left: 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--neon); border-radius: 999px; padding: 3px 9px; }
+
+/* figures handed over from the Budget Planner */
+.obudget { border: 1px solid #B7F5D3; background: #F2FFF8; border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; }
+.obudget__chk { font-weight: 700; display: flex; gap: 8px; align-items: center; }
+.obudget details summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+.obudget pre { white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; margin: 8px 0 0; background: var(--paper); border-radius: 8px; padding: 10px; max-height: 260px; overflow: auto; }
+.obudget__x { justify-self: start; font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }

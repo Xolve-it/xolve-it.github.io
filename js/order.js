@@ -167,6 +167,37 @@
   const done = box.querySelector("#orderDone");
   const moreBtn = box.querySelector(".omore__btn");
 
+  // Figures handed over from the Budget Planner (/budget/ → "Send my figures to Xolve").
+  // Kept in this browser only; attached to the request only if the box stays ticked.
+  let budgetBrief = null;
+  if (key === "finance") {
+    try {
+      const b = JSON.parse(localStorage.getItem("xolve-budget-brief") || "null");
+      if (b && b.text && Date.now() - Date.parse(b.made) < 30 * 864e5) budgetBrief = b;
+    } catch (e) { /* storage blocked */ }
+  }
+  if (budgetBrief) {
+    const wrap = document.createElement("div");
+    wrap.className = "obudget";
+    wrap.innerHTML = `
+      <label class="obudget__chk"><input type="checkbox" id="budgetFigs" checked> Attach my figures from the Xolve Budget Planner</label>
+      <details><summary>See exactly what will be sent</summary><pre>${esc(budgetBrief.text)}</pre></details>
+      <button type="button" class="obudget__x">Remove them from this browser</button>`;
+    box.querySelector(".omore").before(wrap);
+    wrap.querySelector(".obudget__x").addEventListener("click", () => {
+      try { localStorage.removeItem("xolve-budget-brief"); } catch (e) { /* storage blocked */ }
+      budgetBrief = null; wrap.remove();
+    });
+    const sum = quote.elements.summary;
+    if (!sum.value.trim()) sum.value = "I've been using the Xolve Budget Planner and would like a full financial model built from my figures. It's for: ";
+    const ff = document.getElementById("financeForm");
+    const fmt = (n) => ({ NGN: "₦", USD: "$", GBP: "£", EUR: "€" }[budgetBrief.currency] || budgetBrief.currency + " ") + Math.round(n).toLocaleString("en-US");
+    if (ff) [["revenue", budgetBrief.revenue], ["costs", budgetBrief.costs]].forEach(([n, v]) => {
+      const el = ff.elements[n];
+      if (el && !el.value && v) { el.value = fmt(v); el.dispatchEvent(new Event("input", { bubbles: true })); }
+    });
+  }
+
   // put the optional questions inside the quote form, folded
   if (more) {
     box.querySelector(".omore__slot").appendChild(more);
@@ -255,6 +286,8 @@
   // the optional extra answers, as readable text
   function extras() {
     const parts = [];
+    const tick = document.getElementById("budgetFigs");
+    if (budgetBrief && tick && tick.checked) parts.push(budgetBrief.text);
     if (more && window.XolveBrief) {
       const text = window.XolveBrief.text();
       if (text) parts.push(text);
@@ -301,6 +334,7 @@
         throw new Error(msgs.join(" "));
       }
       store.clear();
+      if (budgetBrief) { try { localStorage.removeItem("xolve-budget-brief"); } catch (e) { /* storage blocked */ } }
       box.querySelector("#doneRef").textContent = data.reference || "";
       const how = by === "whatsapp" ? "on WhatsApp" : by === "call" ? "by phone" : "by email";
       box.querySelector("#doneNext").textContent =
