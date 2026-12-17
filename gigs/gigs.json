@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17T09:08:11Z",
- "next": "2026-12-17T17:08:11Z",
+ "updated": "2026-12-17T11:01:07Z",
+ "next": "2026-12-17T19:01:07Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -1657,18 +1657,21 @@
   {
    "id": "micro1-3925bd92-ff78-4462-bc65-0d473f62b5a8",
    "platform": "micro1",
-   "title": "Video Data Collector (Insta360 X-series) (India, Singapore, South Africa-based)",
+   "title": "Video Data Collector (Insta360 X-series) (India, Thailand, Indonesia, Malaysia, Brazil, Korea-based)",
    "team": "Robotics",
    "location": "Remote",
    "remote": true,
    "type": "gig",
    "posted": "2026-12-10",
-   "pay": "$10–$12/hr",
+   "pay": "$12/hr",
    "url": "https://jobs.micro1.ai/post/3925bd92-ff78-4462-bc65-0d473f62b5a8?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [
+    "BR",
+    "ID",
     "IN",
-    "SG",
-    "ZA"
+    "KR",
+    "MY",
+    "TH"
    ],
    "exclude": []
   },
