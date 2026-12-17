@@ -26,7 +26,7 @@
   const HELLO_DAY_KEY = "xolve-budget-hello-day";
   const API_BASE = "https://jpcontact-api-1621e5.azurewebsites.net/api/budget/";
   const SIGNIN_KEY = "xolve-budget-signin";
-  const SSO_ON = ["microsoft"];
+  const SSO_ON = ["google", "microsoft"];
   const DRAFT_KEY = "xolve-budget-setup-draft";
   // "Continue with ..." buttons. Each needs its client id in budget/signin/index.html too.
   const SSO = [
