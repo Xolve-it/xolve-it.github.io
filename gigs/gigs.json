@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17T15:04:42Z",
- "next": "2026-12-17T23:04:42Z",
+ "updated": "2026-12-17T20:34:02Z",
+ "next": "2026-12-18T04:34:02Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -1277,7 +1277,9 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABomJQty7Xv2lfRaJP_5r-&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "countries": [],
+   "countries": [
+    "US"
+   ],
    "exclude": [
     "AE",
     "AG",
@@ -4197,7 +4199,9 @@
    "exclude": []
   },
   {
-   "countries": [],
+   "countries": [
+    "US"
+   ],
    "exclude": [
     "AE",
     "AG",
@@ -4335,7 +4339,9 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABohql8UZlhtNdgRhBuI4Z&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "countries": [],
+   "countries": [
+    "US"
+   ],
    "exclude": [
     "AE",
     "AG",
@@ -4473,7 +4479,9 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABohqflCeyCfOx2dlG4JP0&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "countries": [],
+   "countries": [
+    "US"
+   ],
    "exclude": [
     "AE",
     "AG",
@@ -4611,7 +4619,9 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABohqcDWwaXV8VM_tDTpZR&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "countries": [],
+   "countries": [
+    "US"
+   ],
    "exclude": [
     "AE",
     "AG",
@@ -4749,7 +4759,9 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABohqXyXHCp5ToCf9Mu5Iv&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "countries": [],
+   "countries": [
+    "US"
+   ],
    "exclude": [
     "AE",
     "AG",
@@ -4887,7 +4899,9 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABohqRvG_8qkyx0blHU7zI&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "countries": [],
+   "countries": [
+    "US"
+   ],
    "exclude": [
     "AE",
     "AG",
@@ -5802,7 +5816,9 @@
    "exclude": []
   },
   {
-   "countries": [],
+   "countries": [
+    "US"
+   ],
    "exclude": [
     "AE",
     "AG",
@@ -6981,6 +6997,22 @@
    "posted": "2026-11-14",
    "pay": "$70–$100/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABodwhFg-ByligFaNMTbdJ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABodjkhcin__KeNFZHg54O",
+   "platform": "mercor",
+   "title": "Enterprise Sales Manager – AI Training Specialist",
+   "team": "Business Operations",
+   "location": "Remote (US)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-14",
+   "pay": "$100–$125/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABodjkhcin__KeNFZHg54O&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [],
@@ -8608,22 +8640,6 @@
     "US"
    ],
    "exclude": [],
-   "id": "mercor-list_AAABocIgpV2Ws9LcFgtFJ6u9",
-   "platform": "mercor",
-   "title": "Responsible AI / Security Specialist",
-   "team": "Software Engineering",
-   "location": "United States",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-09",
-   "pay": "$90–$140/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABocIgpV2Ws9LcFgtFJ6u9&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
    "id": "mercor-list_AAABocIgpgg_Jh7V5E5AiJx-",
    "platform": "mercor",
    "title": "DevOps / Infrastructure Engineer",
@@ -8634,6 +8650,22 @@
    "posted": "2026-11-09",
    "pay": "$80–$120/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABocIgpgg_Jh7V5E5AiJx-&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABocIgpV2Ws9LcFgtFJ6u9",
+   "platform": "mercor",
+   "title": "Responsible AI / Security Specialist",
+   "team": "Software Engineering",
+   "location": "United States",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-09",
+   "pay": "$90–$140/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABocIgpV2Ws9LcFgtFJ6u9&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [
@@ -12856,21 +12888,6 @@
    "type": "gig",
    "posted": "2026-09-05",
    "url": "https://jobs.ashbyhq.com/handshake/7f607c0b-291d-4c17-9897-6d8c5d35eb00",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "handshake-87c44874-6f3d-4814-8721-f214ea5eceed",
-   "platform": "handshake",
-   "title": "AI Red Teamer, CBRNE (Remote)",
-   "team": "Handshake AI",
-   "location": "Remote (USA)",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-09-05",
-   "url": "https://jobs.ashbyhq.com/handshake/87c44874-6f3d-4814-8721-f214ea5eceed",
    "countries": [
     "US"
    ],
@@ -18278,6 +18295,21 @@
    "exclude": []
   },
   {
+   "id": "mercor-c942145f-bfbb-4f25-8358-8e05426c18d4",
+   "platform": "mercor",
+   "title": "Security Engineer",
+   "team": "Security",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-17",
+   "url": "https://jobs.ashbyhq.com/mercor/c942145f-bfbb-4f25-8358-8e05426c18d4",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "toloka-5079390101",
    "platform": "toloka",
    "title": "Moderator | Onsite Data Collection",
@@ -18319,6 +18351,21 @@
    "url": "https://jobs.ashbyhq.com/handshake/6741d7db-47e5-4ccf-835c-0abb2d03d774",
    "countries": [
     "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4765385005",
+   "platform": "scale",
+   "title": "European Enterprise Lead",
+   "team": "",
+   "location": "London, UK",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-17",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4765385005",
+   "countries": [
+    "GB"
    ],
    "exclude": []
   },
@@ -19480,8 +19527,8 @@
   {
    "id": "mercor-4d817fa9-8860-4063-9da7-f484569ed1dc",
    "platform": "mercor",
-   "title": "Member of Technical Staff, Fraud",
-   "team": "Engineering",
+   "title": "Member of Technical Staff, Fraud Engineering",
+   "team": "Security",
    "location": "San Francisco or NYC",
    "remote": false,
    "type": "job",
@@ -19622,21 +19669,6 @@
    "type": "job",
    "posted": "2026-11-16",
    "url": "https://jobs.ashbyhq.com/mercor/094e2827-9fb1-49dd-a8a6-e0d4554d4293",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-e4dcca45-05ac-4a3a-beee-9c89384ad085",
-   "platform": "mercor",
-   "title": "Engineering Manager, Fraud & Compliance",
-   "team": "Engineering",
-   "location": "New York City",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-11-16",
-   "url": "https://jobs.ashbyhq.com/mercor/e4dcca45-05ac-4a3a-beee-9c89384ad085",
    "countries": [
     "US"
    ],
@@ -20466,21 +20498,6 @@
    "exclude": []
   },
   {
-   "id": "mercor-e1f7a5ed-248c-45ea-aa2d-838f3db8ce27",
-   "platform": "mercor",
-   "title": "Analytics Engineer",
-   "team": "Finance ",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-10-28",
-   "url": "https://jobs.ashbyhq.com/mercor/e1f7a5ed-248c-45ea-aa2d-838f3db8ce27",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "toloka-5017240101",
    "platform": "toloka",
    "title": "Delivery Lead – AI Data Projects",
@@ -21154,21 +21171,6 @@
    "exclude": []
   },
   {
-   "id": "mercor-e6502490-37c6-471a-9ffb-cf397764c518",
-   "platform": "mercor",
-   "title": "Research Intern",
-   "team": "Research | Internships",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "internship",
-   "posted": "2026-10-05",
-   "url": "https://jobs.ashbyhq.com/mercor/e6502490-37c6-471a-9ffb-cf397764c518",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "afterquery-d1236ef8-0030-4cbf-bbec-052c6eed971f",
    "platform": "afterquery",
    "title": "Associate",
@@ -21223,21 +21225,6 @@
    "type": "job",
    "posted": "2026-10-01",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4739920005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "turing-6208738004",
-   "platform": "turing",
-   "title": "Sr. Director, AI Ecosystem Partnerships",
-   "team": "",
-   "location": "United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-30",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6208738004",
    "countries": [
     "US"
    ],
@@ -21391,21 +21378,6 @@
    "exclude": []
   },
   {
-   "id": "turing-6192729004",
-   "platform": "turing",
-   "title": "Forward-Deployed AI Engineer",
-   "team": "",
-   "location": "Hyderabad, Telangana, India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-24",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6192729004",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "id": "turing-6192725004",
    "platform": "turing",
    "title": "Forward-Deployed AI Engineer",
@@ -21415,6 +21387,21 @@
    "type": "job",
    "posted": "2026-09-24",
    "url": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-6192729004",
+   "platform": "turing",
+   "title": "Forward-Deployed AI Engineer",
+   "team": "",
+   "location": "Hyderabad, Telangana, India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-24",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6192729004",
    "countries": [
     "IN"
    ],
@@ -21882,21 +21869,6 @@
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730836005",
    "countries": [
     "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4730306005",
-   "platform": "scale",
-   "title": "GenAI Compliance Operations & Programs Associate",
-   "team": "",
-   "location": "Mexico City, MX",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-03",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730306005",
-   "countries": [
-    "MX"
    ],
    "exclude": []
   },
@@ -22667,21 +22639,6 @@
    "exclude": []
   },
   {
-   "id": "scale-4718431005",
-   "platform": "scale",
-   "title": "Senior Manager, Research Scientist",
-   "team": "",
-   "location": "San Francisco, CA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-07-24",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4718431005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4717701005",
    "platform": "scale",
    "title": "Team Lead, ARC Software Engineering Team",
@@ -22954,8 +22911,8 @@
   {
    "id": "mercor-f455b12b-7982-46d4-a46a-df018203b559",
    "platform": "mercor",
-   "title": "Engineering Manager, Fraud & Compliance",
-   "team": "Engineering",
+   "title": "Head of Fraud Engineering",
+   "team": "Security",
    "location": "San Francisco",
    "remote": false,
    "type": "job",
@@ -23068,21 +23025,6 @@
    "url": "https://jobs.ashbyhq.com/handshake/23c2f266-cce4-44f0-ad2f-9a62cc9801d3",
    "countries": [
     "IN"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4699779005",
-   "platform": "scale",
-   "title": "Product Manager, Core Platform",
-   "team": "",
-   "location": "New York, NY; San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-27",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4699779005",
-   "countries": [
-    "US"
    ],
    "exclude": []
   },
@@ -23308,6 +23250,81 @@
    "type": "job",
    "posted": "2026-04-21",
    "url": "https://jobs.ashbyhq.com/mercor/cae88190-a2fd-4d04-9352-9f48fedb56a7",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4687384005",
+   "platform": "scale",
+   "title": "Engagement Manager (Hawaii), Public Sector",
+   "team": "",
+   "location": "Honolulu, HI",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-21",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4687384005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4687052005",
+   "platform": "scale",
+   "title": "Frontier Data Strategist",
+   "team": "",
+   "location": "San Francisco, CA; New York, NY",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-20",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4687052005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mercor-5bef09c2-fc72-4f20-8bd3-1b221cfa89d0",
+   "platform": "mercor",
+   "title": "Administrative Generalist",
+   "team": "Operations",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-18",
+   "url": "https://jobs.ashbyhq.com/mercor/5bef09c2-fc72-4f20-8bd3-1b221cfa89d0",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-f9055979-9c2d-4b5d-a0ec-f248205b1d16",
+   "platform": "afterquery",
+   "title": "Software Engineer - Applied AI",
+   "team": "Engineering",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-14",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/f9055979-9c2d-4b5d-a0ec-f248205b1d16",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "afterquery-96bad96c-d7ad-4dca-9f9d-a8ae3e6f2794",
+   "platform": "afterquery",
+   "title": "Software Engineer - RL Environments",
+   "team": "Engineering",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-04-14",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/96bad96c-d7ad-4dca-9f9d-a8ae3e6f2794",
    "countries": [
     "US"
    ],
