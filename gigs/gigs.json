@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17T11:01:07Z",
- "next": "2026-12-17T19:01:07Z",
+ "updated": "2026-12-17T15:01:38Z",
+ "next": "2026-12-17T23:01:38Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -325,6 +325,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABonn3arUknHlfMNNAebFV&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "micro1-3879b4ed-ac91-4328-8065-3f1cf47c0ab7",
+   "platform": "micro1",
+   "title": "Munitions and Ordnance SME",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-15",
+   "pay": "$80–$250/hr",
+   "url": "https://jobs.micro1.ai/post/3879b4ed-ac91-4328-8065-3f1cf47c0ab7?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-1bb4feaf-73ac-488a-b0ce-df0886a3eb8a",
    "platform": "micro1",
    "title": "AFSIM Engineer",
@@ -465,6 +479,20 @@
    "posted": "2026-12-15",
    "pay": "$7–$8/hr",
    "url": "https://jobs.micro1.ai/post/10f29710-4367-44b0-8b0d-0386baec73a0?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-2b318f58-1f19-413f-b0b4-a2c340644c5e",
+   "platform": "micro1",
+   "title": "Sensors, Electronics, and Communications SME",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$80–$250/hr",
+   "url": "https://jobs.micro1.ai/post/2b318f58-1f19-413f-b0b4-a2c340644c5e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -18250,6 +18278,21 @@
    "exclude": []
   },
   {
+   "id": "toloka-5079390101",
+   "platform": "toloka",
+   "title": "Moderator | Onsite Data Collection",
+   "team": "",
+   "location": "New York City Metropolitan Area (On-site)",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-17",
+   "url": "https://toloka.ai/careers/info?jid=5079390101&gh_jid=5079390101",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "handshake-415c73ab-57ea-4cca-b503-5641e31d084a",
    "platform": "handshake",
    "title": "Economist, Atlas Benchmarks",
@@ -18388,7 +18431,7 @@
    "id": "handshake-73af3fd9-44fa-4e4a-83fa-f65ce7c018fc",
    "platform": "handshake",
    "title": "Data Partnerships Associate, Generalist",
-   "team": "Careers",
+   "team": "Handshake AI",
    "location": "Nashville, TN",
    "remote": false,
    "type": "job",
@@ -21201,6 +21244,21 @@
    "exclude": []
   },
   {
+   "id": "toloka-4990730101",
+   "platform": "toloka",
+   "title": "Program Director — Enterprise Fine-Tuning",
+   "team": "",
+   "location": "United States",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-30",
+   "url": "https://toloka.ai/careers/info?jid=4990730101&gh_jid=4990730101",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "toloka-4989372101",
    "platform": "toloka",
    "title": "Program Director — Enterprise Fine-Tuning",
@@ -21238,21 +21296,6 @@
     "SE",
     "SI",
     "SK"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "toloka-4990730101",
-   "platform": "toloka",
-   "title": "Program Director — Enterprise Fine-Tuning",
-   "team": "",
-   "location": "United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-09-30",
-   "url": "https://toloka.ai/careers/info?jid=4990730101&gh_jid=4990730101",
-   "countries": [
-    "US"
    ],
    "exclude": []
   },
@@ -23265,51 +23308,6 @@
    "type": "job",
    "posted": "2026-04-21",
    "url": "https://jobs.ashbyhq.com/mercor/cae88190-a2fd-4d04-9352-9f48fedb56a7",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4687384005",
-   "platform": "scale",
-   "title": "Engagement Manager (Hawaii), Public Sector",
-   "team": "",
-   "location": "Honolulu, HI",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-21",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4687384005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4687052005",
-   "platform": "scale",
-   "title": "Frontier Data Strategist",
-   "team": "",
-   "location": "San Francisco, CA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-20",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4687052005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-5bef09c2-fc72-4f20-8bd3-1b221cfa89d0",
-   "platform": "mercor",
-   "title": "Administrative Generalist",
-   "team": "Operations",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-18",
-   "url": "https://jobs.ashbyhq.com/mercor/5bef09c2-fc72-4f20-8bd3-1b221cfa89d0",
    "countries": [
     "US"
    ],
