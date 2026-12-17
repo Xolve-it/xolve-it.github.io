@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T18:56:41Z",
- "next": "2026-12-17T02:56:41Z",
+ "updated": "2026-12-17T05:51:35Z",
+ "next": "2026-12-17T13:51:35Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -381,6 +381,62 @@
    "posted": "2026-12-15",
    "pay": "$7–$8/hr",
    "url": "https://jobs.micro1.ai/post/10f29710-4367-44b0-8b0d-0386baec73a0?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-16fac03f-f7fc-4ac6-9533-686a7f342db7",
+   "platform": "alignerr",
+   "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review (Remote)",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$75-250/hr",
+   "url": "https://www.alignerr.com/jobs/16fac03f-f7fc-4ac6-9533-686a7f342db7",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-cb69a97d-0974-4571-bdc0-d4931bfe92cf",
+   "platform": "alignerr",
+   "title": "Quantitative Developer (OCaml) – AI Code Review Specialist",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$75-250/hr",
+   "url": "https://www.alignerr.com/jobs/cb69a97d-0974-4571-bdc0-d4931bfe92cf",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-8618ced8-a79c-420b-ad66-68726bbf45d4",
+   "platform": "alignerr",
+   "title": "Quantitative Developer (OCaml) – AI Financial Code Reviewer",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$75-250/hr",
+   "url": "https://www.alignerr.com/jobs/8618ced8-a79c-420b-ad66-68726bbf45d4",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-0906efb3-4828-4236-924d-41357c6efe8f",
+   "platform": "alignerr",
+   "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$75-250/hr",
+   "url": "https://www.alignerr.com/jobs/0906efb3-4828-4236-924d-41357c6efe8f",
    "countries": [],
    "exclude": []
   },
@@ -1059,6 +1115,70 @@
    "exclude": []
   },
   {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABomJQ9ep0RTbr6S1DbKbJ",
+   "platform": "mercor",
+   "title": "Physical Therapist / Fitness Writer",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-10",
+   "pay": "$70/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABomJQ9ep0RTbr6S1DbKbJ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABomJQ4L0QF0ON48dNloRj",
+   "platform": "mercor",
+   "title": "Health Coach Annotator",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-10",
+   "pay": "$70/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABomJQ4L0QF0ON48dNloRj&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABomJQymz9a66E9gZLZp4Z",
+   "platform": "mercor",
+   "title": "Sleep Annotator",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-10",
+   "pay": "$90–$150/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABomJQymz9a66E9gZLZp4Z&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABomJQty7Xv2lfRaJP_5r-",
+   "platform": "mercor",
+   "title": "Nutrition & Dietary Habits Annotator",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-10",
+   "pay": "$70/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABomJQty7Xv2lfRaJP_5r-&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
    "countries": [],
    "exclude": [
     "AE",
@@ -1629,7 +1749,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-12-09",
-   "pay": "$55–$70/hr",
+   "pay": "$65–$85/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABolkjFFcbW5RZMJVG85hL&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -2748,7 +2868,7 @@
    "id": "handshake-e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
    "platform": "handshake",
    "title": "Support Specialist, Contract",
-   "team": "Global Support",
+   "team": "Careers",
    "location": "Remote (USA)",
    "remote": true,
    "type": "gig",
@@ -5373,7 +5493,7 @@
    "id": "handshake-fbb20e50-434b-4ffd-82b5-33e4c92d7aec",
    "platform": "handshake",
    "title": "Recruiting Coordinator (Contract)",
-   "team": "General & Administrative",
+   "team": "Careers",
    "location": "India",
    "remote": true,
    "type": "gig",
@@ -6483,6 +6603,20 @@
    "posted": "2026-11-17",
    "pay": "",
    "url": "https://work.turing.com/r/22Llbc1-1w",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
+   "platform": "alignerr",
+   "title": "Customer Support & Success Expert: AI Workflow Review",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-17",
+   "pay": "$55-75/hr",
+   "url": "https://www.alignerr.com/jobs/0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
    "countries": [],
    "exclude": []
   },
@@ -7957,6 +8091,318 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABocQXRHSLD4MqX_hGVZVy&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "alignerr-92f161da-0887-4c52-895f-b43d2bfa79ba",
+   "platform": "alignerr",
+   "title": "Russian-Speaking Gmail & Google Workspace AI Evaluator",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/92f161da-0887-4c52-895f-b43d2bfa79ba",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-8288fca1-a99a-4ff2-8fe3-2ab6f3656b40",
+   "platform": "alignerr",
+   "title": "Russian Workspace AI Evaluator – Gmail & Google Workspace",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/8288fca1-a99a-4ff2-8fe3-2ab6f3656b40",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-24e6621a-6a08-4f09-9365-47aba224f445",
+   "platform": "alignerr",
+   "title": "Russian Language AI Evaluator – Gmail & Google Workspace (NYC)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/24e6621a-6a08-4f09-9365-47aba224f445",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-4234d923-f878-49fa-91c9-7890c4a2d531",
+   "platform": "alignerr",
+   "title": "Russian-Speaking Workspace AI Evaluator – Gmail & Google Workspace",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/4234d923-f878-49fa-91c9-7890c4a2d531",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-df274557-6ec4-41db-a8dd-4a8971cf654c",
+   "platform": "alignerr",
+   "title": "Russian Language Evaluator – Gmail & Google Workspace AI",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/df274557-6ec4-41db-a8dd-4a8971cf654c",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-66eb9815-1e16-4a5e-b8d3-0a2f6ecba359",
+   "platform": "alignerr",
+   "title": "Portuguese (Portugal) Google Workspace AI Evaluator",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/66eb9815-1e16-4a5e-b8d3-0a2f6ecba359",
+   "countries": [
+    "PT"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-279104ab-2e8d-4902-8198-61100068975a",
+   "platform": "alignerr",
+   "title": "Portuguese (Portugal) Workspace AI Evaluator — Remote Contract",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/279104ab-2e8d-4902-8198-61100068975a",
+   "countries": [
+    "PT"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-4bdf97e0-67d9-484a-b8a3-660e5eb826c3",
+   "platform": "alignerr",
+   "title": "Portuguese (Portugal) Google Workspace AI Reviewer",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/4bdf97e0-67d9-484a-b8a3-660e5eb826c3",
+   "countries": [
+    "PT"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-07b72634-528f-43a6-8b46-f76c9a335232",
+   "platform": "alignerr",
+   "title": "Spanish Workspace Evaluator – Gmail & Google AI Review",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/07b72634-528f-43a6-8b46-f76c9a335232",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-b506a15a-6f6c-4268-8a48-3b298fb7f65b",
+   "platform": "alignerr",
+   "title": "Spanish Workspace Evaluator – Gmail & Google AI Reviewer",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/b506a15a-6f6c-4268-8a48-3b298fb7f65b",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-562fa900-511e-4799-8945-d94ee02963d4",
+   "platform": "alignerr",
+   "title": "French Workspace Evaluator – Gmail & Google AI Review",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/562fa900-511e-4799-8945-d94ee02963d4",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-14c9dbd1-e721-4780-86fc-8d552940e24c",
+   "platform": "alignerr",
+   "title": "German-Speaking Google Workspace AI Reviewer – London",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/14c9dbd1-e721-4780-86fc-8d552940e24c",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-9f497d5c-ece8-4ebd-8e6f-eda82aeb88cd",
+   "platform": "alignerr",
+   "title": "German Language AI Evaluator – Google Workspace (Remote, NYC)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/9f497d5c-ece8-4ebd-8e6f-eda82aeb88cd",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-5f712a08-7577-45e4-8e53-bd0f926a61bd",
+   "platform": "alignerr",
+   "title": "German-Speaking Workspace AI Evaluator – Zurich",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/5f712a08-7577-45e4-8e53-bd0f926a61bd",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-d6db9586-9bfa-4533-83cc-7c5daa8b8903",
+   "platform": "alignerr",
+   "title": "German Workspace AI Reviewer – Vienna",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/d6db9586-9bfa-4533-83cc-7c5daa8b8903",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-b3c6b38f-c690-4abe-8940-ce1ff79d9b00",
+   "platform": "alignerr",
+   "title": "German Language Evaluator – Gmail & Google Workspace AI",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/b3c6b38f-c690-4abe-8940-ce1ff79d9b00",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-b44c9fc5-4ae1-4ab4-a189-fab7fd115d9a",
+   "platform": "alignerr",
+   "title": "Italian-Speaking Google Workspace AI Evaluator (London)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/b44c9fc5-4ae1-4ab4-a189-fab7fd115d9a",
+   "countries": [
+    "GB"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-54c752dd-4cf0-4ab6-8767-5f73755ba094",
+   "platform": "alignerr",
+   "title": "Italian Language Expert: Gmail & Google Workspace AI Reviewer (NYC)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/54c752dd-4cf0-4ab6-8767-5f73755ba094",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-dae7516c-12da-4a3e-9fbd-d362cc70c5c7",
+   "platform": "alignerr",
+   "title": "Italian-Speaking Google Workspace AI Evaluator (Switzerland)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/dae7516c-12da-4a3e-9fbd-d362cc70c5c7",
+   "countries": [
+    "CH"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-acaa7af1-4e82-4ff4-8869-496db347f3c4",
+   "platform": "alignerr",
+   "title": "Italian-Speaking Google Workspace AI Reviewer (Remote, Germany)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/acaa7af1-4e82-4ff4-8869-496db347f3c4",
+   "countries": [
+    "DE"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-b3c71b0a-5054-432a-9b91-f706e067eaf2",
+   "platform": "alignerr",
+   "title": "Italian Language Expert: Google Workspace AI Evaluator",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-10",
+   "pay": "$15-35/hr",
+   "url": "https://www.alignerr.com/jobs/b3c71b0a-5054-432a-9b91-f706e067eaf2",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-a17eaf55-907e-4908-9d9e-5a5e2b604f79",
    "platform": "micro1",
    "title": "Legal Expert (Corporate & M&A)",
@@ -8381,6 +8827,64 @@
    "posted": "2026-11-07",
    "pay": "$60–$120/hr",
    "url": "https://jobs.micro1.ai/post/8f4f015b-1e88-4b4a-b66b-fb4a3d78b13a?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-558ca50f-363d-4eac-af0f-5f9223ebeb08",
+   "platform": "alignerr",
+   "title": "Finance Expert: AI Financial Reasoning Review",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-06",
+   "pay": "$60-80/hr",
+   "url": "https://www.alignerr.com/jobs/558ca50f-363d-4eac-af0f-5f9223ebeb08",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-e38d559c-e061-4fdd-b777-ba46bab07ccd",
+   "platform": "alignerr",
+   "title": "Legal Expert: AI Legal Reasoning Review",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-06",
+   "pay": "$60-80/hr",
+   "url": "https://www.alignerr.com/jobs/e38d559c-e061-4fdd-b777-ba46bab07ccd",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-ac04db27-3370-47ba-973a-bdd01d306557",
+   "platform": "alignerr",
+   "title": "Legal Expert: AI Legal Reasoning Review (Remote, US-Wide)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-06",
+   "pay": "$60-80/hr",
+   "url": "https://www.alignerr.com/jobs/ac04db27-3370-47ba-973a-bdd01d306557",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-f4e30ced-d6ac-4f83-a6cb-71fc1af68122",
+   "platform": "alignerr",
+   "title": "Legal Expert: AI Legal Reasoning Review (Policy & Regulatory Focus)",
+   "team": "General",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-06",
+   "pay": "$60-80/hr",
+   "url": "https://www.alignerr.com/jobs/f4e30ced-d6ac-4f83-a6cb-71fc1af68122",
    "countries": [],
    "exclude": []
   },
@@ -9369,7 +9873,7 @@
    "id": "handshake-ce0e36f5-66b1-4ffe-8a89-47cd6ccc2c95",
    "platform": "handshake",
    "title": "Workplace Experience Coordinator, India (Contract)",
-   "team": "General & Administrative",
+   "team": "Careers",
    "location": "India",
    "remote": false,
    "type": "gig",
@@ -9693,15 +10197,36 @@
     "AT",
     "AU",
     "BE",
+    "BG",
     "CA",
     "CH",
+    "CY",
+    "CZ",
     "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
     "FR",
     "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
     "LU",
+    "LV",
     "MC",
+    "MT",
     "NL",
     "NZ",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK",
     "US"
    ],
    "exclude": [],
@@ -12322,7 +12847,7 @@
    "id": "handshake-7f607c0b-291d-4c17-9897-6d8c5d35eb00",
    "platform": "handshake",
    "title": "AI Red Teamer, Cybersecurity (Remote)",
-   "team": "General & Administrative",
+   "team": "Handshake AI",
    "location": "Remote (USA)",
    "remote": true,
    "type": "gig",
@@ -12337,7 +12862,7 @@
    "id": "handshake-87c44874-6f3d-4814-8721-f214ea5eceed",
    "platform": "handshake",
    "title": "AI Red Teamer, CBRNE (Remote)",
-   "team": "General & Administrative",
+   "team": "Handshake AI",
    "location": "Remote (USA)",
    "remote": true,
    "type": "gig",
@@ -17750,10 +18275,70 @@
    "exclude": []
   },
   {
+   "id": "handshake-415c73ab-57ea-4cca-b503-5641e31d084a",
+   "platform": "handshake",
+   "title": "Economist, Atlas Benchmarks",
+   "team": "Handshake AI",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-17",
+   "url": "https://jobs.ashbyhq.com/handshake/415c73ab-57ea-4cca-b503-5641e31d084a",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-6741d7db-47e5-4ccf-835c-0abb2d03d774",
+   "platform": "handshake",
+   "title": "Software Engineer Intern",
+   "team": "Careers",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-17",
+   "url": "https://jobs.ashbyhq.com/handshake/6741d7db-47e5-4ccf-835c-0abb2d03d774",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mercor-ae344099-3fde-4027-bfde-f953db8b4728",
+   "platform": "mercor",
+   "title": "Software Engineer, Frontier Data Products",
+   "team": "Engineering",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-16",
+   "url": "https://jobs.ashbyhq.com/mercor/ae344099-3fde-4027-bfde-f953db8b4728",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-d180912f-baca-4fda-adb3-a7cb0b02e51d",
+   "platform": "handshake",
+   "title": "Senior Strategic Projects Lead",
+   "team": "Handshake AI",
+   "location": "India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-16",
+   "url": "https://jobs.ashbyhq.com/handshake/d180912f-baca-4fda-adb3-a7cb0b02e51d",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
+  },
+  {
    "id": "handshake-b92add8f-56a6-48df-beb6-6f24de949c03",
    "platform": "handshake",
    "title": "Data Partnerships Lead - Professionals / STEM",
-   "team": "Employer Revenue",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -17768,7 +18353,7 @@
    "id": "handshake-cc8ba5b3-9143-4e34-a3ab-4385e9fb7ee8",
    "platform": "handshake",
    "title": "Data Partnerships Lead - Embedded STEM",
-   "team": "Employer Revenue",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -17783,7 +18368,7 @@
    "id": "handshake-d4eaa66a-d789-4793-bb4d-065926470da6",
    "platform": "handshake",
    "title": "Data Partnerships Lead - Embedded Professionals",
-   "team": "Employer Revenue",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -17798,7 +18383,7 @@
    "id": "handshake-f8a6aee8-09f9-4d29-ac91-517456ccd6cb",
    "platform": "handshake",
    "title": "Growth Marketing Manager",
-   "team": "Marketing",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -17828,7 +18413,7 @@
    "id": "handshake-73af3fd9-44fa-4e4a-83fa-f65ce7c018fc",
    "platform": "handshake",
    "title": "Data Partnerships Associate, Generalist",
-   "team": "Engineering",
+   "team": "Careers",
    "location": "Nashville, TN",
    "remote": false,
    "type": "job",
@@ -17843,7 +18428,7 @@
    "id": "handshake-5e0ad7cf-cea6-416d-a40c-64014f40886a",
    "platform": "handshake",
    "title": "Senior Staff Software Engineer, Fellow Experience",
-   "team": "Engineering",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -17858,7 +18443,7 @@
    "id": "handshake-1c25fd27-fdc1-4ac4-97fe-5fc5264bfaca",
    "platform": "handshake",
    "title": "Data Partnerships Associate, STEM / Engineering",
-   "team": "Engineering",
+   "team": "Handshake AI",
    "location": "Nashville, TN",
    "remote": false,
    "type": "job",
@@ -17873,7 +18458,7 @@
    "id": "handshake-fe9f2b1d-8d8f-49d9-bebc-9268f4d9b5da",
    "platform": "handshake",
    "title": "GTM Engineer",
-   "team": "Employer Revenue",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -17903,7 +18488,7 @@
    "id": "handshake-b153259e-1c23-4822-a768-e14142f4218b",
    "platform": "handshake",
    "title": "Senior Security Engineer",
-   "team": "Engineering",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -17918,7 +18503,7 @@
    "id": "handshake-0c8bf209-317f-4c01-ae18-c9a97ab70de9",
    "platform": "handshake",
    "title": "Senior Staff Software Engineer, AI Developer Platform",
-   "team": "Engineering",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -17933,7 +18518,7 @@
    "id": "handshake-541a8ccf-6148-4762-a110-fb92066806d8",
    "platform": "handshake",
    "title": "Head of Business Operations",
-   "team": "Customer Success",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -18023,7 +18608,7 @@
    "id": "handshake-62a9e281-5362-4063-b3b1-9c368d6593e8",
    "platform": "handshake",
    "title": "Pay Operations Manager",
-   "team": "General & Administrative",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -18053,7 +18638,7 @@
    "id": "handshake-cc0876a4-3f7e-4b3e-ba31-08f1ceb39deb",
    "platform": "handshake",
    "title": "Staff Software Engineer, Pay, Trust and Safety",
-   "team": "Engineering",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -18068,7 +18653,7 @@
    "id": "handshake-900c3f02-ea0e-493c-b2c9-51d444003bc1",
    "platform": "handshake",
    "title": "Forward Deployed Engineer, LLM Safety",
-   "team": "Engineering",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -18083,7 +18668,7 @@
    "id": "handshake-593e9ac8-e9c9-4f95-9c34-fa674fcfbbad",
    "platform": "handshake",
    "title": "Forward Deployed Engineer II",
-   "team": "Engineering",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -18128,7 +18713,7 @@
    "id": "handshake-685baba1-d855-4d54-8d1e-f0dde9dfc845",
    "platform": "handshake",
    "title": "Staff Product Manager, Handshake AI",
-   "team": "Product",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -18143,7 +18728,7 @@
    "id": "handshake-b458f537-5380-43c0-9aba-dd65c89421ab",
    "platform": "handshake",
    "title": "Senior Executive Assistant",
-   "team": "General & Administrative",
+   "team": "Careers",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -18158,7 +18743,7 @@
    "id": "handshake-0815b656-598c-4e76-83e9-88cfc0405030",
    "platform": "handshake",
    "title": "Executive Business Partner",
-   "team": "General & Administrative",
+   "team": "Careers",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -18398,7 +18983,7 @@
    "id": "handshake-c1dd3fbd-bf0b-45d1-ba27-c15b12269e10",
    "platform": "handshake",
    "title": "Account Manager, EMEA",
-   "team": "Employer Revenue",
+   "team": "Careers",
    "location": "London, UK",
    "remote": true,
    "type": "job",
@@ -18608,7 +19193,7 @@
    "id": "handshake-c57961b2-fdfa-4537-84b0-6416c42de9e4",
    "platform": "handshake",
    "title": "Senior Forward Deployed Engineer",
-   "team": "Engineering",
+   "team": "Handshake AI",
    "location": "India",
    "remote": false,
    "type": "job",
@@ -18713,7 +19298,7 @@
    "id": "handshake-e268b973-f9b3-46b8-afe8-31254a430451",
    "platform": "handshake",
    "title": "Sr Manager, GTM Engineering",
-   "team": "Employer Revenue",
+   "team": "Careers",
    "location": "San Francisco, CA",
    "remote": true,
    "type": "job",
@@ -18818,7 +19403,7 @@
    "id": "handshake-a1e2aef1-666c-4c0e-9cec-70bbd3392b6d",
    "platform": "handshake",
    "title": "Strategic Customer Success Manager, Federal",
-   "team": "Employer Revenue",
+   "team": "Careers",
    "location": "Remote (USA)",
    "remote": true,
    "type": "job",
@@ -18833,7 +19418,7 @@
    "id": "handshake-45b712a7-9b9b-4c4d-bc63-99cfb12d65ba",
    "platform": "handshake",
    "title": "Strategic Customer Success Manager, Federal",
-   "team": "Employer Revenue",
+   "team": "Careers",
    "location": "New York, NY",
    "remote": true,
    "type": "job",
@@ -19235,21 +19820,6 @@
    "exclude": []
   },
   {
-   "id": "afterquery-4098a544-8e4b-4fca-b75f-4bdb7e3f2411",
-   "platform": "afterquery",
-   "title": "Controller",
-   "team": "Internal Ops",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-11-11",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/4098a544-8e4b-4fca-b75f-4bdb7e3f2411",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "mercor-44cf5f07-342d-4f64-9062-3617beb88b31",
    "platform": "mercor",
    "title": "Research Engineer, Real Environments",
@@ -19643,7 +20213,7 @@
    "id": "handshake-a9f89a81-db49-491a-a4ce-35b85b7f4b7f",
    "platform": "handshake",
    "title": "Enterprise Customer Success Manager",
-   "team": "Employer Revenue",
+   "team": "Careers",
    "location": "Remote (USA)",
    "remote": true,
    "type": "job",
@@ -19778,7 +20348,7 @@
    "id": "handshake-3a07888c-b383-4153-b2b2-9db418c5b20f",
    "platform": "handshake",
    "title": "Revenue Operations Manager",
-   "team": "Employer Revenue",
+   "team": "Careers",
    "location": "San Francisco, CA",
    "remote": true,
    "type": "job",
@@ -19955,7 +20525,7 @@
    "id": "handshake-94c7e55d-41ba-46c0-b89b-3537c9e1b793",
    "platform": "handshake",
    "title": "Strategic Insights Manager",
-   "team": "Employer Revenue",
+   "team": "Careers",
    "location": "San Francisco, CA",
    "remote": true,
    "type": "job",
@@ -20105,7 +20675,7 @@
    "id": "handshake-472c5e06-3fb6-4d71-b346-19a284ad67d0",
    "platform": "handshake",
    "title": "Strategic Account Executive",
-   "team": "Employer Revenue",
+   "team": "Careers",
    "location": "Remote (USA)",
    "remote": true,
    "type": "job",
@@ -20120,7 +20690,7 @@
    "id": "handshake-05a34725-3340-4cbe-a83b-2537de8eef38",
    "platform": "handshake",
    "title": "Director of Communications, Careers",
-   "team": "Corporate Communications",
+   "team": "Careers",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -20156,21 +20726,6 @@
    "type": "job",
    "posted": "2026-10-19",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4735665005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "handshake-e0b40e5e-cf1a-4413-aa92-356875d0d8d1",
-   "platform": "handshake",
-   "title": "Privacy Associate",
-   "team": "General & Administrative",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-10-16",
-   "url": "https://jobs.ashbyhq.com/handshake/e0b40e5e-cf1a-4413-aa92-356875d0d8d1",
    "countries": [
     "US"
    ],
@@ -20240,7 +20795,7 @@
    "id": "handshake-11625d7a-36cc-48b9-808a-ae020c0bf535",
    "platform": "handshake",
    "title": "Senior Data Analyst, Finance and Payments",
-   "team": "General & Administrative",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -20255,7 +20810,7 @@
    "id": "handshake-0940746f-8856-449e-b629-0890daadbdd7",
    "platform": "handshake",
    "title": "Director, AI Product Counsel",
-   "team": "General & Administrative",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -20357,25 +20912,10 @@
    "exclude": []
   },
   {
-   "id": "scale-4741462005",
-   "platform": "scale",
-   "title": "Field Marketing & Events Manager",
-   "team": "",
-   "location": "San Francisco, CA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-10-12",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4741462005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "handshake-607e1d72-e7e8-4476-938f-b74dbe7ac9ef",
    "platform": "handshake",
    "title": "Forward Deployed Engineer II",
-   "team": "Engineering",
+   "team": "Handshake AI",
    "location": "India",
    "remote": false,
    "type": "job",
@@ -20390,7 +20930,7 @@
    "id": "handshake-8d05df68-16fa-4b94-a59e-668ea3888a3d",
    "platform": "handshake",
    "title": "Product Marketing Lead, Labs & Research",
-   "team": "Customer Success",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -20569,7 +21109,7 @@
    "id": "handshake-24b8fa12-7c5d-44f8-98f9-8b85d0585f28",
    "platform": "handshake",
    "title": "Manager, GTM Systems",
-   "team": "Employer Revenue",
+   "team": "Careers",
    "location": "San Francisco, CA",
    "remote": true,
    "type": "job",
@@ -20911,7 +21451,7 @@
    "id": "handshake-2b768024-51a1-4014-8980-603f61ce3709",
    "platform": "handshake",
    "title": "Senior Product Marketing Manager, Enterprise AI",
-   "team": "Marketing",
+   "team": "Handshake AI",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -21061,7 +21601,7 @@
    "id": "handshake-e2625047-5b76-4d3b-bf44-82278625782e",
    "platform": "handshake",
    "title": "Senior Forward Deployed Engineer, Enterprise AI",
-   "team": "Engineering",
+   "team": "Enterprise",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -21136,7 +21676,7 @@
    "id": "handshake-03769630-780c-4b80-a148-6925f75f9dd9",
    "platform": "handshake",
    "title": "Forward Deployed Engineer II (Bulgaria)",
-   "team": "Engineering",
+   "team": "Handshake AI",
    "location": "Sofia, Bulgaria",
    "remote": true,
    "type": "job",
@@ -21376,7 +21916,7 @@
    "id": "handshake-c91b7ebf-2c69-4d91-809d-a30ea0b9dc18",
    "platform": "handshake",
    "title": "Forward Deployed Engineer, Enterprise AI",
-   "team": "Engineering",
+   "team": "Enterprise",
    "location": "San Francisco, CA",
    "remote": false,
    "type": "job",
@@ -22082,7 +22622,7 @@
    "id": "handshake-a4d765fd-567b-4d27-b614-a2735af19f0a",
    "platform": "handshake",
    "title": "Enterprise Customer Success Manager",
-   "team": "Employer Revenue",
+   "team": "Careers",
    "location": "San Francisco, CA",
    "remote": true,
    "type": "job",
@@ -22142,7 +22682,7 @@
    "id": "handshake-f632f0c3-0b9c-49a7-984b-de92e18e6d0b",
    "platform": "handshake",
    "title": "Forward Deployed Engineer I",
-   "team": "Engineering",
+   "team": "Handshake AI",
    "location": "India",
    "remote": false,
    "type": "job",
@@ -22604,21 +23144,6 @@
    "exclude": []
   },
   {
-   "id": "scale-4694865005",
-   "platform": "scale",
-   "title": "Staff Frontier Agents Engineer (Forward Deployed Engineering)",
-   "team": "",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-05-15",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4694865005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "scale-4688021005",
    "platform": "scale",
    "title": "Finance Systems Integration Lead",
@@ -22780,518 +23305,6 @@
    "type": "job",
    "posted": "2026-04-21",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4687384005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4687052005",
-   "platform": "scale",
-   "title": "Frontier Data Strategist",
-   "team": "",
-   "location": "San Francisco, CA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-20",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4687052005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-5bef09c2-fc72-4f20-8bd3-1b221cfa89d0",
-   "platform": "mercor",
-   "title": "Administrative Generalist",
-   "team": "Operations",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-18",
-   "url": "https://jobs.ashbyhq.com/mercor/5bef09c2-fc72-4f20-8bd3-1b221cfa89d0",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-f9055979-9c2d-4b5d-a0ec-f248205b1d16",
-   "platform": "afterquery",
-   "title": "Software Engineer - Applied AI",
-   "team": "Engineering",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-14",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/f9055979-9c2d-4b5d-a0ec-f248205b1d16",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-96bad96c-d7ad-4dca-9f9d-a8ae3e6f2794",
-   "platform": "afterquery",
-   "title": "Software Engineer - RL Environments",
-   "team": "Engineering",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-14",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/96bad96c-d7ad-4dca-9f9d-a8ae3e6f2794",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-41a7fe68-6892-4d98-bb0e-857d63bd721d",
-   "platform": "afterquery",
-   "title": "Research Scientist - Post Training",
-   "team": "Research",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-04-14",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/41a7fe68-6892-4d98-bb0e-857d63bd721d",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4674913005",
-   "platform": "scale",
-   "title": "Staff Software Engineer, Public Sector",
-   "team": "",
-   "location": "San Francisco, CA; St. Louis, MO; New York, NY; Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-31",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4674913005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-97b8c17e-e438-4b61-bab1-9ae18e2c3f34",
-   "platform": "mercor",
-   "title": "Research Engineer - Environments, Data and Post-Training",
-   "team": "Research",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-25",
-   "url": "https://jobs.ashbyhq.com/mercor/97b8c17e-e438-4b61-bab1-9ae18e2c3f34",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4673310005",
-   "platform": "scale",
-   "title": "Senior Full-Stack Software Engineer, (Forward Deployed), GPS",
-   "team": "",
-   "location": "London, UK",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-24",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4673310005",
-   "countries": [
-    "GB"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4673314005",
-   "platform": "scale",
-   "title": "Staff FullStack Software Engineer, (Forward Deployed), GPS",
-   "team": "",
-   "location": "Doha, Qatar ",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-24",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4673314005",
-   "countries": [
-    "QA"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "turing-5819904004",
-   "platform": "turing",
-   "title": "Research Engineer, Frontier Data",
-   "team": "",
-   "location": "Brazil",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-23",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/5819904004",
-   "countries": [
-    "BR"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "handshake-9c1fe075-be13-468f-bc0f-c8cfb5d62581",
-   "platform": "handshake",
-   "title": "Staff Software Engineer, Consumer Experience",
-   "team": "Careers",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-20",
-   "url": "https://jobs.ashbyhq.com/handshake/9c1fe075-be13-468f-bc0f-c8cfb5d62581",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4675684005",
-   "platform": "scale",
-   "title": "Research Scientist, AI Safety and Alignment",
-   "team": "",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-20",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4675684005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4674863005",
-   "platform": "scale",
-   "title": "DevOps Engineer, Infrastructure & Security",
-   "team": "",
-   "location": "Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-18",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4674863005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4673771005",
-   "platform": "scale",
-   "title": "Software Engineer, ARC Team",
-   "team": "",
-   "location": "San Francisco, CA; St. Louis, MO; New York, NY; Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-16",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4673771005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4673051005",
-   "platform": "scale",
-   "title": "Forward Deployed Product Manager, Enterprise",
-   "team": "",
-   "location": "New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-13",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4673051005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "turing-5822280004",
-   "platform": "turing",
-   "title": "Staff Research Engineer",
-   "team": "",
-   "location": "United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-09",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/5822280004",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-c33f01ac-783a-4ab3-9efe-d29a060c4524",
-   "platform": "afterquery",
-   "title": "Software Engineer - Platform Infrastructure",
-   "team": "Engineering",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-08",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/c33f01ac-783a-4ab3-9efe-d29a060c4524",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-9c546843-035f-4400-9d0d-d5de5f7205ff",
-   "platform": "mercor",
-   "title": "Research Program Manager",
-   "team": "Research",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-07",
-   "url": "https://jobs.ashbyhq.com/mercor/9c546843-035f-4400-9d0d-d5de5f7205ff",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-60552b99-bf5a-4ccd-ad64-99fd51a83732",
-   "platform": "mercor",
-   "title": "Recruiting Coordinator",
-   "team": "Engineering",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-03-03",
-   "url": "https://jobs.ashbyhq.com/mercor/60552b99-bf5a-4ccd-ad64-99fd51a83732",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-23922db4-3611-4d5f-ab57-15413e5b25ee",
-   "platform": "afterquery",
-   "title": "Marketing Lead",
-   "team": "Revenue",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-02-24",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/23922db4-3611-4d5f-ab57-15413e5b25ee",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4665557005",
-   "platform": "scale",
-   "title": "Infrastructure Software Engineer, Enterprise GenAI",
-   "team": "",
-   "location": "San Francisco, CA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-02-23",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4665557005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "toloka-4786127101",
-   "platform": "toloka",
-   "title": "Director of Sales - AI Frontier Labs",
-   "team": "",
-   "location": "USA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-02-19",
-   "url": "https://toloka.ai/careers/info?jid=4786127101&gh_jid=4786127101",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4663481005",
-   "platform": "scale",
-   "title": "Solutions Engineer (Clearance Required)",
-   "team": "",
-   "location": "Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-02-17",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4663481005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4660340005",
-   "platform": "scale",
-   "title": "Machine Learning Fellow - Human Frontier Collective",
-   "team": "",
-   "location": "Canada; United Kingdom; United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-02-12",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4660340005",
-   "countries": [
-    "CA",
-    "GB",
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-9bcf6c52-0906-485a-8b8d-95db564520d9",
-   "platform": "afterquery",
-   "title": "Strategic Projects Associate - Coding",
-   "team": "Operations",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-02-10",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/9bcf6c52-0906-485a-8b8d-95db564520d9",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4658162005",
-   "platform": "scale",
-   "title": "Senior/Staff Machine Learning Research Engineer, General Agents, Enterprise GenAI",
-   "team": "",
-   "location": "San Francisco, CA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-02-10",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4658162005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-77022ff0-8e15-46e2-b94f-905d31ca1e8c",
-   "platform": "afterquery",
-   "title": "Strategic Projects Lead - Coding",
-   "team": "Operations",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-02-09",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/77022ff0-8e15-46e2-b94f-905d31ca1e8c",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4654382005",
-   "platform": "scale",
-   "title": "Staff Machine Learning Engineer, Public Sector",
-   "team": "",
-   "location": "Denver, CO; Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-30",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4654382005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4602177005",
-   "platform": "scale",
-   "title": "Frontier Agent Engineering Manager, Enterprise",
-   "team": "",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-27",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4602177005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4644742005",
-   "platform": "scale",
-   "title": "Forward Deployed Product Manager, Enterprise",
-   "team": "",
-   "location": "London, UK",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-19",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4644742005",
-   "countries": [
-    "GB"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4650514005",
-   "platform": "scale",
-   "title": "Product Manager of AI Applications, Global Public Sector",
-   "team": "",
-   "location": "Riyadh, Saudi Arabia",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-16",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4650514005",
-   "countries": [
-    "SA"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4649903005",
-   "platform": "scale",
-   "title": "Staff Software Engineer, Data Platform",
-   "team": "",
-   "location": "San Francisco, CA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-15",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4649903005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-b560990b-6743-4db3-8953-98d5f55e4af1",
-   "platform": "mercor",
-   "title": "Strategic Project Associate",
-   "team": "Operations",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-14",
-   "url": "https://jobs.ashbyhq.com/mercor/b560990b-6743-4db3-8953-98d5f55e4af1",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4646888005",
-   "platform": "scale",
-   "title": "Security Engineer, Infrastructure",
-   "team": "",
-   "location": "New York, NY; San Francisco, CA; Seattle, WA; Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-01-12",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4646888005",
    "countries": [
     "US"
    ],
