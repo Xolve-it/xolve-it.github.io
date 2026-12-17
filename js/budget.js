@@ -19,6 +19,20 @@
   // Nigeria's headline inflation, NBS, November 2026 (published 15 Dec 2026).
   const INFLATION = { rate: 13.92, food: 17.94, label: "NBS, November 2026" };
   const SYM = { NGN: "₦", USD: "$", GBP: "£", EUR: "€" };
+  const VERSION = "1.1";
+  const SITE = "https://xolve-it.pages.dev";
+  const HELLO_URL = "https://jpcontact-api-1621e5.azurewebsites.net/api/budget/hello";
+  const UID_KEY = "xolve-budget-uid";
+  const HELLO_DAY_KEY = "xolve-budget-hello-day";
+
+  // Which app is this? The website, the installed web app, or the Windows / Mac app (Tauri).
+  const APP = (() => {
+    if (window.__TAURI__ || location.protocol === "tauri:" || location.hostname === "tauri.localhost")
+      return /Mac/i.test(navigator.userAgent) ? "mac" : "windows";
+    if ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) return "pwa";
+    return "web";
+  })();
+  const IS_DESKTOP = APP === "windows" || APP === "mac";
   const app = document.getElementById("app");
   const sheet = document.getElementById("sheet");
   const toastEl = document.getElementById("toast");
@@ -65,6 +79,100 @@
   }
   function load() {
     try { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+
+  // ---------- counting users (no figures ever leave the device) ----------
+  // A random id per install, kept even if the budget is erased, so one person counts once.
+  function installId() {
+    let id = "";
+    try { id = localStorage.getItem(UID_KEY) || ""; } catch (e) { /* storage blocked */ }
+    if (!/^[a-z0-9]{16,40}$/.test(id)) {
+      const a = new Uint8Array(24); crypto.getRandomValues(a);
+      id = Array.from(a, (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+      try { localStorage.setItem(UID_KEY, id); } catch (e) { /* storage blocked */ }
+    }
+    return id;
+  }
+  const isDevHost = () => /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !/[?&]hello=1/.test(location.search);
+  function monthsTracked() {
+    return S ? new Set(S.tx.filter((t) => !t.start).map((t) => t.date.slice(0, 7))).size : 0;
+  }
+  function hello(event, extra = {}) {
+    if (isDevHost()) return;
+    const P = window.XolvePricing;
+    const cc = P && /^[A-Z]{2}/.test(P.country || "") ? P.country.slice(0, 2) : "";
+    const body = JSON.stringify(Object.assign({
+      id: installId(), event, app: APP, version: VERSION,
+      kind: S ? (S.books.length > 1 ? "both" : S.books[0].kind) : undefined,
+      currency: S ? S.currency : undefined, country: cc || undefined, months: monthsTracked(),
+    }, extra));
+    try {
+      // text/plain + sendBeacon: no CORS round trip, works from the website, installed app and desktop apps.
+      if (navigator.sendBeacon && navigator.sendBeacon(HELLO_URL, new Blob([body], { type: "text/plain" }))) return;
+    } catch (e) { /* fall through */ }
+    try { fetch(HELLO_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body }); } catch (e) { /* offline */ }
+  }
+  function helloDaily() {
+    let last = "";
+    try { last = localStorage.getItem(HELLO_DAY_KEY) || ""; } catch (e) { /* storage blocked */ }
+    if (last === todayStr() || !S) return;
+    try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e) { /* storage blocked */ }
+    hello("open");
+  }
+
+  // Sign-up: a name and an email or phone number. Checked here because the reply isn't read.
+  function parseSignup(name, contact) {
+    name = String(name || "").trim(); contact = String(contact || "").trim();
+    if (!name && !contact) return { skip: true };
+    if (!name) return { error: "Please add your name." };
+    if (!contact) return { error: "Please add an email address or a WhatsApp number." };
+    if (contact.includes("@")) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) return { error: "Please check your email address." };
+      return { name, email: contact, phone: "" };
+    }
+    if ((contact.match(/\d/g) || []).length < 7) return { error: "Please check your WhatsApp or phone number." };
+    return { name, email: "", phone: contact };
+  }
+  function signUp(p, tips) {
+    S.profile = { name: p.name, email: p.email, phone: p.phone, tips: !!tips, at: todayStr() };
+    save();
+    hello("signup", { name: p.name, email: p.email, phone: p.phone, tips: !!tips });
+  }
+
+  // ---------- opening Xolve pages ----------
+  // On the website, go there in the same tab. In the Windows / Mac app, open the person's browser.
+  function openSite(path) {
+    const url = /^https?:/.test(path) ? path : SITE + path;
+    if (IS_DESKTOP) {
+      const T = window.__TAURI__;
+      if (T && T.opener && T.opener.openUrl) { T.opener.openUrl(url); return; }
+      if (T && T.core && T.core.invoke) { T.core.invoke("plugin:opener|open_url", { url }); return; }
+      window.open(url, "_blank");
+      return;
+    }
+    location.href = path;
+  }
+  const b64url = (str) => btoa(String.fromCharCode(...new TextEncoder().encode(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+  // Hand the forecast summary to the Financial Model order page, then go there.
+  function goModel(where) {
+    const brief = forecastAll().brief;
+    if (where === "figures") hello("figures"); else hello("upsell", { where });
+    if (IS_DESKTOP) { openSite("/start/finance/?from=budget#brief=" + b64url(JSON.stringify(brief))); return; }
+    try { localStorage.setItem(BRIEF_KEY, JSON.stringify(brief)); } catch (e) { /* ignore */ }
+    openSite("/start/finance/?from=budget#order");
+  }
+  const modelPrice = () => {
+    const P = window.XolvePricing;
+    const amt = P && S && SYM[S.currency] ? P.label("finance", { plain: true, cur: S.currency }) : "";
+    return amt ? "From " + amt + (S.currency === "NGN" ? " (launch offer)" : "") : "";
+  };
+  function upsell(where, title, text, cta = "Get my financial model →") {
+    const price = modelPrice();
+    return `<div class="bup" data-up="${where}">
+      <div><b>${title}</b><p>${text}${price ? ` <span class="bup__price">${esc(price)}</span>` : ""}</p></div>
+      <button class="bbtn bbtn--neon bbtn--sm" type="button" data-model="${where}">${cta}</button>
+    </div>`;
   }
 
   // ---------- starter categories ----------
@@ -242,8 +350,17 @@
     app.innerHTML = `
       <section class="bstart">
         <h2>Let's set up your budget</h2>
-        <p class="bmuted">Three quick questions. You can change everything later.</p>
+        <p class="bmuted">Sign up free, then three quick questions. You can change everything later.</p>
         <form class="bform" id="startForm" novalidate>
+          <fieldset class="bsign">
+            <legend>Sign up free</legend>
+            <div class="bform bform--2">
+              <label class="bf">Your name<input name="name" autocomplete="name" maxlength="100"></label>
+              <label class="bf">Email or WhatsApp number<input name="contact" autocomplete="email" maxlength="254" placeholder="you@example.com or 0803…"></label>
+            </div>
+            <label class="bcheck"><input type="checkbox" name="tips"> Send me a monthly money tip and Xolve offers. I can stop any time.</label>
+            <p class="bmuted bsmall">Why sign up? A backup reminder, early access to Budget Plus (sync across your devices), and help from a real person if you get stuck. Your budget figures stay on this device either way.</p>
+          </fieldset>
           <div class="bf">Who is this budget for?
             <div class="bcards3">
               <label class="bopt"><input type="radio" name="who" value="personal" checked><span><b>Me and my household</b><small>Salary, family, rent, school fees</small></span></label>
@@ -270,21 +387,32 @@
             <input name="income" inputmode="decimal" placeholder="${SYM[c] || ""}0">
             <small>Used for your 12-month forecast. You'll record real money as it arrives.</small>
           </label>
+          <p class="oerr" id="startErr" role="alert" hidden></p>
           <div class="bbtns">
-            <button class="bbtn bbtn--ink" type="submit">Start my budget →</button>
+            <button class="bbtn bbtn--ink" type="submit">Sign up and start →</button>
+            <button class="bbtn" type="button" id="skipSign">Start without signing up</button>
             <button class="bbtn" type="button" id="demo">Try it with example figures</button>
           </div>
-          <p class="bmuted bsmall">Your budget is saved in this browser only. No sign-up, no bank login, nothing sent to us.</p>
+          <p class="bmuted bsmall">Your budget is saved on this device only: no bank login, and your figures are never sent to us. We count how many people use the planner, without any figures. <a href="/budget/privacy/">Privacy notice</a></p>
         </form>
       </section>`;
     const f = document.getElementById("startForm");
-    f.addEventListener("submit", (e) => {
-      e.preventDefault();
+    const begin = (withSignup) => {
+      const err = document.getElementById("startErr");
+      const p = withSignup ? parseSignup(f.name.value, f.contact.value) : { skip: true };
+      if (withSignup && p.skip) { err.textContent = "Add your name and an email or WhatsApp number, or choose Start without signing up."; err.hidden = false; f.name.focus(); return; }
+      if (p.error) { err.textContent = p.error; err.hidden = false; return; }
       S = newState({ who: f.who.value, start: f.start.value, income: f.income.value, regular: f.regular.value === "1", currency: f.currency.value });
-      save(); view = "plan"; month = thisMonth(); render();
-      toast("Your budget is ready. Give your money jobs below.");
-    });
-    document.getElementById("demo").addEventListener("click", () => { S = demoState(f.currency.value); save(); view = "plan"; month = thisMonth(); render(); toast("Example figures loaded. Erase them any time in Settings."); });
+      save();
+      hello("open");
+      try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e2) { /* storage blocked */ }
+      if (!p.skip) signUp(p, f.tips.checked);
+      view = "plan"; month = thisMonth(); render();
+      toast(p.skip ? "Your budget is ready. Give your money jobs below." : `Welcome, ${p.name.split(" ")[0]}. Your budget is ready.`);
+    };
+    f.addEventListener("submit", (e) => { e.preventDefault(); begin(true); });
+    document.getElementById("skipSign").addEventListener("click", () => begin(false));
+    document.getElementById("demo").addEventListener("click", () => { S = demoState(f.currency.value); save(); hello("open", { kind: "demo" }); view = "plan"; month = thisMonth(); render(); toast("Example figures loaded. Erase them any time in Settings."); });
   }
 
   // ----- Plan -----
@@ -306,6 +434,8 @@
       </div>
       ${r.carriedOver > 0 ? `<p class="bnote bnote--warn">Last month you spent ${money(r.carriedOver)} more than planned in some categories, so that came out of this month's money.</p>` : ""}
       ${r.uncategorised > 0 ? `<p class="bnote bnote--warn">${money(r.uncategorised)} of spending has no category yet. Open <b>Track</b> to sort it.</p>` : ""}
+      ${signNudge()}
+      ${isNow && monthsTracked() >= 3 && book().kind === "business" ? upsell("plan-milestone", `${monthsTracked()} months of real records`, "That's what banks and investors ask for. Turn them into a financial model you can take to a lender.") : ""}
       ${r.ready > 0 ? `<p class="bnote">Tip: fill your <b>Needs</b> and <b>bills</b> first, then your <b>pots</b>, then wants. Leftover money in a category rolls into next month.</p>` : ""}
       <div class="bbtns bnoprint">
         <button class="bbtn bbtn--sm" id="copyPrev">Copy last month's plan</button>
@@ -456,6 +586,11 @@
           <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="submit">Save</button>${p && p.monthly ? `<button class="bbtn bbtn--sm" type="button" data-fund="${c.id}" data-amt="${p.monthly}">Plan ${money(p.monthly)} this month</button>` : ""}</div>
         </form>`;
       }).join("")}
+      ${(() => {
+        const needs = monthlyNeeds(month);
+        const big = pots.filter((c) => num(c.target) && needs && num(c.target) >= needs * 3 && !/rent|school|emergency|december|festiv/i.test(c.name))[0];
+        return big ? `<div style="grid-column:1/-1">${upsell("pots-loan", `Thinking of a loan for ${esc(big.name)}?`, `Saving ${money(num(big.target))} takes time. A financial model shows what a loan would really cost each month, and whether your budget can carry it.`, "See if a loan makes sense →")}</div>` : "";
+      })()}
       <div class="bcard2"><h3>Add a pot</h3><p class="bmuted">A car, a wedding, a new generator, Japa savings… anything with a price and a date.</p>
         <form class="bform" id="newPot"><label class="bf">Name<input name="name" maxlength="60" required></label><div class="bbtns"><button class="bbtn bbtn--sm" type="submit">Add pot</button></div></form></div>
       </div>`;
@@ -510,6 +645,7 @@
           <p><b style="font-size:26px">${money(needs)}</b> a month</p>
           <p class="bmuted">What your ${isBiz ? "business needs to keep its doors open" : "household needs for the basics"}: ${isBiz ? "cost of sales, running costs and fixed bills" : "needs and fixed bills"}. Know this number in a slow month.</p>
           ${cover != null ? `<p class="bmuted">Your ${esc(emergency.name.toLowerCase())} covers <b>${cover.toFixed(1)} months</b> of it${cover < 3 ? ". Aim for 3." : ". Well done."}</p>` : ""}</div>
+        ${isBiz ? `<div style="grid-column:1/-1">${upsell("insights-business", "Ready for a loan, an investor or a bigger shop?", monthsTracked() >= 2 ? `You have ${monthsTracked()} months of real figures here. A Xolve financial model turns them into the profit, cash-flow and loan figures a bank expects.` : "Keep tracking for two or three months, then turn your real figures into the profit, cash-flow and loan figures a bank expects.")}</div>` : ""}
         <div class="bcard2"><h3>Price-rise check</h3>
           <p class="bmuted">Prices in Nigeria rose <b>${INFLATION.rate}%</b> over the last year (food: ${INFLATION.food}%; ${INFLATION.label}).</p>
           <p>If that carries on, your ${money(needs)} of monthly needs will cost about <b>${money(inYear)}</b> this time next year. Plan for it, or find where to trim.</p>
@@ -561,16 +697,20 @@
     return rows;
   }
 
-  function viewForecast(el) {
+  function forecastAll() {
     const inp = forecastInputs();
     const base = runForecast(inp);
     const tough = runForecast(inp, { incomeAdj: -0.2, priceAdj: 5 });
     const good = runForecast(inp, { incomeAdj: 0.15 });
-    const firstNeg = base.find((r) => r.cash < 0);
-    const isBiz = book().kind === "business";
     const fixed = sum(costBase().filter((x) => !x.c.variable), (x) => x.amt);
     const varRatio = inp.income ? sum(costBase().filter((x) => x.c.variable), (x) => x.amt) / inp.income : 0;
     const breakEven = varRatio < 1 ? fixed / (1 - varRatio) : null;
+    return { inp, base, tough, good, breakEven, firstNeg: base.find((r) => r.cash < 0), brief: modelBrief(inp, base, tough, breakEven) };
+  }
+
+  function viewForecast(el) {
+    const { inp, base, tough, good, breakEven, firstNeg } = forecastAll();
+    const isBiz = book().kind === "business";
     const end = base[11].cash, endT = tough[11].cash;
     el.innerHTML = `
       <div class="bhero">
@@ -579,6 +719,7 @@
         <div class="bstat ${endT < 0 ? "bstat--warn" : ""}"><div class="bstat__k">If times get tough</div><div class="bstat__v">${money(endT)}</div><div class="bstat__s">Money in −20%, prices 5 points higher</div></div>
         ${isBiz && breakEven ? `<div class="bstat bstat--ink"><div class="bstat__k">Break-even sales</div><div class="bstat__v">${money(breakEven)}</div><div class="bstat__s">a month, to cover all costs</div></div>` : ""}
       </div>
+      ${firstNeg ? upsell("forecast-danger", `Cash runs short in ${mLabel(firstNeg.m, true)}. What are your options?`, `A Xolve financial model tests the fixes before you commit: a loan or overdraft, new prices, moving a big payment, or cutting a cost. You get the numbers for each, in plain English.`, "Find my options →") : ""}
       <div class="bgrid">
         <form class="bcard2" id="fcForm">
           <h3>Your assumptions</h3>
@@ -624,10 +765,7 @@
       save(); render(); toast("Forecast updated.");
     });
     document.getElementById("fcReset").addEventListener("click", () => { delete S.forecast[S.book]; save(); render(); });
-    document.getElementById("toModel").addEventListener("click", () => {
-      try { localStorage.setItem(BRIEF_KEY, JSON.stringify(modelBrief(inp, base, tough, breakEven))); } catch (e) { /* ignore */ }
-      location.href = "/start/finance/?from=budget#order";
-    });
+    document.getElementById("toModel").addEventListener("click", () => goModel("figures"));
   }
 
   // A summary the Financial Model order page can attach (see js/order.js).
@@ -674,6 +812,35 @@
       <path class="l-good" d="${path(series[1])}"/><path class="l-tough" d="${path(series[2])}"/><path class="l-base" d="${path(series[0])}"/></svg>`;
   }
 
+  // ----- sign-up prompts -----
+  function signNudge() {
+    if (!S || S.profile) return "";
+    let dismissed = "";
+    try { dismissed = localStorage.getItem("xolve-budget-nudge") || ""; } catch (e) { /* storage blocked */ }
+    if (dismissed && monthDiff(dismissed.slice(0, 7), thisMonth()) < 1) return "";
+    return `<div class="bup bup--quiet" data-up="signup">
+      <div><b>Sign up free</b><p>Get a backup reminder, a monthly money tip and first access to Budget Plus. Takes 10 seconds; your figures stay here.</p></div>
+      <span class="bbtns" style="margin:0"><button class="bbtn bbtn--ink bbtn--sm" type="button" data-go="settings">Sign up</button><button class="bbtn bbtn--sm" type="button" data-nudge-x>Not now</button></span>
+    </div>`;
+  }
+  function accountCard() {
+    if (S.profile) {
+      const pr = S.profile;
+      return `<div class="bcard2"><h3>Your Xolve sign-up</h3>
+        <p><b>${esc(pr.name)}</b><br><span class="bmuted">${esc(pr.email || pr.phone)} · signed up ${esc(pr.at)}</span></p>
+        <p class="bmuted bsmall">${pr.tips ? "You'll get a monthly money tip and Xolve offers." : "We'll only contact you about your account and Budget Plus."} To change or remove your details, email get.xolutions@gmail.com.</p></div>`;
+    }
+    return `<form class="bcard2" id="accountForm" novalidate><h3>Sign up free</h3>
+      <p class="bmuted">A backup reminder, a monthly money tip and first access to Budget Plus. Your budget figures stay on this device.</p>
+      <div class="bform">
+        <label class="bf">Your name<input name="name" autocomplete="name" maxlength="100"></label>
+        <label class="bf">Email or WhatsApp number<input name="contact" autocomplete="email" maxlength="254"></label>
+        <label class="bcheck"><input type="checkbox" name="tips"> Send me a monthly money tip and Xolve offers</label>
+      </div>
+      <p class="oerr" id="accErr" role="alert" hidden></p>
+      <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="submit">Sign up</button></div></form>`;
+  }
+
   // ----- Settings -----
   function viewSettings(el) {
     const cats = bookCats(S.book, true);
@@ -709,9 +876,18 @@
           <label class="bf">Category, amount<textarea name="csv" rows="5" placeholder="Stock and materials, 450000&#10;Staff wages, 180000&#10;Marketing, 25000"></textarea></label>
           <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="submit">Import into ${mLabel(month)}</button></div>
         </form>
+        ${accountCard()}
+        <div class="bcard2">
+          <h3>More from Xolve</h3>
+          <ul class="blist">
+            <li><b>Financial model</b><span class="bamt bsmall">${esc(modelPrice())}</span><span class="bsub"><span>For a loan, investors or a big decision, built from your real figures.</span><span><button type="button" data-model="settings-model">Get started</button></span></span></li>
+            <li><b>Ledger Terminal</b><span class="bamt bsmall"></span><span class="bsub"><span>Stock, sales, receipts and who owes you, for a business that has outgrown a budget.</span><span><button type="button" data-site="/start/ledger/">Learn more</button></span></span></li>
+            <li><b>Budget Plus</b><span class="bamt bsmall">Coming soon</span><span class="bsub"><span>Sync across your phone and computer, share a budget with family or staff, WhatsApp reminders and a monthly statement for your bank.</span><span>${S.profile ? "You're on the list." : "Sign up above to join the list."}</span></span></li>
+          </ul>
+        </div>
         <div class="bcard2">
           <h3>Your data</h3>
-          <p class="bmuted">Everything is saved in this browser only. Clearing your browser data erases it, so download a backup now and then.</p>
+          <p class="bmuted">Everything is saved on this device only. Clearing your browser data erases it, so download a backup now and then. <a href="${IS_DESKTOP ? SITE : ""}/budget/privacy/" data-site="/budget/privacy/">Privacy notice</a></p>
           <div class="bbtns">
             <button class="bbtn bbtn--sm bbtn--ink" id="backup">Download backup</button>
             <label class="bbtn bbtn--sm">Restore a backup<input type="file" id="restore" accept="application/json,.json" hidden></label>
@@ -720,6 +896,14 @@
           </div>
         </div>
       </div>`;
+    const acc = document.getElementById("accountForm");
+    if (acc) acc.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const err = document.getElementById("accErr");
+      const p = parseSignup(acc.name.value, acc.contact.value);
+      if (p.skip || p.error) { err.textContent = p.error || "Add your name and an email or WhatsApp number."; err.hidden = false; return; }
+      signUp(p, acc.tips.checked); render(); toast("You're signed up. Thank you.");
+    });
     const f = document.getElementById("setMain");
     f.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -929,6 +1113,10 @@
   // ---------- events ----------
   app.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.model) { goModel(b.dataset.model); return; }
+    if (b.dataset.site) { openSite(b.dataset.site); return; }
+    if (b.dataset.go) { view = b.dataset.go; render(); window.scrollTo({ top: app.offsetTop - 80 }); return; }
+    if (b.hasAttribute("data-nudge-x")) { try { localStorage.setItem("xolve-budget-nudge", todayStr()); } catch (e2) { /* blocked */ } render(); return; }
     if (b.dataset.view) { view = b.dataset.view; render(); }
     else if (b.dataset.book) { S.book = b.dataset.book; save(); render(); }
     else if (b.dataset.month) { month = addMonths(month, Number(b.dataset.month)); render(); }
@@ -937,7 +1125,51 @@
   sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
   window.addEventListener("storage", (e) => { if (e.key === KEY) { S = load(); render(); } });
 
+  // In the Windows / Mac app, links to the rest of the Xolve site open in the person's browser.
+  if (IS_DESKTOP) {
+    document.documentElement.classList.add("is-desktop");
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href]"); if (!a) return;
+      const href = a.getAttribute("href");
+      if (href.startsWith("#")) return;
+      e.preventDefault();
+      openSite(href.startsWith("/") || /^https?:/.test(href) ? href : "/" + href);
+    });
+  }
+
+  // Installable app: offline support and an install button where the browser offers one.
+  if ("serviceWorker" in navigator && !IS_DESKTOP && (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("/budget/sw.js", { scope: "/budget/" }).catch(() => { /* not critical */ });
+  }
+  let installPrompt = null;
+  const getApp = document.getElementById("getApp");
+  function paintGetApp() {
+    if (!getApp || IS_DESKTOP || APP === "pwa") return;
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    const mac = /Macintosh/.test(navigator.userAgent) && !ios;
+    const win = /Windows/.test(navigator.userAgent);
+    const parts = [];
+    if (installPrompt) parts.push(`<button class="bbtn bbtn--neon bbtn--sm" type="button" id="installBtn">Install the app</button>`);
+    else if (ios) parts.push(`<span class="bh__hint">On iPhone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</span>`);
+    const dl = getApp.dataset;
+    if (dl.win) parts.push(`<a class="bbtn bbtn--sm ${win ? "bbtn--neon" : "bbtn--ghost"}" href="${dl.win}">Download for Windows</a>`);
+    if (dl.mac) parts.push(`<a class="bbtn bbtn--sm ${mac ? "bbtn--neon" : "bbtn--ghost"}" href="${dl.mac}">Download for Mac</a>`);
+    getApp.innerHTML = parts.length ? `<span class="bh__get-l">Get the app:</span>${parts.join("")}` : "";
+    getApp.hidden = !parts.length;
+    const ib = document.getElementById("installBtn");
+    if (ib) ib.addEventListener("click", async () => {
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice.catch(() => null);
+      installPrompt = null; paintGetApp();
+      if (choice && choice.outcome === "accepted") toast("Installed. Open Xolve Budget from your home screen or Start menu.");
+    });
+  }
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; paintGetApp(); });
+  window.addEventListener("appinstalled", () => { installPrompt = null; paintGetApp(); });
+  paintGetApp();
+
   S = load();
   const ready = window.XolvePricing ? window.XolvePricing.ready.catch(() => null) : Promise.resolve();
-  if (S) render(); else ready.then(render);
+  if (S) { render(); ready.then(() => { helloDaily(); if (view === "settings" || view === "forecast") render(); }); }
+  else ready.then(render);
 })();

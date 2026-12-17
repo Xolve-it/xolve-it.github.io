@@ -1,0 +1,17 @@
+{
+  "id": "/budget/",
+  "name": "Xolve Budget Planner",
+  "short_name": "Xolve Budget",
+  "description": "Plan the month, track spending in two taps, save for rent and school fees, and see your next 12 months.",
+  "start_url": "/budget/",
+  "scope": "/budget/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A0A0A",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/maskable-icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

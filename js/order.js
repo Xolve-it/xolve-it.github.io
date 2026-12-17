@@ -171,6 +171,18 @@
   // Kept in this browser only; attached to the request only if the box stays ticked.
   let budgetBrief = null;
   if (key === "finance") {
+    // The Windows / Mac apps can't share this browser's storage, so they pass the summary in the
+    // address after "#" (never sent to any server). Move it into storage and tidy the address.
+    const m = /#brief=([A-Za-z0-9_-]+)/.exec(location.hash);
+    if (m) {
+      try {
+        const bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+        const json = new TextDecoder().decode(Uint8Array.from(bin, (ch) => ch.charCodeAt(0)));
+        const b = JSON.parse(json);
+        if (b && typeof b.text === "string" && b.text.length < 20000) localStorage.setItem("xolve-budget-brief", JSON.stringify(b));
+      } catch (e) { /* not a valid summary */ }
+      history.replaceState(null, "", location.pathname + location.search + "#order");
+    }
     try {
       const b = JSON.parse(localStorage.getItem("xolve-budget-brief") || "null");
       if (b && b.text && Date.now() - Date.parse(b.made) < 30 * 864e5) budgetBrief = b;

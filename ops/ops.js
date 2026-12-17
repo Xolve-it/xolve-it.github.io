@@ -220,6 +220,7 @@
     ["leads", "Leads", () => can("leads.view")],
     ["jobs", "Jobs", () => can("jobs.view")],
     ["clients", "Clients", () => can("jobs.view") || can("leads.view")],
+    ["planner", "Planner users", () => can("leads.view")],
     ["money", "Money", () => can("money.view")],
     ["reports", "Reports", () => can("money.view")],
     ["team", "Team", () => can("staff.manage") || can("settings.manage")],
@@ -250,7 +251,7 @@
     if (!S.d) return;
     const [view, ...rest] = location.hash.slice(1).split("/");
     const id = decodeURIComponent(rest.join("/"));
-    const views = { home, leads, lead, jobs, job, clients, client, money: money_, reports, team, log, account };
+    const views = { home, leads, lead, jobs, job, clients, client, money: money_, reports, team, log, account, planner };
     const navItem = NAV.find((n) => n[0] === view);
     const detail = { lead: () => can("leads.view"), job: () => can("jobs.view"), client: () => can("jobs.view") || can("leads.view") };
     const allowed = navItem ? navItem[2]() : !!(detail[view] && detail[view]());
@@ -884,6 +885,76 @@
         ${r.entries.map((e) => `<tr><td class="small">${fmtWhen(e.at)}</td><td>${esc(e.by === "website" ? "Website" : staffName(e.by))}</td><td>${esc(e.action)}</td>
           <td class="mono">${/^(XO|J|C)-/.test(e.target) ? `<a href="#${e.target.startsWith("J-") ? "job" : e.target.startsWith("C-") ? "client" : "lead"}/${esc(e.target)}">${esc(e.target)}</a>` : esc(e.target)}</td><td class="small">${esc(e.detail)}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">Nothing yet.</td></tr>`}</tbody></table></div>`;
     } catch (e) { if (e.message !== "Signed out") toast(e.message, true); }
+  }
+
+  // ---------------------------------------------------------------- Budget Planner users
+  const APP_NAME = { web: "Website", pwa: "Installed app", windows: "Windows app", mac: "Mac app" };
+  const WHERE_NAME = {
+    "forecast-danger": "Forecast: cash runs short", "insights-business": "Insights: loan or investor", "pots-loan": "Pots: loan for a big buy",
+    "plan-milestone": "Plan: 3 months tracked", "settings-model": "Settings: financial model", other: "Other",
+  };
+  async function planner() {
+    shell("planner", `<div class="head"><div><h1>Budget Planner users</h1><p>Counted anonymously. Names and contacts only for people who chose to sign up. No budget figures are ever sent to us.</p></div></div><section class="card"><p class="muted">Loading…</p></section>`);
+    let r;
+    try { r = await api("GET", "budget"); } catch (e) { if (e.message !== "Signed out") toast(e.message, true); return; }
+    const pct = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "–");
+    const maxDay = Math.max(1, ...r.daily.map((d) => d.newUsers));
+    const list = (rows, label) => rows.length ? `<table><tbody>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">${label}</p>`;
+    let only = "all";
+    const main = document.getElementById("main");
+    main.innerHTML = `<div class="head"><div><h1>Budget Planner users</h1><p>Counted anonymously. Names and contacts only for people who chose to sign up. No budget figures are ever sent to us.</p></div></div>
+      <div class="kpis">
+        <div class="kpi"><span>All users</span><strong>${r.total}</strong><small>${r.new7} new this week · ${r.new30} this month</small></div>
+        <div class="kpi"><span>Active this week</span><strong>${r.active7}</strong><small>${r.active30} in the last 30 days</small></div>
+        <div class="kpi"><span>Came back</span><strong>${r.returning}</strong><small>${pct(r.returning, r.total)} used it on 2+ days</small></div>
+        <div class="kpi"><span>Signed up</span><strong>${r.signedUp}</strong><small>${pct(r.signedUp, r.total)} of users · ${r.tips} want tips</small></div>
+        <div class="kpi"><span>Tapped an offer</span><strong>${r.upsellClickers}</strong><small>${pct(r.upsellClickers, r.total)} of users</small></div>
+        <div class="kpi"><span>Sent figures to us</span><strong>${r.figuresSent}</strong><small>Look for these in Leads</small></div>
+      </div>
+      <div class="cols2">
+        <section class="card"><h2>New users, last 30 days</h2>
+          <div class="spark">${r.daily.map((d) => `<i title="${fmtDay(d.day)}: ${d.newUsers}" style="height:${Math.max(2, (d.newUsers / maxDay) * 100)}%"></i>`).join("")}</div>
+          <p class="small muted">${fmtDay(r.daily[0].day)} to ${fmtDay(r.daily[r.daily.length - 1].day)}</p></section>
+        <section class="card"><h2>Offers tapped (to the financial model)</h2>
+          ${list(r.upsells.map((u) => [WHERE_NAME[u.where] || u.where, `${u.clicks} taps · ${u.people} ${u.people === 1 ? "person" : "people"}`]), "No offers tapped yet.")}</section>
+        <section class="card"><h2>Where they use it</h2>${list(r.byApp.map((a) => [APP_NAME[a.app] || a.app, a.users]), "")}</section>
+        <section class="card"><h2>Budget type and country</h2>${list(r.byKind.map((k) => [k.kind === "both" ? "Personal and business" : k.kind.charAt(0).toUpperCase() + k.kind.slice(1), k.users]), "No users yet.")}
+          ${list(r.byCountry.map((c) => [c.country === "??" ? "Unknown" : c.country, c.users]), "")}</section>
+      </div>
+      <section class="card" style="margin-top:18px">
+        <div class="filters"><h2 style="margin:0 auto 0 0">People who signed up</h2>
+          <button class="chip is-on" data-only="all">Everyone</button><button class="chip" data-only="tips">Want tips</button>
+          <button class="btn btn--line btn--small" id="peopleCsv">Download (CSV)</button></div>
+        <div id="people"></div>
+      </section>`;
+    const paint = () => {
+      const ppl = r.people.filter((p) => only === "all" || p.tips);
+      document.getElementById("people").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Name</th><th>Contact</th><th>Budget</th><th>Uses</th><th>Signed up</th><th>Last used</th><th class="num">Days used</th><th class="num">Offers</th></tr></thead><tbody>
+        ${ppl.map((p) => {
+          const phone = digits(p.phone);
+          const wa = phone ? `https://wa.me/${phone.startsWith("0") ? "234" + phone.slice(1) : phone}` : "";
+          return `<tr><td><b>${esc(p.name)}</b>${p.tips ? ` <span class="pill pill--won">tips</span>` : ""}</td>
+            <td>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ""}${phone ? `<a href="${wa}" target="_blank" rel="noopener">${esc(p.phone)}</a>` : ""}</td>
+            <td>${esc(p.kind || "")}${p.country ? " · " + esc(p.country) : ""}</td><td>${esc(APP_NAME[p.app] || p.app)}</td>
+            <td class="small">${fmtWhen(p.signedUpAt)}</td><td class="small">${ago(p.lastSeen)}</td><td class="num">${p.daysActive}</td>
+            <td class="num">${p.upsellClicks}${p.figuresSent ? " · sent figures" : ""}</td></tr>`;
+        }).join("") || `<tr><td colspan="8" class="empty">Nobody has signed up yet.</td></tr>`}</tbody></table></div>`;
+    };
+    paint();
+    main.querySelectorAll("[data-only]").forEach((b) => b.addEventListener("click", () => {
+      only = b.dataset.only; main.querySelectorAll("[data-only]").forEach((x) => x.classList.toggle("is-on", x === b)); paint();
+    }));
+    document.getElementById("peopleCsv").addEventListener("click", () => {
+      const rows = [["Name", "Email", "Phone", "Wants tips", "Budget", "Country", "Uses", "Signed up", "Last used", "Days used", "Months tracked", "Offer taps", "Sent figures"]];
+      r.people.filter((p) => only === "all" || p.tips).forEach((p) => rows.push([p.name, p.email, p.phone, p.tips ? "Yes" : "No", p.kind, p.country, APP_NAME[p.app] || p.app,
+        (p.signedUpAt || "").slice(0, 10), (p.lastSeen || "").slice(0, 10), p.daysActive, p.monthsTracked, p.upsellClicks, p.figuresSent]));
+      const csv = "\ufeff" + rows.map((row) => row.map((v) => { const t = String(v ?? ""); return /[",\n]/.test(t) || /^[=+\-@]/.test(t) ? `"${t.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : t; }).join(",")).join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "xolve-budget-signups.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
   }
 
   // ---------------------------------------------------------------- my account
