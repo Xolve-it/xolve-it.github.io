@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/budget.css?v=7">
+<link rel="stylesheet" href="/css/budget.css?v=8">
 </head>
 <body class="budget-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +43,7 @@
       <p class="kicker kicker--dark">Budget Planner by Xolve</p>
       <h1 class="bh__title">Give every naira a job.</h1>
       <p class="bh__lead">Plan the month, track spending in two taps, fill your rent and school-fees pots, and see where your money will be in 12 months. Free, and your figures never leave this device.</p>
+      <a class="bh__model" href="#modelBand">Need a full financial model? <b>See the Fin Xolution →</b></a>
       <div class="bh__get" id="getApp" hidden data-win="https://github.com/Xolve-it/xolve-budget-desktop/releases/latest/download/Xolve-Budget-Setup.exe" data-mac="https://github.com/Xolve-it/xolve-budget-desktop/releases/latest/download/Xolve-Budget.dmg"></div>
     </div>
   </section>
@@ -52,17 +53,28 @@
   </div>
 </main>
 
+<section class="bmodel" id="modelBand" aria-labelledby="modelBandTitle">
+  <div class="wrap bmodel__in">
+    <div>
+      <p class="bmodel__kick">Fin Xolution · Financial modelling</p>
+      <h2 id="modelBandTitle">Need a full financial model?</h2>
+      <p>Raising money, applying for a loan or planning a bigger business? Xolve builds a bank-ready model, with profit, cash flow and loan figures, from your real numbers. <b class="bmodel__price" id="modelBandPrice"></b></p>
+    </div>
+    <button class="bbtn bbtn--neon bmodel__btn" type="button" id="modelBandBtn">Get my financial model →</button>
+  </div>
+</section>
+
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
 <div class="btoast" id="toast" role="status" hidden></div>
 
 <footer class="foot foot--slim">
   <div class="wrap foot__base">
-    <span>© 2026 Xolve. Your budget is saved only in this browser. Back it up from Settings.</span>
-    <a href="/start/finance/">Need a full financial model? →</a>
+    <span>© 2026 Xolve. Your budget figures are saved only on this device. Back them up from Settings.</span>
+    <a href="/budget/privacy/">Privacy notice</a>
   </div>
 </footer>
 
 <script src="/js/pricing.js?v=2"></script>
-<script src="/js/budget.js?v=8"></script>
+<script src="/js/budget.js?v=9"></script>
 </body>
 </html>

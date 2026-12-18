@@ -19,7 +19,7 @@
   // Nigeria's headline inflation, NBS, November 2026 (published 15 Dec 2026).
   const INFLATION = { rate: 13.92, food: 17.94, label: "NBS, November 2026" };
   const SYM = { NGN: "₦", USD: "$", GBP: "£", EUR: "€" };
-  const VERSION = "1.1";
+  const VERSION = "1.2";
   const SITE = "https://xolve-it.pages.dev";
   const HELLO_URL = "https://jpcontact-api-1621e5.azurewebsites.net/api/budget/hello";
   const UID_KEY = "xolve-budget-uid";
@@ -27,7 +27,7 @@
   const API_BASE = "https://jpcontact-api-1621e5.azurewebsites.net/api/budget/";
   const SIGNIN_KEY = "xolve-budget-signin";
   const SSO_ON = ["google", "microsoft"];
-  const DRAFT_KEY = "xolve-budget-setup-draft";
+  const ACCOUNT_KEY = "xolve-budget-account";
   // "Continue with ..." buttons. Each needs its client id in budget/signin/index.html too.
   const SSO = [
     ["google", "Google", '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'],
@@ -129,111 +129,66 @@
     hello("open");
   }
 
-  // Sign-up: a name and an email or phone number. Checked here because the reply isn't read.
-  function parseSignup(name, contact) {
-    name = String(name || "").trim(); contact = String(contact || "").trim();
-    if (!name && !contact) return { skip: true };
-    if (!name) return { error: "Please add your name." };
-    if (!contact) return { error: "Please add an email address or a WhatsApp number." };
-    if (contact.includes("@")) {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) return { error: "Please check your email address." };
-      return { name, email: contact, phone: "" };
-    }
-    if ((contact.match(/\d/g) || []).length < 7) return { error: "Please check your WhatsApp or phone number." };
-    return { name, email: "", phone: contact };
+  // ---------- Xolve account ----------
+  // Everyone creates a free Xolve account before using the planner. That happens on /budget/signin/: in this tab on
+  // the website, in the person's browser from the Windows / Mac app (which then asks the API). Only the account
+  // details are kept here; budget figures are never sent anywhere.
+  const PROVIDER = { google: "Google", microsoft: "Microsoft", email: "email", phone: "phone number" };
+  const ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3z"/><path fill="none" stroke="currentColor" stroke-width="2" d="m3 7 9 7 9-7"/></svg>';
+  const ICON_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/></svg>';
+  function loadAccount() {
+    try { const a = JSON.parse(localStorage.getItem(ACCOUNT_KEY) || "null"); return a && a.username ? a : null; } catch (e) { return null; }
   }
-  function signUp(p, tips) {
-    S.profile = { name: p.name, email: p.email, phone: p.phone, tips: !!tips, at: todayStr() };
-    save();
-    hello("signup", { name: p.name, email: p.email, phone: p.phone, tips: !!tips });
+  let ACCOUNT = loadAccount();
+  const firstName = () => esc(String((ACCOUNT && (ACCOUNT.name || ACCOUNT.username)) || "").split(" ")[0]);
+  function setAccount(a, isNew) {
+    if (!a || !a.username) return;
+    const had = !!ACCOUNT;
+    ACCOUNT = {
+      username: a.username, name: a.name || "", email: a.email || "", emailVerified: !!a.emailVerified, phone: a.phone || "",
+      country: a.country || "", role: a.role || "", tips: !!a.tips, provider: a.provider || "", at: todayStr(),
+    };
+    try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* storage blocked */ }
+    if (S && S.profile) { delete S.profile; save(); }   // the old sign-up form's details, replaced by the account
+    clearInterval(desktopWatch);
+    render();
+    if (!had) toast(isNew === false ? `Welcome back, ${firstName()}.` : `Welcome to Xolve, ${firstName()}.`);
   }
-
-  // ---------- Continue with Google / Microsoft ----------
-  // The sign-in itself happens on /budget/signin/ (a popup on the website, the person's browser in the desktop app).
-  // That page checks the result with Xolve and leaves it in this site's storage; the desktop app asks the API instead.
-  let pendingSignin = null;   // signed in during setup, before the budget exists
-  const ssoButtons = (where) => SSO.length ? `<div class="bsso">${SSO.map(([k, label, icon]) =>
-    `<button class="bsso__btn" type="button" data-sso="${k}" data-sso-where="${where}">${icon}<span>Continue with ${label}</span></button>`).join("")}</div>` : "";
-  const providerName = (k) => (SSO.find(([p]) => p === k) || [k, k === "form" ? "your details" : k])[1];
-
-  function startSso(provider, tips) {
-    const q = new URLSearchParams({ p: provider, id: installId(), app: APP, tips: tips ? "1" : "0" });
+  // how: google | microsoft | email | phone | signin
+  function openAccount(how) {
+    const q = new URLSearchParams({ id: installId(), app: APP, mode: how === "signin" ? "signin" : "signup" });
+    if (how && how !== "signin") q.set("p", how);
     if (IS_DESKTOP) {
       q.set("back", "desktop");
       openSite("/budget/signin/?" + q);
       watchDesktopSignin();
-      toast("Finish signing in in your browser. This window updates by itself.");
+      toast("Finish in your browser. This window carries on by itself.");
       return;
     }
-    const w = window.open("/budget/signin/?" + q, "xolve-signin", "width=520,height=680");
-    if (!w) { saveDraft(); location.href = "/budget/signin/?" + q; }
-  }
-  function applySignin(r) {
-    if (!r || !r.name) return;
-    const prof = { name: r.name, email: r.email || "", phone: "", tips: !!r.tips, at: todayStr(), provider: r.provider };
-    const first = String(r.name).split(" ")[0];
-    if (S) {
-      S.profile = prof; save(); render();
-      toast(`Signed in with ${providerName(r.provider)}. Welcome, ${first}.`);
-    } else {
-      pendingSignin = prof;
-      const box = document.getElementById("signBox");
-      if (box) { box.innerHTML = signedInChip(prof); bindSignBox(); }
-      toast(`Signed in with ${providerName(r.provider)}. Now answer the questions below and press Start.`);
-    }
+    location.href = "/budget/signin/?" + q;
   }
   function takeSigninResult() {
     let r = null;
     try { r = JSON.parse(localStorage.getItem(SIGNIN_KEY) || "null"); } catch (e) { /* storage blocked */ }
     if (!r) return;
     try { localStorage.removeItem(SIGNIN_KEY); } catch (e) { /* storage blocked */ }
-    if (r.id === installId() && Date.now() - (r.at || 0) < 30 * 60000) applySignin(r);
+    if (r.id === installId() && r.account && Date.now() - (r.at || 0) < 30 * 60000) setAccount(r.account, r.isNew);
   }
   let desktopWatch = 0;
   function watchDesktopSignin() {
     clearInterval(desktopWatch);
     const until = Date.now() + 15 * 60000;
     const check = () => {
-      if (Date.now() > until || (S && S.profile)) { clearInterval(desktopWatch); return; }
+      if (Date.now() > until || ACCOUNT) { clearInterval(desktopWatch); return; }
       fetch(API_BASE + "me?id=" + installId(), { cache: "no-store" }).then((r) => r.json()).then((d) => {
-        if (d && d.signedUp && d.provider !== "form") { clearInterval(desktopWatch); applySignin(d); }
+        if (d && d.signedUp && d.account) setAccount(d.account);
       }).catch(() => { /* offline: try again */ });
     };
+    check();
     desktopWatch = setInterval(check, 4000);
-    window.addEventListener("focus", check);
   }
   window.addEventListener("storage", (e) => { if (e.key === SIGNIN_KEY && e.newValue) takeSigninResult(); });
   window.addEventListener("focus", takeSigninResult);
-
-  // If the browser blocks the popup we go to the sign-in page in this tab, so keep the setup answers.
-  function saveDraft() {
-    const f = document.getElementById("startForm");
-    if (!f) return;
-    const d = {};
-    ["who", "start", "currency", "regular", "income"].forEach((n) => { d[n] = f.elements[n].value; });
-    d.tips = f.tips.checked;
-    try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) { /* storage blocked */ }
-  }
-  function restoreDraft(f) {
-    let d = null;
-    try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); sessionStorage.removeItem(DRAFT_KEY); } catch (e) { /* storage blocked */ }
-    if (!d) return;
-    ["start", "currency", "income"].forEach((n) => { if (d[n] != null) f.elements[n].value = d[n]; });
-    ["who", "regular"].forEach((n) => { const r = f.querySelector(`input[name="${n}"][value="${d[n]}"]`); if (r) r.checked = true; });
-    f.tips.checked = !!d.tips;
-  }
-  const signedInChip = (pr) => `<div class="bsigned"><span class="bsigned__ok">✓</span><div><b>Signed in as ${esc(pr.name)}</b><small>${esc(pr.email)} · with ${esc(providerName(pr.provider))}</small></div>
-    <button class="bbtn bbtn--sm" type="button" id="signOther">Use another account</button></div>`;
-  const signForm = () => `${ssoButtons("start")}
-    ${SSO.length ? `<p class="bor"><span>or with your email or WhatsApp</span></p>` : ""}
-    <div class="bform bform--2">
-      <label class="bf">Your name<input name="name" autocomplete="name" maxlength="100"></label>
-      <label class="bf">Email or WhatsApp number<input name="contact" autocomplete="email" maxlength="254" placeholder="you@example.com or 0803…"></label>
-    </div>`;
-  function bindSignBox() {
-    const other = document.getElementById("signOther");
-    if (other) other.addEventListener("click", () => { pendingSignin = null; document.getElementById("signBox").innerHTML = signForm(); bindSignBox(); });
-  }
 
   // ---------- opening Xolve pages ----------
   // On the website, go there in the same tab. In the Windows / Mac app, open the person's browser.
@@ -425,10 +380,14 @@
 
   // ---------- rendering ----------
   function render() {
+    paintModelBand();
+    if (!ACCOUNT) return renderGate();
     if (!S) return renderStart();
     const bk = book();
     const tabs = [["plan", "Plan"], ["track", "Track"], ["pots", "Pots"], ["insights", "Insights"], ["forecast", "12-month forecast"], ["settings", "Settings"]];
     app.innerHTML = `
+      ${S.demo ? `<div class="bdemo" role="note"><div><b>Example budget</b><p>These figures are made up, to show you how the planner works. Look around, try the tabs, then start your own.</p></div>
+        <button class="bbtn bbtn--neon" type="button" data-demo-end>Start my own budget →</button></div>` : ""}
       <div class="bbar">
         <div class="bbooks">${S.books.length > 1 ? S.books.map((b) => `<button class="bchip ${b.id === S.book ? "is-on" : ""}" data-book="${b.id}">${esc(b.name)}</button>`).join("") : `<span class="bmuted">${esc(bk.name)} budget</span>`}</div>
         <div class="bmonth"><button data-month="-1" aria-label="Previous month">‹</button><span>${mLabel(month, true)}</span><button data-month="1" aria-label="Next month">›</button></div>
@@ -440,20 +399,39 @@
     ({ plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
   }
 
+  // ----- Account first -----
+  function renderGate() {
+    const btn = (k, label, icon) => `<button class="bsso__btn" type="button" data-acct="${k}">${icon}<span>${label}</span></button>`;
+    app.innerHTML = `
+      <section class="bgate">
+        <div class="bgate__card">
+          <p class="kicker">Free Xolve account</p>
+          <h2>${S ? "Create your free account to keep using your budget" : "Create your free account to start budgeting"}</h2>
+          <p class="bmuted">${S ? "Your budget is safe on this device. It takes a minute, then you carry on where you left off." : "It takes a minute. Then set up your own budget, or look around an example budget first."}</p>
+          <div class="bsso bsso--stack">
+            ${SSO.map(([k, label, icon]) => btn(k, "Continue with " + label, icon)).join("")}
+            ${btn("email", "Continue with email", ICON_MAIL)}
+            ${btn("phone", "Sign up with phone number", ICON_PHONE)}
+          </div>
+          <p class="acct__switch">Already have a Xolve account? <button type="button" class="acct__link" data-acct="signin">Sign in</button></p>
+        </div>
+        <ul class="bgate__why">
+          <li><b>Your figures stay yours.</b> Your budget is saved on your device. No bank login, and your figures are never sent to us.</li>
+          <li><b>Plan, track and look ahead.</b> Give every naira a job, fill your rent and school-fees pots, and see the next 12 months.</li>
+          <li><b>One account for Xolve.</b> The same account works for the Budget Planner apps and the rest of Xolve.</li>
+          <li><b>Free.</b> A monthly money tip only if you ask for one. <a href="/budget/privacy/">Privacy notice</a></li>
+        </ul>
+      </section>`;
+  }
+
   // ----- Start / onboarding -----
   function renderStart() {
     const c = (window.XolvePricing && window.XolvePricing.currency) || "NGN";
     app.innerHTML = `
       <section class="bstart">
-        <h2>Let's set up your budget</h2>
-        <p class="bmuted">Sign up free, then three quick questions. You can change everything later.</p>
+        <h2>Welcome, ${firstName()}. Let's set up your budget</h2>
+        <p class="bmuted">Three quick questions. You can change everything later. Signed in as <b>@${esc(ACCOUNT.username)}</b>.</p>
         <form class="bform" id="startForm" novalidate>
-          <fieldset class="bsign">
-            <legend>Sign up free</legend>
-            <div id="signBox">${pendingSignin ? signedInChip(pendingSignin) : signForm()}</div>
-            <label class="bcheck"><input type="checkbox" name="tips"> Send me a monthly money tip and Xolve offers. I can stop any time.</label>
-            <p class="bmuted bsmall">Why sign up? A backup reminder, early access to Budget Plus (sync across your devices), and help from a real person if you get stuck. Your budget figures stay on this device either way.</p>
-          </fieldset>
           <div class="bf">Who is this budget for?
             <div class="bcards3">
               <label class="bopt"><input type="radio" name="who" value="personal" checked><span><b>Me and my household</b><small>Salary, family, rent, school fees</small></span></label>
@@ -480,44 +458,27 @@
             <input name="income" inputmode="decimal" placeholder="${SYM[c] || ""}0">
             <small>Used for your 12-month forecast. You'll record real money as it arrives.</small>
           </label>
-          <p class="oerr" id="startErr" role="alert" hidden></p>
           <div class="bbtns">
-            <button class="bbtn bbtn--ink" type="submit">Sign up and start →</button>
-            <button class="bbtn" type="button" id="skipSign">Start without signing up</button>
-            <button class="bbtn" type="button" id="demo">Try it with example figures</button>
+            <button class="bbtn bbtn--ink" type="submit">Start my budget →</button>
+            <button class="bbtn" type="button" id="demo">Look at an example budget first</button>
           </div>
-          <p class="bmuted bsmall">Your budget is saved on this device only: no bank login, and your figures are never sent to us. We count how many people use the planner, without any figures. <a href="/budget/privacy/">Privacy notice</a></p>
+          <p class="bmuted bsmall">Your budget is saved on this device only: no bank login, and your figures are never sent to us. <a href="/budget/privacy/">Privacy notice</a></p>
         </form>
       </section>`;
     const f = document.getElementById("startForm");
-    restoreDraft(f);
-    bindSignBox();
-    const begin = (withSignup) => {
-      const err = document.getElementById("startErr");
-      if (withSignup && pendingSignin) {
-        S = newState({ who: f.who.value, start: f.start.value, income: f.income.value, regular: f.regular.value === "1", currency: f.currency.value });
-        S.profile = pendingSignin; pendingSignin = null;
-        save();
-        hello("open");
-        try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e2) { /* storage blocked */ }
-        view = "plan"; month = thisMonth(); render();
-        toast(`Welcome, ${S.profile.name.split(" ")[0]}. Your budget is ready.`);
-        return;
-      }
-      const p = withSignup ? (f.elements.name ? parseSignup(f.elements.name.value, f.elements.contact.value) : { skip: true }) : { skip: true };
-      if (withSignup && p.skip) { err.textContent = SSO.length ? "Continue with " + SSO.map((x) => x[1]).join(" or ") + ", or add your name and an email or WhatsApp number. Or choose Start without signing up." : "Add your name and an email or WhatsApp number, or choose Start without signing up."; err.hidden = false; if (f.elements.name) f.elements.name.focus(); return; }
-      if (p.error) { err.textContent = p.error; err.hidden = false; return; }
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
       S = newState({ who: f.who.value, start: f.start.value, income: f.income.value, regular: f.regular.value === "1", currency: f.currency.value });
       save();
       hello("open");
       try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e2) { /* storage blocked */ }
-      if (!p.skip) signUp(p, f.tips.checked);
       view = "plan"; month = thisMonth(); render();
-      toast(p.skip ? "Your budget is ready. Give your money jobs below." : `Welcome, ${p.name.split(" ")[0]}. Your budget is ready.`);
-    };
-    f.addEventListener("submit", (e) => { e.preventDefault(); begin(true); });
-    document.getElementById("skipSign").addEventListener("click", () => begin(false));
-    document.getElementById("demo").addEventListener("click", () => { S = demoState(f.currency.value); save(); hello("open", { kind: "demo" }); view = "plan"; month = thisMonth(); render(); toast("Example figures loaded. Erase them any time in Settings."); });
+      toast("Your budget is ready. Give your money jobs below.");
+    });
+    document.getElementById("demo").addEventListener("click", () => {
+      S = demoState(f.currency.value); S.demo = true; save(); hello("open", { kind: "demo" });
+      view = "plan"; month = thisMonth(); render(); window.scrollTo({ top: app.offsetTop - 80 });
+    });
   }
 
   // ----- Plan -----
@@ -539,7 +500,6 @@
       </div>
       ${r.carriedOver > 0 ? `<p class="bnote bnote--warn">Last month you spent ${money(r.carriedOver)} more than planned in some categories, so that came out of this month's money.</p>` : ""}
       ${r.uncategorised > 0 ? `<p class="bnote bnote--warn">${money(r.uncategorised)} of spending has no category yet. Open <b>Track</b> to sort it.</p>` : ""}
-      ${signNudge()}
       ${isNow && monthsTracked() >= 3 && book().kind === "business" ? upsell("plan-milestone", `${monthsTracked()} months of real records`, "That's what banks and investors ask for. Turn them into a financial model you can take to a lender.") : ""}
       ${r.ready > 0 ? `<p class="bnote">Tip: fill your <b>Needs</b> and <b>bills</b> first, then your <b>pots</b>, then wants. Leftover money in a category rolls into next month.</p>` : ""}
       <div class="bbtns bnoprint">
@@ -917,37 +877,16 @@
       <path class="l-good" d="${path(series[1])}"/><path class="l-tough" d="${path(series[2])}"/><path class="l-base" d="${path(series[0])}"/></svg>`;
   }
 
-  // ----- sign-up prompts -----
-  function signNudge() {
-    if (!S || S.profile) return "";
-    let dismissed = "";
-    try { dismissed = localStorage.getItem("xolve-budget-nudge") || ""; } catch (e) { /* storage blocked */ }
-    if (dismissed && monthDiff(dismissed.slice(0, 7), thisMonth()) < 1) return "";
-    return `<div class="bup bup--quiet" data-up="signup">
-      <div><b>Sign up free</b><p>Get a backup reminder, a monthly money tip and first access to Budget Plus. Takes 10 seconds; your figures stay here.</p></div>
-      <span class="bbtns" style="margin:0"><button class="bbtn bbtn--ink bbtn--sm" type="button" data-go="settings">Sign up</button><button class="bbtn bbtn--sm" type="button" data-nudge-x>Not now</button></span>
-    </div>`;
-  }
+  // ----- account card (Settings) -----
   function accountCard() {
-    if (S.profile) {
-      const pr = S.profile;
-      return `<div class="bcard2"><h3>Your Xolve sign-up</h3>
-        <p><b>${esc(pr.name)}</b><br><span class="bmuted">${esc(pr.email || pr.phone)} · ${pr.provider && pr.provider !== "form" ? "signed in with " + esc(providerName(pr.provider)) : "signed up"} ${esc(pr.at)}</span></p>
-        <p class="bmuted bsmall">${pr.tips ? "You'll get a monthly money tip and Xolve offers." : "We'll only contact you about your account and Budget Plus."} To change or remove your details, email get.xolutions@gmail.com.</p></div>`;
-    }
-    return `<form class="bcard2" id="accountForm" novalidate><h3>Sign up free</h3>
-      <p class="bmuted">A backup reminder, a monthly money tip and first access to Budget Plus. Your budget figures stay on this device.</p>
-      ${ssoButtons("settings")}
-      ${SSO.length ? `<p class="bor"><span>or with your email or WhatsApp</span></p>` : ""}
-      <div class="bform">
-        <label class="bf">Your name<input name="name" autocomplete="name" maxlength="100"></label>
-        <label class="bf">Email or WhatsApp number<input name="contact" autocomplete="email" maxlength="254"></label>
-        <label class="bcheck"><input type="checkbox" name="tips"> Send me a monthly money tip and Xolve offers</label>
-      </div>
-      <p class="oerr" id="accErr" role="alert" hidden></p>
-      <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="submit">Sign up</button></div></form>`;
+    const a = ACCOUNT;
+    if (!a) return "";
+    const contact = [a.email ? esc(a.email) + (a.emailVerified ? ' <span class="bok" title="Confirmed">✓</span>' : "") : "", esc(a.phone)].filter(Boolean).join(" · ");
+    return `<div class="bcard2"><h3>Your Xolve account</h3>
+      <p><b>@${esc(a.username)}</b> · ${esc(a.name)}<br><span class="bmuted">${contact}${a.provider ? ` · signed up with ${esc(PROVIDER[a.provider] || a.provider)}` : ""}</span></p>
+      <p class="bmuted bsmall">${a.tips ? "You'll get a monthly money tip and Xolve offers." : "We'll only contact you about your account."} To change or delete your account, email get.xolutions@gmail.com.</p>
+      <div class="bbtns"><button class="bbtn bbtn--sm" type="button" data-signout>Sign out on this device</button></div></div>`;
   }
-
   // ----- Settings -----
   function viewSettings(el) {
     const cats = bookCats(S.book, true);
@@ -989,7 +928,7 @@
           <ul class="blist">
             <li><b>Financial model</b><span class="bamt bsmall">${esc(modelPrice())}</span><span class="bsub"><span>For a loan, investors or a big decision, built from your real figures.</span><span><button type="button" data-model="settings-model">Get started</button></span></span></li>
             <li><b>Ledger Terminal</b><span class="bamt bsmall"></span><span class="bsub"><span>Stock, sales, receipts and who owes you, for a business that has outgrown a budget.</span><span><button type="button" data-site="/start/ledger/">Learn more</button></span></span></li>
-            <li><b>Budget Plus</b><span class="bamt bsmall">Coming soon</span><span class="bsub"><span>Sync across your phone and computer, share a budget with family or staff, WhatsApp reminders and a monthly statement for your bank.</span><span>${S.profile ? "You're on the list." : "Sign up above to join the list."}</span></span></li>
+            <li><b>Budget Plus</b><span class="bamt bsmall">Coming soon</span><span class="bsub"><span>Sync across your phone and computer, share a budget with family or staff, WhatsApp reminders and a monthly statement for your bank.</span><span>You're on the list.</span></span></li>
           </ul>
         </div>
         <div class="bcard2">
@@ -1003,14 +942,6 @@
           </div>
         </div>
       </div>`;
-    const acc = document.getElementById("accountForm");
-    if (acc) acc.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const err = document.getElementById("accErr");
-      const p = parseSignup(acc.name.value, acc.contact.value);
-      if (p.skip || p.error) { err.textContent = p.error || "Add your name and an email or WhatsApp number."; err.hidden = false; return; }
-      signUp(p, acc.tips.checked); render(); toast("You're signed up. Thank you.");
-    });
     const f = document.getElementById("setMain");
     f.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1221,14 +1152,19 @@
   app.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.model) { goModel(b.dataset.model); return; }
-    if (b.dataset.sso) {
-      const form = b.closest("form");
-      startSso(b.dataset.sso, !!(form && form.elements.tips && form.elements.tips.checked));
-      return;
+    if (b.dataset.acct) { openAccount(b.dataset.acct); return; }
+    if (b.hasAttribute("data-demo-end")) {
+      if (!confirm("Clear the example figures and set up your own budget?")) return;
+      try { localStorage.removeItem(KEY); } catch (e2) { /* blocked */ }
+      S = null; render(); window.scrollTo({ top: app.offsetTop - 80 }); return;
+    }
+    if (b.hasAttribute("data-signout")) {
+      if (!confirm("Sign out on this device? Your budget stays here, and you can sign in again any time.")) return;
+      try { localStorage.removeItem(ACCOUNT_KEY); } catch (e2) { /* blocked */ }
+      ACCOUNT = null; render(); window.scrollTo({ top: 0 }); return;
     }
     if (b.dataset.site) { openSite(b.dataset.site); return; }
     if (b.dataset.go) { view = b.dataset.go; render(); window.scrollTo({ top: app.offsetTop - 80 }); return; }
-    if (b.hasAttribute("data-nudge-x")) { try { localStorage.setItem("xolve-budget-nudge", todayStr()); } catch (e2) { /* blocked */ } render(); return; }
     if (b.dataset.view) { view = b.dataset.view; render(); }
     else if (b.dataset.book) { S.book = b.dataset.book; save(); render(); }
     else if (b.dataset.month) { month = addMonths(month, Number(b.dataset.month)); render(); }
@@ -1280,12 +1216,26 @@
   window.addEventListener("appinstalled", () => { installPrompt = null; paintGetApp(); });
   paintGetApp();
 
+  // The "Need a full financial model?" band under the planner.
+  const band = document.getElementById("modelBand");
+  function paintModelBand() {
+    if (!band) return;
+    const P = window.XolvePricing;
+    let price = modelPrice();
+    if (!price && P) { const amt = P.label("finance", { plain: true }); price = amt ? "From " + amt + (P.currency === "NGN" ? " (launch offer)" : "") : ""; }
+    document.getElementById("modelBandPrice").textContent = price;
+  }
+  if (band) document.getElementById("modelBandBtn").addEventListener("click", () => {
+    if (S && !S.demo) goModel("band");
+    else { hello("upsell", { where: "band" }); openSite("/start/finance/?from=budget#order"); }
+  });
+
   S = load();
   const ready = window.XolvePricing ? window.XolvePricing.ready.catch(() => null) : Promise.resolve();
-  if (S) { render(); ready.then(() => { helloDaily(); if (view === "settings" || view === "forecast") render(); }); }
+  if (S && ACCOUNT) { render(); ready.then(() => { helloDaily(); if (view === "settings" || view === "forecast") render(); else paintModelBand(); }); }
   else ready.then(render);
   // Finished signing in while this page was closed or reloaded (popup blocked, or the same tab)?
   ready.then(() => setTimeout(takeSigninResult, 0));
-  // Desktop app: if a sign-in was started but the app was closed, pick it up next time.
-  if (IS_DESKTOP && S && !S.profile) watchDesktopSignin();
+  // Desktop app: signed up in the browser while the app was closed? Pick it up.
+  if (IS_DESKTOP && !ACCOUNT) watchDesktopSignin();
 })();

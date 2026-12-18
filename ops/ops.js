@@ -220,7 +220,7 @@
     ["leads", "Leads", () => can("leads.view")],
     ["jobs", "Jobs", () => can("jobs.view")],
     ["clients", "Clients", () => can("jobs.view") || can("leads.view")],
-    ["planner", "Planner users", () => can("leads.view")],
+    ["planner", "Planner sign-ups", () => can("leads.view")],
     ["money", "Money", () => can("money.view")],
     ["reports", "Reports", () => can("money.view")],
     ["team", "Team", () => can("staff.manage") || can("settings.manage")],
@@ -889,71 +889,96 @@
 
   // ---------------------------------------------------------------- Budget Planner users
   const APP_NAME = { web: "Website", pwa: "Installed app", windows: "Windows app", mac: "Mac app" };
-  const VIA_NAME = { google: "Google", microsoft: "Microsoft", form: "Typed details" };
+  const VIA_NAME = { google: "Google", microsoft: "Microsoft", email: "Email code", phone: "Phone (unconfirmed)", "not given": "Not given" };
+  const ROLE_NAME = { employee: "Employee", "self-employed": "Self-employed", "business-owner": "Business owner", student: "Student", other: "Other", "not given": "Not given" };
+  const HEARD_NAME = {
+    friend: "Friend or family", whatsapp: "WhatsApp", instagram: "Instagram", x: "X (Twitter)", tiktok: "TikTok", facebook: "Facebook",
+    linkedin: "LinkedIn", google: "Google search", "xolve-site": "Xolve website", other: "Somewhere else", "not given": "Not given",
+  };
   const WHERE_NAME = {
     "forecast-danger": "Forecast: cash runs short", "insights-business": "Insights: loan or investor", "pots-loan": "Pots: loan for a big buy",
-    "plan-milestone": "Plan: 3 months tracked", "settings-model": "Settings: financial model", other: "Other",
+    "plan-milestone": "Plan: 3 months tracked", "settings-model": "Settings: financial model", band: "Financial model section", other: "Other",
   };
+  let regionName = (c) => c;
+  try { const dn = new Intl.DisplayNames(["en"], { type: "region" }); regionName = (c) => (/^[A-Z]{2}$/.test(c) ? dn.of(c) : c === "not given" ? "Not given" : c); } catch (e) { /* older browser */ }
   async function planner() {
-    shell("planner", `<div class="head"><div><h1>Budget Planner users</h1><p>Counted anonymously. Names and contacts only for people who chose to sign up. No budget figures are ever sent to us.</p></div></div><section class="card"><p class="muted">Loading…</p></section>`);
+    const intro = `<div class="head"><div><h1>Budget Planner sign-ups</h1><p>Everyone creates a free Xolve account before using the planner. Their budget figures stay on their device and are never sent to us.</p></div></div>`;
+    shell("planner", `${intro}<section class="card"><p class="muted">Loading…</p></section>`);
     let r;
     try { r = await api("GET", "budget"); } catch (e) { if (e.message !== "Signed out") toast(e.message, true); return; }
+    const A = r.accounts;
     const pct = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "–");
-    const maxDay = Math.max(1, ...r.daily.map((d) => d.newUsers));
+    const maxDay = Math.max(1, ...r.daily.map((d) => Math.max(d.signUps, d.newUsers)));
+    const bars = (rows, names, label) => {
+      if (!rows.length) return `<p class="muted">${label}</p>`;
+      const top = Math.max(1, ...rows.map((x) => x.people));
+      return `<table class="bars"><tbody>${rows.map((x) => `<tr><td>${esc(names ? names[x.key] || x.key : x.key)}</td>
+        <td class="bars__bar"><i style="width:${Math.max(3, (x.people / top) * 100)}%"></i></td><td class="num">${x.people}</td></tr>`).join("")}</tbody></table>`;
+    };
     const list = (rows, label) => rows.length ? `<table><tbody>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">${label}</p>`;
-    let only = "all";
+    let only = "all", q = "";
     const main = document.getElementById("main");
-    main.innerHTML = `<div class="head"><div><h1>Budget Planner users</h1><p>Counted anonymously. Names and contacts only for people who chose to sign up. No budget figures are ever sent to us.</p></div></div>
+    main.innerHTML = `${intro}
       <div class="kpis">
-        <div class="kpi"><span>All users</span><strong>${r.total}</strong><small>${r.new7} new this week · ${r.new30} this month</small></div>
-        <div class="kpi"><span>Active this week</span><strong>${r.active7}</strong><small>${r.active30} in the last 30 days</small></div>
-        <div class="kpi"><span>Came back</span><strong>${r.returning}</strong><small>${pct(r.returning, r.total)} used it on 2+ days</small></div>
-        <div class="kpi"><span>Signed up</span><strong>${r.signedUp}</strong><small>${pct(r.signedUp, r.total)} of users · ${r.tips} want tips${(r.byProvider || []).length ? "<br>" + r.byProvider.map((b) => `${b.people} ${esc(VIA_NAME[b.provider] || b.provider)}`).join(" · ") : ""}</small></div>
-        <div class="kpi"><span>Tapped an offer</span><strong>${r.upsellClickers}</strong><small>${pct(r.upsellClickers, r.total)} of users</small></div>
-        <div class="kpi"><span>Sent figures to us</span><strong>${r.figuresSent}</strong><small>Look for these in Leads</small></div>
+        <div class="kpi"><span>Sign-ups</span><strong>${A.total}</strong><small>${A.new7} this week · ${A.new30} in 30 days</small></div>
+        <div class="kpi"><span>Active this week</span><strong>${A.active7}</strong><small>${pct(A.active7, A.total)} of sign-ups</small></div>
+        <div class="kpi"><span>Opened the planner</span><strong>${r.total}</strong><small>devices · ${pct(A.total, r.total)} went on to sign up</small></div>
+        <div class="kpi"><span>Came back</span><strong>${r.returning}</strong><small>devices used on 2+ days · ${r.active30} active in 30 days</small></div>
+        <div class="kpi"><span>Want tips and offers</span><strong>${A.tips}</strong><small>${pct(A.tips, A.total)} · ${A.verified} confirmed emails</small></div>
+        <div class="kpi"><span>Tapped a model offer</span><strong>${r.upsellClickers}</strong><small>${r.figuresSent} sent figures (see Leads)</small></div>
       </div>
+      <section class="card" style="margin-bottom:18px"><h2>Last 30 days</h2>
+        <div class="spark spark--two">${r.daily.map((d) => `<span title="${fmtDay(d.day)}: ${d.signUps} sign-ups, ${d.newUsers} new devices"><i class="is-new" style="height:${Math.max(2, (d.newUsers / maxDay) * 100)}%"></i><i style="height:${Math.max(d.signUps ? 4 : 0, (d.signUps / maxDay) * 100)}%"></i></span>`).join("")}</div>
+        <p class="small muted"><span class="key key--sign"></span> Sign-ups <span class="key"></span> New devices that opened the planner · ${fmtDay(r.daily[0].day)} to ${fmtDay(r.daily[r.daily.length - 1].day)}</p></section>
       <div class="cols2">
-        <section class="card"><h2>New users, last 30 days</h2>
-          <div class="spark">${r.daily.map((d) => `<i title="${fmtDay(d.day)}: ${d.newUsers}" style="height:${Math.max(2, (d.newUsers / maxDay) * 100)}%"></i>`).join("")}</div>
-          <p class="small muted">${fmtDay(r.daily[0].day)} to ${fmtDay(r.daily[r.daily.length - 1].day)}</p></section>
+        <section class="card"><h2>How they heard about Xolve</h2>${bars(A.byHeard, HEARD_NAME, "No sign-ups yet.")}</section>
+        <section class="card"><h2>What they do</h2>${bars(A.byRole, ROLE_NAME, "No sign-ups yet.")}</section>
+        <section class="card"><h2>Signed up with</h2>${bars(A.byProvider, VIA_NAME, "No sign-ups yet.")}</section>
+        <section class="card"><h2>Country</h2>${bars(A.byCountry.map((c) => ({ key: regionName(c.key), people: c.people })), null, "No sign-ups yet.")}</section>
         <section class="card"><h2>Offers tapped (to the financial model)</h2>
-          ${list(r.upsells.map((u) => [WHERE_NAME[u.where] || u.where, `${u.clicks} taps · ${u.people} ${u.people === 1 ? "person" : "people"}`]), "No offers tapped yet.")}</section>
-        <section class="card"><h2>Where they use it</h2>${list(r.byApp.map((a) => [APP_NAME[a.app] || a.app, a.users]), "")}</section>
-        <section class="card"><h2>Budget type and country</h2>${list(r.byKind.map((k) => [k.kind === "both" ? "Personal and business" : k.kind.charAt(0).toUpperCase() + k.kind.slice(1), k.users]), "No users yet.")}
-          ${list(r.byCountry.map((c) => [c.country === "??" ? "Unknown" : c.country, c.users]), "")}</section>
+          ${list(r.upsells.map((u) => [WHERE_NAME[u.where] || u.where, `${u.clicks} taps · ${u.people} ${u.people === 1 ? "device" : "devices"}`]), "No offers tapped yet.")}</section>
+        <section class="card"><h2>Where they use it</h2>${list(r.byApp.map((a) => [APP_NAME[a.app] || a.app, a.users]), "")}
+          ${list(r.byKind.map((k) => [k.kind === "both" ? "Personal and business budget" : k.kind === "not set" ? "No budget set up yet" : k.kind.charAt(0).toUpperCase() + k.kind.slice(1) + " budget", k.users]), "")}</section>
       </div>
       <section class="card" style="margin-top:18px">
-        <div class="filters"><h2 style="margin:0 auto 0 0">People who signed up</h2>
-          <button class="chip is-on" data-only="all">Everyone</button><button class="chip" data-only="tips">Want tips</button>
+        <div class="filters"><h2 style="margin:0 auto 0 0">Everyone who signed up</h2>
+          <input type="search" id="pplSearch" placeholder="Search name, @username, email, phone" aria-label="Search sign-ups">
+          <button class="chip is-on" data-only="all">Everyone</button><button class="chip" data-only="tips">Want tips</button><button class="chip" data-only="week">This week</button>
           <button class="btn btn--line btn--small" id="peopleCsv">Download (CSV)</button></div>
         <div id="people"></div>
       </section>`;
+    const weekAgo = Date.now() - 7 * 864e5;
+    const shown = () => r.people.filter((p) => (only === "all" || (only === "tips" ? p.tips : new Date(p.createdAt).getTime() >= weekAgo))
+      && (!q || [p.name, "@" + p.username, p.email, p.phone].join(" ").toLowerCase().includes(q)));
     const paint = () => {
-      const ppl = r.people.filter((p) => only === "all" || p.tips);
-      document.getElementById("people").innerHTML = `<div class="table-wrap"><table><thead><tr><th>Name</th><th>Contact</th><th>Signed up with</th><th>Budget</th><th>Uses</th><th>Signed up</th><th>Last used</th><th class="num">Days used</th><th class="num">Offers</th></tr></thead><tbody>
+      const ppl = shown();
+      document.getElementById("people").innerHTML = `<p class="small muted">${ppl.length} of ${r.people.length}</p><div class="table-wrap"><table><thead><tr><th>Person</th><th>Contact</th><th>Signed up with</th><th>What they do</th><th>Heard from</th><th>Country</th><th>Uses</th><th>Signed up</th><th>Last used</th><th class="num">Days used</th><th class="num">Offers</th></tr></thead><tbody>
         ${ppl.map((p) => {
           const phone = digits(p.phone);
           const wa = phone ? `https://wa.me/${phone.startsWith("0") ? "234" + phone.slice(1) : phone}` : "";
-          return `<tr><td><b>${esc(p.name)}</b>${p.tips ? ` <span class="pill pill--won">tips</span>` : ""}</td>
-            <td>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ""}${phone ? `<a href="${wa}" target="_blank" rel="noopener">${esc(p.phone)}</a>` : ""}</td>
-            <td>${esc(VIA_NAME[p.provider] || p.provider || "")}</td>
-            <td>${esc(p.kind || "")}${p.country ? " · " + esc(p.country) : ""}</td><td>${esc(APP_NAME[p.app] || p.app)}${p.devices > 1 ? ` <span class="small muted">+${p.devices - 1} more</span>` : ""}</td>
-            <td class="small">${fmtWhen(p.signedUpAt)}</td><td class="small">${ago(p.lastSeen)}</td><td class="num">${p.daysActive}</td>
+          return `<tr><td><b>${esc(p.name)}</b><br><span class="small muted">@${esc(p.username)}</span>${p.tips ? ` <span class="pill pill--won">tips</span>` : ""}</td>
+            <td>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.emailVerified ? ' <span class="small" title="Confirmed">✓</span>' : ""}<br>` : ""}${phone ? `<a href="${wa}" target="_blank" rel="noopener">${esc(p.phone)}</a>` : ""}</td>
+            <td>${esc(VIA_NAME[p.provider] || p.provider || "")}</td><td>${esc(ROLE_NAME[p.role] || p.role || "")}</td><td>${esc(HEARD_NAME[p.heard] || p.heard || "")}</td>
+            <td>${esc(p.country ? regionName(p.country) : "")}</td>
+            <td>${esc((p.apps || []).map((a) => APP_NAME[a] || a).join(", "))}${p.kind ? `<br><span class="small muted">${esc(p.kind)} budget</span>` : ""}</td>
+            <td class="small">${fmtWhen(p.createdAt)}</td><td class="small">${ago(p.lastSeen)}</td><td class="num">${p.daysActive}</td>
             <td class="num">${p.upsellClicks}${p.figuresSent ? " · sent figures" : ""}</td></tr>`;
-        }).join("") || `<tr><td colspan="9" class="empty">Nobody has signed up yet.</td></tr>`}</tbody></table></div>`;
+        }).join("") || `<tr><td colspan="11" class="empty">${r.people.length ? "Nobody matches." : "Nobody has signed up yet."}</td></tr>`}</tbody></table></div>`;
     };
     paint();
     main.querySelectorAll("[data-only]").forEach((b) => b.addEventListener("click", () => {
       only = b.dataset.only; main.querySelectorAll("[data-only]").forEach((x) => x.classList.toggle("is-on", x === b)); paint();
     }));
+    document.getElementById("pplSearch").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); paint(); });
     document.getElementById("peopleCsv").addEventListener("click", () => {
-      const rows = [["Name", "Email", "Phone", "Signed up with", "Wants tips", "Budget", "Country", "Uses", "Signed up", "Last used", "Days used", "Months tracked", "Offer taps", "Sent figures"]];
-      r.people.filter((p) => only === "all" || p.tips).forEach((p) => rows.push([p.name, p.email, p.phone, VIA_NAME[p.provider] || p.provider, p.tips ? "Yes" : "No", p.kind, p.country, APP_NAME[p.app] || p.app,
-        (p.signedUpAt || "").slice(0, 10), (p.lastSeen || "").slice(0, 10), p.daysActive, p.monthsTracked, p.upsellClicks, p.figuresSent]));
-      const csv = "\ufeff" + rows.map((row) => row.map((v) => { const t = String(v ?? ""); return /[",\n]/.test(t) || /^[=+\-@]/.test(t) ? `"${t.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : t; }).join(",")).join("\r\n");
+      const rows = [["Username", "Name", "Email", "Email confirmed", "Phone", "Signed up with", "What they do", "Heard from", "Country", "Wants tips", "Apps", "Budget", "Signed up", "Last used", "Devices", "Days used", "Months tracked", "Offer taps", "Sent figures"]];
+      shown().forEach((p) => rows.push([p.username, p.name, p.email, p.emailVerified ? "Yes" : "No", p.phone, VIA_NAME[p.provider] || p.provider, ROLE_NAME[p.role] || p.role, HEARD_NAME[p.heard] || p.heard,
+        p.country, p.tips ? "Yes" : "No", (p.apps || []).map((a) => APP_NAME[a] || a).join(" + "), p.kind, (p.createdAt || "").slice(0, 10), (p.lastSeen || "").slice(0, 10),
+        p.devices, p.daysActive, p.monthsTracked, p.upsellClicks, p.figuresSent]));
+      const csv = "﻿" + rows.map((row) => row.map((v) => { const t = String(v ?? ""); return /[",\n]/.test(t) || /^[=+\-@]/.test(t) ? `"${t.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : t; }).join(",")).join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-      a.download = "xolve-budget-signups.csv";
+      a.download = `xolve-budget-signups-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     });

@@ -3,111 +3,30 @@
 <head>
 <meta charset="utf-8">
 <script>
-  // Take the sign-in reply out of the address straight away, before anything else on the page loads.
+  // Take any sign-in reply out of the address straight away, before anything else on the page loads.
   window.__ssoReply = location.hash.length > 1 ? location.hash.slice(1) : "";
   if (window.__ssoReply) history.replaceState(null, "", location.pathname + location.search);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Sign in — Xolve Budget Planner</title>
+<title>Your Xolve account — Budget Planner</title>
 <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/budget.css?v=7">
-<style>
-  .si { max-width: 460px; margin: 0 auto; padding: 64px 20px; text-align: center; }
-  .si h1 { font-size: 28px; letter-spacing: -0.02em; margin: 18px 0 8px; }
-  .si .bbtns { justify-content: center; }
-  .si__spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #E4E7EB; border-top-color: #0A0A0A; margin: 0 auto; animation: sispin 0.8s linear infinite; }
-  @keyframes sispin { to { transform: rotate(360deg); } }
-  .si__ok { width: 44px; height: 44px; border-radius: 50%; background: #00F07A; display: grid; place-items: center; margin: 0 auto; font-size: 24px; font-weight: 800; }
-</style>
+<link rel="stylesheet" href="/css/budget.css?v=8">
 </head>
-<body class="budget-page">
-<main class="si" id="si" aria-live="polite">
-  <div class="si__spin"></div>
-  <h1>Signing you in…</h1>
-  <p class="bmuted">One moment.</p>
+<body class="budget-page acct-page">
+<header class="acct-top">
+  <a href="/budget/" class="acct-logo" id="logoLink" aria-label="Xolve Budget Planner"><img src="/assets/brand/xolve-wordmark-reversed.svg" alt="Xolve" width="108" height="36"></a>
+  <span>Budget Planner</span>
+</header>
+<main class="acct" id="acct" aria-live="polite">
+  <div class="acct__card"><div class="si__spin"></div><h1>One moment…</h1></div>
 </main>
-<script>
-(function () {
-  "use strict";
-  // Public client ids (not secrets). Keep in step with SSO in js/budget.js.
-  const CLIENTS = {
-    google: { name: "Google", id: "870647332127-bhjpcu3tt9i92334ooti658vbcoc67k8.apps.googleusercontent.com", url: "https://accounts.google.com/o/oauth2/v2/auth" },
-    microsoft: { name: "Microsoft", id: "cf0d7040-8dd8-46ae-ab85-c89098a60889", url: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize" },
-  };
-  const API = "https://jpcontact-api-1621e5.azurewebsites.net/api/budget/signin";
-  const RESULT_KEY = "xolve-budget-signin";
-  const el = document.getElementById("si");
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const rand = (n) => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join(""); };
-  const redirectUri = location.origin + "/budget/signin/";
-
-  function show(icon, title, text, buttons) {
-    el.innerHTML = `${icon}<h1>${title}</h1><p class="bmuted">${text}</p>${buttons ? `<div class="bbtns">${buttons}</div>` : ""}`;
-  }
-  function fail(text, again) {
-    show('<div class="si__ok" style="background:#FDECEA">!</div>', "That didn't work", esc(text),
-      (again ? `<a class="bbtn bbtn--ink" href="${esc(again)}">Try again</a>` : "") + `<a class="bbtn" href="/budget/">Back to the planner</a>`);
-  }
-
-  const q = new URLSearchParams(location.search);
-  const reply = new URLSearchParams(window.__ssoReply || "");
-
-  // 1) Coming back from Google / Microsoft
-  if (reply.has("state")) {
-    let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("xolve-sso-" + reply.get("state")) || "null"); sessionStorage.removeItem("xolve-sso-" + reply.get("state")); } catch (e) { /* storage blocked */ }
-    if (!saved) return fail("This sign-in link has expired. Please start again from the planner.");
-    const again = "/budget/signin/?" + new URLSearchParams({ p: saved.p, id: saved.id, app: saved.app, tips: saved.tips ? "1" : "0", back: saved.back });
-    if (reply.get("error")) return fail(reply.get("error") === "access_denied" ? "Sign-in was cancelled." : "The sign-in page said: " + (reply.get("error_description") || reply.get("error")), again);
-    const idToken = reply.get("id_token");
-    if (!idToken) return fail("No sign-in came back.", again);
-
-    fetch(API, {
-      method: "POST", headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ id: saved.id, provider: saved.p, idToken, nonce: saved.nonce, app: saved.app, tips: !!saved.tips }),
-    }).then((r) => r.json().then((d) => ({ ok: r.ok, d }))).then(({ ok, d }) => {
-      if (!ok || !d.ok) return fail(d.error || "Please try again.", again);
-      const result = { id: saved.id, name: d.name, email: d.email, provider: d.provider, tips: !!d.tips, at: Date.now() };
-      const first = esc(String(d.name || "").split(" ")[0]);
-      if (saved.back === "desktop") {
-        return show('<div class="si__ok">✓</div>', `You're signed in, ${first}`,
-          `Signed in with ${CLIENTS[saved.p].name} as ${esc(d.email)}. Go back to the Xolve Budget app: it will update by itself in a few seconds. You can close this tab.`);
-      }
-      try { localStorage.setItem(RESULT_KEY, JSON.stringify(result)); } catch (e) { /* storage blocked */ }
-      if (window.opener && !window.opener.closed) {
-        show('<div class="si__ok">✓</div>', `You're signed in, ${first}`, "You can close this window.");
-        setTimeout(() => window.close(), 600);
-      } else {
-        location.replace("/budget/");
-      }
-    }).catch(() => fail("We couldn't reach Xolve. Check your connection and try again.", again));
-    return;
-  }
-
-  // 2) Starting: ?p=google|microsoft&id=<install id>&app=web|pwa|windows|mac&tips=0|1&back=desktop
-  const p = q.get("p"), id = q.get("id") || "";
-  const c = CLIENTS[p];
-  if (!c || !c.id) return fail("That sign-in option isn't available yet.");
-  if (!/^[a-z0-9]{16,40}$/.test(id)) return fail("Please start signing in from the planner.");
-  const state = rand(16);
-  const nonce = id + "." + rand(16);
-  try {
-    sessionStorage.setItem("xolve-sso-" + state, JSON.stringify({
-      p, id, nonce, app: /^(web|pwa|windows|mac)$/.test(q.get("app") || "") ? q.get("app") : "web",
-      tips: q.get("tips") === "1", back: q.get("back") === "desktop" ? "desktop" : "web",
-    }));
-  } catch (e) { return fail("Your browser is blocking storage for this site, so sign-in can't finish."); }
-  show('<div class="si__spin"></div>', `Opening ${c.name}…`, "");
-  const params = { client_id: c.id, redirect_uri: redirectUri, response_type: "id_token", scope: "openid email profile", nonce, state, prompt: "select_account" };
-  if (p === "microsoft") params.response_mode = "fragment";
-  location.replace(c.url + "?" + new URLSearchParams(params));
-})();
-</script>
+<script src="/js/pricing.js?v=2"></script>
+<script src="/js/budget-account.js?v=1"></script>
 </body>
 </html>

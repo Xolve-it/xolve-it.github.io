@@ -157,3 +157,14 @@ label.fld { display: grid; gap: 5px; font-weight: 700; font-size: 14px; }
 .spark { display: flex; align-items: flex-end; gap: 3px; height: 120px; padding: 6px 0; }
 .spark i { flex: 1; background: var(--ink); border-radius: 3px 3px 0 0; min-height: 2px; }
 .spark i:hover { background: var(--neon); }
+
+/* Planner sign-ups */
+.spark--two span { flex: 1; display: flex; align-items: flex-end; gap: 1px; height: 100%; }
+.spark--two i { min-height: 0; background: var(--neon); }
+.spark--two i.is-new { background: #C9CDD2; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #C9CDD2; margin: 0 4px 0 10px; vertical-align: -1px; }
+.key--sign { background: var(--neon); margin-left: 0; }
+.bars td { padding-top: 6px; padding-bottom: 6px; }
+.bars__bar { width: 45%; }
+.bars__bar i { display: block; height: 10px; border-radius: 5px; background: var(--neon); }
+#pplSearch { font: inherit; font-size: 14px; padding: 7px 12px; border: 1.5px solid #C9CDD2; border-radius: 10px; min-width: 220px; }
