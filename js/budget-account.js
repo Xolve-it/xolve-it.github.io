@@ -213,6 +213,16 @@
     if (phoneMode) document.getElementById("back").addEventListener("click", choose);
     const f = document.getElementById("profileForm");
     const hint = document.getElementById("userHint");
+    // The country from the connection arrives a moment later: use it unless the person already picked one.
+    let countryTouched = false;
+    f.country.addEventListener("change", () => { countryTouched = true; });
+    const P = window.XolvePricing;
+    if (P && P.ready) P.ready.then(() => {
+      const c = /^[A-Z]{2}$/.test(P.country || "") ? P.country : "";
+      if (!c || countryTouched || !document.body.contains(f)) return;
+      if (![...f.country.options].some((o) => o.value === c)) f.country.add(new Option(cname(c), c), 0);
+      f.country.value = c;
+    }).catch(() => { /* keep the guess */ });
     let timer = 0, lastChecked = "", available = null;
     const check = () => {
       const u = f.username.value.trim().toLowerCase();
