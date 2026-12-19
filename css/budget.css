@@ -334,3 +334,41 @@
 .bh__model { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 18px; padding: 9px 16px; border: 1.5px solid var(--neon); border-radius: 999px; color: var(--paper); font-weight: 600; font-size: 14.5px; text-decoration: none; }
 .bh__model b { color: var(--neon); }
 .bh__model:hover { background: rgba(0, 240, 122, .1); }
+
+/* Money guide: allocation ranges, habits, and My money plan (Budget Plus) */
+.bguide { display: grid; gap: 16px; margin: 14px 0 10px; }
+.bguide__top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.bguide__top small { color: var(--muted); font-weight: 600; margin-left: 4px; }
+.bguide__bar { position: relative; height: 12px; margin: 8px 0 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--rule); }
+.bguide__band { position: absolute; top: 0; bottom: 0; background: rgba(0, 240, 122, .35); border-radius: 999px; }
+.bguide__mark { position: absolute; top: -5px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--ink); }
+.bguide__v { margin: 0; font-size: 13.5px; color: var(--muted); }
+.bguide__state { font-weight: 800; }
+.bguide--ok .bguide__state { color: #007A3D; }
+.bguide--low .bguide__state, .bguide--high .bguide__state { color: #B54708; }
+.bguide__row .bmuted { margin: 4px 0 0; font-size: 14px; }
+.btips { margin: 10px 0; padding-left: 20px; display: grid; gap: 10px; }
+.btips li b { display: block; }
+.btips li span { color: var(--muted); font-size: 14.5px; }
+.bplus { margin-top: 16px; border: 2px solid var(--ink); }
+.bplus__tag { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; background: var(--neon); color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+.bplus__cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); margin: 14px 0 8px; }
+.bplus__card { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--paper); }
+.bplus__card.is-star { border: 2px solid var(--neon); }
+.bplus__card p { flex: 1; margin: 0; font-size: 14px; }
+.bplus__price { font-size: 22px; font-weight: 800; }
+.bplus__price small { font-size: 13px; color: var(--muted); font-weight: 600; }
+.bplus__out { margin-top: 16px; }
+.bplus__out h4 { margin: 0 0 8px; font-size: 15px; }
+.bladder { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.bladder li b { display: block; }
+.bladder li span { color: var(--muted); font-size: 14px; }
+.bladder li.is-done b { text-decoration: line-through; color: var(--muted); }
+.bladder li.is-now { background: #F0FFF7; border-radius: 8px; padding: 6px 8px; margin-left: -8px; }
+.bladder li.is-now b::after { content: "  ← you are here"; color: #007A3D; font-size: 13px; }
+.bsplit { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-bottom: 12px; }
+.bsplit th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 4px 6px; border-bottom: 1px solid var(--rule); }
+.bsplit td { padding: 5px 6px; border-bottom: 1px solid var(--surface); }
+.bsplit__g td { font-weight: 800; padding-top: 12px; }
+.blink { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; cursor: pointer; }
+@media print { .bplus__cards, #applyAdvice { display: none; } }

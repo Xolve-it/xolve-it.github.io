@@ -29,6 +29,10 @@
     website: { NGN: 15000, was: { NGN: 35000 }, USD: 249, GBP: 199, EUR: 229 },
     care:    { NGN: 3000,  was: { NGN: 5000 },  USD: 19,  GBP: 15,  EUR: 17,  per: "month" },
     cloud:   { NGN: 10000, was: { NGN: 20000 }, USD: 149, GBP: 119, EUR: 139 },
+    // Budget Plus (Budget Planner subscriptions). A year costs 10 months: two months free.
+    budgetPersonal: { NGN: 2500,  USD: 4,  GBP: 3,  EUR: 4,  per: "month" },
+    budgetBusiness: { NGN: 7500,  USD: 12, GBP: 9,  EUR: 11, per: "month" },
+    budgetPro:      { NGN: 20000, USD: 29, GBP: 23, EUR: 27, per: "month" },
   };
 
   const SYMBOL = { NGN: "₦", USD: "$", GBP: "£", EUR: "€" };
@@ -131,5 +135,6 @@
     symbol: () => SYMBOL[currency] || "",
     onChange: (fn) => listeners.push(fn),
     paint,
+    amount: (key, cur = currency) => (PRICES[key] ? PRICES[key][cur] || 0 : 0),
   };
 })();

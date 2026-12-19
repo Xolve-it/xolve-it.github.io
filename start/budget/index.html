@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The GitHub Pages copy forwards visitors to the main Cloudflare address (some mobile carriers block GitHub Pages). -->
+<script>if (location.hostname === "xolve-it.github.io") location.replace("https://xolve-it.pages.dev" + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Plus — Xolve</title>
+<meta name="description" content="Budget Plus for the Xolve Budget Planner: a money plan made for you, monthly check-ins and business reports. Personal and business plans.">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Budget Plus — Xolve">
+<meta property="og:image" content="https://xolve-it.pages.dev/og-image-1200x630.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/brief.css">
+<link rel="stylesheet" href="/css/order.css?v=3">
+<link rel="stylesheet" href="/css/bulb.css">
+<link rel="stylesheet" href="/css/plans.css?v=1">
+</head>
+<body class="brief-page">
+
+<header class="top" data-xfield="compact">
+  <div class="wrap top__inner">
+    <a class="top__logo" href="/" aria-label="Xolve home">
+      <img src="/assets/brand/xolve-wordmark-reversed.svg" alt="Xolve" width="120" height="40">
+    </a>
+    <span class="top__title">Budget Plus</span>
+    <a class="top__back" href="/budget/">← Budget Planner</a>
+  </div>
+</header>
+
+<main class="wrap brief" id="main">
+  <div class="brief__intro">
+    <p class="kicker">Xolve Budget Planner</p>
+    <h1>Budget Plus: a money plan made for you, and people to help you keep it.</h1>
+    <p class="section__lead">The planner and its allocation guide stay free. Budget Plus adds advice built from your own figures, and real people at Xolve checking in with you. Personal plans cost less than business plans because a business needs more: tax, profit, staff and reports.</p>
+  </div>
+
+  <div class="plbill" role="radiogroup" aria-label="Pay monthly or yearly">
+    <label><input type="radio" name="billing" value="month" checked><span>Monthly</span></label>
+    <label><input type="radio" name="billing" value="year"><span>Yearly <b>2 months free</b></span></label>
+  </div>
+
+  <div class="plans" id="plans">
+    <article class="plan" data-plan="free">
+      <h2>Free</h2><p class="plan__for">Everyone</p>
+      <p class="plan__price"><b data-amt="0">0</b></p>
+      <ul>
+        <li>The full planner: plan, track, pots, insights and the 12-month forecast</li>
+        <li>Allocation guide for personal and business budgets, with best-practice ranges</li>
+        <li>Works on the web, Windows and Mac</li>
+      </ul>
+      <a class="btn btn--outline" href="/budget/">Open the planner</a>
+    </article>
+    <article class="plan" data-plan="personal-plus">
+      <h2>Personal Plus</h2><p class="plan__for">For you and your family</p>
+      <p class="plan__price"><b data-amt="budgetPersonal"></b><span data-per></span></p>
+      <ul>
+        <li><b>My money plan</b>: your own split of every naira, from your pay, rent, family and debts, put into your budget in one tap</li>
+        <li>A step-by-step order: emergency fund, costly debt, rent and school fees, then growing your money</li>
+        <li>A monthly check-in from a Xolve person on WhatsApp or email</li>
+        <li>Help within 1 working day</li>
+      </ul>
+      <a class="btn btn--neon" href="?plan=personal-plus#order" data-pick>Choose Personal Plus</a>
+    </article>
+    <article class="plan plan--star" data-plan="business-plus">
+      <p class="plan__tag">Most popular for businesses</p>
+      <h2>Business Plus</h2><p class="plan__for">For a business and its owner</p>
+      <p class="plan__price"><b data-amt="budgetBusiness"></b><span data-per></span></p>
+      <ul>
+        <li><b>Business money plan</b>: profit, owner's pay, tax and running costs, split from your sales and margin</li>
+        <li>Tax set-aside: how much VAT and income tax to put away each month</li>
+        <li>A monthly one-page business report from Xolve for your bank or partners</li>
+        <li>Everything in Personal Plus</li>
+        <li>20% off a financial model or Ledger Terminal</li>
+      </ul>
+      <a class="btn btn--neon" href="?plan=business-plus#order" data-pick>Choose Business Plus</a>
+    </article>
+    <article class="plan" data-plan="business-pro">
+      <h2>Business Pro</h2><p class="plan__for">For growing businesses</p>
+      <p class="plan__price"><b data-amt="budgetPro"></b><span data-per></span></p>
+      <ul>
+        <li>Everything in Business Plus</li>
+        <li>A 45-minute review call every quarter with a Xolve analyst</li>
+        <li>Your financial model refreshed once a year, included</li>
+        <li>Up to 3 businesses or branches</li>
+        <li>Same-day replies on working days</li>
+      </ul>
+      <a class="btn btn--neon" href="?plan=business-pro#order" data-pick>Choose Business Pro</a>
+    </article>
+  </div>
+  <p class="plnote">Advice in the planner is general guidance to help you budget. It isn't regulated financial advice; for big investment, tax or legal decisions, speak to a licensed professional.</p>
+
+  <section class="obox" id="order" data-xolution="budget"></section>
+</main>
+
+<footer class="foot foot--slim" data-xfield>
+  <div class="wrap foot__base">
+    <span>Xolve · Every problem has a Xolution.</span>
+    <a href="mailto:get.xolutions@gmail.com?subject=Budget%20Plus">Questions or support: get.xolutions@gmail.com</a>
+  </div>
+</footer>
+
+<script src="/js/pricing.js?v=3"></script>
+<script src="/js/order.js?v=5"></script>
+<script src="/js/plans.js?v=1"></script>
+<script src="/js/xfield.js?v=3"></script>
+<script src="/js/bulb.js"></script>
+</body>
+</html>

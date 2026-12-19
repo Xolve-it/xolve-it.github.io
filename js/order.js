@@ -56,10 +56,36 @@
     },
   };
 
+  // Budget Plus: one page (/start/budget/), the plan comes from ?plan=
+  const BUDGET_INCLUDES = {
+    personal: ["My money plan: your own split of every naira, built from your pay, rent, family and debts, and put into your budget in one tap",
+      "A step-by-step order to build your emergency fund, clear costly debt and save for rent and school fees",
+      "A monthly check-in from a Xolve person on WhatsApp or email, with one thing to fix next month",
+      "Help by WhatsApp or email within 1 working day"],
+    business: ["Business money plan: profit, owner's pay, tax and running costs split from your sales and margin, put into your budget in one tap",
+      "Tax set-aside: how much VAT and income tax to put away each month, so nothing surprises you",
+      "A monthly one-page business report from the Xolve team you can show your bank or partners",
+      "Everything in Personal Plus for your own money", "20% off a Xolve financial model or Ledger Terminal"],
+    pro: ["Everything in Business Plus", "A 45-minute review call every quarter with a Xolve analyst: your numbers, prices, cash and next steps",
+      "Your financial model refreshed once a year with your real figures, included",
+      "Up to 3 businesses or branches, each with its own money plan", "Same-day replies on working days"],
+  };
+  const BUDGET = (title, price, inc, example) => ({
+    service: "Budget " + title, price, title, plan: true, delivery: "the day your payment arrives",
+    includes: inc, ask: "Anything we should know? (optional)", example,
+    tab: "Upgrade", button: "Send me the payment details", deliveryLabel: "Starts",
+    foot: "Pay monthly, or pay for a year and get two months free. We'll send you payment details; your plan switches on as soon as your payment arrives. Cancel any time: it simply stays on until the end of what you paid for.",
+  });
+  XOLUTIONS["budget-personal-plus"] = BUDGET("Personal Plus", "budgetPersonal", BUDGET_INCLUDES.personal, "e.g. I want to save for rent and clear a loan-app debt.");
+  XOLUTIONS["budget-business-plus"] = BUDGET("Business Plus", "budgetBusiness", BUDGET_INCLUDES.business, "e.g. I run a provisions shop and never know what's really profit.");
+  XOLUTIONS["budget-business-pro"] = BUDGET("Business Pro", "budgetPro", BUDGET_INCLUDES.pro, "e.g. We have two branches and want to plan cash for an expansion.");
+
   const box = document.getElementById("order");
   if (!box) return;
   const params = new URLSearchParams(location.search);
-  const key = params.has("care") ? "care" : box.dataset.xolution;
+  const key = params.has("care") ? "care"
+    : box.dataset.xolution === "budget" ? "budget-" + (/^(personal-plus|business-plus|business-pro)$/.test(params.get("plan") || "") ? params.get("plan") : "personal-plus")
+    : box.dataset.xolution;
   const X = XOLUTIONS[key];
   if (!X) return;
   const more = document.getElementById("more");
@@ -70,14 +96,14 @@
     <div class="obox__top">
       <div class="obox__price">
         <p class="obox__label">${esc(X.title)}</p>
-        <p class="obox__from"><span data-price="${X.price}">&nbsp;</span></p>
-        <p class="obox__meta">Delivery: ${esc(X.delivery)}</p>
+        <p class="obox__from"><span data-price="${X.price}"${X.plan ? " data-plain" : ""}>&nbsp;</span></p>
+        <p class="obox__meta">${esc(X.deliveryLabel || "Delivery")}: ${esc(X.delivery)}</p>
       </div>
       <ul class="obox__incl">${X.includes.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
     </div>
 
     <div class="obox__tabs" role="tablist" aria-label="How would you like to start?">
-      <button type="button" class="otab is-on" role="tab" aria-selected="true" data-mode="quote">Get a free quote</button>
+      <button type="button" class="otab is-on" role="tab" aria-selected="true" data-mode="quote">${esc(X.tab || "Get a free quote")}</button>
       <button type="button" class="otab" role="tab" aria-selected="false" data-mode="call">Talk to a person</button>
     </div>
 
@@ -113,8 +139,8 @@
       <div class="omore__slot"></div>
       <input class="ohp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="oerr" role="alert" hidden></p>
-      <button class="btn btn--neon obtn" type="submit">Send my request <span aria-hidden="true">→</span></button>
-      <p class="onote">Free, with no obligation. We reply ${REPLY} (Monday to Friday).</p>
+      <button class="btn btn--neon obtn" type="submit">${esc(X.button || "Send my request")} <span aria-hidden="true">→</span></button>
+      <p class="onote">${X.plan ? "Nothing to pay until you see the payment details." : "Free, with no obligation."} We reply ${REPLY} (Monday to Friday).</p>
     </form>
 
     <form class="oform" id="callForm" novalidate data-mode-panel="call" hidden>
@@ -158,7 +184,7 @@
       <button type="button" class="btn btn--outline" id="doneAgain">Send another request</button>
     </div>
 
-    <p class="ofoot">*Starting price for a simple ${esc(X.title.toLowerCase())} project. Your exact quote depends on what you need, and you'll see and agree it before any work begins. Asking is free.
+    <p class="ofoot">${X.foot ? esc(X.foot) : `*Starting price for a simple ${esc(X.title.toLowerCase())} project. Your exact quote depends on what you need, and you'll see and agree it before any work begins. Asking is free.`}
       <span data-offer-note hidden>Launch offer prices are for a limited time. </span>Prices in <select class="ocur" data-currency-pick aria-label="Currency"></select></p>
   `;
 
@@ -208,6 +234,32 @@
       const el = ff.elements[n];
       if (el && !el.value && v) { el.value = fmt(v); el.dispatchEvent(new Event("input", { bubbles: true })); }
     });
+  }
+
+  if (X.plan) {
+    let acct = null;
+    const m = /#acct=([A-Za-z0-9_-]+)/.exec(location.hash);
+    if (m) {
+      try {
+        const bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+        acct = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (ch) => ch.charCodeAt(0))));
+      } catch (e) { /* not valid */ }
+      history.replaceState(null, "", location.pathname + location.search + "#order");
+    }
+    if (!acct) { try { acct = JSON.parse(localStorage.getItem("xolve-budget-account") || "null"); } catch (e) { /* storage blocked */ } }
+    const yearly = params.get("billing") === "year";
+    const sum = quote.elements.summary;
+    const user = acct && /^[a-z0-9_.]{3,30}$/i.test(acct.username || "") ? acct.username : "";
+    sum.value = `Please switch my Xolve Budget account${user ? " @" + user : ""} to ${X.title}, paid ${yearly ? "yearly (12 months for the price of 10)" : "monthly"}.\n`;
+    if (acct) [["name", acct.name], ["email", acct.email], ["phone", acct.phone]].forEach(([n, v]) => {
+      if (v && typeof v === "string" && !quote.elements[n].value) quote.elements[n].value = v.slice(0, 200);
+    });
+    if (!user) {
+      const tip = document.createElement("p");
+      tip.className = "ohelp";
+      tip.innerHTML = 'Add your Xolve Budget <b>@username</b> above so we upgrade the right account. You\'ll find it in the planner under Settings.';
+      sum.closest("label").after(tip);
+    }
   }
 
   // put the optional questions inside the quote form, folded

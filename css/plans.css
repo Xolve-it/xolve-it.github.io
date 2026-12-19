@@ -1,0 +1,21 @@
+/* Budget Plus page */
+.plbill { display: inline-flex; gap: 4px; padding: 4px; margin: 8px 0 22px; background: #F1F2F4; border-radius: 999px; }
+.plbill label { cursor: pointer; }
+.plbill input { position: absolute; opacity: 0; pointer-events: none; }
+.plbill span { display: inline-block; padding: 9px 18px; border-radius: 999px; font-weight: 700; }
+.plbill b { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #00F07A; color: #0A0A0A; font-size: 12px; }
+.plbill input:checked + span { background: #0A0A0A; color: #fff; }
+.plbill input:focus-visible + span { outline: 2px solid #00F07A; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px; background: #fff; border: 1px solid #E4E6EA; border-radius: 18px; }
+.plan h2 { margin: 0; font-size: 22px; }
+.plan__for { margin: -6px 0 0; color: #5B6470; font-weight: 600; }
+.plan__price { margin: 4px 0 6px; }
+.plan__price b { font-size: 32px; letter-spacing: -0.02em; }
+.plan__price span { color: #5B6470; font-weight: 600; }
+.plan ul { margin: 0 0 8px; padding-left: 18px; display: grid; gap: 8px; flex: 1; align-content: start; }
+.plan .btn { text-align: center; justify-content: center; }
+.plan--star { border: 2px solid #0A0A0A; box-shadow: 0 10px 30px rgba(10, 10, 10, 0.08); }
+.plan__tag { position: absolute; top: -12px; left: 18px; margin: 0; padding: 3px 10px; border-radius: 999px; background: #00F07A; font-size: 12px; font-weight: 800; }
+.plan.is-picked { outline: 3px solid #00F07A; outline-offset: 2px; }
+.plnote { margin: 14px 0 28px; color: #5B6470; font-size: 14px; }

@@ -19,7 +19,7 @@
   // Nigeria's headline inflation, NBS, November 2026 (published 15 Dec 2026).
   const INFLATION = { rate: 13.92, food: 17.94, label: "NBS, November 2026" };
   const SYM = { NGN: "₦", USD: "$", GBP: "£", EUR: "€" };
-  const VERSION = "1.2";
+  const VERSION = "1.3";
   const SITE = "https://xolve-it.pages.dev";
   const HELLO_URL = "https://jpcontact-api-1621e5.azurewebsites.net/api/budget/hello";
   const UID_KEY = "xolve-budget-uid";
@@ -147,6 +147,7 @@
     ACCOUNT = {
       username: a.username, name: a.name || "", email: a.email || "", emailVerified: !!a.emailVerified, phone: a.phone || "",
       country: a.country || "", role: a.role || "", tips: !!a.tips, provider: a.provider || "", at: todayStr(),
+      plan: a.plan || "free", planUntil: a.planUntil || "",
     };
     try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* storage blocked */ }
     if (S && S.profile) { delete S.profile; save(); }   // the old sign-up form's details, replaced by the account
@@ -384,7 +385,7 @@
     if (!ACCOUNT) return renderGate();
     if (!S) return renderStart();
     const bk = book();
-    const tabs = [["plan", "Plan"], ["track", "Track"], ["pots", "Pots"], ["insights", "Insights"], ["forecast", "12-month forecast"], ["settings", "Settings"]];
+    const tabs = [["plan", "Plan"], ["track", "Track"], ["pots", "Pots"], ["insights", "Insights"], ["advice", "Money guide"], ["forecast", "12-month forecast"], ["settings", "Settings"]];
     app.innerHTML = `
       ${S.demo ? `<div class="bdemo" role="note"><div><b>Example budget</b><p>These figures are made up, to show you how the planner works. Look around, try the tabs, then start your own.</p></div>
         <button class="bbtn bbtn--neon" type="button" data-demo-end>Start my own budget →</button></div>` : ""}
@@ -396,7 +397,7 @@
       <div id="viewBody"></div>
       <button class="bfab" id="fab" type="button"><b aria-hidden="true">+</b> Add money in or out</button>`;
     const body = document.getElementById("viewBody");
-    ({ plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
+    ({ plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, advice: viewAdvice, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
   }
 
   // ----- Account first -----
@@ -885,7 +886,8 @@
     return `<div class="bcard2"><h3>Your Xolve account</h3>
       <p><b>@${esc(a.username)}</b> · ${esc(a.name)}<br><span class="bmuted">${contact}${a.provider ? ` · signed up with ${esc(PROVIDER[a.provider] || a.provider)}` : ""}</span></p>
       <p class="bmuted bsmall">${a.tips ? "You'll get a monthly money tip and Xolve offers." : "We'll only contact you about your account."} To change or delete your account, email get.xolutions@gmail.com.</p>
-      <div class="bbtns"><button class="bbtn bbtn--sm" type="button" data-signout>Sign out on this device</button></div></div>`;
+      <p><span class="bmuted">Plan:</span> <b>${esc(PLAN_NAMES[planOf()])}</b>${planOf() !== "free" && a.planUntil ? ` <span class="bmuted">· paid up to ${esc(a.planUntil)}</span>` : ""}</p>
+      <div class="bbtns"><button class="bbtn bbtn--sm" type="button" data-signout>Sign out on this device</button>${planOf() === "free" ? `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-upgrade="">See Budget Plus</button>` : `<button class="bbtn bbtn--sm" type="button" data-plan-refresh>Check my plan</button>`}</div></div>`;
   }
   // ----- Settings -----
   function viewSettings(el) {
@@ -928,7 +930,7 @@
           <ul class="blist">
             <li><b>Financial model</b><span class="bamt bsmall">${esc(modelPrice())}</span><span class="bsub"><span>For a loan, investors or a big decision, built from your real figures.</span><span><button type="button" data-model="settings-model">Get started</button></span></span></li>
             <li><b>Ledger Terminal</b><span class="bamt bsmall"></span><span class="bsub"><span>Stock, sales, receipts and who owes you, for a business that has outgrown a budget.</span><span><button type="button" data-site="/start/ledger/">Learn more</button></span></span></li>
-            <li><b>Budget Plus</b><span class="bamt bsmall">Coming soon</span><span class="bsub"><span>Sync across your phone and computer, share a budget with family or staff, WhatsApp reminders and a monthly statement for your bank.</span><span>You're on the list.</span></span></li>
+            <li><b>Budget Plus</b><span class="bamt bsmall">${esc(planOf() === "free" ? (window.XolvePricing && window.XolvePricing.amount ? "From " + money(window.XolvePricing.amount("budgetPersonal", S.currency), S.currency) + "/month" : "") : PLAN_NAMES[planOf()])}</span><span class="bsub"><span>A money plan made from your own figures, monthly check-ins from the Xolve team, and business reports and tax set-asides for businesses.</span><span><button type="button" data-upgrade="">${planOf() === "free" ? "See plans" : "Change plan"}</button></span></span></li>
           </ul>
         </div>
         <div class="bcard2">
@@ -1148,6 +1150,349 @@
     return s;
   }
 
+  // ---------- Money guide (free) and My money plan (Budget Plus) ----------
+  // General budgeting guidance, not regulated financial advice. Ranges follow common practice:
+  // needs / wants / savings (the 50/30/20 idea) for people, and Profit First style splits for businesses.
+  const PLAN_NAMES = { free: "Free", "personal-plus": "Personal Plus", "business-plus": "Business Plus", "business-pro": "Business Pro" };
+  const planOf = () => (ACCOUNT && PLAN_NAMES[ACCOUNT.plan] ? ACCOUNT.plan : "free");
+  const hasPlus = (kind) => kind === "business" ? /^business-/.test(planOf()) : planOf() !== "free";
+  const GUIDE = {
+    personal: {
+      base: "Share of your money in",
+      groups: [
+        ["Needs", 35, 50, "Food, transport, power and data: what you need to live and work. Above half your money, look for cheaper options or more income."],
+        ["Home and family", 5, 15, "Family support, children and health. Towards the top of the range if people depend on you."],
+        ["Pots", 20, 30, "Rent, school fees, emergency fund and ajo: money for later. At least a tenth of your money should be real savings."],
+        ["Wants", 10, 20, "Eating out, clothes, fun and giving. Enjoy it, once the groups above are covered."],
+      ],
+      tips: [
+        ["Pay yourself first", "The day money comes in, fund your pots before you spend. What's left is yours to spend without guilt."],
+        ["Emergency fund", "Build up 3 months of needs. Make it 6 if your income goes up and down or people depend on you. Keep it where you can get it within a day."],
+        ["Beat price rises", `Prices are rising about ${INFLATION.rate}% a year (${INFLATION.label}), so money sitting idle loses value. Savings you won't touch for a year can go into a money market fund or treasury bills from a provider licensed by the SEC or CBN.`],
+        ["Costly debt first", "Loan apps, overdrafts and card debt cost far more than savings earn. Clear the most expensive one first, and don't borrow to cover everyday spending."],
+        ["Save for lump sums", "Rent, school fees and December come every year. Saving a little each month in a pot beats borrowing at the deadline."],
+        ["Protect what you build", "Health insurance (an HMO) stops one hospital bill from wiping out your savings. If people depend on your income, look at life cover too."],
+        ["Grow it slowly", "Once your emergency fund is full, invest for the long term: your pension (RSA), voluntary contributions, and spread-out investments. If a return sounds too good to be true, it is."],
+      ],
+    },
+    business: {
+      base: "Share of what's left after cost of sales",
+      groups: [
+        ["Running costs", 30, 55, "Staff, power, transport, data and marketing. Above the range, the business is working hard for too little."],
+        ["Owner, tax and loans", 25, 45, "A steady owner's pay, plus loan repayments. Pay yourself a fixed amount, not whatever is left."],
+        ["Pots", 10, 25, "Shop rent, tax, equipment and an emergency buffer. Tax money set aside is never yours to spend."],
+      ],
+      tips: [
+        ["Keep the money apart", "Use a separate account for the business. Pay yourself a fixed owner's pay into your personal account; don't dip into the till."],
+        ["Take profit first", "When money comes in, put a small slice (5–10% of what's left after cost of sales) into a profit pot first, then run the business on the rest. It makes you price properly and cut waste."],
+        ["Tax is not yours", "If you charge VAT (7.5%), that money belongs to the government. Move it into the tax pot the day you're paid, with a set-aside for income tax and levies. A tax adviser can confirm what applies to your business."],
+        ["Know your margin", "Margin is what's left from each sale after stock or materials. If it's thin, raise prices or buy smarter before you sell more."],
+        ["Three months of cover", "Aim for a buffer of 3 months of running costs, so a slow month doesn't mean borrowing."],
+        ["Collect fast, borrow carefully", "Chase what customers owe you, and keep stock lean. Borrow for things that earn money, not to cover losses."],
+      ],
+    },
+  };
+
+  function guideBase(r, kind, cats) {
+    const plan = sum(cats, (c) => r.rows[c.id].plan);
+    const inc = Math.max(r.received, S.expected[S.book] || 0) || plan;
+    if (kind !== "business") return { base: inc, cos: 0, inc };
+    const cos = sum(cats.filter((c) => /cost of sales/i.test(c.group)), (c) => r.rows[c.id].plan);
+    return { base: Math.max(0, inc - cos), cos, inc };
+  }
+
+  function viewAdvice(el) {
+    const kind = book().kind === "business" ? "business" : "personal";
+    const G = GUIDE[kind];
+    const r = compute(month);
+    const cats = bookCats();
+    const B = guideBase(r, kind, cats);
+    const rows = G.groups.map(([g, lo, hi, text]) => {
+      const amt = sum(cats.filter((c) => c.group === g), (c) => r.rows[c.id].plan);
+      const pct = B.base > 0 ? (amt / B.base) * 100 : 0;
+      let state = !B.base || !amt ? "none" : pct < lo ? "low" : pct > hi ? "high" : "ok";
+      // Saving more than usual, or spending less on wants or running costs, is fine.
+      const fine = (state === "high" && g === "Pots") || (state === "low" && (g === "Wants" || g === "Running costs"));
+      const verdict = fine ? (state === "high" ? "Above the usual range: good, if your needs are covered ✓" : "Below the usual range: fine if that's your choice ✓")
+        : { none: "Nothing planned yet", low: "Below the usual range", high: "Above the usual range", ok: "In the usual range ✓" }[state];
+      if (fine) state = "ok";
+      return `<div class="bguide__row bguide--${state}">
+        <div class="bguide__top"><b>${esc(g)}</b><span>${B.base && amt ? Math.round(pct) + "%" : "–"} <small>${money(amt)}</small></span></div>
+        <div class="bguide__bar" aria-hidden="true"><i class="bguide__band" style="left:${lo}%;width:${hi - lo}%"></i>${B.base && amt ? `<i class="bguide__mark" style="left:${Math.min(100, pct)}%"></i>` : ""}</div>
+        <p class="bguide__v"><span>Usual range ${lo}–${hi}%</span> · <span class="bguide__state">${verdict}</span></p>
+        <p class="bmuted">${esc(text)}</p></div>`;
+    }).join("");
+    const margin = kind === "business" && B.inc ? Math.round((1 - B.cos / B.inc) * 100) : null;
+    const idle = Math.round(100000 / (1 + INFLATION.rate / 100));
+    el.innerHTML = `
+      <div class="bgrid">
+        <div class="bcard2">
+          <h3>Allocation guide: ${kind === "business" ? "business" : "personal"} budget</h3>
+          <p class="bmuted">How ${mLabel(month, true)}'s plan compares with the ranges most money guides recommend. ${esc(G.base)}: <b>${money(B.base)}</b>.${B.base ? "" : " Add your expected money in (Settings) or plan some amounts to see your split."}</p>
+          ${margin !== null ? `<p class="bnote">Cost of sales is ${money(B.cos)} of ${money(B.inc)} coming in, so your margin is about <b>${margin}%</b>. ${margin < 20 ? "That's thin: check your prices and what you pay suppliers." : "Keep an eye on it as prices rise."}</p>` : ""}
+          <div class="bguide">${rows}</div>
+          <p class="bsmall bmuted">General guidance to help you budget, not regulated financial advice.</p>
+        </div>
+        <div class="bcard2">
+          <h3>Good money habits</h3>
+          <ol class="btips">${G.tips.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ol>
+          ${cur() === "NGN" ? `<p class="bsmall bmuted">At ${INFLATION.rate}% inflation, ₦100,000 left idle for a year buys about what ₦${idle.toLocaleString("en-US")} buys today.</p>` : ""}
+        </div>
+      </div>
+      <div id="moneyPlan"></div>`;
+    paintMoneyPlan(document.getElementById("moneyPlan"), kind, r, cats);
+  }
+
+  // ----- My money plan (Budget Plus) -----
+  const GOALS = { emergency: "A full emergency fund", home: "Land or a home", business: "Starting or growing a business", education: "Education", retire: "Retirement", other: "Something else" };
+  function adviceAnswers(kind) {
+    S.advice = S.advice || {};
+    const a = S.advice[S.book] || {};
+    const inc = Math.round(avgIncome(month, 3) || S.expected[S.book] || 0);
+    if (kind === "business") {
+      const cats = bookCats();
+      const plan = planFor(month);
+      const cos = sum(cats.filter((c) => /cost of sales/i.test(c.group)), (c) => num(plan[c.id]));
+      const wages = sum(cats.filter((c) => /wage|salar|staff/i.test(c.name)), (c) => num(plan[c.id]));
+      return { sales: inc, margin: inc && cos ? Math.round((1 - cos / inc) * 100) : 30, wages, vat: "no", loan: 0, rent: 0, reserve: 0, owner: 0, ...a };
+    }
+    return { pay: inc, steady: S.regular[S.book] ? "steady" : "varies", dependants: 0, home: "rent", rent: 0, school: 0, debt: 0, debtPay: 0, saved: 0, goal: "emergency", ...a };
+  }
+
+  function paintMoneyPlan(el, kind, r, cats) {
+    const locked = !hasPlus(kind);
+    if (locked) {
+      const want = kind === "business" ? "business-plus" : "personal-plus";
+      el.innerHTML = `<div class="bcard2 bplus">
+        <div class="bplus__h"><div><span class="bplus__tag">Budget Plus</span><h3>My money plan: advice built from your own figures</h3>
+        <p class="bmuted">${kind === "business"
+          ? "Tell us your sales, margin, staff, VAT, loans and rent. Get a split of every sale into profit, owner's pay, tax and running costs, with a monthly tax set-aside, then put it into your budget in one tap."
+          : "Tell us your pay, rent, family, debts and savings. Get your own split of every naira, a step-by-step order (emergency fund, costly debt, rent, then growing your money), then put it into your budget in one tap."}</p></div></div>
+        ${planOf() === "personal-plus" && kind === "business" ? `<p class="bnote">You're on Personal Plus, which covers your personal budget. Business budgets need Business Plus.</p>` : ""}
+        ${plusCards(want)}
+        <p class="bsmall bmuted">Already paid? It switches on as soon as the Xolve team confirms your payment. <button type="button" class="blink" data-plan-refresh>Check again</button></p>
+      </div>`;
+      return;
+    }
+    const A = adviceAnswers(kind);
+    const out = kind === "business" ? businessPlan(A) : personalPlan(A);
+    out.groups.forEach((g) => { g.lines.forEach((l) => { l.amt = Math.max(0, Math.round(l.amt / 100) * 100); }); if (g.lines.length) g.amt = sum(g.lines, (l) => l.amt); });
+    const fld = (n, label, hint, type = "money") => `<label class="bf">${label}${hint ? ` <span class="bmuted bsmall">${hint}</span>` : ""}<input name="${n}" ${type === "money" ? 'inputmode="decimal"' : 'inputmode="numeric"'} value="${A[n] ? (type === "money" ? Math.round(A[n]).toLocaleString("en-US") : A[n]) : ""}"></label>`;
+    const sel = (n, label, opts) => `<label class="bf">${label}<select name="${n}">${Object.entries(opts).map(([k, v]) => `<option value="${k}" ${A[n] === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`;
+    const form = kind === "business" ? `
+        ${fld("sales", "Sales in a normal month", "")}${fld("margin", "Margin %", "left from each sale after stock or materials", "pct")}
+        ${fld("wages", "Staff wages a month", "")}${sel("vat", "Do you charge VAT?", { no: "No", yes: "Yes, 7.5%" })}
+        ${fld("loan", "Loan repayments a month", "")}${fld("rent", "Shop rent a year", "")}
+        ${fld("reserve", "Cash buffer you have now", "")}${fld("owner", "What you need to take home a month", "leave blank and we'll suggest")}`
+      : `
+        ${fld("pay", "Take-home pay a month", "after tax and pension")}${sel("steady", "Is it the same every month?", { steady: "Yes, steady", varies: "No, it goes up and down" })}
+        ${fld("dependants", "People who depend on you", "", "n")}${sel("home", "Where you live", { rent: "I pay rent", own: "I own it", family: "With family, no rent" })}
+        ${fld("rent", "Rent a year", "")}${fld("school", "School fees a term", "all children")}
+        ${fld("debt", "Costly debt you owe", "loan apps, overdrafts, cards")}${fld("debtPay", "Paying back a month now", "")}
+        ${fld("saved", "Emergency savings now", "")}${sel("goal", "Your main goal", GOALS)}`;
+    el.innerHTML = `<div class="bcard2 bplus">
+      <div class="bplus__h"><div><span class="bplus__tag">${esc(PLAN_NAMES[planOf()])}</span><h3>My money plan</h3>
+        <p class="bmuted">Built from your answers. Saved on this device only. Change anything and the plan updates.</p></div></div>
+      <form class="bform bform--2" id="adviceForm">${form}</form>
+      ${out.warn.map((w) => `<p class="bnote bnote--warn">${w}</p>`).join("")}
+      <div class="bgrid bplus__out">
+        <div><h4>Your order of priorities</h4><ol class="bladder">${out.steps.map((s) => `<li class="${s.done ? "is-done" : s.now ? "is-now" : ""}"><b>${esc(s.t)}</b><span>${s.d}</span></li>`).join("")}</ol></div>
+        <div><h4>Suggested monthly split of ${money(out.base)}</h4>
+          <table class="bsplit"><thead><tr><th>Category</th><th class="brow__num">Suggested</th><th class="brow__num">Your plan</th></tr></thead><tbody>
+          ${out.groups.map((g) => `<tr class="bsplit__g"><td>${esc(g.name)}</td><td class="brow__num">${money(g.amt)}</td><td class="brow__num">${money(sum(g.lines, (l) => l.cat ? num(planFor(month)[l.cat.id]) : 0))}</td></tr>
+            ${g.lines.map((l) => `<tr><td>${esc(l.name)}${l.cat ? "" : ' <span class="bsmall bmuted">(new)</span>'}</td><td class="brow__num">${money(l.amt)}</td><td class="brow__num">${l.cat ? money(num(planFor(month)[l.cat.id])) : "–"}</td></tr>`).join("")}`).join("")}
+          </tbody></table>
+          <div class="bbtns"><button class="bbtn bbtn--neon" type="button" id="applyAdvice">Put this into ${mLabel(month, true)}'s plan</button></div>
+        </div>
+      </div>
+      <p class="bsmall bmuted">General guidance from your own figures, not regulated financial advice. For investment, tax or legal decisions, speak to a licensed professional. Questions? Your plan includes help from the Xolve team: <a href="mailto:get.xolutions@gmail.com?subject=Budget%20Plus">get.xolutions@gmail.com</a>.</p>
+    </div>`;
+    const f = document.getElementById("adviceForm");
+    f.addEventListener("change", () => {
+      const v = Object.fromEntries(new FormData(f).entries());
+      Object.keys(v).forEach((k) => { if (!["steady", "home", "goal", "vat"].includes(k)) v[k] = num(v[k]); });
+      S.advice[S.book] = v; save();
+      const y = window.scrollY; render(); window.scrollTo({ top: y });
+    });
+    document.getElementById("applyAdvice").addEventListener("click", () => {
+      if (!confirm(`Replace ${mLabel(month, true)}'s planned amounts with this money plan? Categories not in the plan keep their amounts.`)) return;
+      const p = planFor(month, true);
+      out.groups.forEach((g) => g.lines.forEach((l) => {
+        let c = l.cat;
+        if (!c) { c = { id: uid(), book: S.book, group: g.name, name: l.name, type: l.type || "pot" }; S.cats.push(c); }
+        if (l.amt > 0) p[c.id] = Math.round(l.amt / 100) * 100; else delete p[c.id];
+      }));
+      save(); view = "plan"; render(); window.scrollTo({ top: app.offsetTop - 80 }); toast("Your money plan is in. Adjust any amount you like.");
+    });
+  }
+
+  // Split `total` across a group's categories, in proportion to what you spend or planned (else evenly).
+  function spread(group, total, skip = []) {
+    const cats = bookCats().filter((c) => c.group === group && !skip.includes(c));
+    if (!cats.length || total <= 0) return cats.map((c) => ({ name: c.name, cat: c, amt: 0 }));
+    const avg = Object.fromEntries(avgSpend(month, 3).map((x) => [x.cat, x.avg]));
+    const plan = planFor(month);
+    let w = cats.map((c) => avg[c.id] || num(plan[c.id]) || 0);
+    if (!sum(w)) w = cats.map(() => 1);
+    const tw = sum(w);
+    return cats.map((c, i) => ({ name: c.name, cat: c, amt: (total * w[i]) / tw }));
+  }
+  const findCat = (re, group) => bookCats().find((c) => re.test(c.name) && (!group || c.group === group));
+  const line = (re, name, amt, group, type) => { const c = findCat(re, group); return { name: c ? c.name : name, cat: c || null, amt, type }; };
+
+  function personalPlan(A) {
+    const P = num(A.pay), warn = [];
+    const dep = Math.max(0, Math.round(num(A.dependants)));
+    const avg = Object.fromEntries(avgSpend(month, 3).map((x) => [x.cat, x.avg]));
+    const needsNow = sum(bookCats().filter((c) => c.group === "Needs"), (c) => avg[c.id] || num(planFor(month)[c.id]));
+    let needs = Math.min(P * 0.55, Math.max(P * 0.35, needsNow || P * 0.42));
+    const family = P * (dep ? Math.min(0.15, 0.05 + 0.025 * dep) : 0.05);
+    const rentPot = A.home === "rent" ? num(A.rent) / 12 : 0;
+    const schoolPot = num(A.school) / 4;            // three terms a year, saved over twelve months
+    const essentials = needs + family + (A.home === "rent" ? rentPot : 0) + schoolPot;
+    const efMonths = A.steady === "steady" && !dep ? 3 : 6;
+    const efTarget = essentials * efMonths;
+    const saved = num(A.saved), debt = num(A.debt);
+    let debtPay = debt > 0 ? Math.max(num(A.debtPay), Math.min(debt / 6, P * 0.15)) : 0;
+    const efFull = saved >= efTarget;
+    let emergency = efFull ? 0 : P * (A.steady === "steady" ? 0.12 : 0.18);
+    if (debt > 0 && saved >= essentials) emergency = Math.min(emergency, P * 0.05);   // starter cushion done: attack the debt
+    let grow = efFull && !debt ? P * 0.12 : 0;
+    const festive = P * 0.03;
+    let wants = P - needs - family - rentPot - schoolPot - debtPay - emergency - grow - festive;
+    if (wants < P * 0.05) {
+      let short = P * 0.05 - wants;
+      for (const cut of ["grow", "emergency", "festive"]) {
+        if (short <= 0) break;
+        if (cut === "grow") { const t = Math.min(grow, short); grow -= t; short -= t; }
+        if (cut === "emergency") { const t = Math.min(Math.max(0, emergency - P * 0.05), short); emergency -= t; short -= t; }
+      }
+      wants = Math.max(0, P - needs - family - rentPot - schoolPot - debtPay - emergency - grow - festive);
+      if (wants <= P * 0.02) warn.push("Your fixed costs (needs, rent, school fees and debt) take almost all your pay. The fastest fixes: a cheaper place when the lease ends, cutting transport or power costs, or extra income. Your plan keeps the essentials and a small emergency saving.");
+    } else if (wants > P * 0.2) { const extra = wants - P * 0.2; wants = P * 0.2; if (efFull && !debt) grow += extra; else if (debt) debtPay += extra; else emergency += extra; }
+    if (!P) warn.push("Add your take-home pay to see your plan.");
+    if (needsNow > P * 0.55 && P) warn.push(`You've been spending about ${money(needsNow)} a month on needs, more than half your pay. The plan caps needs at ${money(needs)}: look at food, transport and power first.`);
+
+    const starter = saved >= essentials;
+    const steps = [
+      { t: "Cover needs and bills", d: `About ${money(needs + family)} a month for food, transport, power, data and family.`, done: P > 0 },
+      { t: "Starter cushion: one month of essentials", d: `${money(essentials)}. You have ${money(saved)}.`, done: starter },
+      { t: "Clear costly debt", d: debt ? `${money(debt)} at ${money(debtPay)} a month: about ${Math.ceil(debt / Math.max(1, debtPay))} months. Pay the most expensive first, and take no new loan-app debt.` : "No costly debt. Keep it that way.", done: !debt },
+      { t: `Full emergency fund: ${efMonths} months`, d: `${money(efTarget)}${efMonths === 6 ? " (6 months, because your income varies or people depend on you)" : ""}. Keep it where you can get it within a day.`, done: efFull },
+      { t: "Rent and school fees in pots", d: rentPot || schoolPot ? `${money(rentPot + schoolPot)} a month, so the deadline is never a crisis.` : "Nothing to save for here right now.", done: !rentPot && !schoolPot },
+      { t: `Grow your money: ${GOALS[A.goal] || GOALS.other}`, d: efFull && !debt ? `${money(grow)} a month. For money you won't need for years: your pension (RSA) and voluntary contributions, money market funds or treasury bills from licensed providers. Spread it out.` : "Comes next, once your emergency fund is full and costly debt is gone.", done: false },
+    ];
+    const now = steps.findIndex((s) => !s.done); if (now >= 0) steps[now].now = true;
+
+    const potsLines = [];
+    if (rentPot) potsLines.push(line(/rent/i, "Rent", rentPot, "Pots", "pot"));
+    if (schoolPot) potsLines.push(line(/school fee/i, "School fees", schoolPot, "Pots", "pot"));
+    potsLines.push(line(/emergency/i, "Emergency fund", emergency, "Pots", "pot"));
+    if (debtPay) potsLines.push(line(/loan|debt/i, "Debt repayment", debtPay, null, "bill"));
+    potsLines.push(line(/december|festiv/i, "December and festivals", festive, "Pots", "pot"));
+    if (grow) potsLines.push(line(/^goal|invest|pension/i, "Goal: " + (GOALS[A.goal] || GOALS.other), grow, "Pots", "pot"));
+    const used = potsLines.map((l) => l.cat).filter(Boolean);
+    const groups = [
+      { name: "Needs", amt: needs, lines: spread("Needs", needs) },
+      { name: "Home and family", amt: family, lines: spread("Home and family", family) },
+      { name: "Pots", amt: sum(potsLines, (l) => l.amt), lines: potsLines.concat(spread("Pots", 0, used).filter((l) => !/ajo|esusu/i.test(l.name))) },
+      { name: "Wants", amt: wants, lines: spread("Wants", wants) },
+    ].filter((g) => bookCats().some((c) => c.group === g.name) || g.lines.length);
+    return { base: P, steps, groups, warn };
+  }
+
+  function businessPlan(A) {
+    const sales = num(A.sales), m = Math.min(95, Math.max(1, num(A.margin) || 30)) / 100, warn = [];
+    const vat = A.vat === "yes" ? (sales * 7.5) / 107.5 : 0;
+    const net = sales - vat;
+    const cos = net * (1 - m), gross = net * m;
+    const wages = num(A.wages), loan = num(A.loan), rentPot = num(A.rent) / 12;
+    let profit = gross * 0.05, incomeTax = gross * 0.05, owner = num(A.owner) || gross * 0.3, equipment = gross * 0.02;
+    const runningNow = wages + gross * 0.12;                  // staff plus a lean allowance for power, transport, data, marketing
+    const reserveTarget = 3 * Math.max(runningNow, wages);
+    let reserve = num(A.reserve) >= reserveTarget ? 0 : gross * 0.05;
+    let running = gross - profit - incomeTax - owner - loan - reserve - rentPot - equipment;
+    if (running < runningNow) {
+      let short = runningNow - running;
+      const trims = [["equipment", 0], ["reserve", gross * 0.02], ["owner", gross * 0.15], ["profit", gross * 0.01]];
+      for (const [k, floor] of trims) {
+        if (short <= 0) break;
+        const val = { equipment, reserve, owner, profit }[k];
+        const t = Math.min(Math.max(0, val - floor), short);
+        if (k === "equipment") equipment -= t; if (k === "reserve") reserve -= t; if (k === "owner") owner -= t; if (k === "profit") profit -= t;
+        short -= t;
+      }
+      running = gross - profit - incomeTax - owner - loan - reserve - rentPot - equipment;
+      if (running < wages) warn.push(`After cost of sales, your margin leaves ${money(gross)} a month, which doesn't cover staff, rent, loans and a basic owner's pay. Before anything else: raise prices, buy stock cheaper, or cut a cost. Even 5% on prices changes this a lot.`);
+    }
+    if (num(A.owner) && owner < num(A.owner)) warn.push(`The business can't yet pay you ${money(num(A.owner))} a month safely; the plan suggests ${money(owner)} until margin or sales grow.`);
+    if (!sales) warn.push("Add your sales in a normal month to see your plan.");
+    const steps = [
+      { t: "Separate business and personal money", d: "One account for the business. Your owner's pay moves to your personal account on a set day.", done: false },
+      { t: "Put tax away as you go", d: `${money(vat + incomeTax)} a month into the tax pot${vat ? ` (VAT ${money(vat)} you collect, plus income tax and levies)` : " for income tax and levies"}. A tax adviser can confirm exactly what applies to you.`, done: false },
+      { t: "Buffer of 3 months' running costs", d: `${money(reserveTarget)}. You have ${money(num(A.reserve))}.`, done: num(A.reserve) >= reserveTarget },
+      { t: "Pay down costly loans", d: loan ? `${money(loan)} a month. Don't take new loans to cover losses.` : "No loan repayments. Borrow only for things that earn money.", done: !loan },
+      { t: "Take profit first", d: `${money(profit)} a month (${Math.round((profit / Math.max(1, gross)) * 100)}% of what's left after cost of sales) into a profit pot: for growth, and a reward every quarter.`, done: false },
+    ];
+    steps.find((s) => !s.done).now = true;
+    const pots = [
+      line(/tax/i, "Tax and levies", vat + incomeTax, "Pots", "pot"),
+      line(/profit/i, "Profit", profit, "Pots", "pot"),
+      line(/emergency|buffer|reserve/i, "Emergency buffer", reserve, "Pots", "pot"),
+      line(/equipment/i, "Equipment fund", equipment, "Pots", "pot"),
+    ];
+    if (rentPot) pots.unshift(line(/rent/i, "Shop rent", rentPot, "Pots", "pot"));
+    const staffCat = findCat(/wage|salar|staff/i, "Running costs");
+    const ownerLines = [line(/owner/i, "Owner's pay", owner, "Owner, tax and loans", "bill")];
+    if (loan) ownerLines.push(line(/loan/i, "Loan repayment", loan, "Owner, tax and loans", "bill"));
+    const runLines = (staffCat ? [{ name: staffCat.name, cat: staffCat, amt: wages }] : []).concat(spread("Running costs", Math.max(0, running - (staffCat ? wages : 0)), staffCat ? [staffCat] : []));
+    const groups = [
+      { name: "Cost of sales", amt: cos, lines: spread("Cost of sales", cos) },
+      { name: "Running costs", amt: Math.max(0, running), lines: runLines },
+      { name: "Owner, tax and loans", amt: owner + loan, lines: ownerLines },
+      { name: "Pots", amt: sum(pots, (l) => l.amt), lines: pots },
+    ];
+    return { base: sales, steps, groups, warn };
+  }
+
+  function plusCards(highlight) {
+    const P = window.XolvePricing;
+    const c = S.currency;
+    const price = (key) => (P && P.amount ? P.amount(key, c) : 0);
+    const cards = [
+      ["personal-plus", "Personal Plus", "budgetPersonal", "Your own money plan, a step-by-step order, a monthly check-in from a Xolve person, help within a working day."],
+      ["business-plus", "Business Plus", "budgetBusiness", "Business money plan, monthly tax set-aside, a monthly one-page report for your bank, 20% off a financial model. Includes Personal Plus."],
+      ["business-pro", "Business Pro", "budgetPro", "Everything in Business Plus, a quarterly review call with an analyst, your financial model refreshed yearly, up to 3 businesses."],
+    ];
+    return `<div class="bplus__cards">${cards.map(([k, name, key, text]) => `<div class="bplus__card ${k === highlight ? "is-star" : ""}">
+      <b>${name}</b><span class="bplus__price">${price(key) ? money(price(key), c) + "<small>/month</small>" : ""}</span><p class="bmuted">${text}</p>
+      <button class="bbtn ${k === highlight ? "bbtn--neon" : ""} bbtn--sm" type="button" data-upgrade="${k}">Choose ${name}</button></div>`).join("")}</div>
+      <p class="bsmall bmuted">Pay for a year and get 2 months free. <button type="button" class="blink" data-upgrade="">Compare plans</button></p>`;
+  }
+
+  function upgrade(plan) {
+    hello("upsell", { where: "plus-" + (plan || "compare") });
+    let path = "/start/budget/" + (plan ? "?plan=" + plan : "") + "#" + (plan ? "order" : "plans");
+    // The Windows / Mac apps can't share the browser's storage: pass who is upgrading after "#" (never sent to a server).
+    if (IS_DESKTOP && ACCOUNT && plan) path = "/start/budget/?plan=" + plan + "#acct=" + b64url(JSON.stringify({ username: ACCOUNT.username, name: ACCOUNT.name }));
+    openSite(path);
+  }
+
+  // Ask the server which plan this account is on (set by the Xolve team after payment).
+  let planChecked = 0;
+  function refreshPlan(force) {
+    if (!ACCOUNT || (!force && Date.now() - planChecked < 10 * 60000)) return Promise.resolve();
+    planChecked = Date.now();
+    return fetch(API_BASE + "me?id=" + installId(), { cache: "no-store" }).then((r) => r.json()).then((d) => {
+      if (!d || !d.signedUp || !d.account || !ACCOUNT) return;
+      const was = planOf();
+      ACCOUNT.plan = d.account.plan || "free"; ACCOUNT.planUntil = d.account.planUntil || "";
+      try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* storage blocked */ }
+      if (planOf() !== was) { render(); if (planOf() !== "free") toast(`${PLAN_NAMES[planOf()]} is on. Thank you!`); }
+      else if (force) toast(planOf() === "free" ? "Not switched on yet. It will be as soon as your payment is confirmed." : `You're on ${PLAN_NAMES[planOf()]}.`);
+    }).catch(() => { if (force) toast("Can't reach Xolve right now. Try again when you're online."); });
+  }
+
   // ---------- events ----------
   app.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -1164,6 +1509,8 @@
       ACCOUNT = null; render(); window.scrollTo({ top: 0 }); return;
     }
     if (b.dataset.site) { openSite(b.dataset.site); return; }
+    if (b.hasAttribute("data-upgrade")) { upgrade(b.dataset.upgrade); return; }
+    if (b.hasAttribute("data-plan-refresh")) { refreshPlan(true); return; }
     if (b.dataset.go) { view = b.dataset.go; render(); window.scrollTo({ top: app.offsetTop - 80 }); return; }
     if (b.dataset.view) { view = b.dataset.view; render(); }
     else if (b.dataset.book) { S.book = b.dataset.book; save(); render(); }
@@ -1232,6 +1579,8 @@
 
   S = load();
   const ready = window.XolvePricing ? window.XolvePricing.ready.catch(() => null) : Promise.resolve();
+  if (ACCOUNT) refreshPlan();
+  window.addEventListener("focus", () => refreshPlan());
   if (S && ACCOUNT) { render(); ready.then(() => { helloDaily(); if (view === "settings" || view === "forecast") render(); else paintModelBand(); }); }
   else ready.then(render);
   // Finished signing in while this page was closed or reloaded (popup blocked, or the same tab)?

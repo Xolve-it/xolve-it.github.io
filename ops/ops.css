@@ -168,3 +168,15 @@ label.fld { display: grid; gap: 5px; font-weight: 700; font-size: 14px; }
 .bars__bar { width: 45%; }
 .bars__bar i { display: block; height: 10px; border-radius: 5px; background: var(--neon); }
 #pplSearch { font: inherit; font-size: 14px; padding: 7px 12px; border: 1.5px solid #C9CDD2; border-radius: 10px; min-width: 220px; }
+
+/* password boxes: hold-to-show eye and live match check */
+.pw { position: relative; display: block; }
+.pw input { width: 100%; padding-right: 46px; }
+.pw__eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; display: grid; place-items: center; border: 0; background: none; color: #5B6470; border-radius: 8px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pw__eye svg { width: 20px; height: 20px; }
+.pw__eye:hover, .pw__eye.is-on { color: var(--ink); background: #F1F2F4; }
+.pw__eye:focus-visible { outline: 2px solid var(--neon); }
+.pwmatch { display: block; min-height: 18px; margin-top: 4px; font-size: 13px; font-weight: 700; color: #5B6470; }
+.pwmatch.is-ok { color: #0B7A43; }
+.pwmatch.is-bad { color: #B42318; }
+.linkbtn { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-weight: 700; }

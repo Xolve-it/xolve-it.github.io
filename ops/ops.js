@@ -81,7 +81,7 @@
     try { r = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: "no-store" }); }
     catch (e) { throw new Error("Can't reach the Xolve server. Check your internet connection and try again."); }
     const data = await r.json().catch(() => ({}));
-    if (r.status === 401 && !["login", "setup", "me/password"].includes(path)) { signOut("Your session ended. Please sign in again."); throw new Error("Signed out"); }
+    if (r.status === 401 && !["login", "setup", "me/password", "forgot", "reset", "me/email"].includes(path)) { signOut("Your session ended. Please sign in again."); throw new Error("Signed out"); }
     if (r.status === 403 && data.mustChangePassword) { S.me = S.me || {}; S.me.mustChangePassword = true; renderPasswordGate(); throw new Error(data.error); }
     if (!r.ok || data.ok === false) throw new Error(data.error || `Something went wrong (${r.status}).`);
     return data;
@@ -118,6 +118,53 @@
   const formData = (form) => Object.fromEntries(new FormData(form).entries());
   const num = (v) => (v === "" || v == null ? null : Number(String(v).replace(/[^\d.]/g, "")));
 
+  // ---------------------------------------------------------------- password boxes
+  // Every password box gets an eye: press and hold to see what you typed, let go to hide it again.
+  // A "again" box (data-match="<other box name>") says live whether the two match.
+  const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  function enhancePasswords(root) {
+    root.querySelectorAll('input[type="password"]:not([data-eye])').forEach((input) => {
+      input.dataset.eye = "1";
+      const wrap = document.createElement("span");
+      wrap.className = "pw";
+      input.replaceWith(wrap);
+      wrap.append(input);
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "pw__eye"; b.innerHTML = EYE;
+      b.setAttribute("aria-label", "Hold to show password"); b.title = "Hold to show password";
+      const show = (e) => { if (e) e.preventDefault(); input.type = "text"; b.classList.add("is-on"); };
+      const hide = () => { input.type = "password"; b.classList.remove("is-on"); };
+      b.addEventListener("pointerdown", (e) => { b.setPointerCapture?.(e.pointerId); show(e); });
+      ["pointerup", "pointercancel", "lostpointercapture", "blur"].forEach((ev) => b.addEventListener(ev, hide));
+      b.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") show(e); });
+      b.addEventListener("keyup", hide);
+      b.addEventListener("click", (e) => e.preventDefault());
+      wrap.append(b);
+    });
+    root.querySelectorAll("input[data-match]:not([data-checked])").forEach((again) => {
+      again.dataset.checked = "1";
+      const form = again.form, first = form && form.elements[again.dataset.match];
+      if (!first) return;
+      const note = document.createElement("span");
+      note.className = "pwmatch"; note.setAttribute("aria-live", "polite");
+      again.closest(".pw").after(note);
+      const len = document.createElement("span");
+      len.className = "pwmatch pwmatch--len";
+      first.closest(".pw").after(len);
+      const check = () => {
+        const a = first.value, b2 = again.value;
+        len.textContent = a ? (a.length >= 10 ? "✓ Long enough" : `${a.length} of at least 10 characters`) : "";
+        len.classList.toggle("is-ok", a.length >= 10);
+        if (!b2) { note.textContent = ""; note.className = "pwmatch"; return; }
+        const same = a === b2;
+        note.textContent = same ? "✓ Passwords match" : (a.startsWith(b2) ? "Keep typing…" : "✗ Passwords don't match");
+        note.className = "pwmatch " + (same ? "is-ok" : a.startsWith(b2) ? "" : "is-bad");
+      };
+      first.addEventListener("input", check); again.addEventListener("input", check);
+    });
+  }
+  new MutationObserver(() => enhancePasswords(document)).observe(document.body, { childList: true, subtree: true });
+
   // ---------------------------------------------------------------- gates
   function gate(inner) {
     app.innerHTML = `<div class="gate"><div class="gate__card">
@@ -134,9 +181,10 @@
         <p class="err" id="formErr" hidden></p>
         <button class="btn btn--neon" type="submit">Sign in</button>
       </form>
-      <p class="small">Forgot your password? Ask an administrator to reset it.</p>`);
+      <p class="small"><button type="button" class="linkbtn" id="forgotBtn">Forgot your password?</button></p>`);
     const f = document.getElementById("loginForm");
     f.username.focus();
+    document.getElementById("forgotBtn").addEventListener("click", () => renderForgot(f.username.value.trim()));
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = f.querySelector("button");
@@ -150,6 +198,56 @@
     });
   }
 
+  // "Forgot your password?": a 6-digit code to the email saved on the account, then a new password.
+  function renderForgot(login = "") {
+    gate(`<h1>Forgot your password?</h1>
+      <p>Enter your username or the email saved on your account. We'll email you a 6-digit code.</p>
+      <form class="form" id="forgotForm">
+        <label class="fld">Username or email <input name="login" autocomplete="username" autocapitalize="none" value="${esc(login)}" required></label>
+        <p class="err" id="formErr" hidden></p>
+        <button class="btn btn--neon" type="submit">Email me a code</button>
+      </form>
+      <p class="small">No email saved on your account? Ask an administrator to reset your password. <button type="button" class="linkbtn" id="backBtn">Back to sign in</button></p>`);
+    const f = document.getElementById("forgotForm");
+    f.login.focus();
+    document.getElementById("backBtn").addEventListener("click", () => renderLogin());
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = f.querySelector("button");
+      btn.disabled = true;
+      try { const r = await api("POST", "forgot", { login: f.login.value.trim() }); renderReset(f.login.value.trim(), r.message); }
+      catch (err) { showErr(err.message); btn.disabled = false; }
+    });
+  }
+
+  function renderReset(login, message) {
+    gate(`<h1>Choose a new password</h1>
+      <p>${esc(message || "")} Can't find it? Check your spam folder.</p>
+      <form class="form" id="resetForm">
+        <label class="fld">6-digit code <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+        <label class="fld">New password <span class="hint">At least 10 characters</span><input name="password" type="password" autocomplete="new-password" required></label>
+        <label class="fld">New password again <input name="password2" type="password" autocomplete="new-password" data-match="password" required></label>
+        <p class="err" id="formErr" hidden></p>
+        <button class="btn btn--neon" type="submit">Save my new password</button>
+      </form>
+      <p class="small"><button type="button" class="linkbtn" id="againBtn">Send a new code</button> · <button type="button" class="linkbtn" id="backBtn">Back to sign in</button></p>`);
+    const f = document.getElementById("resetForm");
+    f.code.focus();
+    document.getElementById("backBtn").addEventListener("click", () => renderLogin());
+    document.getElementById("againBtn").addEventListener("click", () => renderForgot(login));
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const v = formData(f);
+      if (v.password !== v.password2) return showErr("The two passwords are different.");
+      const btn = f.querySelector("button[type=submit]");
+      btn.disabled = true;
+      try {
+        const r = await api("POST", "reset", { login, code: v.code, password: v.password });
+        setToken(r.token); S.me = r.me; await load(); start(); toast("New password saved. Your other devices were signed out.");
+      } catch (err) { showErr(err.message); btn.disabled = false; }
+    });
+  }
+
   function renderSetup() {
     gate(`<h1>Set up Xolve Ops</h1>
       <p>Create the owner account. You'll need the one-time setup code from the server settings.</p>
@@ -157,8 +255,9 @@
         <label class="fld">Setup code <input name="code" autocomplete="off" required></label>
         <label class="fld">Your name <input name="displayName" autocomplete="name" required></label>
         <label class="fld">Username <span class="hint">Small letters and numbers, e.g. jp</span><input name="username" autocomplete="username" autocapitalize="none" required></label>
+        <label class="fld">Email <span class="hint">For "Forgot your password?"</span><input name="email" type="email" autocomplete="email"></label>
         <label class="fld">Password <span class="hint">At least 10 characters</span><input name="password" type="password" autocomplete="new-password" required></label>
-        <label class="fld">Password again <input name="password2" type="password" autocomplete="new-password" required></label>
+        <label class="fld">Password again <input name="password2" type="password" autocomplete="new-password" data-match="password" required></label>
         <p class="err" id="formErr" hidden></p>
         <button class="btn btn--neon" type="submit">Create owner account</button>
       </form>`);
@@ -170,7 +269,7 @@
       const btn = f.querySelector("button");
       btn.disabled = true;
       try {
-        const r = await api("POST", "setup", { code: v.code, displayName: v.displayName, username: v.username, password: v.password });
+        const r = await api("POST", "setup", { code: v.code, displayName: v.displayName, username: v.username, password: v.password, email: v.email });
         setToken(r.token); await load(); start(); toast("Xolve Ops is ready. Welcome!");
       } catch (err) { showErr(err.message); btn.disabled = false; }
     });
@@ -186,7 +285,7 @@
   const passwordForm = () => `<form class="form" id="pwForm">
       <label class="fld">Current password <input name="current" type="password" autocomplete="current-password" required></label>
       <label class="fld">New password <span class="hint">At least 10 characters</span><input name="new" type="password" autocomplete="new-password" required></label>
-      <label class="fld">New password again <input name="new2" type="password" autocomplete="new-password" required></label>
+      <label class="fld">New password again <input name="new2" type="password" autocomplete="new-password" data-match="new" required></label>
       <p class="err" id="formErr" hidden></p>
       <button class="btn btn--neon" type="submit">Save password</button>
     </form>`;
@@ -901,6 +1000,7 @@
   };
   let regionName = (c) => c;
   try { const dn = new Intl.DisplayNames(["en"], { type: "region" }); regionName = (c) => (/^[A-Z]{2}$/.test(c) ? dn.of(c) : c === "not given" ? "Not given" : c); } catch (e) { /* older browser */ }
+  const PLAN_NAME = { free: "Free", "personal-plus": "Personal Plus", "business-plus": "Business Plus", "business-pro": "Business Pro" };
   async function planner() {
     const intro = `<div class="head"><div><h1>Budget Planner sign-ups</h1><p>Everyone creates a free Xolve account before using the planner. Their budget figures stay on their device and are never sent to us.</p></div></div>`;
     shell("planner", `${intro}<section class="card"><p class="muted">Loading…</p></section>`);
@@ -926,7 +1026,18 @@
         <div class="kpi"><span>Came back</span><strong>${r.returning}</strong><small>devices used on 2+ days · ${r.active30} active in 30 days</small></div>
         <div class="kpi"><span>Want tips and offers</span><strong>${A.tips}</strong><small>${pct(A.tips, A.total)} · ${A.verified} confirmed emails</small></div>
         <div class="kpi"><span>Tapped a model offer</span><strong>${r.upsellClickers}</strong><small>${r.figuresSent} sent figures (see Leads)</small></div>
+        <div class="kpi"><span>Paying for Budget Plus</span><strong>${A.paid || 0}</strong><small>${(A.byPlan || []).filter((x) => x.key !== "free").map((x) => `${x.people} ${PLAN_NAME[x.key] || x.key}`).join(" · ") || "Nobody yet"}</small></div>
       </div>
+      ${can("money.edit") ? `<section class="card" style="margin-bottom:18px"><h2>Set someone's Budget Plus plan</h2>
+        <p class="small muted">After they pay (see Leads for Budget Plus orders), choose the person, their plan and the date they've paid up to. Their planner unlocks the next time it opens. When the date passes it goes back to Free by itself.</p>
+        <form class="form" id="planForm"><div class="f2">
+          <label class="fld">Person <input name="who" list="planPeople" placeholder="@username" autocomplete="off" required><datalist id="planPeople">${r.people.map((p) => `<option value="@${esc(p.username)}">${esc(p.name)}</option>`).join("")}</datalist></label>
+          <label class="fld">Plan <select name="plan">${Object.entries(PLAN_NAME).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label>
+          <label class="fld">Paid up to <input name="until" type="date"></label></div>
+          <label class="fld">Note <span class="hint">e.g. Paid ₦25,000 by transfer for a year</span><input name="note" maxlength="200"></label>
+          <p class="err" id="planErr" hidden></p>
+          <div><button class="btn btn--ink" type="submit">Save plan</button></div>
+        </form></section>` : ""}
       <section class="card" style="margin-bottom:18px"><h2>Last 30 days</h2>
         <div class="spark spark--two">${r.daily.map((d) => `<span title="${fmtDay(d.day)}: ${d.signUps} sign-ups, ${d.newUsers} new devices"><i class="is-new" style="height:${Math.max(2, (d.newUsers / maxDay) * 100)}%"></i><i style="height:${Math.max(d.signUps ? 4 : 0, (d.signUps / maxDay) * 100)}%"></i></span>`).join("")}</div>
         <p class="small muted"><span class="key key--sign"></span> Sign-ups <span class="key"></span> New devices that opened the planner · ${fmtDay(r.daily[0].day)} to ${fmtDay(r.daily[r.daily.length - 1].day)}</p></section>
@@ -952,7 +1063,7 @@
       && (!q || [p.name, "@" + p.username, p.email, p.phone].join(" ").toLowerCase().includes(q)));
     const paint = () => {
       const ppl = shown();
-      document.getElementById("people").innerHTML = `<p class="small muted">${ppl.length} of ${r.people.length}</p><div class="table-wrap"><table><thead><tr><th>Person</th><th>Contact</th><th>Signed up with</th><th>What they do</th><th>Heard from</th><th>Country</th><th>Uses</th><th>Signed up</th><th>Last used</th><th class="num">Days used</th><th class="num">Offers</th></tr></thead><tbody>
+      document.getElementById("people").innerHTML = `<p class="small muted">${ppl.length} of ${r.people.length}</p><div class="table-wrap"><table><thead><tr><th>Person</th><th>Contact</th><th>Signed up with</th><th>What they do</th><th>Heard from</th><th>Country</th><th>Uses</th><th>Plan</th><th>Signed up</th><th>Last used</th><th class="num">Days used</th><th class="num">Offers</th></tr></thead><tbody>
         ${ppl.map((p) => {
           const phone = digits(p.phone);
           const wa = phone ? `https://wa.me/${phone.startsWith("0") ? "234" + phone.slice(1) : phone}` : "";
@@ -961,19 +1072,40 @@
             <td>${esc(VIA_NAME[p.provider] || p.provider || "")}</td><td>${esc(ROLE_NAME[p.role] || p.role || "")}</td><td>${esc(HEARD_NAME[p.heard] || p.heard || "")}</td>
             <td>${esc(p.country ? regionName(p.country) : "")}</td>
             <td>${esc((p.apps || []).map((a) => APP_NAME[a] || a).join(", "))}${p.kind ? `<br><span class="small muted">${esc(p.kind)} budget</span>` : ""}</td>
+            <td>${p.plan && p.plan !== "free" ? `<span class="pill pill--won">${esc(PLAN_NAME[p.plan] || p.plan)}</span><br><span class="small muted">to ${esc(p.planUntil || "")}</span>` : p.planSaved && p.planSaved !== "free" ? `<span class="small muted">Lapsed ${esc(p.planUntil || "")}</span>` : '<span class="small muted">Free</span>'}</td>
             <td class="small">${fmtWhen(p.createdAt)}</td><td class="small">${ago(p.lastSeen)}</td><td class="num">${p.daysActive}</td>
             <td class="num">${p.upsellClicks}${p.figuresSent ? " · sent figures" : ""}</td></tr>`;
-        }).join("") || `<tr><td colspan="11" class="empty">${r.people.length ? "Nobody matches." : "Nobody has signed up yet."}</td></tr>`}</tbody></table></div>`;
+        }).join("") || `<tr><td colspan="12" class="empty">${r.people.length ? "Nobody matches." : "Nobody has signed up yet."}</td></tr>`}</tbody></table></div>`;
     };
     paint();
     main.querySelectorAll("[data-only]").forEach((b) => b.addEventListener("click", () => {
       only = b.dataset.only; main.querySelectorAll("[data-only]").forEach((x) => x.classList.toggle("is-on", x === b)); paint();
     }));
     document.getElementById("pplSearch").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); paint(); });
+    const pf = document.getElementById("planForm");
+    if (pf) {
+      const until = pf.elements.until;
+      const bump = () => { if (pf.plan.value !== "free" && !until.value) { const d = new Date(); d.setMonth(d.getMonth() + 1); until.value = d.toISOString().slice(0, 10); } };
+      pf.plan.addEventListener("change", bump);
+      pf.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const err = document.getElementById("planErr");
+        const name = pf.who.value.trim().replace(/^@/, "").toLowerCase();
+        const person = r.people.find((p) => p.username.toLowerCase() === name);
+        if (!person) { err.textContent = "Choose someone from the list (type their @username)."; err.hidden = false; return; }
+        const btn = pf.querySelector("button");
+        btn.disabled = true; err.hidden = true;
+        try {
+          await api("POST", "budget/plan", { id: person.id, plan: pf.plan.value, until: pf.plan.value === "free" ? "" : until.value, note: pf.note.value });
+          toast(`@${person.username} is now on ${PLAN_NAME[pf.plan.value]}.`);
+          planner();
+        } catch (x) { err.textContent = x.message; err.hidden = false; btn.disabled = false; }
+      });
+    }
     document.getElementById("peopleCsv").addEventListener("click", () => {
-      const rows = [["Username", "Name", "Email", "Email confirmed", "Phone", "Signed up with", "What they do", "Heard from", "Country", "Wants tips", "Apps", "Budget", "Signed up", "Last used", "Devices", "Days used", "Months tracked", "Offer taps", "Sent figures"]];
+      const rows = [["Username", "Name", "Email", "Email confirmed", "Phone", "Signed up with", "What they do", "Heard from", "Country", "Wants tips", "Apps", "Budget", "Plan", "Paid up to", "Signed up", "Last used", "Devices", "Days used", "Months tracked", "Offer taps", "Sent figures"]];
       shown().forEach((p) => rows.push([p.username, p.name, p.email, p.emailVerified ? "Yes" : "No", p.phone, VIA_NAME[p.provider] || p.provider, ROLE_NAME[p.role] || p.role, HEARD_NAME[p.heard] || p.heard,
-        p.country, p.tips ? "Yes" : "No", (p.apps || []).map((a) => APP_NAME[a] || a).join(" + "), p.kind, (p.createdAt || "").slice(0, 10), (p.lastSeen || "").slice(0, 10),
+        p.country, p.tips ? "Yes" : "No", (p.apps || []).map((a) => APP_NAME[a] || a).join(" + "), p.kind, PLAN_NAME[p.plan] || p.plan || "Free", p.plan && p.plan !== "free" ? p.planUntil : "", (p.createdAt || "").slice(0, 10), (p.lastSeen || "").slice(0, 10),
         p.devices, p.daysActive, p.monthsTracked, p.upsellClicks, p.figuresSent]));
       const csv = "﻿" + rows.map((row) => row.map((v) => { const t = String(v ?? ""); return /[",\n]/.test(t) || /^[=+\-@]/.test(t) ? `"${t.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : t; }).join(",")).join("\r\n");
       const a = document.createElement("a");
@@ -988,8 +1120,25 @@
   function account() {
     shell("account", `<div class="head"><div><h1>My account</h1><p>${esc(S.me.displayName)} · ${esc(S.me.levelName)} · @${esc(S.me.username)}</p></div></div>
       <div class="cols2"><section class="card"><h2>Change my password</h2>${passwordForm()}</section>
+      <section class="card"><h2>Email for password resets</h2>
+        <p class="small muted">${S.me.email ? `Saved: <b>${esc(S.me.email)}</b>. If you forget your password, we'll send a code here.` : "None saved yet. Add one so you can reset a forgotten password yourself."}</p>
+        <form class="form" id="emailForm">
+          <label class="fld">Email <input name="email" type="email" autocomplete="email" value="${esc(S.me.email || "")}"></label>
+          <label class="fld">Your password <span class="hint">To confirm it's you</span><input name="password" type="password" autocomplete="current-password" required></label>
+          <p class="err" id="emailErr" hidden></p>
+          <button class="btn btn--neon" type="submit">Save email</button>
+        </form></section>
       <section class="card"><h2>What I can do</h2><ul>${S.d.actions.filter((a) => can(a.id)).map((a) => `<li>${esc(a.label)}</li>`).join("")}</ul></section></div>`);
     bindPasswordForm(async () => { await load(); route(); });
+    const ef = document.getElementById("emailForm");
+    ef.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("emailErr");
+      const btn = ef.querySelector("button");
+      btn.disabled = true; err.hidden = true;
+      try { const r = await api("POST", "me/email", formData(ef)); S.me = r.me; toast(r.me.email ? "Reset email saved." : "Reset email removed."); route(); }
+      catch (x) { err.textContent = x.message; err.hidden = false; btn.disabled = false; }
+    });
   }
 
   // ---------------------------------------------------------------- boot
