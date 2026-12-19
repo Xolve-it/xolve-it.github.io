@@ -1153,7 +1153,7 @@
   // ---------- Money guide (free) and My money plan (Budget Plus) ----------
   // General budgeting guidance, not regulated financial advice. Ranges follow common practice:
   // needs / wants / savings (the 50/30/20 idea) for people, and Profit First style splits for businesses.
-  const PLAN_NAMES = { free: "Free", "personal-plus": "Personal Plus", "business-plus": "Business Plus", "business-pro": "Business Pro" };
+  const PLAN_NAMES = { free: "Free", "personal-plus": "Personal Plus", "business-plus": "Business Plus", "business-pro": "Business Pro Starter", "business-pro-growth": "Business Pro Growth", "business-pro-premier": "Business Pro Premier" };
   const planOf = () => (ACCOUNT && PLAN_NAMES[ACCOUNT.plan] ? ACCOUNT.plan : "free");
   const hasPlus = (kind) => kind === "business" ? /^business-/.test(planOf()) : planOf() !== "free";
   const GUIDE = {
@@ -1458,21 +1458,22 @@
   function plusCards(highlight) {
     const P = window.XolvePricing;
     const c = S.currency;
-    const price = (key) => (P && P.amount ? P.amount(key, c) : 0);
+    const price = (key, y) => (P && P.amount ? P.amount(key, c, y) : 0);
     const cards = [
       ["personal-plus", "Personal Plus", "budgetPersonal", "Your own money plan, a step-by-step order, a monthly check-in from a Xolve person, help within a working day."],
       ["business-plus", "Business Plus", "budgetBusiness", "Business money plan, monthly tax set-aside, a monthly one-page report for your bank, 20% off a financial model. Includes Personal Plus."],
-      ["business-pro", "Business Pro", "budgetPro", "Everything in Business Plus, a quarterly review call with an analyst, your financial model refreshed yearly, up to 3 businesses."],
+      ["business-pro", "Business Pro", "budgetPro", "Everything in Business Plus, with a Xolve financial model built from your budget and kept up to date. Three levels, from a yearly forecast to a 3-year investor model."],
     ];
     return `<div class="bplus__cards">${cards.map(([k, name, key, text]) => `<div class="bplus__card ${k === highlight ? "is-star" : ""}">
-      <b>${name}</b><span class="bplus__price">${price(key) ? money(price(key), c) + "<small>/month</small>" : ""}</span><p class="bmuted">${text}</p>
-      <button class="bbtn ${k === highlight ? "bbtn--neon" : ""} bbtn--sm" type="button" data-upgrade="${k}">Choose ${name}</button></div>`).join("")}</div>
-      <p class="bsmall bmuted">Pay for a year and get 2 months free. <button type="button" class="blink" data-upgrade="">Compare plans</button></p>`;
+      <b>${name}</b><span class="bplus__price">${price(key) ? (k === "business-pro" ? "<small>from </small>" : "") + money(price(key), c) + "<small>/month</small>" : ""}</span>
+      ${price(key, true) ? `<span class="bsmall bmuted">or ${k === "business-pro" ? "from " : ""}${money(price(key, true), c)} a year</span>` : ""}<p class="bmuted">${text}</p>
+      <button class="bbtn ${k === highlight ? "bbtn--neon" : ""} bbtn--sm" type="button" data-upgrade="${k === "business-pro" ? "" : k}">${k === "business-pro" ? "See the Pro plans" : "Choose " + name}</button></div>`).join("")}</div>
+      <p class="bsmall bmuted">Paying yearly costs less. <button type="button" class="blink" data-upgrade="">Compare plans</button></p>`;
   }
 
   function upgrade(plan) {
     hello("upsell", { where: "plus-" + (plan || "compare") });
-    let path = "/start/budget/" + (plan ? "?plan=" + plan : "") + "#" + (plan ? "order" : "plans");
+    let path = "/start/budget/" + (plan ? "?plan=" + plan + "#order" : "");
     // The Windows / Mac apps can't share the browser's storage: pass who is upgrading after "#" (never sent to a server).
     if (IS_DESKTOP && ACCOUNT && plan) path = "/start/budget/?plan=" + plan + "#acct=" + b64url(JSON.stringify({ username: ACCOUNT.username, name: ACCOUNT.name }));
     openSite(path);

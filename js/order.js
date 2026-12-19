@@ -66,25 +66,32 @@
       "Tax set-aside: how much VAT and income tax to put away each month, so nothing surprises you",
       "A monthly one-page business report from the Xolve team you can show your bank or partners",
       "Everything in Personal Plus for your own money", "20% off a Xolve financial model or Ledger Terminal"],
-    pro: ["Everything in Business Plus", "A 45-minute review call every quarter with a Xolve analyst: your numbers, prices, cash and next steps",
-      "Your financial model refreshed once a year with your real figures, included",
-      "Up to 3 businesses or branches, each with its own money plan", "Same-day replies on working days"],
+    pro: ["Everything in Business Plus", "A 12-month financial model built from your budget: sales, costs, profit and cash, ready for a bank",
+      "Your model updated once a year with your real figures", "A walkthrough of the model with a Xolve analyst"],
+    growth: ["Everything in Pro Starter", "Your financial model updated every quarter with your real figures",
+      "A 45-minute review call every quarter: prices, cash and next steps", "Up to 3 businesses or branches"],
+    premier: ["Everything in Pro Growth", "A detailed 3-year model: profit and loss, cash flow and balance sheet, with best, expected and tough cases",
+      "Updated every month, with a monthly review call", "A loan or investor pack when you need one", "Up to 5 businesses, and same-day replies"],
   };
   const BUDGET = (title, price, inc, example) => ({
     service: "Budget " + title, price, title, plan: true, delivery: "the day your payment arrives",
     includes: inc, ask: "Anything we should know? (optional)", example,
     tab: "Upgrade", button: "Send me the payment details", deliveryLabel: "Starts",
-    foot: "Pay monthly, or pay for a year and get two months free. We'll send you payment details; your plan switches on as soon as your payment arrives. Cancel any time: it simply stays on until the end of what you paid for.",
+    foot: "Pay monthly, or yearly for less. We'll send you payment details; your plan switches on as soon as your payment arrives. Cancel any time: it simply stays on until the end of what you paid for."
+      + (/Pro/.test(title) ? " On yearly plans your financial model starts straight away; on monthly plans it's built after your third payment." : ""),
   });
   XOLUTIONS["budget-personal-plus"] = BUDGET("Personal Plus", "budgetPersonal", BUDGET_INCLUDES.personal, "e.g. I want to save for rent and clear a loan-app debt.");
   XOLUTIONS["budget-business-plus"] = BUDGET("Business Plus", "budgetBusiness", BUDGET_INCLUDES.business, "e.g. I run a provisions shop and never know what's really profit.");
-  XOLUTIONS["budget-business-pro"] = BUDGET("Business Pro", "budgetPro", BUDGET_INCLUDES.pro, "e.g. We have two branches and want to plan cash for an expansion.");
+  XOLUTIONS["budget-business-pro"] = BUDGET("Business Pro Starter", "budgetPro", BUDGET_INCLUDES.pro, "e.g. I need a forecast to show my bank for a ₦2 million loan.");
+  XOLUTIONS["budget-business-pro"].service = "Budget Business Pro";
+  XOLUTIONS["budget-business-pro-growth"] = BUDGET("Business Pro Growth", "budgetProGrowth", BUDGET_INCLUDES.growth, "e.g. We have two branches and want to plan cash for an expansion.");
+  XOLUTIONS["budget-business-pro-premier"] = BUDGET("Business Pro Premier", "budgetProPremier", BUDGET_INCLUDES.premier, "e.g. We're raising money from investors next year and need a full 3-year model.");
 
   const box = document.getElementById("order");
   if (!box) return;
   const params = new URLSearchParams(location.search);
   const key = params.has("care") ? "care"
-    : box.dataset.xolution === "budget" ? "budget-" + (/^(personal-plus|business-plus|business-pro)$/.test(params.get("plan") || "") ? params.get("plan") : "personal-plus")
+    : box.dataset.xolution === "budget" ? "budget-" + (/^(personal-plus|business-plus|business-pro|business-pro-growth|business-pro-premier)$/.test(params.get("plan") || "") ? params.get("plan") : "personal-plus")
     : box.dataset.xolution;
   const X = XOLUTIONS[key];
   if (!X) return;
@@ -250,7 +257,7 @@
     const yearly = params.get("billing") === "year";
     const sum = quote.elements.summary;
     const user = acct && /^[a-z0-9_.]{3,30}$/i.test(acct.username || "") ? acct.username : "";
-    sum.value = `Please switch my Xolve Budget account${user ? " @" + user : ""} to ${X.title}, paid ${yearly ? "yearly (12 months for the price of 10)" : "monthly"}.\n`;
+    sum.value = `Please switch my Xolve Budget account${user ? " @" + user : ""} to ${X.title}, paid ${yearly ? "yearly" : "monthly"}.\n`;
     if (acct) [["name", acct.name], ["email", acct.email], ["phone", acct.phone]].forEach(([n, v]) => {
       if (v && typeof v === "string" && !quote.elements[n].value) quote.elements[n].value = v.slice(0, 200);
     });

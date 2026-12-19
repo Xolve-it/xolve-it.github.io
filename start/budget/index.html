@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/css/brief.css">
 <link rel="stylesheet" href="/css/order.css?v=3">
 <link rel="stylesheet" href="/css/bulb.css">
-<link rel="stylesheet" href="/css/plans.css?v=1">
+<link rel="stylesheet" href="/css/plans.css?v=2">
 </head>
 <body class="brief-page">
 
@@ -44,7 +44,7 @@
 
   <div class="plbill" role="radiogroup" aria-label="Pay monthly or yearly">
     <label><input type="radio" name="billing" value="month" checked><span>Monthly</span></label>
-    <label><input type="radio" name="billing" value="year"><span>Yearly <b>2 months free</b></span></label>
+    <label><input type="radio" name="billing" value="year"><span>Yearly <b>save up to a third</b></span></label>
   </div>
 
   <div class="plans" id="plans">
@@ -60,7 +60,7 @@
     </article>
     <article class="plan" data-plan="personal-plus">
       <h2>Personal Plus</h2><p class="plan__for">For you and your family</p>
-      <p class="plan__price"><b data-amt="budgetPersonal"></b><span data-per></span></p>
+      <p class="plan__price"><b data-amt="budgetPersonal"></b><span data-per></span></p><p class="plan__save" data-save="budgetPersonal"></p>
       <ul>
         <li><b>My money plan</b>: your own split of every naira, from your pay, rent, family and debts, put into your budget in one tap</li>
         <li>A step-by-step order: emergency fund, costly debt, rent and school fees, then growing your money</li>
@@ -70,9 +70,9 @@
       <a class="btn btn--neon" href="?plan=personal-plus#order" data-pick>Choose Personal Plus</a>
     </article>
     <article class="plan plan--star" data-plan="business-plus">
-      <p class="plan__tag">Most popular for businesses</p>
+      <p class="plan__tag">Most popular for small businesses</p>
       <h2>Business Plus</h2><p class="plan__for">For a business and its owner</p>
-      <p class="plan__price"><b data-amt="budgetBusiness"></b><span data-per></span></p>
+      <p class="plan__price"><b data-amt="budgetBusiness"></b><span data-per></span></p><p class="plan__save" data-save="budgetBusiness"></p>
       <ul>
         <li><b>Business money plan</b>: profit, owner's pay, tax and running costs, split from your sales and margin</li>
         <li>Tax set-aside: how much VAT and income tax to put away each month</li>
@@ -82,17 +82,45 @@
       </ul>
       <a class="btn btn--neon" href="?plan=business-plus#order" data-pick>Choose Business Plus</a>
     </article>
+  </div>
+
+  <h2 class="plpro__h">Business Pro: your budget and a financial model, together</h2>
+  <p class="plpro__lead">Everything in Business Plus, plus a Xolve financial model built from your real budget figures and kept up to date: the forecast banks, investors and partners ask for. On yearly plans your model starts straight away; on monthly plans it's built after your third payment.</p>
+  <div class="plans plans--pro">
     <article class="plan" data-plan="business-pro">
-      <h2>Business Pro</h2><p class="plan__for">For growing businesses</p>
-      <p class="plan__price"><b data-amt="budgetPro"></b><span data-per></span></p>
+      <h2>Pro Starter</h2><p class="plan__for">Your first proper forecast</p>
+      <p class="plan__price"><b data-amt="budgetPro"></b><span data-per></span></p><p class="plan__save" data-save="budgetPro"></p>
       <ul>
         <li>Everything in Business Plus</li>
-        <li>A 45-minute review call every quarter with a Xolve analyst</li>
-        <li>Your financial model refreshed once a year, included</li>
-        <li>Up to 3 businesses or branches</li>
-        <li>Same-day replies on working days</li>
+        <li><b>A 12-month financial model</b> built from your budget: sales, costs, profit and cash, ready for a bank</li>
+        <li>Your model updated once a year with your real figures</li>
+        <li>A walkthrough of the model with a Xolve analyst</li>
       </ul>
-      <a class="btn btn--neon" href="?plan=business-pro#order" data-pick>Choose Business Pro</a>
+      <a class="btn btn--neon" href="?plan=business-pro#order" data-pick>Choose Pro Starter</a>
+    </article>
+    <article class="plan plan--star" data-plan="business-pro-growth">
+      <p class="plan__tag">Best for growing businesses</p>
+      <h2>Pro Growth</h2><p class="plan__for">Plan, track and adjust every quarter</p>
+      <p class="plan__price"><b data-amt="budgetProGrowth"></b><span data-per></span></p><p class="plan__save" data-save="budgetProGrowth"></p>
+      <ul>
+        <li>Everything in Pro Starter</li>
+        <li>Your model <b>updated every quarter</b> with your real figures: plan against actual</li>
+        <li>A 45-minute review call every quarter: prices, cash and next steps</li>
+        <li>Up to 3 businesses or branches</li>
+      </ul>
+      <a class="btn btn--neon" href="?plan=business-pro-growth#order" data-pick>Choose Pro Growth</a>
+    </article>
+    <article class="plan" data-plan="business-pro-premier">
+      <h2>Pro Premier</h2><p class="plan__for">For loans, investors and expansion</p>
+      <p class="plan__price"><b data-amt="budgetProPremier"></b><span data-per></span></p><p class="plan__save" data-save="budgetProPremier"></p>
+      <ul>
+        <li>Everything in Pro Growth</li>
+        <li><b>A detailed 3-year model</b>: profit and loss, cash flow and balance sheet, with best, expected and tough cases</li>
+        <li>Updated every month, with a monthly review call</li>
+        <li>A loan or investor pack when you need one</li>
+        <li>Up to 5 businesses, and same-day replies on working days</li>
+      </ul>
+      <a class="btn btn--neon" href="?plan=business-pro-premier#order" data-pick>Choose Pro Premier</a>
     </article>
   </div>
   <p class="plnote">Advice in the planner is general guidance to help you budget. It isn't regulated financial advice; for big investment, tax or legal decisions, speak to a licensed professional.</p>
@@ -107,9 +135,9 @@
   </div>
 </footer>
 
-<script src="/js/pricing.js?v=3"></script>
-<script src="/js/order.js?v=5"></script>
-<script src="/js/plans.js?v=1"></script>
+<script src="/js/pricing.js?v=4"></script>
+<script src="/js/order.js?v=6"></script>
+<script src="/js/plans.js?v=2"></script>
 <script src="/js/xfield.js?v=3"></script>
 <script src="/js/bulb.js"></script>
 </body>

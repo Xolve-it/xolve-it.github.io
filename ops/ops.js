@@ -1000,7 +1000,7 @@
   };
   let regionName = (c) => c;
   try { const dn = new Intl.DisplayNames(["en"], { type: "region" }); regionName = (c) => (/^[A-Z]{2}$/.test(c) ? dn.of(c) : c === "not given" ? "Not given" : c); } catch (e) { /* older browser */ }
-  const PLAN_NAME = { free: "Free", "personal-plus": "Personal Plus", "business-plus": "Business Plus", "business-pro": "Business Pro" };
+  const PLAN_NAME = { free: "Free", "personal-plus": "Personal Plus", "business-plus": "Business Plus", "business-pro": "Business Pro Starter", "business-pro-growth": "Business Pro Growth", "business-pro-premier": "Business Pro Premier" };
   async function planner() {
     const intro = `<div class="head"><div><h1>Budget Planner sign-ups</h1><p>Everyone creates a free Xolve account before using the planner. Their budget figures stay on their device and are never sent to us.</p></div></div>`;
     shell("planner", `${intro}<section class="card"><p class="muted">Loading…</p></section>`);
@@ -1034,7 +1034,7 @@
           <label class="fld">Person <input name="who" list="planPeople" placeholder="@username" autocomplete="off" required><datalist id="planPeople">${r.people.map((p) => `<option value="@${esc(p.username)}">${esc(p.name)}</option>`).join("")}</datalist></label>
           <label class="fld">Plan <select name="plan">${Object.entries(PLAN_NAME).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label>
           <label class="fld">Paid up to <input name="until" type="date"></label></div>
-          <label class="fld">Note <span class="hint">e.g. Paid ₦25,000 by transfer for a year</span><input name="note" maxlength="200"></label>
+          <label class="fld">Note <span class="hint">e.g. Paid ₦10,000 by transfer for a year</span><input name="note" maxlength="200"></label>
           <p class="err" id="planErr" hidden></p>
           <div><button class="btn btn--ink" type="submit">Save plan</button></div>
         </form></section>` : ""}
