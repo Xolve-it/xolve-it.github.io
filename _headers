@@ -4,3 +4,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Cache-Control: no-store
+
+/budget/vendor/ocr/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=2592000

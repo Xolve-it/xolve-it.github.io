@@ -3,7 +3,7 @@
 
    Each Xolution has a "from" price in four currencies. They are set price
    points, not exchange-rate conversions, so they stay sensible locally.
-     Nigeria                     -> naira  (NGN)
+     Nigeria                     -> ₦aira  (NGN)
      United Kingdom              -> pounds (GBP)
      Euro countries              -> euros  (EUR)
      everywhere else             -> US dollars (USD)
@@ -39,7 +39,7 @@
   };
 
   const SYMBOL = { NGN: "₦", USD: "$", GBP: "£", EUR: "€" };
-  const NAME = { NGN: "Naira (₦)", USD: "US dollars ($)", GBP: "Pounds (£)", EUR: "Euros (€)" };
+  const NAME = { NGN: "₦aira", USD: "US dollars ($)", GBP: "Pounds (£)", EUR: "Euros (€)" };
   const EURO = new Set("AT BE HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES AD MC SM VA ME XK".split(" "));
   const KEY = "xolve.currency";
 

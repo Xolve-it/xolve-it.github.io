@@ -58,7 +58,7 @@
 
   // Budget Plus: one page (/start/budget/), the plan comes from ?plan=
   const BUDGET_INCLUDES = {
-    personal: ["My money plan: your own split of every naira, built from your pay, rent, family and debts, and put into your budget in one tap",
+    personal: ["My money plan: your own split of every ₦aira, built from your pay, rent, family and debts, and put into your budget in one tap",
       "A step-by-step order to build your emergency fund, clear costly debt and save for rent and school fees",
       "A monthly check-in from a Xolve person on WhatsApp or email, with one thing to fix next month",
       "Help by WhatsApp or email within 1 working day"],
@@ -293,7 +293,7 @@
   };
   paintExample();
   if (P) {
-    box.querySelector(".ocur").innerHTML = ["NGN", "USD", "GBP", "EUR"].map((c) => `<option value="${c}">${{ NGN: "Naira (₦)", USD: "US dollars ($)", GBP: "Pounds (£)", EUR: "Euros (€)" }[c]}</option>`).join("");
+    box.querySelector(".ocur").innerHTML = ["NGN", "USD", "GBP", "EUR"].map((c) => `<option value="${c}">${{ NGN: "₦aira", USD: "US dollars ($)", GBP: "Pounds (£)", EUR: "Euros (€)" }[c]}</option>`).join("");
     P.ready.then(() => { P.paint(box); paintExample(); });
     P.onChange(paintExample);
   }

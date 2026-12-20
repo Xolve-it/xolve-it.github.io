@@ -1,7 +1,7 @@
 /* =====================================================================
    XOLVE BUDGET PLANNER  (/budget/)
 
-   A zero-based ("give every naira a job") budget with envelope
+   A zero-based ("give every ₦aira a job") budget with envelope
    roll-over, savings pots for lump sums (rent, school fees, ajo),
    two-tap spending entry, and a 12-month cash forecast that works
    like a small financial model. It can hand its figures to the
@@ -19,7 +19,7 @@
   // Nigeria's headline inflation, NBS, November 2026 (published 15 Dec 2026).
   const INFLATION = { rate: 13.92, food: 17.94, label: "NBS, November 2026" };
   const SYM = { NGN: "₦", USD: "$", GBP: "£", EUR: "€" };
-  const VERSION = "1.3";
+  const VERSION = "1.4";
   const SITE = "https://xolve-it.pages.dev";
   const HELLO_URL = "https://jpcontact-api-1621e5.azurewebsites.net/api/budget/hello";
   const UID_KEY = "xolve-budget-uid";
@@ -385,7 +385,7 @@
     if (!ACCOUNT) return renderGate();
     if (!S) return renderStart();
     const bk = book();
-    const tabs = [["plan", "Plan"], ["track", "Track"], ["pots", "Pots"], ["insights", "Insights"], ["advice", "Money guide"], ["forecast", "12-month forecast"], ["settings", "Settings"]];
+    const tabs = [["plan", "Plan"], ["track", "Track"], ["pots", "Pots"], ["insights", "Insights"], ["advice", "Money guide"], ["calc", "Calculators"], ["forecast", "12-month forecast"], ["settings", "Settings"]];
     app.innerHTML = `
       ${S.demo ? `<div class="bdemo" role="note"><div><b>Example budget</b><p>These figures are made up, to show you how the planner works. Look around, try the tabs, then start your own.</p></div>
         <button class="bbtn bbtn--neon" type="button" data-demo-end>Start my own budget →</button></div>` : ""}
@@ -397,7 +397,7 @@
       <div id="viewBody"></div>
       <button class="bfab" id="fab" type="button"><b aria-hidden="true">+</b> Add money in or out</button>`;
     const body = document.getElementById("viewBody");
-    ({ plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, advice: viewAdvice, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
+    ({ plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, advice: viewAdvice, calc: viewCalc, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
   }
 
   // ----- Account first -----
@@ -418,7 +418,7 @@
         </div>
         <ul class="bgate__why">
           <li><b>Your figures stay yours.</b> Your budget is saved on your device. No bank login, and your figures are never sent to us.</li>
-          <li><b>Plan, track and look ahead.</b> Give every naira a job, fill your rent and school-fees pots, and see the next 12 months.</li>
+          <li><b>Plan, track and look ahead.</b> Give every ₦aira a job, fill your rent and school-fees pots, and see the next 12 months.</li>
           <li><b>One account for Xolve.</b> The same account works for the Budget Planner apps and the rest of Xolve.</li>
           <li><b>Free.</b> A monthly money tip only if you ask for one. <a href="/budget/privacy/">Privacy notice</a></li>
         </ul>
@@ -463,6 +463,7 @@
             <button class="bbtn bbtn--ink" type="submit">Start my budget →</button>
             <button class="bbtn" type="button" id="demo">Look at an example budget first</button>
           </div>
+          <p class="bimp__start">Already have a budget in Excel, Word, a PDF or on paper? <button type="button" class="blink" id="startImport">Set up and bring it in →</button></p>
           <p class="bmuted bsmall">Your budget is saved on this device only: no bank login, and your figures are never sent to us. <a href="/budget/privacy/">Privacy notice</a></p>
         </form>
       </section>`;
@@ -476,6 +477,10 @@
       view = "plan"; month = thisMonth(); render();
       toast("Your budget is ready. Give your money jobs below.");
     });
+    document.getElementById("startImport").addEventListener("click", () => {
+      S = newState({ who: f.who.value, start: f.start.value, income: f.income.value, regular: f.regular.value === "1", currency: f.currency.value });
+      save(); hello("open"); view = "plan"; month = thisMonth(); render(); openImport();
+    });
     document.getElementById("demo").addEventListener("click", () => {
       S = demoState(f.currency.value); S.demo = true; save(); hello("open", { kind: "demo" });
       view = "plan"; month = thisMonth(); render(); window.scrollTo({ top: app.offsetTop - 80 });
@@ -488,7 +493,7 @@
     const cats = bookCats();
     const isNow = month === thisMonth();
     const readyCls = r.ready < 0 ? "bstat--bad" : r.ready > 0 ? "bstat--warn" : "bstat--go";
-    const readyText = r.ready < 0 ? "More planned than you have" : r.ready > 0 ? "Still needs a job" : "Every " + (cur() === "NGN" ? "naira" : "unit") + " has a job";
+    const readyText = r.ready < 0 ? "More planned than you have" : r.ready > 0 ? "Still needs a job" : "Every " + (cur() === "NGN" ? "₦aira" : "unit") + " has a job";
     const left = sum(cats, (c) => Math.max(0, r.rows[c.id] ? r.rows[c.id].avail : 0));
     const daysLeft = isNow ? daysIn(month) - Number(todayStr().slice(8)) + 1 : 0;
     const flexible = sum(cats.filter((c) => c.type === "spend"), (c) => Math.max(0, r.rows[c.id].avail));
@@ -509,6 +514,8 @@
         <button class="bbtn bbtn--sm" id="useAvg">Plan from my last 3 months</button>
         <button class="bbtn bbtn--sm" id="priceRise">Add for price rises (${INFLATION.rate}% a year)</button>
         <button class="bbtn bbtn--sm" id="printBtn">Print</button>
+        <button class="bbtn bbtn--sm" type="button" data-import>Bring in a budget</button>
+        <button class="bbtn bbtn--sm" type="button" data-export>Download or share</button>
       </div>
       <div id="planGroups"></div>`;
     const groups = groupsOf(cats);
@@ -924,6 +931,11 @@
           <label class="bf">Category, amount<textarea name="csv" rows="5" placeholder="Stock and materials, 450000&#10;Staff wages, 180000&#10;Marketing, 25000"></textarea></label>
           <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="submit">Import into ${mLabel(month)}</button></div>
         </form>
+        <div class="bcard2">
+          <h3>Bring in or take out</h3>
+          <p class="bmuted">Bring in a budget you already have (Excel, CSV, Word, PDF, Google Sheets or Docs; or scan a paper one with Budget Plus). Or download this month as Excel, Word or PDF, or save it to Google Sheets or Docs.</p>
+          <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="button" data-import>Bring in a budget</button><button class="bbtn bbtn--sm" type="button" data-export>Download or share</button></div>
+        </div>
         ${accountCard()}
         <div class="bcard2">
           <h3>More from Xolve</h3>
@@ -1267,7 +1279,7 @@
         <div class="bplus__h"><div><span class="bplus__tag">Budget Plus</span><h3>My money plan: advice built from your own figures</h3>
         <p class="bmuted">${kind === "business"
           ? "Tell us your sales, margin, staff, VAT, loans and rent. Get a split of every sale into profit, owner's pay, tax and running costs, with a monthly tax set-aside, then put it into your budget in one tap."
-          : "Tell us your pay, rent, family, debts and savings. Get your own split of every naira, a step-by-step order (emergency fund, costly debt, rent, then growing your money), then put it into your budget in one tap."}</p></div></div>
+          : "Tell us your pay, rent, family, debts and savings. Get your own split of every ₦aira, a step-by-step order (emergency fund, costly debt, rent, then growing your money), then put it into your budget in one tap."}</p></div></div>
         ${planOf() === "personal-plus" && kind === "business" ? `<p class="bnote">You're on Personal Plus, which covers your personal budget. Business budgets need Business Plus.</p>` : ""}
         ${plusCards(want)}
         <p class="bsmall bmuted">Already paid? It switches on as soon as the Xolve team confirms your payment. <button type="button" class="blink" data-plan-refresh>Check again</button></p>
@@ -1494,6 +1506,770 @@
     }).catch(() => { if (force) toast("Can't reach Xolve right now. Try again when you're online."); });
   }
 
+  // ---------- Calculators ----------
+  // Each calculator: fields (with defaults from the budget where we can) and a compute() that returns result rows.
+  // Figures are estimates to help plan; tax rules are a guide, not tax advice.
+  const pctFmt = (n) => (Math.round(n * 10) / 10).toLocaleString("en-US") + "%";
+  // Nigeria personal income tax from January 2026 (Nigeria Tax Act 2025): yearly bands on taxable income.
+  const PAYE_BANDS = [[800000, 0], [2200000, 0.15], [9000000, 0.18], [13000000, 0.21], [25000000, 0.23], [Infinity, 0.25]];
+  function payeYear(taxable) {
+    let left = Math.max(0, taxable), tax = 0;
+    for (const [size, rate] of PAYE_BANDS) { const part = Math.min(left, size); tax += part * rate; left -= part; if (left <= 0) break; }
+    return tax;
+  }
+  function monthsBetween(fromYm, toYm) { return Math.max(1, monthDiff(fromYm, toYm)); }
+
+  const CALCS = [
+    {
+      id: "split", title: "Split my money", intro: "Share any amount between needs, family, savings and wants using a proven method, then put it into your plan.",
+      fields: () => [
+        ["amount", "Amount to split", "money", Math.round(Math.max(compute(month).received, S.expected[S.book] || 0))],
+        ["method", "Method", { guide: book().kind === "business" ? "Xolve guide for businesses" : "Xolve guide (needs 45 / family 10 / pots 25 / wants 20)", "503020": "50/30/20 (needs / wants / savings)", "702010": "70/20/10 (living / savings / giving or debt)", "8020": "80/20 (spend / save first)", profit: "Profit First (business: profit, owner's pay, tax, running costs)" }, "guide"],
+      ],
+      compute(v) {
+        const A = num(v.amount);
+        const biz = book().kind === "business";
+        const SPLITS = {
+          guide: biz ? [["Running costs", 45], ["Owner, tax and loans", 35], ["Pots", 20]] : [["Needs", 45], ["Home and family", 10], ["Pots", 25], ["Wants", 20]],
+          "503020": [["Needs", 50], ["Wants", 30], ["Savings (Pots)", 20]],
+          "702010": [["Living costs", 70], ["Savings (Pots)", 20], ["Giving or paying off debt", 10]],
+          "8020": [["Spending", 80], ["Savings (Pots), paid first", 20]],
+          profit: [["Profit", 5], ["Owner's pay", 50], ["Tax", 15], ["Running costs", 30]],
+        };
+        const rows = (SPLITS[v.method] || SPLITS.guide).map(([k, p]) => [k + ` (${p}%)`, money(A * p / 100)]);
+        const note = v.method === "profit" ? "Profit First works on what's left after cost of sales (stock and materials). Put the profit and tax shares in pots the day money comes in." : v.method === "guide" ? "These match the ranges in the Money guide. Use the button to share each group's amount across its categories." : "";
+        return { rows, note, apply: v.method === "guide" && A > 0 ? () => {
+          const p = planFor(month, true);
+          (SPLITS.guide).forEach(([g, pc]) => spread(g, A * pc / 100).forEach((l) => { if (l.cat) p[l.cat.id] = Math.round(l.amt / 100) * 100; }));
+          save(); view = "plan"; render(); toast("Split put into your plan. Adjust any amount you like.");
+        } : null, applyLabel: `Put this into ${mLabel(month, true)}'s plan` };
+      },
+    },
+    {
+      id: "goal", title: "Savings goal", intro: "How much to save each month to reach a target by a date, allowing for interest and price rises.",
+      fields: () => [["target", "Target amount (in today's prices)", "money", ""], ["have", "Saved already", "money", ""], ["when", "Needed by", "month", addMonths(thisMonth(), 12)],
+        ["rate", "Interest you earn a year %", "pct", 0], ["inflate", "Allow for price rises?", { yes: `Yes, ${INFLATION.rate}% a year`, no: "No" }, "yes"]],
+      compute(v) {
+        const n = monthsBetween(thisMonth(), v.when || addMonths(thisMonth(), 12));
+        const target = num(v.target) * (v.inflate === "yes" ? Math.pow(1 + INFLATION.rate / 100, n / 12) : 1);
+        const r = num(v.rate) / 100 / 12;
+        const haveGrown = num(v.have) * Math.pow(1 + r, n);
+        const need = Math.max(0, target - haveGrown);
+        const monthly = r > 0 ? need * r / (Math.pow(1 + r, n) - 1) : need / n;
+        return { rows: [["Months to go", String(n)], ["Target on the day" + (v.inflate === "yes" ? " (with price rises)" : ""), money(target)], ["Save each month", money(Math.ceil(monthly / 100) * 100)], ["You put in", money(num(v.have) + monthly * n)], ["Interest earned", money(Math.max(0, target - num(v.have) - monthly * n))]],
+          note: num(v.rate) ? "Interest assumes it's added monthly and you leave it in." : "Money market funds and treasury bills from licensed providers usually pay interest; idle money in a current account doesn't.",
+          apply: num(v.target) > 0 ? () => {
+            const name = prompt("Name this pot", "Savings goal"); if (!name) return;
+            const c = { id: uid(), book: S.book, group: book().kind === "business" ? "Pots" : "Pots", name: name.slice(0, 60), type: "pot", target: Math.round(target), due: v.when };
+            S.cats.push(c); planFor(month, true)[c.id] = Math.ceil(monthly / 100) * 100; save(); view = "pots"; render(); toast(`Pot "${c.name}" created and planned.`);
+          } : null, applyLabel: "Make this a pot in my budget" };
+      },
+    },
+    {
+      id: "loan", title: "Loan or debt", intro: "Monthly repayment and the true cost of a loan, or how long a debt takes to clear.",
+      fields: () => [["amount", "Amount borrowed or owed", "money", ""], ["rate", "Interest rate %", "pct", 5], ["per", "Rate is per", { month: "Month (common for loan apps)", year: "Year (banks)" }, "month"],
+        ["style", "Interest worked out on", { reducing: "What's still owed (reducing balance)", flat: "The full amount every month (flat rate)" }, "reducing"], ["months", "Months to repay", "n", 6], ["pay", "Or: what you can pay a month", "money", ""]],
+      compute(v) {
+        const P = num(v.amount), n = Math.max(1, Math.round(num(v.months) || 1));
+        const rm = num(v.rate) / 100 / (v.per === "year" ? 12 : 1);
+        let monthly, total;
+        if (v.style === "flat") { total = P + P * rm * n; monthly = total / n; }
+        else { monthly = rm > 0 ? P * rm / (1 - Math.pow(1 + rm, -n)) : P / n; total = monthly * n; }
+        const apr = v.style === "flat" ? null : (Math.pow(1 + rm, 12) - 1) * 100;
+        const rows = [["Monthly repayment", money(monthly)], ["Total you pay back", money(total)], ["Total interest", money(total - P)], ["Interest as a share of the loan", pctFmt(P ? (total - P) / P * 100 : 0)]];
+        if (apr !== null) rows.push(["Yearly cost (compounded)", pctFmt(apr)]);
+        let note = rm * (v.per === "year" ? 12 : 1) >= 0.05 && v.per === "month" ? `A ${num(v.rate)}% monthly rate is about ${pctFmt(num(v.rate) * 12)} a year or more. Clear this before saving or investing anything beyond a small cushion.` : "";
+        const pay = num(v.pay);
+        if (pay > 0 && P > 0) {
+          if (pay <= P * rm) rows.push(["Paying " + money(pay) + " a month", "Never clears: it doesn't cover the interest"]);
+          else {
+            const m = v.style === "flat" ? Math.ceil(P / Math.max(1, pay - P * rm)) : Math.ceil(-Math.log(1 - P * rm / pay) / Math.log(1 + rm) || P / pay);
+            rows.push(["Paying " + money(pay) + " a month clears it in", `${m} months`]);
+          }
+        }
+        return { rows, note };
+      },
+    },
+    {
+      id: "paye", title: "Take-home pay (Nigeria)", intro: "Estimate pension, NHF and income tax on a salary under the Nigeria Tax Act 2025 rules that started in January 2026.",
+      fields: () => [["gross", "Gross pay", "money", ""], ["per", "That is per", { month: "Month", year: "Year" }, "month"], ["pension", "Pension (8% of pay)", { yes: "Yes", no: "No" }, "yes"],
+        ["nhf", "National Housing Fund (2.5%)", { no: "No", yes: "Yes" }, "no"], ["rent", "Rent you pay a year", "money", ""]],
+      compute(v) {
+        const year = num(v.gross) * (v.per === "year" ? 1 : 12);
+        const pension = v.pension === "yes" ? year * 0.08 : 0, nhf = v.nhf === "yes" ? year * 0.025 : 0;
+        const rentRelief = Math.min(500000, num(v.rent) * 0.2);
+        const taxable = Math.max(0, year - pension - nhf - rentRelief);
+        const tax = payeYear(taxable);
+        const net = year - pension - nhf - tax;
+        return { rows: [["Pension a month", money(pension / 12)], ["NHF a month", money(nhf / 12)], ["Rent relief a year", money(rentRelief)], ["Income tax a month", money(tax / 12)], ["Tax as a share of pay", pctFmt(year ? tax / year * 100 : 0)], ["Take-home a month", money(net / 12)]],
+          note: "Bands: first ₦800,000 a year tax-free, then 15%, 18%, 21%, 23% and 25%. Rent relief is 20% of rent, up to ₦500,000. An estimate: your payslip may differ, and a tax adviser can confirm.",
+          apply: net > 0 ? () => { S.expected[S.book] = Math.round(net / 12); save(); toast(`Expected money in set to ${money(net / 12)} a month.`); } : null, applyLabel: "Use this as my expected money in" };
+      },
+    },
+    {
+      id: "grow", title: "Grow my money", intro: "What regular saving or investing could grow to, before and after price rises.",
+      fields: () => [["start", "Starting amount", "money", ""], ["monthly", "Added each month", "money", ""], ["rate", "Return a year %", "pct", 18], ["years", "Years", "n", 5]],
+      compute(v) {
+        const r = num(v.rate) / 100 / 12, n = Math.round(num(v.years) * 12);
+        const fv = num(v.start) * Math.pow(1 + r, n) + (r > 0 ? num(v.monthly) * (Math.pow(1 + r, n) - 1) / r : num(v.monthly) * n);
+        const paid = num(v.start) + num(v.monthly) * n;
+        const real = fv / Math.pow(1 + INFLATION.rate / 100, num(v.years));
+        return { rows: [["You put in", money(paid)], ["It could grow to", money(fv)], ["Growth", money(fv - paid)], [`Worth in today's money (${INFLATION.rate}% price rises)`, money(real)]],
+          note: "Returns aren't guaranteed and higher returns mean higher risk. If an offer promises much more than treasury bills with no risk, be careful." };
+      },
+    },
+    {
+      id: "inflation", title: "Price rises", intro: "What something will cost later, and what idle money loses.",
+      fields: () => [["amount", "Amount today", "money", ""], ["rate", "Price rises a year %", "pct", INFLATION.rate], ["years", "Years from now", "n", 1]],
+      compute(v) {
+        const k = Math.pow(1 + num(v.rate) / 100, num(v.years));
+        return { rows: [["Will cost about", money(num(v.amount) * k)], ["Today's amount will buy what costs now", money(num(v.amount) / k)], ["Value lost if kept idle", money(num(v.amount) - num(v.amount) / k)]],
+          note: `Nigeria's headline inflation: ${INFLATION.rate}% (${INFLATION.label}). Food: ${INFLATION.food}%.` };
+      },
+    },
+    {
+      id: "emergency", title: "Emergency fund", intro: "How big your safety cushion should be and how long it takes to build.",
+      fields: () => [["needs", "Essential costs a month", "money", Math.round(monthlyNeeds(month))], ["months", "Months to cover", { 3: "3 months (steady income, nobody depends on you)", 6: "6 months (income varies or people depend on you)" }, "6"], ["have", "Saved already", "money", ""], ["save", "You can put in a month", "money", ""]],
+      compute(v) {
+        const target = num(v.needs) * num(v.months), left = Math.max(0, target - num(v.have));
+        const rows = [["Target", money(target)], ["Still to save", money(left)]];
+        if (num(v.save) > 0) rows.push(["Time to get there", left ? `${Math.ceil(left / num(v.save))} months` : "Done ✓"]);
+        return { rows, note: "Keep it where you can reach it within a day, earning some interest, and separate from spending money." };
+      },
+    },
+    {
+      id: "breakeven", title: "Break-even (business)", intro: "How much you must sell each month to cover your costs, and what a price change does.",
+      fields: () => [["fixed", "Fixed costs a month (rent, staff, power…)", "money", ""], ["price", "Selling price per item", "money", ""], ["cost", "Cost per item (stock, packaging)", "money", ""], ["owner", "Owner's pay to cover too", "money", ""]],
+      compute(v) {
+        const unit = num(v.price) - num(v.cost);
+        if (unit <= 0) return { rows: [["Margin per item", money(unit)]], note: "You lose money on every sale: raise the price or cut the cost per item first." };
+        const units = (num(v.fixed) + num(v.owner)) / unit;
+        const margin = num(v.price) ? unit / num(v.price) * 100 : 0;
+        const plus5 = (num(v.fixed) + num(v.owner)) / (num(v.price) * 1.05 - num(v.cost));
+        return { rows: [["Margin per item", `${money(unit)} (${pctFmt(margin)})`], ["Items to sell each month", Math.ceil(units).toLocaleString("en-US")], ["Sales needed each month", money(Math.ceil(units) * num(v.price))], ["With prices 5% higher", `${Math.ceil(plus5).toLocaleString("en-US")} items`]] };
+      },
+    },
+  ];
+
+  function viewCalc(el) {
+    S.calc = S.calc || {};
+    el.innerHTML = `<p class="bmuted">Quick calculators for money decisions. They use your budget's figures where they can, and remember what you type on this device.</p>
+      <div class="bgrid bcalcs">${CALCS.map((c) => `<form class="bcard2 bcalc" data-calc="${c.id}"><h3>${esc(c.title)}</h3><p class="bmuted bsmall">${esc(c.intro)}</p>
+        <div class="bform bform--2">${c.fields().map(([n, label, type, def]) => {
+          const val = S.calc[c.id] && S.calc[c.id][n] !== undefined ? S.calc[c.id][n] : def;
+          if (typeof type === "object") return `<label class="bf">${esc(label)}<select name="${n}">${Object.entries(type).map(([k, t]) => `<option value="${k}" ${String(val) === String(k) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+          if (type === "month") return `<label class="bf">${esc(label)}<input type="month" name="${n}" value="${esc(val)}"></label>`;
+          const shown = type === "money" && val !== "" && val !== null && num(val) ? Math.round(num(val)).toLocaleString("en-US") : (val ?? "");
+          return `<label class="bf">${esc(label)}<input name="${n}" inputmode="decimal" value="${esc(shown)}" ${type === "money" ? `placeholder="${SYM[cur()] || ""}0"` : ""}></label>`;
+        }).join("")}</div>
+        <div class="bcalc__out" aria-live="polite"></div></form>`).join("")}</div>
+      <p class="bsmall bmuted">Estimates to help you plan, not financial, tax or legal advice.</p>`;
+    el.querySelectorAll("[data-calc]").forEach((f) => {
+      const c = CALCS.find((x) => x.id === f.dataset.calc);
+      const paint = () => {
+        const v = Object.fromEntries(new FormData(f).entries());
+        S.calc[c.id] = v; save();
+        let out;
+        try { out = c.compute(v); } catch (e) { out = { rows: [], note: "Check the numbers above." }; }
+        const box = f.querySelector(".bcalc__out");
+        box.innerHTML = `<dl class="bcalc__rows">${out.rows.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("")}</dl>
+          ${out.note ? `<p class="bsmall bmuted">${esc(out.note)}</p>` : ""}${out.apply ? `<button type="button" class="bbtn bbtn--sm bbtn--neon">${esc(out.applyLabel)}</button>` : ""}`;
+        if (out.apply) box.querySelector("button").addEventListener("click", out.apply);
+      };
+      f.addEventListener("input", paint);
+      f.addEventListener("change", paint);
+      f.addEventListener("submit", (e) => e.preventDefault());
+      paint();
+    });
+  }
+
+  // ---------- Bring in an existing budget (files free; scanning paper or photos is Budget Plus) ----------
+  // Everything is read on this device. Libraries load only when needed, from /budget/vendor/.
+  // The Windows / Mac apps carry the small ones; the scanning engine (about 7 MB) comes from the website.
+  const VENDOR = "/budget/vendor/";
+  const OCR_BASE = (IS_DESKTOP ? SITE : "") + VENDOR + "ocr/";
+  const GOOGLE_CLIENT = "870647332127-bhjpcu3tt9i92334ooti658vbcoc67k8.apps.googleusercontent.com";
+  // Saving straight into Google Drive needs the Drive API switched on for this Google project. Until then: save the file, then upload it.
+  const GOOGLE_DRIVE_READY = false;
+  const isPro = () => planOf() !== "free";
+  const loaded = {};
+  function loadScript(src) {
+    if (!loaded[src]) loaded[src] = new Promise((ok, fail) => {
+      const s = document.createElement("script"); s.src = src; s.async = true;
+      s.onload = () => ok(); s.onerror = () => { delete loaded[src]; fail(new Error("Couldn't load a part of the planner. Check your internet connection and try again.")); };
+      document.head.appendChild(s);
+    });
+    return loaded[src];
+  }
+  const needXlsx = () => loadScript(VENDOR + "xlsx.full.min.js").then(() => window.XLSX);
+  const needZip = () => loadScript(VENDOR + "fflate.min.js").then(() => window.fflate);
+  const needPdf = () => loadScript(VENDOR + "pdf.min.js").then(() => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = VENDOR + "pdf.worker.min.js"; return window.pdfjsLib; });
+  const needJsPdf = () => loadScript(VENDOR + "jspdf.umd.min.js").then(() => window.jspdf.jsPDF);
+  const needOcr = () => loadScript(OCR_BASE + "tesseract.min.js").then(() => window.Tesseract);
+
+  // "₦50,000", "N50,000", "50k", "1.2m", "(5,000)", "50,000.00" → number (or null)
+  function parseAmount(v) {
+    if (typeof v === "number") return Number.isFinite(v) ? v : null;
+    let t = String(v ?? "").trim();
+    if (!t) return null;
+    const neg = /^\(.*\)$/.test(t) || /^-/.test(t);
+    t = t.replace(/^[(\-]|\)$/g, "").replace(/^(₦|ngn|n(?=\s?\d)|\$|£|€|usd|gbp|eur)\s*/i, "").replace(/\s*(₦|ngn|naira)$/i, "");
+    const m = /^(\d{1,3}(?:[,\s]\d{3})+|\d+)(\.\d+)?\s*(k|m|million|thousand)?$/i.exec(t);
+    if (!m) return null;
+    let n = parseFloat(m[1].replace(/[,\s]/g, "") + (m[2] || ""));
+    const mult = (m[3] || "").toLowerCase();
+    if (mult === "k" || mult === "thousand") n *= 1e3; else if (mult === "m" || mult === "million") n *= 1e6;
+    return neg ? -n : n;
+  }
+  const SKIP_RE = /^(sub ?total|total|grand total|totals|balance|net|surplus|deficit|difference|left ?over|remaining|sum|planned|spent|ready to plan|left to plan|money in this month|expected money in|made with|page \d)\b/i;
+  const MONTH_RE = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i;
+  // A heading in capitals that names a group (NEEDS, POTS, RUNNING COSTS) or a section (INCOME, EXPENSES): its amount is a subtotal.
+  const isHeading = (label) => label === label.toUpperCase() && /[A-Z]{3}/.test(label) && (IN_SECTION.test(label) || OUT_SECTION.test(label) || (S && groupsOf(bookCats(S.book, true)).some((g) => g.toLowerCase() === label.toLowerCase())));
+  const cleanLabel = (l) => l.replace(/\s\((bill|pot|spending)\)$/i, "").trim();
+  const INCOME_RE = /\b(income|salary|salaries received|net pay|take[- ]?home|wages? received|revenue|sales|turnover|allowance|pension received|dividend|interest received|side hustle|freelance|money in|profit share|rent received)\b/i;
+  const IN_SECTION = /^(income|earnings|money in|revenue|sales|inflows?)\b/i;
+  const OUT_SECTION = /^(expenses?|expenditure|spending|outgoings?|costs?|bills|money out|outflows?|savings|needs|wants|budget)\b/i;
+
+  // rows: array of arrays of cells → items
+  function itemsFromRows(rows) {
+    rows = rows.map((r) => (r || []).map((c) => (c === null || c === undefined ? "" : c))).filter((r) => r.some((c) => String(c).trim() !== ""));
+    if (!rows.length) return [];
+    // header row: words like category / amount / budget
+    let head = -1, labelCol = -1, amtCol = -1, groupCol = -1, kindCol = -1;
+    for (let i = 0; i < Math.min(rows.length, 8); i++) {
+      const cells = rows[i].map((c) => String(c).toLowerCase().trim());
+      const lab = cells.findIndex((c) => /^(category|item|items|description|expense|expenses|name|details|particulars|line|budget item)$/.test(c));
+      const amt = cells.findIndex((c) => /(plan|planned|budget|budgeted|amount|monthly|estimate|cost|₦|ngn)/.test(c) && !/actual|spent|variance|difference|left/.test(c));
+      if (lab >= 0 || (amt >= 0 && cells.filter(Boolean).length >= 2 && cells.every((c) => parseAmount(c) === null))) {
+        head = i; labelCol = lab; amtCol = amt;
+        groupCol = cells.findIndex((c) => /^(group|section|class|heading)$/.test(c));
+        kindCol = cells.findIndex((c) => /^(kind|type)$/.test(c));
+        break;
+      }
+    }
+    const body = rows.slice(head + 1);
+    if (amtCol < 0) {   // the column with the most numbers
+      const width = Math.max(...body.map((r) => r.length));
+      let best = -1, bestN = 0;
+      for (let c = 0; c < width; c++) { const n = body.filter((r) => parseAmount(r[c]) !== null).length; if (n > bestN) { best = c; bestN = n; } }
+      amtCol = best;
+    }
+    const items = [];
+    let section = "", kind = "out";
+    for (const r of body) {
+      const cells = r.map((c) => String(c).trim());
+      let label = cleanLabel(labelCol >= 0 ? cells[labelCol] : cells.find((c, i) => i !== amtCol && c && parseAmount(c) === null) || "");
+      const amt = amtCol >= 0 ? parseAmount(r[amtCol]) : null;
+      if (groupCol >= 0 && labelCol >= 0 && !cells[groupCol]) continue;   // a structured sheet (e.g. a Xolve export): rows without a group are totals and notes
+      if (label && isHeading(label)) { if (IN_SECTION.test(label)) kind = "in"; else kind = "out"; section = label.charAt(0) + label.slice(1).toLowerCase(); continue; }
+      if (label && (amt === null || amt === 0) && cells.filter((c) => c).length <= 2) {   // a section heading
+        if (IN_SECTION.test(label)) kind = "in"; else if (OUT_SECTION.test(label) || label.length < 40) kind = "out";
+        section = label; continue;
+      }
+      if (!label || amt === null || SKIP_RE.test(label)) continue;
+      const group = groupCol >= 0 ? cells[groupCol] : "";
+      const k = kindCol >= 0 && /^(in|income|money in)$/i.test(cells[kindCol]) ? "in" : kind === "in" || INCOME_RE.test(label) || IN_SECTION.test(group) ? "in" : "out";
+      items.push({ label: label.slice(0, 60), amount: Math.abs(amt), kind: k, group: group || section, type: kindCol >= 0 ? cells[kindCol] : "" });
+    }
+    return items;
+  }
+  // free text (Word paragraphs, PDFs, scans): one item per line with an amount
+  function itemsFromText(text) {
+    const lines = String(text).split(/\r?\n/).flatMap((l) => l.split(/\s[|·•]\s|[|]/)).map((l) => l.replace(/[•·]+/g, " ").replace(/\s+/g, " ").trim()).filter(Boolean);
+    const items = [];
+    let kind = "out", section = "";
+    for (const line of lines) {
+      if (/^entries this month/i.test(line)) break;                       // a Xolve export: day-by-day entries follow
+      if (/^\d{4}-\d{2}-\d{2}\b|^\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b/.test(line)) continue;   // dated entries, not budget lines
+      // the amount: optional ₦ / N / NGN / $ / £ / €, digits with commas, optional k or m. A capital N only, so words ending in "n" stay whole.
+      const m = /^(.*?[A-Za-z].*?)[\s:=\-–—.]*((?:₦|NGN|N|\$|£|€)?\s?\(?-?\d[\d,]*(?:\.\d+)?\)?(?:\s?[kKmM]\b)?)(?:\s+[−-]?(?:₦|NGN|N|\$|£|€)?\s?[−-]?\d[\d,]*(?:\.\d+)?)*\s*$/.exec(line)
+        || /^((?:₦|NGN|N|\$|£|€)?\s?\d[\d,]*(?:\.\d+)?(?:\s?[kKmM]\b)?)\s*[\s:\-–—]+\s*(.*[A-Za-z].*)$/.exec(line);
+      if (!m) {
+        if (/^[A-Za-z][A-Za-z &/'-]{1,40}:?$/.test(line)) { if (IN_SECTION.test(line)) kind = "in"; else if (OUT_SECTION.test(line)) kind = "out"; section = line.replace(/:$/, ""); }
+        continue;
+      }
+      const startsWithAmount = /^\d|^[₦$£€]|^N\s?\d|^NGN/i.test(m[1]) && parseAmount(m[1].trim()) !== null;
+      const label = cleanLabel((startsWithAmount ? m[2] : m[1]).replace(/[\s:=\-–—.]+$/, "").trim());
+      const amt = parseAmount((startsWithAmount ? m[1] : m[2]).trim());
+      if (isHeading(label)) { kind = IN_SECTION.test(label) ? "in" : "out"; section = label.charAt(0) + label.slice(1).toLowerCase(); continue; }
+      if (amt >= 1900 && amt <= 2100 && (MONTH_RE.test(label) || /budget/i.test(label))) continue;   // "December 2026" is a date, not an amount
+      if (!label || amt === null || !amt || SKIP_RE.test(label)) continue;
+      items.push({ label: label.slice(0, 60), amount: Math.abs(amt), kind: kind === "in" || INCOME_RE.test(label) ? "in" : "out", group: section });
+    }
+    return items;
+  }
+
+  async function readDocx(buf) {
+    const fflate = await needZip();
+    const files = fflate.unzipSync(new Uint8Array(buf), { filter: (f) => f.name === "word/document.xml" });
+    const xml = new TextDecoder().decode(files["word/document.xml"]);
+    const doc = new DOMParser().parseFromString(xml, "application/xml");
+    const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    const text = (n) => [...n.getElementsByTagNameNS(W, "t")].map((t) => t.textContent).join("");
+    const rows = [], lines = [];
+    [...doc.getElementsByTagNameNS(W, "tbl")].forEach((tbl) => [...tbl.getElementsByTagNameNS(W, "tr")].forEach((tr) => rows.push([...tr.getElementsByTagNameNS(W, "tc")].map(text))));
+    [...doc.getElementsByTagNameNS(W, "p")].forEach((p) => { let a = p.parentNode, inTable = false; while (a) { if (a.localName === "tbl") { inTable = true; break; } a = a.parentNode; } if (!inTable) lines.push(text(p)); });
+    return itemsFromRows(rows).concat(itemsFromText(lines.join("\n")));
+  }
+  async function pdfPages(buf) {
+    const pdfjs = await needPdf();
+    return pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+  }
+  async function readPdfText(pdf) {
+    const out = [];
+    for (let i = 1; i <= Math.min(pdf.numPages, 30); i++) {
+      const page = await pdf.getPage(i);
+      const tc = await page.getTextContent();
+      const byY = new Map();
+      tc.items.forEach((it) => { const y = Math.round(it.transform[5] / 3); if (!byY.has(y)) byY.set(y, []); byY.get(y).push([it.transform[4], it.str]); });
+      [...byY.entries()].sort((a, b) => b[0] - a[0]).forEach(([, parts]) => out.push(parts.sort((a, b) => a[0] - b[0]).map((p) => p[1]).join(" ")));
+    }
+    return out.join("\n");
+  }
+
+  // Scanning: photo or scanned PDF → text with Tesseract, on this device.
+  async function imageCanvas(src) {
+    const img = src instanceof HTMLCanvasElement ? src : await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error("That picture couldn't be opened. Try a JPG or PNG photo.")); i.src = URL.createObjectURL(src); });
+    const w0 = img.width || img.naturalWidth, h0 = img.height || img.naturalHeight;
+    const k = Math.min(2.5, 2200 / Math.max(w0, h0));
+    const c = document.createElement("canvas"); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+    const g = c.getContext("2d"); g.drawImage(img, 0, 0, c.width, c.height);
+    const d = g.getImageData(0, 0, c.width, c.height), p = d.data;   // greyscale with a little more contrast
+    for (let i = 0; i < p.length; i += 4) { let y = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]; y = Math.max(0, Math.min(255, (y - 128) * 1.35 + 128)); p[i] = p[i + 1] = p[i + 2] = y; }
+    g.putImageData(d, 0, 0);
+    return c;
+  }
+  async function ocr(canvases, progress) {
+    const T = await needOcr();
+    progress(0.03, "Getting the scanner ready (first time takes a little longer)…");
+    const worker = await T.createWorker("eng", 1, {
+      workerPath: OCR_BASE + "worker.min.js", corePath: OCR_BASE + "core/", langPath: OCR_BASE + "lang/",
+      logger: (m) => { if (m.status === "recognizing text") progress(0.1 + 0.85 * ((pageNo + m.progress) / canvases.length), `Reading page ${pageNo + 1} of ${canvases.length}…`); },
+    });
+    let pageNo = 0, text = "";
+    try {
+      await worker.setParameters({ preserve_interword_spaces: "1" });
+      for (; pageNo < canvases.length; pageNo++) { const r = await worker.recognize(canvases[pageNo]); text += r.data.text + "\n"; }
+    } finally { await worker.terminate(); }
+    return text;
+  }
+
+  // ---------- matching lines to categories ----------
+  const SYN = [
+    [/food|grocer|foodstuff|market|provision|feeding|meal|soup|rice/i, /food|grocer/i, "Needs"],
+    [/transport|fare|uber|bolt|bus|keke|okada|taxi|car (fuel|petrol)|commut/i, /^transport/i, "Needs"],
+    [/nepa|phcn|electric|light bill|power|diesel|generator|fuel|petrol|prepaid|gas|kerosene/i, /power|fuel/i, "Needs"],
+    [/data|airtime|internet|wifi|mtn|glo|airtel|9mobile|phone/i, /data|airtime|phone/i, "Needs"],
+    [/bank|charges|pos|transfer fee|sms alert/i, /bank|pos/i, "Needs"],
+    [/school fee|tuition|fees/i, /school fee/i, "Pots"],
+    [/rent|house|accommodation|apartment/i, /rent/i, "Pots"],
+    [/emergency|rainy/i, /emergency|buffer/i, "Pots"],
+    [/ajo|esusu|thrift|contribution|cooperative/i, /ajo|esusu/i, "Pots"],
+    [/december|christmas|festiv|sallah|eid|easter/i, /december|festiv/i, "Pots"],
+    [/saving|savings|invest|pension|retire|stock|shares|t-?bill|treasury/i, /goal|invest|saving|emergency/i, "Pots"],
+    [/family|parent|mum|mom|dad|sibling|upkeep|support|in-?law/i, /family/i, "Home and family"],
+    [/child|kids|baby|uniform|books|creche/i, /child/i, "Home and family"],
+    [/health|hospital|drug|medic|hmo|clinic|pharma/i, /health/i, "Home and family"],
+    [/eat|restaurant|\bfun\b|outing|party|entertain|netflix|dstv|gotv|showmax|spotify|cinema|subscription/i, /eating|\bfun\b/i, "Wants"],
+    [/cloth|fashion|hair|salon|barb|makeup|beauty|shoe/i, /cloth|beauty/i, "Wants"],
+    [/tithe|offering|church|mosque|zakat|charity|gift|giving|donat/i, /giv|offering/i, "Wants"],
+    [/loan|debt|repay|credit card|overdraft/i, /loan|debt/i, "Owner, tax and loans"],
+    [/stock|inventory|materials|goods|raw|purchase|supplies/i, /stock|material/i, "Cost of sales"],
+    [/packag|delivery|logistic|courier|dispatch|shipping/i, /packag|deliver/i, "Cost of sales"],
+    [/staff|salar|wages|workers|payroll|employee/i, /wage|staff|salar/i, "Running costs"],
+    [/market|advert|ads|promo|social media|flyer/i, /marketing/i, "Running costs"],
+    [/tax|vat|levy|levies|firs|lirs/i, /tax/i, "Pots"],
+    [/equipment|machine|tools|laptop|repair/i, /equipment/i, "Pots"],
+    [/owner|my pay|drawings/i, /owner/i, "Owner, tax and loans"],
+  ];
+  function matchCat(item) {
+    const cats = bookCats();
+    const l = item.label.toLowerCase();
+    const exact = cats.find((c) => c.name.toLowerCase() === l);
+    if (exact) return { cat: exact.id };
+    for (const [re, catRe, group] of SYN) {
+      if (!re.test(l)) continue;
+      const c = cats.find((k) => catRe.test(k.name));
+      if (c) return { cat: c.id };
+      const fallback = group === "Owner, tax and loans" && book().kind !== "business" ? "Pots" : null;
+      return { cat: "new", group: groupsOf(cats).includes(group) ? group : fallback && groupsOf(cats).includes(fallback) ? fallback : (item.group && groupsOf(cats).includes(item.group) ? item.group : defaultGroup()) };
+    }
+    const byWord = cats.find((c) => c.name.toLowerCase().split(/[^a-z]+/).some((w) => w.length > 3 && l.includes(w)));
+    if (byWord) return { cat: byWord.id };
+    return { cat: "new", group: item.group && groupsOf(cats).includes(item.group) ? item.group : defaultGroup() };
+  }
+  const defaultGroup = () => (book().kind === "business" ? "Running costs" : "Needs");
+
+  // ---------- the "Bring in a budget" sheet ----------
+  function openImport() {
+    sheet.innerHTML = `<div class="sheet__in">
+      <div class="sheet__top"><h2 id="sheetTitle">Bring in an existing budget</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">We read it on this device and match each line to your categories. You check everything before it goes into ${mLabel(month, true)}'s plan.</p>
+      <div class="bimp">
+        <label class="bimp__opt"><input type="file" id="impFile" accept=".xlsx,.xls,.xlsm,.ods,.csv,.tsv,.txt,.docx,.pdf,application/pdf,text/csv" hidden>
+          <b>Upload a file</b><span>Excel, CSV, Word, PDF or text. Google Sheets or Docs: download it first (File → Download), or paste its link below.</span><span class="bimp__tag">Free</span></label>
+        <label class="bimp__opt ${isPro() ? "" : "is-locked"}"><input type="file" id="impScan" accept="image/*,.pdf,application/pdf" capture="environment" multiple hidden>
+          <b>Scan a paper budget</b><span>Take photos or choose pictures or a scanned PDF. We read the writing, then break your budget down.</span><span class="bimp__tag bimp__tag--plus">Budget Plus</span></label>
+      </div>
+      <form class="bform" id="impLink"><label class="bf">Or paste a Google Sheets or Docs link <small>The file must be shared as "Anyone with the link can view".</small>
+        <span class="bimp__row"><input name="url" inputmode="url" placeholder="https://docs.google.com/spreadsheets/d/…"><button class="bbtn bbtn--sm" type="submit">Read it</button></span></label></form>
+      <div id="impStatus" class="bimp__status" hidden></div>
+    </div>`;
+    sheet.querySelector("[data-close]").addEventListener("click", () => sheet.close());
+    const status = (frac, msg) => { const el = document.getElementById("impStatus"); if (!el) return; el.hidden = false; el.innerHTML = `<p>${esc(msg)}</p>${frac !== null ? `<div class="bimp__bar"><i style="width:${Math.round(frac * 100)}%"></i></div>` : ""}`; };
+    const fail = (e) => status(null, e.message || "That didn't work. Try another file.");
+    document.getElementById("impFile").addEventListener("change", async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try { status(0.2, `Reading ${f.name}…`); reviewImport(await readAnyFile(f, false, status), f.name, false); } catch (err) { fail(err); }
+    });
+    const scanInput = document.getElementById("impScan");
+    scanInput.closest("label").addEventListener("click", (e) => {
+      if (isPro()) return;
+      e.preventDefault();
+      status(null, "");
+      document.getElementById("impStatus").innerHTML = `<p><b>Scanning is part of Budget Plus.</b> It reads a paper or photographed budget and breaks it down for you. Uploading files stays free.</p>${plusCards(book().kind === "business" ? "business-plus" : "personal-plus")}`;
+    });
+    scanInput.addEventListener("change", async (e) => {
+      const files = [...e.target.files]; if (!files.length) return;
+      try {
+        const canvases = [];
+        for (const f of files) {
+          if (/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name)) {
+            status(0.02, "Opening the PDF…");
+            const pdf = await pdfPages(await f.arrayBuffer());
+            for (let i = 1; i <= Math.min(pdf.numPages, 10); i++) {
+              const page = await pdf.getPage(i); const vp = page.getViewport({ scale: 2 });
+              const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+              await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; canvases.push(await imageCanvas(c));
+            }
+          } else canvases.push(await imageCanvas(f));
+        }
+        const text = await ocr(canvases, status);
+        status(0.98, "Making sense of it…");
+        reviewImport(itemsFromText(text), files.length > 1 ? `${files.length} pages` : files[0].name, true, text);
+      } catch (err) { fail(err); }
+    });
+    document.getElementById("impLink").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const url = e.target.url.value.trim();
+      const sheetId = /docs\.google\.com\/spreadsheets\/d\/([\w-]+)/.exec(url), docId = /docs\.google\.com\/document\/d\/([\w-]+)/.exec(url);
+      const gid = /[#&?]gid=(\d+)/.exec(url);
+      try {
+        if (!sheetId && !docId) throw new Error("Paste a link to a Google Sheet or Google Doc.");
+        status(0.3, "Fetching it from Google…");
+        const src = sheetId ? `https://docs.google.com/spreadsheets/d/${sheetId[1]}/gviz/tq?tqx=out:csv${gid ? "&gid=" + gid[1] : ""}` : `https://docs.google.com/document/d/${docId[1]}/export?format=txt`;
+        let text;
+        try { const r = await fetch(src); if (!r.ok) throw new Error(); text = await r.text(); if (/<html/i.test(text.slice(0, 200))) throw new Error(); }
+        catch (x) { throw new Error(`Google didn't let us read it. Share it as "Anyone with the link can view", or download it (File → Download → ${sheetId ? "Microsoft Excel" : "Microsoft Word"}) and upload the file.`); }
+        let items;
+        if (sheetId) { const XLSX = await needXlsx(); const wb = XLSX.read(text, { type: "string" }); items = itemsFromRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: "" })); }
+        else items = itemsFromText(text);
+        reviewImport(items, sheetId ? "your Google Sheet" : "your Google Doc", false);
+      } catch (err) { fail(err); }
+    });
+    if (!sheet.open) sheet.showModal();
+  }
+
+  async function readAnyFile(f, scanning, status) {
+    const name = f.name.toLowerCase();
+    const buf = await f.arrayBuffer();
+    if (/\.(xlsx|xlsm|xls|ods|csv|tsv)$/.test(name)) {
+      const XLSX = await needXlsx();
+      const wb = XLSX.read(buf, { type: "array", cellDates: false });
+      const pick = wb.SheetNames.find((n) => /plan|budget/i.test(n)) || wb.SheetNames.find((n) => (wb.Sheets[n]["!ref"] || "") !== "") || wb.SheetNames[0];
+      return itemsFromRows(XLSX.utils.sheet_to_json(wb.Sheets[pick], { header: 1, raw: true, defval: "" }));
+    }
+    if (/\.docx$/.test(name)) return readDocx(buf);
+    if (/\.pdf$/.test(name)) {
+      const pdf = await pdfPages(buf);
+      const text = await readPdfText(pdf);
+      if (text.replace(/\s/g, "").length < 20) throw new Error(isPro() ? "This PDF is a scan (a picture of pages). Use “Scan a paper budget” to read it." : "This PDF is a scan (a picture of pages), so it needs scanning, which is part of Budget Plus. You can also type the lines in, or upload a spreadsheet.");
+      return itemsFromText(text);
+    }
+    if (/\.doc$/.test(name)) throw new Error("Older .doc files can't be read. Open it in Word or Google Docs and save it as .docx, then upload that.");
+    return itemsFromText(new TextDecoder().decode(buf));
+  }
+
+  // ---------- review, breakdown and apply ----------
+  function breakdownHtml(rows, income) {
+    const kind = book().kind === "business" ? "business" : "personal";
+    const cats = bookCats();
+    const out = rows.filter((r) => r.use && r.kind === "out");
+    const groupOf = (r) => r.cat === "new" ? r.group : (cats.find((c) => c.id === r.cat) || {}).group || r.group;
+    const spend = sum(out, (r) => r.amount);
+    const cos = kind === "business" ? sum(out.filter((r) => /cost of sales/i.test(groupOf(r))), (r) => r.amount) : 0;
+    const base = (income || spend) - cos;
+    const G = GUIDE[kind];
+    const top = [...out].sort((a, b) => b.amount - a.amount).slice(0, 5);
+    const flags = [];
+    if (income && spend > income) flags.push(`You plan to spend ${money(spend - income)} more than comes in. Cut wants first, or find the gap before the month starts.`);
+    if (income && spend < income) flags.push(`${money(income - spend)} has no job yet. Give it one: a pot, debt or savings.`);
+    if (!out.some((r) => /Pots/i.test(groupOf(r)))) flags.push("Nothing is set aside for savings or lump sums (rent, school fees, emergencies). Even 10% makes a difference.");
+    const debt = sum(out.filter((r) => /loan|debt|repay/i.test(r.label)), (r) => r.amount);
+    if (income && debt > income * 0.3) flags.push(`Loan repayments take ${pctFmt(debt / income * 100)} of your money in. Above 30% is risky: clear the most expensive first.`);
+    return `<div class="bbreak"><h3>Breakdown</h3>
+      <div class="bbreak__kpis"><div><span>Money in</span><b>${money(income)}</b></div><div><span>Planned out</span><b>${money(spend)}</b></div><div><span>${income >= spend ? "Left to plan" : "Short by"}</span><b>${money(Math.abs(income - spend))}</b></div></div>
+      <div class="bguide">${G.groups.map(([g, lo, hi]) => {
+        const amt = sum(out.filter((r) => groupOf(r) === g), (r) => r.amount);
+        const pct = base > 0 ? amt / base * 100 : 0;
+        const state = !amt ? "none" : pct < lo ? "low" : pct > hi ? "high" : "ok";
+        return `<div class="bguide__row bguide--${state}"><div class="bguide__top"><b>${esc(g)}</b><span>${amt ? Math.round(pct) + "%" : "–"} <small>${money(amt)}</small></span></div>
+          <div class="bguide__bar" aria-hidden="true"><i class="bguide__band" style="left:${lo}%;width:${hi - lo}%"></i>${amt ? `<i class="bguide__mark" style="left:${Math.min(100, pct)}%"></i>` : ""}</div>
+          <p class="bguide__v">Usual range ${lo}–${hi}%</p></div>`;
+      }).join("")}</div>
+      ${top.length ? `<p class="bsmall"><b>Biggest lines:</b> ${top.map((r) => `${esc(r.label)} ${money(r.amount)}`).join(" · ")}</p>` : ""}
+      ${flags.map((f) => `<p class="bnote bnote--warn">${esc(f)}</p>`).join("")}</div>`;
+  }
+
+  function reviewImport(items, source, scanned, rawText) {
+    if (!items.length) {
+      document.getElementById("impStatus").hidden = false;
+      document.getElementById("impStatus").innerHTML = `<p>We couldn't find any lines with amounts in ${esc(source)}. A budget works best as one line per item: a name and an amount (e.g. <i>Food 60,000</i>).</p>${rawText ? `<details><summary>What we read</summary><pre class="bimp__raw">${esc(rawText.slice(0, 3000))}</pre></details>` : ""}`;
+      return;
+    }
+    const cats = bookCats();
+    const rows = items.map((it) => ({ ...it, use: it.amount > 0, ...(it.kind === "in" ? { cat: "in" } : matchCat(it)) }));
+    const groups = groupsOf(cats);
+    const opts = (r) => `<option value="in" ${r.cat === "in" ? "selected" : ""}>Money in (income)</option>
+      <optgroup label="Your categories">${groups.map((g) => cats.filter((c) => c.group === g).map((c) => `<option value="${c.id}" ${r.cat === c.id ? "selected" : ""}>${esc(g)} · ${esc(c.name)}</option>`).join("")).join("")}</optgroup>
+      <optgroup label="Add as a new category in">${groups.map((g) => `<option value="new:${esc(g)}" ${r.cat === "new" && r.group === g ? "selected" : ""}>${esc(g)}</option>`).join("")}</optgroup>`;
+    sheet.classList.add("sheet--wide");
+    sheet.innerHTML = `<div class="sheet__in">
+      <div class="sheet__top"><h2 id="sheetTitle">Check what we found</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">${rows.length} line${rows.length === 1 ? "" : "s"} from ${esc(source)}${scanned ? " (scanned: check the amounts, handwriting can trip the reader)" : ""}. Untick anything that isn't part of your monthly budget.</p>
+      <div class="table-wrap"><table class="bimp__tbl"><thead><tr><th></th><th>Line</th><th class="brow__num">Amount</th><th>Goes to</th></tr></thead><tbody>
+        ${rows.map((r, i) => `<tr data-i="${i}"><td><input type="checkbox" data-use ${r.use ? "checked" : ""} aria-label="Include"></td><td><input data-label value="${esc(r.label)}" maxlength="60"></td>
+          <td class="brow__num"><input data-amt inputmode="decimal" value="${Math.round(r.amount).toLocaleString("en-US")}"></td><td><select data-cat>${opts(r)}</select></td></tr>`).join("")}
+      </tbody></table></div>
+      <div id="impBreak"></div>
+      <label class="bimp__check"><input type="checkbox" id="impExpected" checked> Use the money in as my expected money in each month</label>
+      <label class="bimp__check"><input type="checkbox" id="impReplace"> Clear ${mLabel(month, true)}'s other planned amounts first</label>
+      ${rawText ? `<details><summary class="bsmall">What the scanner read</summary><pre class="bimp__raw">${esc(rawText.slice(0, 4000))}</pre></details>` : ""}
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="button" id="impApply">Put this into ${mLabel(month, true)}'s plan</button><button class="bbtn" type="button" data-close2>Cancel</button></div>
+    </div>`;
+    const tbl = sheet.querySelector(".bimp__tbl");
+    const sync = () => {
+      tbl.querySelectorAll("tr[data-i]").forEach((tr) => {
+        const r = rows[Number(tr.dataset.i)];
+        r.use = tr.querySelector("[data-use]").checked;
+        r.label = tr.querySelector("[data-label]").value.trim() || r.label;
+        r.amount = Math.abs(parseAmount(tr.querySelector("[data-amt]").value) || 0);
+        const v = tr.querySelector("[data-cat]").value;
+        if (v === "in") { r.kind = "in"; r.cat = "in"; }
+        else if (v.startsWith("new:")) { r.kind = "out"; r.cat = "new"; r.group = v.slice(4); }
+        else { r.kind = "out"; r.cat = v; }
+      });
+      const income = sum(rows.filter((r) => r.use && r.kind === "in"), (r) => r.amount);
+      const box = document.getElementById("impBreak");
+      box.innerHTML = isPro() ? breakdownHtml(rows, income)
+        : `<div class="bbreak bbreak--locked"><div class="bbreak__kpis"><div><span>Money in</span><b>${money(income)}</b></div><div><span>Planned out</span><b>${money(sum(rows.filter((r) => r.use && r.kind === "out"), (r) => r.amount))}</b></div></div>
+          <p class="bsmall"><b>Full breakdown with Budget Plus:</b> how each group compares with recommended ranges, your biggest costs, and warnings about gaps, debt and missing savings. <button type="button" class="blink" data-upgrade="">See plans</button></p></div>`;
+      document.getElementById("impExpected").closest("label").hidden = !income;
+    };
+    tbl.addEventListener("input", sync); tbl.addEventListener("change", sync); sync();
+    sheet.querySelector("[data-close]").addEventListener("click", () => sheet.close());
+    sheet.querySelector("[data-close2]").addEventListener("click", () => sheet.close());
+    document.getElementById("impApply").addEventListener("click", () => {
+      sync();
+      const use = rows.filter((r) => r.use && r.amount > 0);
+      if (!use.length) return toast("Tick at least one line.");
+      const p = planFor(month, true);
+      if (document.getElementById("impReplace").checked) Object.keys(p).forEach((k) => delete p[k]);
+      const added = {};
+      let created = 0;
+      use.filter((r) => r.kind === "out").forEach((r) => {
+        let id = r.cat;
+        if (id === "new") {
+          const key = r.group + "|" + r.label.toLowerCase();
+          if (!added[key]) {
+            const existing = bookCats(S.book, true).find((c) => c.name.toLowerCase() === r.label.toLowerCase());
+            if (existing) { existing.archived = false; added[key] = existing.id; }
+            else { const c = { id: uid(), book: S.book, group: r.group || defaultGroup(), name: r.label, type: /rent|fee|saving|emergency|fund|tax|festiv|december/i.test(r.label) ? "pot" : "spend" }; S.cats.push(c); added[key] = c.id; created++; }
+          }
+          id = added[key];
+        }
+        p[id] = (added["sum" + id] ? num(p[id]) : 0) + Math.round(r.amount);
+        added["sum" + id] = true;
+      });
+      const income = sum(use.filter((r) => r.kind === "in"), (r) => r.amount);
+      if (income && document.getElementById("impExpected").checked) S.expected[S.book] = Math.round(income);
+      save(); sheet.close(); sheet.classList.remove("sheet--wide"); view = "plan"; render(); hello("import", { scanned: !!scanned });
+      toast(`Brought in ${use.length} line${use.length === 1 ? "" : "s"}${created ? `, with ${created} new categor${created === 1 ? "y" : "ies"}` : ""}.`);
+    });
+  }
+  sheet.addEventListener("close", () => sheet.classList.remove("sheet--wide"));
+
+  // ---------- export: Excel, Word, PDF, Google Sheets, Google Docs ----------
+  function exportData() {
+    const r = compute(month);
+    const cats = bookCats();
+    const groups = groupsOf(cats).map((g) => ({ name: g, cats: cats.filter((c) => c.group === g).map((c) => ({ name: c.name, type: c.type === "pot" ? "Pot" : c.type === "bill" ? "Bill" : "Spending", plan: r.rows[c.id].plan, spent: r.rows[c.id].spent, left: r.rows[c.id].avail })) }));
+    const tx = bookTx().filter((t) => t.date.startsWith(month)).sort((a, b) => a.date.localeCompare(b.date));
+    const catName = (id) => (S.cats.find((c) => c.id === id) || {}).name || "";
+    return {
+      title: `${book().name} budget · ${mLabel(month, true)}`, file: `xolve-budget-${book().name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${month}`,
+      cur: cur(), groups, received: r.received, spent: r.spent, ready: r.ready, expected: S.expected[S.book] || 0,
+      planned: sum(cats, (c) => r.rows[c.id].plan),
+      tx: tx.map((t) => ({ date: t.date, kind: t.kind === "in" ? "Money in" : t.kind === "out" ? "Money out" : "Move", cat: t.kind === "out" ? catName(t.cat) : "", acct: t.acct + (t.to ? " → " + t.to : ""), note: t.note || "", amt: t.amt })),
+    };
+  }
+  async function makeXlsx(d) {
+    const XLSX = await needXlsx();
+    const fmt = `"${SYM[d.cur] || ""}"#,##0`;
+    const plan = [[d.title], [], ["Group", "Category", "Kind", "Planned", "Spent", "Left"]];
+    d.groups.forEach((g) => g.cats.forEach((c) => plan.push([g.name, c.name, c.type, c.plan, c.spent, c.left])));
+    plan.push([], ["", "Total", "", d.planned, d.spent, ""], ["", "Money in this month", "", d.received], ["", "Ready to plan", "", d.ready], ["", "Expected money in each month", "", d.expected], [], ["Made with the Xolve Budget Planner · xolve-it.pages.dev/budget"]);
+    const ws = XLSX.utils.aoa_to_sheet(plan);
+    ws["!cols"] = [{ wch: 22 }, { wch: 30 }, { wch: 10 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
+    const range = XLSX.utils.decode_range(ws["!ref"]);
+    for (let R = 3; R <= range.e.r; R++) for (let C = 3; C <= 5; C++) { const cell = ws[XLSX.utils.encode_cell({ r: R, c: C })]; if (cell && typeof cell.v === "number") cell.z = fmt; }
+    const ent = XLSX.utils.aoa_to_sheet([["Date", "In or out", "Category", "Account", "Note", "Amount"], ...d.tx.map((t) => [t.date, t.kind, t.cat, t.acct, t.note, t.amt])]);
+    ent["!cols"] = [{ wch: 12 }, { wch: 11 }, { wch: 26 }, { wch: 18 }, { wch: 30 }, { wch: 14 }];
+    d.tx.forEach((_, i) => { const cell = ent[XLSX.utils.encode_cell({ r: i + 1, c: 5 })]; if (cell) cell.z = fmt; });
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Plan");
+    XLSX.utils.book_append_sheet(wb, ent, "Entries");
+    return new Blob([XLSX.write(wb, { type: "array", bookType: "xlsx" })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+  async function makeDocx(d) {
+    const fflate = await needZip();
+    const x = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const m = (n) => money(n, d.cur);
+    const run = (t, o = {}) => `<w:r><w:rPr>${o.b ? "<w:b/>" : ""}${o.sz ? `<w:sz w:val="${o.sz}"/>` : ""}${o.color ? `<w:color w:val="${o.color}"/>` : ""}</w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+    const para = (t, o = {}) => `<w:p><w:pPr>${o.right ? '<w:jc w:val="right"/>' : ""}<w:spacing w:after="${o.after ?? 120}"/></w:pPr>${run(t, o)}</w:p>`;
+    const cell = (t, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${o.w || 1800}" w:type="dxa"/>${o.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>` : ""}</w:tcPr>${para(t, { ...o, after: 0 })}</w:tc>`;
+    const W = [3600, 1800, 1800, 1800];
+    const rowsXml = [`<w:tr>${["Category", "Planned", "Spent", "Left"].map((h, i) => cell(h, { b: true, w: W[i], fill: "0A0A0A", color: "FFFFFF", right: i > 0 })).join("")}</w:tr>`];
+    d.groups.forEach((g) => {
+      rowsXml.push(`<w:tr>${cell(g.name.toUpperCase(), { b: true, w: W[0], fill: "F1F2F4", sz: 18 })}${cell(m(sum(g.cats, (c) => c.plan)), { b: true, w: W[1], fill: "F1F2F4", right: true })}${cell(m(sum(g.cats, (c) => c.spent)), { w: W[2], fill: "F1F2F4", right: true })}${cell("", { w: W[3], fill: "F1F2F4" })}</w:tr>`);
+      g.cats.forEach((c) => rowsXml.push(`<w:tr>${cell(c.name + (c.type !== "Spending" ? ` (${c.type.toLowerCase()})` : ""), { w: W[0] })}${cell(m(c.plan), { w: W[1], right: true })}${cell(m(c.spent), { w: W[2], right: true })}${cell(m(c.left), { w: W[3], right: true, color: c.left < 0 ? "B42318" : undefined })}</w:tr>`));
+    });
+    rowsXml.push(`<w:tr>${cell("Total", { b: true, w: W[0] })}${cell(m(d.planned), { b: true, w: W[1], right: true })}${cell(m(d.spent), { b: true, w: W[2], right: true })}${cell("", { w: W[3] })}</w:tr>`);
+    const border = '<w:top w:val="single" w:sz="4" w:color="D0D5DD"/><w:bottom w:val="single" w:sz="4" w:color="D0D5DD"/><w:insideH w:val="single" w:sz="4" w:color="E4E6EA"/>';
+    const body = [para(d.title, { b: true, sz: 36, after: 80 }), para(`Money in this month: ${m(d.received)} · Planned: ${m(d.planned)} · Spent: ${m(d.spent)} · Ready to plan: ${m(d.ready)}`, { color: "5B6470", after: 240 }),
+      `<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:tblBorders>${border}</w:tblBorders><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map((w) => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${rowsXml.join("")}</w:tbl>`,
+      para("", { after: 200 }), para("Made with the Xolve Budget Planner · xolve-it.pages.dev/budget", { color: "5B6470", sz: 16 })].join("");
+    const enc = (s) => new TextEncoder().encode(s);
+    const files = {
+      "[Content_Types].xml": enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'),
+      "_rels/.rels": enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'),
+      "word/_rels/document.xml.rels": enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'),
+      "word/styles.xml": enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="21"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>'),
+      "word/document.xml": enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`),
+    };
+    return new Blob([fflate.zipSync(files)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  }
+  async function makePdf(d) {
+    const jsPDF = await needJsPdf();
+    const doc = new jsPDF({ unit: "pt", format: "a4" });
+    const b64 = async (u) => { const buf = await (await fetch(u)).arrayBuffer(); let s = ""; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
+    doc.addFileToVFS("NotoSans-Regular.ttf", await b64(VENDOR + "fonts/NotoSans-Regular.ttf")); doc.addFont("NotoSans-Regular.ttf", "Noto", "normal");
+    doc.addFileToVFS("NotoSans-Bold.ttf", await b64(VENDOR + "fonts/NotoSans-Bold.ttf")); doc.addFont("NotoSans-Bold.ttf", "Noto", "bold");
+    const m = (n) => money(n, d.cur);
+    const L = 48, R = 547;
+    let y = 60;
+    const page = () => { if (y > 780) { doc.addPage(); y = 60; } };
+    doc.setFont("Noto", "bold"); doc.setFontSize(20); doc.text(d.title, L, y); y += 22;
+    doc.setFont("Noto", "normal"); doc.setFontSize(10); doc.setTextColor(91, 100, 112);
+    doc.text(`Money in this month ${m(d.received)}   ·   Planned ${m(d.planned)}   ·   Spent ${m(d.spent)}   ·   Ready to plan ${m(d.ready)}`, L, y); y += 26;
+    const cols = [[L, "Category", "left"], [370, "Planned", "right"], [455, "Spent", "right"], [R, "Left", "right"]];
+    const row = (vals, o = {}) => {
+      page();
+      if (o.fill) { doc.setFillColor(...o.fill); doc.rect(L - 6, y - 12, R - L + 12, 18, "F"); }
+      doc.setFont("Noto", o.bold ? "bold" : "normal"); doc.setFontSize(o.size || 10); doc.setTextColor(...(o.color || [10, 10, 10]));
+      vals.forEach((v, i) => { if (v === "") return; if (o.red && i === 3) doc.setTextColor(180, 35, 24); doc.text(String(v), cols[i][0], y, { align: cols[i][2] }); });
+      y += 18;
+    };
+    row(cols.map((c) => c[1]), { bold: true, fill: [10, 10, 10], color: [255, 255, 255] });
+    d.groups.forEach((g) => {
+      row([g.name.toUpperCase(), m(sum(g.cats, (c) => c.plan)), m(sum(g.cats, (c) => c.spent)), ""], { bold: true, fill: [241, 242, 244], size: 9 });
+      g.cats.forEach((c) => row([c.name + (c.type !== "Spending" ? ` (${c.type.toLowerCase()})` : ""), m(c.plan), m(c.spent), m(c.left)], { red: c.left < 0 }));
+    });
+    doc.setDrawColor(10, 10, 10); doc.line(L - 6, y - 12, R + 6, y - 12);
+    row(["Total", m(d.planned), m(d.spent), ""], { bold: true });
+    if (d.tx.length) {
+      y += 16; page(); doc.setFont("Noto", "bold"); doc.setFontSize(13); doc.setTextColor(10, 10, 10); doc.text("Entries this month", L, y); y += 20;
+      d.tx.slice(0, 300).forEach((t) => { page(); doc.setFont("Noto", "normal"); doc.setFontSize(9); doc.setTextColor(10, 10, 10);
+        doc.text(t.date, L, y); doc.text((t.kind === "Money in" ? "In · " : "") + (t.cat || t.note || t.kind).slice(0, 40), L + 70, y); doc.text(t.acct.slice(0, 22), 330, y); doc.text((t.kind === "Money out" ? "−" : "") + m(t.amt), R, y, { align: "right" }); y += 15; });
+    }
+    const pages = doc.getNumberOfPages();
+    for (let i = 1; i <= pages; i++) { doc.setPage(i); doc.setFont("Noto", "normal"); doc.setFontSize(8); doc.setTextColor(140, 146, 156); doc.text(`Made with the Xolve Budget Planner · xolve-it.pages.dev/budget · page ${i} of ${pages}`, L, 815); }
+    return doc.output("blob");
+  }
+
+  // Google Sheets / Docs: upload to the person's Google Drive (they pick the account; we only get access to files we create).
+  let gToken = null;
+  function googleToken() {
+    if (gToken && gToken.exp > Date.now()) return Promise.resolve(gToken.token);
+    return loadScript("https://accounts.google.com/gsi/client").then(() => new Promise((ok, fail) => {
+      const client = window.google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT, scope: "https://www.googleapis.com/auth/drive.file",
+        callback: (r) => { if (r.error || !r.access_token) return fail(new Error("Google didn't give access, so nothing was saved.")); gToken = { token: r.access_token, exp: Date.now() + (r.expires_in - 60) * 1000 }; ok(r.access_token); },
+        error_callback: () => fail(new Error("The Google window was closed, so nothing was saved.")),
+      });
+      client.requestAccessToken();
+    }));
+  }
+  async function toGoogle(kind, d) {
+    const blob = kind === "sheets" ? await makeXlsx(d) : await makeDocx(d);
+    if (IS_DESKTOP || !GOOGLE_DRIVE_READY) {
+      download(blob, d.file + (kind === "sheets" ? ".xlsx" : ".docx"));
+      const url = kind === "sheets" ? "https://docs.google.com/spreadsheets/u/0/?ftv=1" : "https://docs.google.com/document/u/0/?ftv=1";
+      if (IS_DESKTOP) openSite(url);
+      return { manual: url };
+    }
+    const token = await googleToken();
+    const meta = { name: d.title, mimeType: kind === "sheets" ? "application/vnd.google-apps.spreadsheet" : "application/vnd.google-apps.document" };
+    const form = new FormData();
+    form.append("metadata", new Blob([JSON.stringify(meta)], { type: "application/json" }));
+    form.append("file", blob);
+    const r = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink", { method: "POST", headers: { Authorization: "Bearer " + token }, body: form });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.webViewLink) {
+      download(blob, d.file + (kind === "sheets" ? ".xlsx" : ".docx"));
+      throw new Error(`Google Drive didn't accept it (${(j.error && j.error.message) || r.status}), so we saved the file instead: upload it to Google ${kind === "sheets" ? "Sheets" : "Docs"}.`);
+    }
+    return j.webViewLink;
+  }
+
+  function openExport() {
+    sheet.innerHTML = `<div class="sheet__in">
+      <div class="sheet__top"><h2 id="sheetTitle">Download or share this budget</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">${esc(book().name)} budget for <b>${mLabel(month, true)}</b>: your plan, what you've spent and this month's entries. Change the month on the main screen to export another.</p>
+      <div class="bexp">
+        <button type="button" class="bexp__btn" data-exp="xlsx"><b>Excel</b><span>.xlsx: opens in Excel, Google Sheets and Numbers</span></button>
+        <button type="button" class="bexp__btn" data-exp="docx"><b>Word</b><span>.docx: a tidy one-page report</span></button>
+        <button type="button" class="bexp__btn" data-exp="pdf"><b>PDF</b><span>To print, or send to a bank or partner</span></button>
+        <button type="button" class="bexp__btn" data-exp="sheets"><b>Google Sheets</b><span>${IS_DESKTOP || !GOOGLE_DRIVE_READY ? "Saves a file you upload to Google Sheets" : "Creates it in your Google Drive"}</span></button>
+        <button type="button" class="bexp__btn" data-exp="gdocs"><b>Google Docs</b><span>${IS_DESKTOP || !GOOGLE_DRIVE_READY ? "Saves a file you upload to Google Docs" : "Creates it in your Google Drive"}</span></button>
+      </div>
+      <p class="bsmall bmuted">Excel and Word files you export can be brought back in later with “Bring in a budget”. For a full copy of everything, use Download backup in Settings.</p>
+      <div id="expStatus" class="bimp__status" hidden></div></div>`;
+    sheet.querySelector("[data-close]").addEventListener("click", () => sheet.close());
+    const st = (html) => { const el = document.getElementById("expStatus"); el.hidden = false; el.innerHTML = html; };
+    sheet.querySelectorAll("[data-exp]").forEach((b) => b.addEventListener("click", async () => {
+      const kind = b.dataset.exp, d = exportData();
+      b.disabled = true; st(`<p>Making your ${b.querySelector("b").textContent} file…</p>`);
+      try {
+        if (kind === "xlsx") download(await makeXlsx(d), d.file + ".xlsx");
+        else if (kind === "docx") download(await makeDocx(d), d.file + ".docx");
+        else if (kind === "pdf") download(await makePdf(d), d.file + ".pdf");
+        else {
+          const link = await toGoogle(kind === "sheets" ? "sheets" : "docs", d);
+          const app = kind === "sheets" ? "Sheets" : "Docs";
+          if (link && link.manual) {
+            st(`<p><b>Saved as ${kind === "sheets" ? "an Excel" : "a Word"} file.</b> To open it in Google ${app}:</p><ol class="bsmall"><li>${IS_DESKTOP ? `Google ${app} has opened in your browser.` : `<a href="${link.manual}" target="_blank" rel="noopener"><b>Open Google ${app} →</b></a>`}</li><li>Click the folder icon (Open a file picker), then <b>Upload</b>.</li><li>Pick the file you just saved. Google turns it into a ${kind === "sheets" ? "Sheet" : "Doc"} you can edit and share.</li></ol>`);
+            hello("export", { kind }); b.disabled = false; return;
+          }
+          if (link) { st(`<p>Saved to your Google Drive. <a href="${esc(link)}" target="_blank" rel="noopener"><b>Open it in Google ${kind === "sheets" ? "Sheets" : "Docs"} →</b></a></p>`); hello("export", { kind }); b.disabled = false; return; }
+        }
+        st("<p>Done. Check your downloads.</p>"); hello("export", { kind });
+      } catch (err) { st(`<p>${esc(err.message || "That didn't work. Please try again.")}</p>`); }
+      b.disabled = false;
+    }));
+    sheet.showModal();
+  }
+
   // ---------- events ----------
   app.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -1511,6 +2287,8 @@
     }
     if (b.dataset.site) { openSite(b.dataset.site); return; }
     if (b.hasAttribute("data-upgrade")) { upgrade(b.dataset.upgrade); return; }
+    if (b.hasAttribute("data-import")) { if (S.demo) return toast("Start your own budget first, then bring yours in."); openImport(); return; }
+    if (b.hasAttribute("data-export")) { openExport(); return; }
     if (b.hasAttribute("data-plan-refresh")) { refreshPlan(true); return; }
     if (b.dataset.go) { view = b.dataset.go; render(); window.scrollTo({ top: app.offsetTop - 80 }); return; }
     if (b.dataset.view) { view = b.dataset.view; render(); }
@@ -1518,7 +2296,11 @@
     else if (b.dataset.month) { month = addMonths(month, Number(b.dataset.month)); render(); }
     else if (b.id === "fab") openAdd();
   });
-  sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+  sheet.addEventListener("click", (e) => {
+    if (e.target === sheet) { sheet.close(); return; }
+    const up = e.target.closest("[data-upgrade]");
+    if (up) upgrade(up.dataset.upgrade);
+  });
   window.addEventListener("storage", (e) => { if (e.key === KEY) { S = load(); render(); } });
 
   // In the Windows / Mac app, links to the rest of the Xolve site open in the person's browser.
