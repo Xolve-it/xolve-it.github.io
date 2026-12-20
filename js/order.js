@@ -293,7 +293,7 @@
   };
   paintExample();
   if (P) {
-    box.querySelector(".ocur").innerHTML = ["NGN", "USD", "GBP", "EUR"].map((c) => `<option value="${c}">${{ NGN: "₦aira", USD: "US dollars ($)", GBP: "Pounds (£)", EUR: "Euros (€)" }[c]}</option>`).join("");
+    box.querySelector(".ocur").innerHTML = ["NGN", "USD", "GBP", "EUR"].map((c) => `<option value="${c}">${{ NGN: "Naira (₦)", USD: "US dollars ($)", GBP: "Pounds (£)", EUR: "Euros (€)" }[c]}</option>`).join("");
     P.ready.then(() => { P.paint(box); paintExample(); });
     P.onChange(paintExample);
   }
