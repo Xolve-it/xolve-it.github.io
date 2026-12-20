@@ -2675,6 +2675,8 @@
   if (window.XolveCalc) XolveCalc.onChange((on) => { const f = document.getElementById("calcFab"); if (f) f.classList.toggle("is-on", on); });
   sheet.addEventListener("click", (e) => {
     if (e.target === sheet) { sheet.close(); return; }
+    // Every pop-up's × (and any "Close" / "Cancel" marked data-close) closes it, wherever the pop-up came from.
+    if (e.target.closest("[data-close]")) { if (sheet.open) sheet.close(); return; }
     const up = e.target.closest("[data-upgrade]");
     if (up) upgrade(up.dataset.upgrade);
   });
