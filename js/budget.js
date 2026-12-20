@@ -305,8 +305,11 @@
     let out = null;
     for (;;) {
       const mt = tx.filter((t) => t.date.slice(0, 7) === m);
-      const received = sum(mt.filter((t) => t.kind === "in"), (t) => t.amt);
-      cumIn += received;
+      const received = sum(mt.filter((t) => t.kind === "in" && !t.start), (t) => t.amt);
+      const opening = sum(mt.filter((t) => t.kind === "in" && t.start), (t) => t.amt);
+      // Steady income (like a salary): this month's and later months' expected pay can be planned before it arrives.
+      const coming = S.regular[bk] && m >= thisMonth() ? Math.max(0, num(S.expected[bk]) - received) : 0;
+      cumIn += received + opening + coming;
       const plan = plans[m] || {};
       const rows = {};
       let over = 0;
@@ -322,7 +325,7 @@
       const ready = cumIn - cumPlan - cumOver;
       const spentAll = sum(mt.filter((t) => t.kind === "out"), (t) => t.amt);
       const uncategorised = sum(mt.filter((t) => t.kind === "out" && !t.cat), (t) => t.amt);
-      out = { m, rows, received, ready, over, planned: sum(Object.values(rows), (r) => r.plan), spent: spentAll, uncategorised, carriedOver: cumOver };
+      out = { m, rows, received: received + opening, coming, ready, over, planned: sum(Object.values(rows), (r) => r.plan), spent: spentAll, uncategorised, carriedOver: cumOver };
       if (m === upto) break;
       cumOver += over;
       prev = Object.fromEntries(Object.entries(rows).map(([k, r]) => [k, r.avail]));
@@ -403,6 +406,7 @@
       <div id="viewHead">${view === "home" ? "" : pageHead(view)}</div>
       <div id="viewBody"></div>
       <button class="bfab" id="fab" type="button"><b aria-hidden="true">+</b> Add money in or out</button>
+      <button class="bcalcfab ${window.XolveCalc && XolveCalc.isOpen() ? "is-on" : ""}" id="calcFab" type="button" aria-label="Calculator"><span aria-hidden="true">🧮</span><span class="bcalcfab__tip">Calculator</span></button>
       <nav class="bnav" aria-label="Quick menu">
         ${nb('data-view="home"', "🏠", "Home", view === "home")}${nb('data-view="plan"', "📝", "Plan", view === "plan")}
         <button type="button" class="bnav__add" data-nav-add aria-label="Add money in or out"><span aria-hidden="true">+</span>Add</button>
@@ -463,7 +467,7 @@
           </div>
           <div class="bf">How does money come in?
             <div class="bcards3">
-              <label class="bopt"><input type="radio" name="regular" value="1" checked><span><b>About the same each month</b><small>e.g. a salary</small></span></label>
+              <label class="bopt"><input type="radio" name="regular" value="1" checked><span><b>About the same each month</b><small>e.g. a salary. You'll be able to plan the month before payday</small></span></label>
               <label class="bopt"><input type="radio" name="regular" value="0"><span><b>It changes</b><small>Sales, contracts, side hustles. We'll plan with money you actually have.</small></span></label>
             </div>
           </div>
@@ -498,6 +502,12 @@
     });
   }
 
+  // What the "Came in" tile says: steady pay is counted before it lands; changing income only once it arrives.
+  function incomeNote(r) {
+    const exp = num(S.expected[S.book]);
+    if (S.regular[S.book] && exp) return r.coming > 0 ? `${money(r.coming)} more on its way. You can plan it now` : "Your expected pay is in ✓";
+    return "Only money that has arrived. Plan as it lands";
+  }
   // ----- Plan -----
   function viewPlan(el) {
     const r = compute(month);
@@ -511,7 +521,7 @@
     el.innerHTML = `
       <div class="bhero">
         <div class="bstat ${readyCls}"><div class="bstat__k">Not planned yet</div><div class="bstat__v">${money(r.ready)}</div><div class="bstat__s">${readyText}</div></div>
-        <div class="bstat"><div class="bstat__k">Came in this month</div><div class="bstat__v">${money(r.received)}</div><div class="bstat__s">${S.regular[S.book] ? "Expected about " + money(S.expected[S.book] || 0) : "Plan only what has arrived"}</div></div>
+        <div class="bstat"><div class="bstat__k">Came in this month</div><div class="bstat__v">${money(r.received)}</div><div class="bstat__s">${incomeNote(r)}</div></div>
         <div class="bstat"><div class="bstat__k">Went out this month</div><div class="bstat__v">${money(r.spent)}</div><div class="bstat__s">${money(left)} left across your plan</div></div>
         ${isNow ? `<div class="bstat bstat--ink"><div class="bstat__k">You can spend a day</div><div class="bstat__v">${money(flexible / Math.max(1, daysLeft))}</div><div class="bstat__s">on everyday things for the next ${daysLeft} day${daysLeft === 1 ? "" : "s"} (${money(flexible)} left for them)</div></div>` : ""}
       </div>
@@ -949,8 +959,8 @@
             </label>
             <div class="bf">Does that amount change from month to month?
               <div class="bcards3 bcards3--2">
-                <label class="bopt"><input type="radio" name="regular" value="1" ${S.regular[S.book] ? "checked" : ""}><span><b>It's about the same</b><small>Like a salary</small></span></label>
-                <label class="bopt"><input type="radio" name="regular" value="0" ${S.regular[S.book] ? "" : "checked"}><span><b>It changes</b><small>Sales, contracts, side hustles: plan only money that has arrived</small></span></label>
+                <label class="bopt"><input type="radio" name="regular" value="1" ${S.regular[S.book] ? "checked" : ""}><span><b>It's about the same</b><small>Like a salary. Plan the whole month on day one, counting pay that hasn't landed yet</small></span></label>
+                <label class="bopt"><input type="radio" name="regular" value="0" ${S.regular[S.book] ? "" : "checked"}><span><b>It changes</b><small>Sales, contracts, side hustles. Plan only money that has actually arrived, so you never spend what isn't there</small></span></label>
               </div>
             </div>
             <div class="bform bform--2">
@@ -1029,7 +1039,9 @@
       if (f.currency.value !== S.currency) { S.currency = f.currency.value; notes.push(`currency ${S.currency}`); }
       const exp = num(f.expected.value);
       if (exp !== num(S.expected[S.book])) { S.expected[S.book] = exp; notes.push(`expecting ${money(exp)} a month`); }
-      S.regular[S.book] = f.regular.value === "1";
+      const reg = f.regular.value === "1";
+      if (reg !== !!S.regular[S.book]) notes.push(reg ? "steady income: you can now plan pay before it lands" : "changing income: only money that has arrived can be planned");
+      S.regular[S.book] = reg;
       const acc = f.accounts.value.split(",").map((a) => a.trim()).filter(Boolean); if (acc.length) S.accounts = [...new Set(acc)];
       const amt = num(f.start.value), date = f.startDate.value || todayStr();
       const st = S.tx.find((t) => t.start && t.book === S.book);
@@ -1733,7 +1745,8 @@
 
   function viewCalc(el) {
     S.calc = S.calc || {};
-    el.innerHTML = `<div class="bgrid bcalcs">${CALCS.map((c) => `<form class="bcard2 bcalc" data-calc="${c.id}"><h3>${esc(c.title)}</h3><p class="bmuted bsmall">${esc(c.intro)}</p>
+    el.innerHTML = `<div class="bquick"><span class="bquick__i" aria-hidden="true">🧮</span><div><b>Just need to add something up?</b><small>The everyday calculator, with Standard and Scientific modes, opens over any page. Tap the 🧮 button in the corner any time.</small></div><button type="button" class="bbtn bbtn--ink" data-quickcalc>Open the calculator</button></div>
+      <div class="bgrid bcalcs">${CALCS.map((c) => `<form class="bcard2 bcalc" data-calc="${c.id}"><h3>${esc(c.title)}</h3><p class="bmuted bsmall">${esc(c.intro)}</p>
         <div class="bform bform--2">${c.fields().map(([n, label, type, def]) => {
           const val = S.calc[c.id] && S.calc[c.id][n] !== undefined ? S.calc[c.id][n] : def;
           if (typeof type === "object") return `<label class="bf">${esc(label)}<select name="${n}">${Object.entries(type).map(([k, t]) => `<option value="${k}" ${String(val) === String(k) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
@@ -2362,18 +2375,18 @@
     ["pots", "🏺", "Savings pots", "Savings pots", "Put a little aside each month for big costs like rent, school fees and December."],
     ["insights", "📊", "Where it went", "Where your money went", "See what you spent on, compared with your plan and past months."],
     ["advice", "💡", "Money guide", "Money guide", "See how your plan compares with good money habits, with tips you can apply."],
-    ["calc", "🧮", "Calculators", "Calculators", "Quick answers: split your money, savings goals, loans, take-home pay and more."],
+    ["calc", "🧮", "Calculators", "Calculators", "An everyday calculator, plus ready-made ones for savings goals, loans, take-home pay and more."],
     ["forecast", "🔭", "Next 12 months", "The next 12 months", "Where your money is heading if things carry on, in a good year and a tough one."],
     ["settings", "⚙️", "Settings", "Settings and backup", "Make the planner yours: the money you started with, your categories, backups and your account."],
   ];
   const HELP = {
     home: ["Record money each time it comes in or goes out (the green + button).", "Plan how much each thing gets this month (Plan).", "Come back here to see how much you can spend each day and what needs attention."],
-    plan: ["Each line is something you spend on. Type how much it gets this month in the box.", "Keep going until “Not planned yet” at the top shows ₦0. That means every naira has a job.", "“Left” shows what's still there to spend. Green bars are fine, orange is nearly used up, red is over.", "Money you don't use in a line rolls into next month."],
+    plan: ["Each line is something you spend on. Type how much it gets this month in the box.", "Keep going until “Not planned yet” at the top shows ₦0. That means every ₦aira has a job.", "“Left” shows what's still there to spend. Green bars are fine, orange is nearly used up, red is over.", "Money you don't use in a line rolls into next month."],
     track: ["Tap the green + button to add money that came in or went out.", "Pick what it was for, so your plan stays up to date.", "Tap any line to change or delete it."],
     pots: ["A pot is money you put aside for a big cost later, like rent or school fees.", "Give a pot a target and a date, and we'll show how much to put in each month.", "Plan that amount on the Plan page and leave it in the pot."],
     insights: ["The bars compare what you planned with what you spent.", "Look for red lines: those are where money went over.", "Change the month at the top to look back."],
     advice: ["The guide compares your plan with ranges that work for most people.", "Green means you're in a healthy range. Orange means take a look.", "With Budget Plus, answer a few questions for a plan made just for you."],
-    calc: ["Pick a calculator and type your numbers. The answer updates as you type.", "Some answers have a button to put them straight into your budget.", "Your numbers are remembered on this device."],
+    calc: ["For quick sums, tap the 🧮 button in the corner on any page. It has Standard and Scientific modes, and can put the answer straight into the box you were typing in.", "Or pick a ready-made calculator below and type your numbers. The answer updates as you type.", "Some answers have a button to put them straight into your budget.", "Your numbers are remembered on this device."],
     forecast: ["This guesses your money for the next 12 months from what you've recorded and planned.", "The good and tough lines show what happens if income goes up or down.", "Change the guesses in “Your assumptions”."],
     settings: ["To change the money you started with, what you expect each month or where you keep money, edit “Your budget basics” and press Save changes. A green ✓ tells you it worked.", "Rename, hide or add categories under Categories.", "Download a backup now and then, so you never lose your budget.", "You can keep a personal and a business budget side by side."],
   };
@@ -2440,7 +2453,7 @@
       ${S.uxSeen ? "" : `<div class="bnew" role="note"><span aria-hidden="true">✨</span><p><b>New, simpler look.</b> Everything is where you'd expect, with help on every page.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-tour>Show me around (1 min)</button><button type="button" class="bnew__x" data-ux-ok aria-label="Hide this">×</button></div>`}
       <section class="bbig ${r.ready < 0 && isNow ? "bbig--bad" : ""}" aria-label="Today">${big}</section>
       <div class="bthree">
-        <div><span>💰 Came in this month</span><b>${money(r.received)}</b><small>${S.regular[S.book] ? `You expect about ${money(S.expected[S.book] || 0)}` : "Only money that has arrived"}</small></div>
+        <div><span>💰 Came in this month</span><b>${money(r.received)}</b><small>${incomeNote(r)}</small></div>
         <div><span>🛒 Went out this month</span><b>${money(r.spent)}</b><small>Everything you recorded spending</small></div>
         <div class="${r.ready > 0 ? "is-warn" : r.ready < 0 ? "is-bad" : "is-go"}"><span>📝 Not planned yet</span><b>${money(r.ready)}</b><small>${r.ready === 0 ? `Every ${word()} has a job ✓` : r.ready > 0 ? "Money with no job yet" : "Planned more than you have"}</small></div>
       </div>
@@ -2539,7 +2552,9 @@
     else if (b.dataset.book) { S.book = b.dataset.book; save(); render(); }
     else if (b.dataset.month) { month = addMonths(month, Number(b.dataset.month)); render(); }
     else if (b.id === "fab") openAdd();
+    else if (b.id === "calcFab" || b.hasAttribute("data-quickcalc")) { if (window.XolveCalc) XolveCalc.toggle(); }
   });
+  if (window.XolveCalc) XolveCalc.onChange((on) => { const f = document.getElementById("calcFab"); if (f) f.classList.toggle("is-on", on); });
   sheet.addEventListener("click", (e) => {
     if (e.target === sheet) { sheet.close(); return; }
     const up = e.target.closest("[data-upgrade]");
