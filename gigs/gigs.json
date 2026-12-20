@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T04:59:00Z",
- "next": "2026-12-20T12:59:00Z",
+ "updated": "2026-12-20T14:32:22Z",
+ "next": "2026-12-20T22:32:22Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -12363,38 +12363,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoJgYdke25i__9elOAaFG&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABoJf8KuWQJj-RjEBPibPw",
-   "platform": "mercor",
-   "title": "Excel Expert — Finance",
-   "team": "Finance",
-   "location": "United States",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-09-12",
-   "pay": "$70–$100/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABoJf8KuWQJj-RjEBPibPw&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABoJf7our4yArt1RZFnIec",
-   "platform": "mercor",
-   "title": "Excel Expert — General",
-   "team": "Data Analysis",
-   "location": "United States",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-09-12",
-   "pay": "$70–$100/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABoJf7our4yArt1RZFnIec&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
    "id": "micro1-d2321880-8435-45d5-98c6-c8340aae8c9f",
    "platform": "micro1",
    "title": "Domain Researcher, Finance",
@@ -23368,6 +23336,36 @@
    "type": "job",
    "posted": "2026-01-14",
    "url": "https://jobs.ashbyhq.com/mercor/b560990b-6743-4db3-8953-98d5f55e4af1",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4646888005",
+   "platform": "scale",
+   "title": "Security Engineer, Infrastructure",
+   "team": "",
+   "location": "New York, NY; San Francisco, CA; Seattle, WA; Washington, DC",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-01-12",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4646888005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4646946005",
+   "platform": "scale",
+   "title": "Enterprise Account Executive",
+   "team": "",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-01-07",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4646946005",
    "countries": [
     "US"
    ],
