@@ -435,3 +435,23 @@
 .is-in .bd-potfill { stroke-dashoffset: 35; }
 .bd-naira { fill: #C9CDD2; font: 800 28px var(--font); }
 @media (prefers-reduced-motion: reduce) { .bd-fill, .bd-potfill { transition: none; } }
+
+/* ===== Xolve Vyxen: Fashion Xolutions pane ===== */
+.top__vyx { position: relative; }
+.top__vyx::after { content: ""; position: absolute; top: 2px; right: -9px; width: 6px; height: 6px; border-radius: 50%; background: #A78BFA; box-shadow: 0 0 0 3px rgba(167, 139, 250, .25); }
+.xbadge--vyx { background: linear-gradient(135deg, #3B0F7A, #7C3AED); color: #fff; border: 0; }
+.vyx { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 28px; padding: clamp(28px, 5vw, 56px); border-radius: var(--radius); background: radial-gradient(120% 140% at 0% 0%, #4C1D95 0%, #2A0F57 45%, #14072B 100%); color: #fff; text-decoration: none; isolation: isolate; transition: transform .25s ease, box-shadow .25s ease; }
+.vyx:hover { transform: translateY(-3px); box-shadow: 0 24px 60px -24px rgba(76, 29, 149, .6); }
+.vyx__glow { position: absolute; z-index: -1; right: -10%; top: -30%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(205, 184, 255, .35), transparent 65%); filter: blur(10px); }
+.vyx__k { font-size: 12.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #CDB8FF; margin: 0 0 18px; }
+.vyx__logo { display: block; width: min(320px, 80%); height: auto; }
+.vyx__tag { font-style: italic; font-size: clamp(19px, 2vw, 23px); color: #E9DEFF; margin: 18px 0 14px; letter-spacing: -0.01em; }
+.vyx__d { color: #DCD0F5; max-width: 34em; margin: 0; }
+.vyx__one { font-weight: 800; letter-spacing: .02em; margin: 14px 0 0; color: #fff; }
+.vyx__go { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; padding: 12px 22px; border-radius: 999px; background: #fff; color: #2A0F57; font-weight: 800; transition: gap .2s; }
+.vyx:hover .vyx__go { gap: 14px; }
+.vyx__cols { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; align-content: center; }
+.vyx__cols li { padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(205, 184, 255, .35); background: rgba(255, 255, 255, .06); color: #EDE5FF; font-weight: 600; font-size: 14.5px; }
+@media (max-width: 820px) { .vyx { grid-template-columns: 1fr; gap: 26px; } }
+.vyx__h { margin: 0; }
+.vyx__x { display: block; font-size: clamp(15px, 1.6vw, 19px); font-weight: 300; letter-spacing: .62em; text-transform: uppercase; color: #fff; margin: 0 0 10px 2px; }

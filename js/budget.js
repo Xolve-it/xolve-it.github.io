@@ -919,86 +919,146 @@
   function viewSettings(el) {
     const cats = bookCats(S.book, true);
     const bk = book();
+    const startTx = S.tx.find((t) => t.start && t.book === S.book);
+    const other = bk.kind === "business" ? "personal" : "business";
+    const lastBackup = S.backupAt ? new Date(S.backupAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+    const KIND = { spend: "Everyday spending", bill: "Fixed bill", pot: "Savings pot" };
     el.innerHTML = `
-      <div class="bgrid">
-        <form class="bcard2" id="setMain">
-          <h3>This budget</h3>
+      <nav class="bjump" aria-label="On this page"><span>Jump to:</span>
+        <a href="#s-basics">💼 Budget basics</a><a href="#s-cats">🏷️ Categories</a><a href="#s-move">📦 Bring in &amp; download</a><a href="#s-safe">💾 Backup</a><a href="#s-acct">👤 Account</a>
+      </nav>
+      <div class="bset">
+        <form class="bcard2 bset__card" id="setMain" novalidate>
+          <h3 id="s-basics">💼 Your budget basics</h3>
+          <p class="bmuted">The foundations everything else is built on. Change anything here, then press <b>Save changes</b>.</p>
           <div class="bform">
-            <label class="bf">Name<input name="name" value="${esc(bk.name)}" maxlength="40"></label>
-            <label class="bf">Currency<select name="currency">${Object.keys(SYM).map((k) => `<option ${k === cur() ? "selected" : ""}>${k}</option>`).join("")}</select><small>Changes the symbol only; amounts aren't converted.</small></label>
-            <label class="bf">Expected money in each month<input name="expected" inputmode="decimal" value="${S.expected[S.book] || ""}"></label>
-            <label class="bf"><span><input type="checkbox" name="regular" ${S.regular[S.book] ? "checked" : ""}> My income is about the same each month</span></label>
-            <label class="bf">Accounts<input name="accounts" value="${esc(S.accounts.join(", "))}"><small>Separate with commas, e.g. Cash, GTBank, Opay, Kuda</small></label>
+            <label class="bf">What do you call this budget?<input name="bname" value="${esc(bk.name)}" maxlength="40"></label>
+            <div class="bform bform--2">
+              <label class="bf">Money you started with
+                <input name="start" inputmode="decimal" value="${startTx ? Math.round(startTx.amt).toLocaleString("en-US") : ""}" placeholder="${SYM[cur()] || ""}0">
+                <small>Your opening balance: all the cash and bank money you had when you began. Got it wrong? Just change it.</small>
+              </label>
+              <label class="bf">Started on
+                <input type="date" name="startDate" value="${esc(startTx ? startTx.date : S.created || todayStr())}" max="${todayStr()}">
+                <small>The day that balance was true.</small>
+              </label>
+            </div>
+            <label class="bf">How much do you expect to come in each month?
+              <input name="expected" inputmode="decimal" value="${S.expected[S.book] ? Math.round(S.expected[S.book]).toLocaleString("en-US") : ""}" placeholder="${SYM[cur()] || ""}0">
+              <small>Used for your Home screen and the 12-month look-ahead. Real money still comes from what you record.</small>
+            </label>
+            <div class="bf">Does that amount change from month to month?
+              <div class="bcards3 bcards3--2">
+                <label class="bopt"><input type="radio" name="regular" value="1" ${S.regular[S.book] ? "checked" : ""}><span><b>It's about the same</b><small>Like a salary</small></span></label>
+                <label class="bopt"><input type="radio" name="regular" value="0" ${S.regular[S.book] ? "" : "checked"}><span><b>It changes</b><small>Sales, contracts, side hustles: plan only money that has arrived</small></span></label>
+              </div>
+            </div>
+            <div class="bform bform--2">
+              <label class="bf">Currency<select name="currency">${Object.keys(SYM).map((k) => `<option value="${k}" ${k === cur() ? "selected" : ""}>${k} (${SYM[k]})</option>`).join("")}</select><small>Changes the symbol only. Amounts aren't converted.</small></label>
+              <label class="bf">Where you keep money<input name="accounts" value="${esc(S.accounts.join(", "))}"><small>Separate with commas, e.g. Cash, GTBank, Opay, Kuda</small></label>
+            </div>
           </div>
-          <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="submit">Save</button>
-            ${S.books.length < 2 ? `<button class="bbtn bbtn--sm" type="button" id="addBook">Add a ${bk.kind === "business" ? "personal" : "business"} budget</button>` : ""}</div>
+          <div class="bsave"><button class="bbtn bbtn--neon bsave__btn" type="submit">Save changes</button><span class="bsave__msg" id="setStatus" role="status" aria-live="polite"></span></div>
         </form>
-        <div class="bcard2">
-          <h3>Categories</h3>
-          <p class="bmuted">Rename, regroup or hide. Hidden categories keep their history.</p>
-          <ul class="blist">${cats.map((c) => `<li><b>${esc(c.name)}</b><span class="bamt bsmall bmuted">${esc(c.group)}</span><span class="bsub"><span>${c.type === "pot" ? "Pot" : c.type === "bill" ? "Fixed bill" : "Spending"}${c.archived ? " · hidden" : ""}</span><span><button data-ren="${c.id}">Rename</button> · <button data-arch="${c.id}">${c.archived ? "Show" : "Hide"}</button></span></span></li>`).join("")}</ul>
-          <form class="bform bform--2" id="newCat" style="margin-top:12px">
-            <label class="bf">New category<input name="name" maxlength="60"></label>
-            <label class="bf">Group<input name="group" list="groupList" value="${esc(groupsOf(cats)[0] || "")}"><datalist id="groupList">${groupsOf(cats).map((g) => `<option value="${esc(g)}">`).join("")}</datalist></label>
-            <label class="bf">Kind<select name="type"><option value="spend">Spending</option><option value="bill">Fixed bill</option><option value="pot">Pot (saving up)</option></select></label>
-            <div class="bf">&nbsp;<button class="bbtn bbtn--sm" type="submit">Add category</button></div>
+
+        ${S.books.length < 2 ? `<div class="bcard2 bset__card bset__add"><h3>➕ Keep a ${other} budget too</h3>
+          <p class="bmuted">${other === "business" ? "Run a business? Keep its money apart from your own, and pay yourself properly from it." : "Keep your own money apart from the business, so you always know what's really yours."} You switch between them at the top.</p>
+          <button class="bbtn bbtn--ink" type="button" id="addBook">Add a ${other} budget</button></div>` : ""}
+
+        <div class="bcard2 bset__card">
+          <h3 id="s-cats">🏷️ Categories</h3>
+          <p class="bmuted">The things you spend on. Rename them to suit you, or hide ones you don't use: hidden categories keep their history.</p>
+          ${groupsOf(cats).map((g) => `<h4 class="bset__g">${esc(g)}</h4><ul class="bcats">${cats.filter((c) => c.group === g).map((c) => `<li class="${c.archived ? "is-hidden" : ""}">
+            <span class="bcats__n"><b>${esc(c.name)}</b><small>${KIND[c.type] || "Everyday spending"}${c.archived ? " · hidden" : ""}</small></span>
+            <span class="bcats__a"><button type="button" data-ren="${c.id}">✏️ Rename</button><button type="button" data-arch="${c.id}">${c.archived ? "👁️ Show" : "🙈 Hide"}</button></span></li>`).join("")}</ul>`).join("")}
+          <form class="bnewcat" id="newCat">
+            <h4>Add a category</h4>
+            <div class="bform bform--3">
+              <label class="bf">Name<input name="cname" maxlength="60" placeholder="e.g. Gym, Generator repairs"></label>
+              <label class="bf">Which group?<input name="group" list="groupList" value="${esc(groupsOf(cats)[0] || "")}"><datalist id="groupList">${groupsOf(cats).map((g) => `<option value="${esc(g)}">`).join("")}</datalist></label>
+              <label class="bf">What kind?<select name="type"><option value="spend">Everyday spending (food, transport)</option><option value="bill">A fixed bill (same every month)</option><option value="pot">A savings pot (saving up for something)</option></select></label>
+            </div>
+            <button class="bbtn bbtn--ink" type="submit">Add category</button>
           </form>
         </div>
-        <form class="bcard2" id="importPlan">
-          <h3>Import a plan from your financial model</h3>
-          <p class="bmuted">Got a Xolve financial model? Its <b>Budget export</b> sheet gives one line per category. Paste it here to set ${mLabel(month, true)}'s plan. Any spreadsheet works: category name, then amount.</p>
-          <label class="bf">Category, amount<textarea name="csv" rows="5" placeholder="Stock and materials, 450000&#10;Staff wages, 180000&#10;Marketing, 25000"></textarea></label>
-          <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="submit">Import into ${mLabel(month)}</button></div>
-        </form>
-        <div class="bcard2">
-          <h3>Bring in or take out</h3>
-          <p class="bmuted">Bring in a budget you already have (Excel, CSV, Word, PDF, Google Sheets or Docs; or scan a paper one with Budget Plus). Or download this month as Excel, Word or PDF, or save it to Google Sheets or Docs.</p>
-          <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="button" data-import>Bring in a budget</button><button class="bbtn bbtn--sm" type="button" data-export>Download or share</button></div>
+
+        <div class="bcard2 bset__card">
+          <h3 id="s-move">📦 Bring in &amp; download</h3>
+          <p class="bmuted">Already have a budget in Excel, Word, a PDF, Google Sheets or on paper? Bring it in. Need yours as a file? Download it as Excel, Word or PDF, or open it in Google Sheets or Docs.</p>
+          <div class="bbtns"><button class="bbtn bbtn--ink" type="button" data-import>📥 Bring in a budget</button><button class="bbtn" type="button" data-export>📤 Download or share</button></div>
+          <details class="bset__more"><summary>Paste a plan from a Xolve financial model</summary>
+            <form id="importPlan">
+              <p class="bmuted">Your model's <b>Budget export</b> sheet has one line per category. Paste it here to set ${mLabel(month, true)}'s plan. Any spreadsheet works: category name, then amount.</p>
+              <label class="bf">Category, amount<textarea name="csv" rows="5" placeholder="Stock and materials, 450000&#10;Staff wages, 180000&#10;Marketing, 25000"></textarea></label>
+              <div class="bbtns"><button class="bbtn bbtn--ink" type="submit">Put it into ${mLabel(month)}</button></div>
+            </form>
+          </details>
         </div>
-        ${accountCard()}
-        <div class="bcard2">
-          <h3>More from Xolve</h3>
+
+        <div class="bcard2 bset__card">
+          <h3 id="s-safe">💾 Keep your budget safe</h3>
+          <p class="bmuted">Your budget lives on this device only, which keeps it private. A backup file means a lost phone or a cleared browser never costs you your records. ${lastBackup ? `Last backup: <b>${lastBackup}</b>.` : "<b>You haven't made a backup yet.</b>"}</p>
+          <div class="bbtns">
+            <button class="bbtn bbtn--neon" id="backup">Download a backup</button>
+            <label class="bbtn">Restore from a backup<input type="file" id="restore" accept="application/json,.json" hidden></label>
+            <button class="bbtn" id="csvAll">All entries as a spreadsheet (CSV)</button>
+          </div>
+          <div class="bdanger"><div><b>Start again from scratch</b><small>Erases this whole budget from this device. Download a backup first.</small></div><button class="bbtn bbtn--bad" id="wipe">Erase everything</button></div>
+          <p class="bsmall bmuted"><a href="${IS_DESKTOP ? SITE : ""}/budget/privacy/" data-site="/budget/privacy/">How we look after your data</a></p>
+        </div>
+
+        <div id="s-acct" class="bset__acct">${accountCard()}</div>
+
+        <div class="bcard2 bset__card">
+          <h3>✨ More from Xolve</h3>
           <ul class="blist">
             <li><b>Financial model</b><span class="bamt bsmall">${esc(modelPrice())}</span><span class="bsub"><span>For a loan, investors or a big decision, built from your real figures.</span><span><button type="button" data-model="settings-model">Get started</button></span></span></li>
             <li><b>Ledger Terminal</b><span class="bamt bsmall"></span><span class="bsub"><span>Stock, sales, receipts and who owes you, for a business that has outgrown a budget.</span><span><button type="button" data-site="/start/ledger/">Learn more</button></span></span></li>
             <li><b>Budget Plus</b><span class="bamt bsmall">${esc(planOf() === "free" ? (window.XolvePricing && window.XolvePricing.amount ? "From " + money(window.XolvePricing.amount("budgetPersonal", S.currency), S.currency) + "/month" : "") : PLAN_NAMES[planOf()])}</span><span class="bsub"><span>A money plan made from your own figures, monthly check-ins from the Xolve team, and business reports and tax set-asides for businesses.</span><span><button type="button" data-upgrade="">${planOf() === "free" ? "See plans" : "Change plan"}</button></span></span></li>
           </ul>
         </div>
-        <div class="bcard2">
-          <h3>Your data</h3>
-          <p class="bmuted">Everything is saved on this device only. Clearing your browser data erases it, so download a backup now and then. <a href="${IS_DESKTOP ? SITE : ""}/budget/privacy/" data-site="/budget/privacy/">Privacy notice</a></p>
-          <div class="bbtns">
-            <button class="bbtn bbtn--sm bbtn--ink" id="backup">Download backup</button>
-            <label class="bbtn bbtn--sm">Restore a backup<input type="file" id="restore" accept="application/json,.json" hidden></label>
-            <button class="bbtn bbtn--sm" id="csvAll">All entries (CSV)</button>
-            <button class="bbtn bbtn--sm bbtn--bad" id="wipe">Erase everything</button>
-          </div>
-        </div>
       </div>`;
     const f = document.getElementById("setMain");
+    const status = document.getElementById("setStatus");
+    f.addEventListener("input", () => { status.className = "bsave__msg is-dirty"; status.textContent = "You have changes that aren't saved yet"; });
     f.addEventListener("submit", (e) => {
       e.preventDefault();
-      bk.name = f.name.value.trim() || bk.name; S.currency = f.currency.value;
-      S.expected[S.book] = num(f.expected.value); S.regular[S.book] = f.regular.checked;
+      const notes = [];
+      const name = f.bname.value.trim();
+      if (name && name !== bk.name) { bk.name = name; notes.push(`renamed to “${name}”`); }
+      if (f.currency.value !== S.currency) { S.currency = f.currency.value; notes.push(`currency ${S.currency}`); }
+      const exp = num(f.expected.value);
+      if (exp !== num(S.expected[S.book])) { S.expected[S.book] = exp; notes.push(`expecting ${money(exp)} a month`); }
+      S.regular[S.book] = f.regular.value === "1";
       const acc = f.accounts.value.split(",").map((a) => a.trim()).filter(Boolean); if (acc.length) S.accounts = [...new Set(acc)];
-      save(); render(); toast("Saved.");
+      const amt = num(f.start.value), date = f.startDate.value || todayStr();
+      const st = S.tx.find((t) => t.start && t.book === S.book);
+      if (amt > 0) {
+        if (st) { if (st.amt !== amt || st.date !== date) notes.push(`opening balance ${money(amt)}`); st.amt = amt; st.date = date; }
+        else { S.tx.push({ id: uid(), book: S.book, date, kind: "in", amt, acct: S.accounts[0] || "Bank", note: "Starting balance", start: true }); notes.push(`opening balance ${money(amt)}`); }
+      } else if (st) { S.tx = S.tx.filter((t) => t !== st); notes.push("opening balance removed"); }
+      save(); render();
+      const msg = notes.length ? "Saved: " + notes.join(", ") + "." : "Saved. Everything is up to date.";
+      const s2 = document.getElementById("setStatus");
+      if (s2) { s2.className = "bsave__msg is-ok"; s2.textContent = "✓ " + msg; s2.closest(".bsave").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      toast("✓ " + msg);
     });
     const ab = document.getElementById("addBook");
     if (ab) ab.addEventListener("click", () => {
-      const kind = bk.kind === "business" ? "personal" : "business";
+      const kind = other;
       const id = kind === "business" ? "b" : "p";
       S.books.push({ id, name: kind === "business" ? "Business" : "Personal", kind });
       S.cats.push(...makeCats(id, kind)); S.expected[id] = 0; S.regular[id] = false; S.book = id;
-      save(); view = "plan"; render(); toast(`${kind === "business" ? "Business" : "Personal"} budget added. Switch between them at the top.`);
+      save(); view = "home"; render(); toast(`${kind === "business" ? "Business" : "Personal"} budget added. Switch between them at the top.`);
     });
     el.querySelectorAll("[data-ren]").forEach((b) => b.addEventListener("click", () => {
-      const c = S.cats.find((k) => k.id === b.dataset.ren); const n = prompt("New name", c.name);
-      if (n && n.trim()) { c.name = n.trim().slice(0, 60); save(); render(); }
+      const c = S.cats.find((k) => k.id === b.dataset.ren); const n = prompt("What should this category be called?", c.name);
+      if (n && n.trim()) { c.name = n.trim().slice(0, 60); save(); render(); toast(`✓ Renamed to “${c.name}”.`); }
     }));
-    el.querySelectorAll("[data-arch]").forEach((b) => b.addEventListener("click", () => { const c = S.cats.find((k) => k.id === b.dataset.arch); c.archived = !c.archived; save(); render(); }));
+    el.querySelectorAll("[data-arch]").forEach((b) => b.addEventListener("click", () => { const c = S.cats.find((k) => k.id === b.dataset.arch); c.archived = !c.archived; save(); render(); toast(c.archived ? `“${c.name}” is hidden. Its history is kept.` : `“${c.name}” is back.`); }));
     document.getElementById("newCat").addEventListener("submit", (e) => {
-      e.preventDefault(); const t = e.target; const name = t.name.value.trim(); if (!name) return;
-      S.cats.push({ id: uid(), book: S.book, group: t.group.value.trim() || "Other", name: name.slice(0, 60), type: t.type.value }); save(); render(); toast("Category added.");
+      e.preventDefault(); const t = e.target; const name = t.cname.value.trim(); if (!name) { t.cname.focus(); return toast("Give the category a name first."); }
+      S.cats.push({ id: uid(), book: S.book, group: t.group.value.trim() || "Other", name: name.slice(0, 60), type: t.type.value }); save(); render(); toast(`✓ “${name}” added. Give it an amount on your plan.`);
     });
     document.getElementById("importPlan").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -2304,7 +2364,7 @@
     ["advice", "💡", "Money guide", "Money guide", "See how your plan compares with good money habits, with tips you can apply."],
     ["calc", "🧮", "Calculators", "Calculators", "Quick answers: split your money, savings goals, loans, take-home pay and more."],
     ["forecast", "🔭", "Next 12 months", "The next 12 months", "Where your money is heading if things carry on, in a good year and a tough one."],
-    ["settings", "⚙️", "Settings", "Settings and backup", "Your categories, accounts, budgets, backup and account."],
+    ["settings", "⚙️", "Settings", "Settings and backup", "Make the planner yours: the money you started with, your categories, backups and your account."],
   ];
   const HELP = {
     home: ["Record money each time it comes in or goes out (the green + button).", "Plan how much each thing gets this month (Plan).", "Come back here to see how much you can spend each day and what needs attention."],
@@ -2315,7 +2375,7 @@
     advice: ["The guide compares your plan with ranges that work for most people.", "Green means you're in a healthy range. Orange means take a look.", "With Budget Plus, answer a few questions for a plan made just for you."],
     calc: ["Pick a calculator and type your numbers. The answer updates as you type.", "Some answers have a button to put them straight into your budget.", "Your numbers are remembered on this device."],
     forecast: ["This guesses your money for the next 12 months from what you've recorded and planned.", "The good and tough lines show what happens if income goes up or down.", "Change the guesses in “Your assumptions”."],
-    settings: ["Download a backup now and then, so you never lose your budget.", "Add, rename or hide categories here.", "You can keep a personal and a business budget side by side."],
+    settings: ["To change the money you started with, what you expect each month or where you keep money, edit “Your budget basics” and press Save changes. A green ✓ tells you it worked.", "Rename, hide or add categories under Categories.", "Download a backup now and then, so you never lose your budget.", "You can keep a personal and a business budget side by side."],
   };
   const pageOf = (id) => PAGES.find((p) => p[0] === id) || PAGES[0];
   const greet = () => { const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; };
