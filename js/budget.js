@@ -62,7 +62,7 @@
   const sum = (arr, f = (x) => x) => arr.reduce((a, x) => a + f(x), 0);
 
   let S = null;            // saved state
-  let view = "plan";       // current tab
+  let view = "home";       // current section
   let month = thisMonth(); // month on screen
 
   const cur = () => S.currency || "NGN";
@@ -382,22 +382,34 @@
   // ---------- rendering ----------
   function render() {
     paintModelBand();
+    const hero = document.querySelector(".bh");
+    if (hero) hero.classList.toggle("bh--slim", !!(ACCOUNT && S));
+    document.documentElement.classList.toggle("has-bnav", !!(ACCOUNT && S));
     if (!ACCOUNT) return renderGate();
     if (!S) return renderStart();
     const bk = book();
-    const tabs = [["plan", "Plan"], ["track", "Track"], ["pots", "Pots"], ["insights", "Insights"], ["advice", "Money guide"], ["calc", "Calculators"], ["forecast", "12-month forecast"], ["settings", "Settings"]];
+    if (!PAGES.some((x) => x[0] === view)) view = "home";
+    const isNowM = month === thisMonth();
+    const tab = ([k, ic, label]) => `<button class="btab ${view === k ? "is-on" : ""}" data-view="${k}" ${view === k ? 'aria-current="page"' : ""}><span class="btab__i" aria-hidden="true">${ic}</span>${esc(label)}</button>`;
+    const nb = (attr, ic, label, on) => `<button type="button" ${attr} class="${on ? "is-on" : ""}" ${on ? 'aria-current="page"' : ""}><span aria-hidden="true">${ic}</span>${label}</button>`;
     app.innerHTML = `
       ${S.demo ? `<div class="bdemo" role="note"><div><b>Example budget</b><p>These figures are made up, to show you how the planner works. Look around, try the tabs, then start your own.</p></div>
         <button class="bbtn bbtn--neon" type="button" data-demo-end>Start my own budget →</button></div>` : ""}
       <div class="bbar">
-        <div class="bbooks">${S.books.length > 1 ? S.books.map((b) => `<button class="bchip ${b.id === S.book ? "is-on" : ""}" data-book="${b.id}">${esc(b.name)}</button>`).join("") : `<span class="bmuted">${esc(bk.name)} budget</span>`}</div>
-        <div class="bmonth"><button data-month="-1" aria-label="Previous month">‹</button><span>${mLabel(month, true)}</span><button data-month="1" aria-label="Next month">›</button></div>
+        <div class="bbooks">${S.books.length > 1 ? `<span class="bbar__k">Budget:</span>` + S.books.map((b) => `<button class="bchip ${b.id === S.book ? "is-on" : ""}" data-book="${b.id}" ${b.id === S.book ? 'aria-pressed="true"' : 'aria-pressed="false"'}>${esc(b.name)}</button>`).join("") : `<span class="bbar__k">${esc(bk.name)} budget</span>`}</div>
+        <div class="bmonth"><span class="bbar__k">Month:</span><button data-month="-1" aria-label="Previous month">‹</button><span class="bmonth__m">${mLabel(month, true)}</span><button data-month="1" aria-label="Next month">›</button>${isNowM ? "" : `<button type="button" class="bmonth__now" data-month-now>Back to this month</button>`}</div>
       </div>
-      <nav class="btabs" aria-label="Budget sections">${tabs.map(([k, t]) => `<button class="btab ${view === k ? "is-on" : ""}" data-view="${k}">${t}</button>`).join("")}</nav>
+      <nav class="btabs" aria-label="Sections">${PAGES.map(tab).join("")}</nav>
+      <div id="viewHead">${view === "home" ? "" : pageHead(view)}</div>
       <div id="viewBody"></div>
-      <button class="bfab" id="fab" type="button"><b aria-hidden="true">+</b> Add money in or out</button>`;
+      <button class="bfab" id="fab" type="button"><b aria-hidden="true">+</b> Add money in or out</button>
+      <nav class="bnav" aria-label="Quick menu">
+        ${nb('data-view="home"', "🏠", "Home", view === "home")}${nb('data-view="plan"', "📝", "Plan", view === "plan")}
+        <button type="button" class="bnav__add" data-nav-add aria-label="Add money in or out"><span aria-hidden="true">+</span>Add</button>
+        ${nb('data-view="track"', "🧾", "In & out", view === "track")}${nb("data-nav-more", "☰", "More", !["home", "plan", "track"].includes(view))}
+      </nav>`;
     const body = document.getElementById("viewBody");
-    ({ plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, advice: viewAdvice, calc: viewCalc, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
+    ({ home: viewHome, plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, advice: viewAdvice, calc: viewCalc, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
   }
 
   // ----- Account first -----
@@ -474,8 +486,7 @@
       save();
       hello("open");
       try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e2) { /* storage blocked */ }
-      view = "plan"; month = thisMonth(); render();
-      toast("Your budget is ready. Give your money jobs below.");
+      view = "home"; month = thisMonth(); render(); openTour();
     });
     document.getElementById("startImport").addEventListener("click", () => {
       S = newState({ who: f.who.value, start: f.start.value, income: f.income.value, regular: f.regular.value === "1", currency: f.currency.value });
@@ -483,7 +494,7 @@
     });
     document.getElementById("demo").addEventListener("click", () => {
       S = demoState(f.currency.value); S.demo = true; save(); hello("open", { kind: "demo" });
-      view = "plan"; month = thisMonth(); render(); window.scrollTo({ top: app.offsetTop - 80 });
+      view = "home"; month = thisMonth(); render(); window.scrollTo({ top: app.offsetTop - 80 });
     });
   }
 
@@ -493,29 +504,36 @@
     const cats = bookCats();
     const isNow = month === thisMonth();
     const readyCls = r.ready < 0 ? "bstat--bad" : r.ready > 0 ? "bstat--warn" : "bstat--go";
-    const readyText = r.ready < 0 ? "More planned than you have" : r.ready > 0 ? "Still needs a job" : "Every " + (cur() === "NGN" ? "₦aira" : "unit") + " has a job";
+    const readyText = r.ready < 0 ? "You've planned more than you have: lower some amounts" : r.ready > 0 ? "Money with no job yet: give it one below" : "Every " + (cur() === "NGN" ? "₦aira" : "unit") + " has a job";
     const left = sum(cats, (c) => Math.max(0, r.rows[c.id] ? r.rows[c.id].avail : 0));
     const daysLeft = isNow ? daysIn(month) - Number(todayStr().slice(8)) + 1 : 0;
     const flexible = sum(cats.filter((c) => c.type === "spend"), (c) => Math.max(0, r.rows[c.id].avail));
     el.innerHTML = `
       <div class="bhero">
-        <div class="bstat ${readyCls}"><div class="bstat__k">Ready to plan</div><div class="bstat__v">${money(r.ready)}</div><div class="bstat__s">${readyText}</div></div>
-        <div class="bstat"><div class="bstat__k">Money in this month</div><div class="bstat__v">${money(r.received)}</div><div class="bstat__s">${S.regular[S.book] ? "Expected about " + money(S.expected[S.book] || 0) : "Plan only what has arrived"}</div></div>
-        <div class="bstat"><div class="bstat__k">Spent this month</div><div class="bstat__v">${money(r.spent)}</div><div class="bstat__s">${money(left)} left across your plan</div></div>
-        ${isNow ? `<div class="bstat bstat--ink"><div class="bstat__k">Safe to spend today</div><div class="bstat__v">${money(flexible / Math.max(1, daysLeft))}</div><div class="bstat__s">${money(flexible)} in day-to-day categories, ${daysLeft} day${daysLeft === 1 ? "" : "s"} left</div></div>` : ""}
+        <div class="bstat ${readyCls}"><div class="bstat__k">Not planned yet</div><div class="bstat__v">${money(r.ready)}</div><div class="bstat__s">${readyText}</div></div>
+        <div class="bstat"><div class="bstat__k">Came in this month</div><div class="bstat__v">${money(r.received)}</div><div class="bstat__s">${S.regular[S.book] ? "Expected about " + money(S.expected[S.book] || 0) : "Plan only what has arrived"}</div></div>
+        <div class="bstat"><div class="bstat__k">Went out this month</div><div class="bstat__v">${money(r.spent)}</div><div class="bstat__s">${money(left)} left across your plan</div></div>
+        ${isNow ? `<div class="bstat bstat--ink"><div class="bstat__k">You can spend a day</div><div class="bstat__v">${money(flexible / Math.max(1, daysLeft))}</div><div class="bstat__s">on everyday things for the next ${daysLeft} day${daysLeft === 1 ? "" : "s"} (${money(flexible)} left for them)</div></div>` : ""}
       </div>
       ${r.carriedOver > 0 ? `<p class="bnote bnote--warn">Last month you spent ${money(r.carriedOver)} more than planned in some categories, so that came out of this month's money.</p>` : ""}
-      ${r.uncategorised > 0 ? `<p class="bnote bnote--warn">${money(r.uncategorised)} of spending has no category yet. Open <b>Track</b> to sort it.</p>` : ""}
+      ${r.uncategorised > 0 ? `<p class="bnote bnote--warn">${money(r.uncategorised)} of spending has no category yet. <button type="button" class="blink" data-view="track">Sort it in Money in &amp; out →</button></p>` : ""}
       ${isNow && monthsTracked() >= 3 && book().kind === "business" ? upsell("plan-milestone", `${monthsTracked()} months of real records`, "That's what banks and investors ask for. Turn them into a financial model you can take to a lender.") : ""}
       ${r.ready > 0 ? `<p class="bnote">Tip: fill your <b>Needs</b> and <b>bills</b> first, then your <b>pots</b>, then wants. Leftover money in a category rolls into next month.</p>` : ""}
-      <div class="bbtns bnoprint">
-        <button class="bbtn bbtn--sm" id="copyPrev">Copy last month's plan</button>
-        <button class="bbtn bbtn--sm" id="fundPots">Fund pots on schedule</button>
-        <button class="bbtn bbtn--sm" id="useAvg">Plan from my last 3 months</button>
-        <button class="bbtn bbtn--sm" id="priceRise">Add for price rises (${INFLATION.rate}% a year)</button>
-        <button class="bbtn bbtn--sm" id="printBtn">Print</button>
-        <button class="bbtn bbtn--sm" type="button" data-import>Bring in a budget</button>
-        <button class="bbtn bbtn--sm" type="button" data-export>Download or share</button>
+      <details class="btools bnoprint" ${S.toolsOpen ? "open" : ""}>
+        <summary><span aria-hidden="true">⚡</span> Fill my plan for me <small>Quick ways to fill in the amounts below</small></summary>
+        <div class="btools__grid">
+          <button class="btool" id="copyPrev"><b>Copy last month's plan</b><small>Use the same amounts as last month</small></button>
+          <button class="btool" id="useAvg"><b>Plan from what I usually spend</b><small>Uses your average over the last 3 months</small></button>
+          <button class="btool" id="fundPots"><b>Plan my savings pots</b><small>Puts in what each pot needs to be ready on time</small></button>
+          <button class="btool" id="priceRise"><b>Allow for price rises</b><small>Adds a month of inflation (${INFLATION.rate}% a year)</small></button>
+          <button class="btool" type="button" data-do="go:advice"><b>Use the money guide</b><small>Share your money the healthy way</small></button>
+          <button class="btool" type="button" data-do="go:calc"><b>Split my money</b><small>50/30/20 and other methods, in Calculators</small></button>
+        </div>
+      </details>
+      <div class="bbtns bnoprint bplan__more">
+        <button class="bbtn bbtn--sm" type="button" data-import>📥 Bring in a budget I have</button>
+        <button class="bbtn bbtn--sm" type="button" data-export>📤 Download or share</button>
+        <button class="bbtn bbtn--sm" id="printBtn">🖨️ Print</button>
       </div>
       <div id="planGroups"></div>`;
     const groups = groupsOf(cats);
@@ -523,7 +541,7 @@
       const gc = cats.filter((c) => c.group === g);
       return `<section class="bgroup">
         <div class="bgroup__h"><span>${esc(g)}</span><span>${money(sum(gc, (c) => r.rows[c.id].plan))} planned</span></div>
-        <div class="brow brow--head"><span>Category</span><span class="brow__num">Plan</span><span class="brow__num brow__spent">Spent</span><span class="brow__num">Left</span></div>
+        <div class="brow brow--head"><span>What it's for</span><span class="brow__num">Planned <small>(type here)</small></span><span class="brow__num brow__spent">Spent</span><span class="brow__num">Left</span></div>
         ${gc.map((c) => planRow(c, r.rows[c.id])).join("")}
       </section>`;
     }).join("");
@@ -534,6 +552,7 @@
     });
     el.querySelectorAll("[data-fund]").forEach((b) => b.addEventListener("click", () => setPlan(b.dataset.fund, num(b.dataset.amt))));
     document.getElementById("printBtn").addEventListener("click", () => window.print());
+    el.querySelector(".btools").addEventListener("toggle", (e) => { S.toolsOpen = e.target.open ? 1 : 0; save(); });
     document.getElementById("copyPrev").addEventListener("click", () => {
       const prev = (S.plans[S.book] || {})[addMonths(month, -1)];
       if (!prev) return toast("Last month has no plan to copy.");
@@ -542,7 +561,7 @@
     document.getElementById("fundPots").addEventListener("click", () => {
       let n = 0;
       cats.filter((c) => c.type === "pot").forEach((c) => { const p = potNeed(c, r.rows[c.id], month); if (p && p.monthly) { planFor(month, true)[c.id] = p.monthly; n++; } });
-      save(); render(); toast(n ? `Planned ${n} pot${n === 1 ? "" : "s"} on schedule.` : "Give your pots a target first (Pots tab).");
+      save(); render(); toast(n ? `Planned ${n} pot${n === 1 ? "" : "s"} on schedule.` : "Give your pots a target first, on the Savings pots page.");
     });
     document.getElementById("useAvg").addEventListener("click", () => {
       const avg = avgSpend(month, 3).filter((x) => x.avg > 0);
@@ -568,7 +587,7 @@
       const p = potNeed(c, r, month);
       extra = p
         ? `<div class="bpotline"><span>${money(p.have)} saved of ${money(p.target)}${p.due ? " · due " + mLabel(p.due) : ""}</span>${p.monthly && Math.abs(p.monthly - r.plan) >= 100 ? `<button data-fund="${c.id}" data-amt="${p.monthly}">Plan ${money(p.monthly)} to stay on track</button>` : p.left === 0 ? "<span>✓ Fully funded</span>" : "<span>✓ On track</span>"}</div>`
-        : `<div class="bpotline"><span>Set a target in the Pots tab to see how much to save each month.</span></div>`;
+        : `<div class="bpotline"><span>Set a target on the <button type="button" class="blink" data-view="pots">Savings pots</button> page to see how much to save each month.</span></div>`;
     }
     const sub = c.type === "bill" ? "Fixed each month" : c.type === "pot" ? "Pot" : "";
     return `<div class="brow">
@@ -995,6 +1014,7 @@
       });
       save(); render(); toast(n ? `Imported ${n} line${n === 1 ? "" : "s"}${added ? `, ${added} new categor${added === 1 ? "y" : "ies"}` : ""}.` : "Nothing to import. Use: category, amount");
     });
+    document.getElementById("backup").addEventListener("click", () => { S.backupAt = Date.now(); save(); }, true);
     document.getElementById("backup").addEventListener("click", () => download(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }), `xolve-budget-backup-${todayStr()}.json`));
     document.getElementById("restore").addEventListener("change", async (e) => {
       const file = e.target.files[0]; if (!file) return;
@@ -1653,8 +1673,7 @@
 
   function viewCalc(el) {
     S.calc = S.calc || {};
-    el.innerHTML = `<p class="bmuted">Quick calculators for money decisions. They use your budget's figures where they can, and remember what you type on this device.</p>
-      <div class="bgrid bcalcs">${CALCS.map((c) => `<form class="bcard2 bcalc" data-calc="${c.id}"><h3>${esc(c.title)}</h3><p class="bmuted bsmall">${esc(c.intro)}</p>
+    el.innerHTML = `<div class="bgrid bcalcs">${CALCS.map((c) => `<form class="bcard2 bcalc" data-calc="${c.id}"><h3>${esc(c.title)}</h3><p class="bmuted bsmall">${esc(c.intro)}</p>
         <div class="bform bform--2">${c.fields().map(([n, label, type, def]) => {
           const val = S.calc[c.id] && S.calc[c.id][n] !== undefined ? S.calc[c.id][n] : def;
           if (typeof type === "object") return `<label class="bf">${esc(label)}<select name="${n}">${Object.entries(type).map(([k, t]) => `<option value="${k}" ${String(val) === String(k) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
@@ -1721,7 +1740,7 @@
     if (mult === "k" || mult === "thousand") n *= 1e3; else if (mult === "m" || mult === "million") n *= 1e6;
     return neg ? -n : n;
   }
-  const SKIP_RE = /^(sub ?total|total|grand total|totals|balance|net|surplus|deficit|difference|left ?over|remaining|sum|planned|spent|ready to plan|left to plan|money in this month|expected money in|made with|page \d)\b/i;
+  const SKIP_RE = /^(sub ?total|total|grand total|totals|balance|net|surplus|deficit|difference|left ?over|remaining|sum|planned|spent|ready to plan|not planned yet|left to plan|money in this month|expected money in|made with|page \d)\b/i;
   const MONTH_RE = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i;
   // A heading in capitals that names a group (NEEDS, POTS, RUNNING COSTS) or a section (INCOME, EXPENSES): its amount is a subtotal.
   const isHeading = (label) => label === label.toUpperCase() && /[A-Z]{3}/.test(label) && (IN_SECTION.test(label) || OUT_SECTION.test(label) || (S && groupsOf(bookCats(S.book, true)).some((g) => g.toLowerCase() === label.toLowerCase())));
@@ -2118,7 +2137,7 @@
     const fmt = `"${SYM[d.cur] || ""}"#,##0`;
     const plan = [[d.title], [], ["Group", "Category", "Kind", "Planned", "Spent", "Left"]];
     d.groups.forEach((g) => g.cats.forEach((c) => plan.push([g.name, c.name, c.type, c.plan, c.spent, c.left])));
-    plan.push([], ["", "Total", "", d.planned, d.spent, ""], ["", "Money in this month", "", d.received], ["", "Ready to plan", "", d.ready], ["", "Expected money in each month", "", d.expected], [], ["Made with the Xolve Budget Planner · xolve-it.pages.dev/budget"]);
+    plan.push([], ["", "Total", "", d.planned, d.spent, ""], ["", "Money in this month", "", d.received], ["", "Not planned yet", "", d.ready], ["", "Expected money in each month", "", d.expected], [], ["Made with the Xolve Budget Planner · xolve-it.pages.dev/budget"]);
     const ws = XLSX.utils.aoa_to_sheet(plan);
     ws["!cols"] = [{ wch: 22 }, { wch: 30 }, { wch: 10 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
     const range = XLSX.utils.decode_range(ws["!ref"]);
@@ -2146,7 +2165,7 @@
     });
     rowsXml.push(`<w:tr>${cell("Total", { b: true, w: W[0] })}${cell(m(d.planned), { b: true, w: W[1], right: true })}${cell(m(d.spent), { b: true, w: W[2], right: true })}${cell("", { w: W[3] })}</w:tr>`);
     const border = '<w:top w:val="single" w:sz="4" w:color="D0D5DD"/><w:bottom w:val="single" w:sz="4" w:color="D0D5DD"/><w:insideH w:val="single" w:sz="4" w:color="E4E6EA"/>';
-    const body = [para(d.title, { b: true, sz: 36, after: 80 }), para(`Money in this month: ${m(d.received)} · Planned: ${m(d.planned)} · Spent: ${m(d.spent)} · Ready to plan: ${m(d.ready)}`, { color: "5B6470", after: 240 }),
+    const body = [para(d.title, { b: true, sz: 36, after: 80 }), para(`Money in this month: ${m(d.received)} · Planned: ${m(d.planned)} · Spent: ${m(d.spent)} · Not planned yet: ${m(d.ready)}`, { color: "5B6470", after: 240 }),
       `<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:tblBorders>${border}</w:tblBorders><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map((w) => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${rowsXml.join("")}</w:tbl>`,
       para("", { after: 200 }), para("Made with the Xolve Budget Planner · xolve-it.pages.dev/budget", { color: "5B6470", sz: 16 })].join("");
     const enc = (s) => new TextEncoder().encode(s);
@@ -2171,7 +2190,7 @@
     const page = () => { if (y > 780) { doc.addPage(); y = 60; } };
     doc.setFont("Noto", "bold"); doc.setFontSize(20); doc.text(d.title, L, y); y += 22;
     doc.setFont("Noto", "normal"); doc.setFontSize(10); doc.setTextColor(91, 100, 112);
-    doc.text(`Money in this month ${m(d.received)}   ·   Planned ${m(d.planned)}   ·   Spent ${m(d.spent)}   ·   Ready to plan ${m(d.ready)}`, L, y); y += 26;
+    doc.text(`Money in this month ${m(d.received)}   ·   Planned ${m(d.planned)}   ·   Spent ${m(d.spent)}   ·   Not planned yet ${m(d.ready)}`, L, y); y += 26;
     const cols = [[L, "Category", "left"], [370, "Planned", "right"], [455, "Spent", "right"], [R, "Left", "right"]];
     const row = (vals, o = {}) => {
       page();
@@ -2274,6 +2293,161 @@
     sheet.showModal();
   }
 
+  // ---------- Sections, Home and the tour (plain words, one clear next step) ----------
+  // [id, icon, short label, page title, what this page is for]
+  const PAGES = [
+    ["home", "🏠", "Home", "Your money at a glance", "How your month is going, and what to do next."],
+    ["plan", "📝", "Plan", "Plan this month", "Decide how much each thing gets this month. Type an amount next to each one."],
+    ["track", "🧾", "Money in & out", "Money in and out", "Everything that came in or went out this month. Tap a line to change it."],
+    ["pots", "🏺", "Savings pots", "Savings pots", "Put a little aside each month for big costs like rent, school fees and December."],
+    ["insights", "📊", "Where it went", "Where your money went", "See what you spent on, compared with your plan and past months."],
+    ["advice", "💡", "Money guide", "Money guide", "See how your plan compares with good money habits, with tips you can apply."],
+    ["calc", "🧮", "Calculators", "Calculators", "Quick answers: split your money, savings goals, loans, take-home pay and more."],
+    ["forecast", "🔭", "Next 12 months", "The next 12 months", "Where your money is heading if things carry on, in a good year and a tough one."],
+    ["settings", "⚙️", "Settings", "Settings and backup", "Your categories, accounts, budgets, backup and account."],
+  ];
+  const HELP = {
+    home: ["Record money each time it comes in or goes out (the green + button).", "Plan how much each thing gets this month (Plan).", "Come back here to see how much you can spend each day and what needs attention."],
+    plan: ["Each line is something you spend on. Type how much it gets this month in the box.", "Keep going until “Not planned yet” at the top shows ₦0. That means every naira has a job.", "“Left” shows what's still there to spend. Green bars are fine, orange is nearly used up, red is over.", "Money you don't use in a line rolls into next month."],
+    track: ["Tap the green + button to add money that came in or went out.", "Pick what it was for, so your plan stays up to date.", "Tap any line to change or delete it."],
+    pots: ["A pot is money you put aside for a big cost later, like rent or school fees.", "Give a pot a target and a date, and we'll show how much to put in each month.", "Plan that amount on the Plan page and leave it in the pot."],
+    insights: ["The bars compare what you planned with what you spent.", "Look for red lines: those are where money went over.", "Change the month at the top to look back."],
+    advice: ["The guide compares your plan with ranges that work for most people.", "Green means you're in a healthy range. Orange means take a look.", "With Budget Plus, answer a few questions for a plan made just for you."],
+    calc: ["Pick a calculator and type your numbers. The answer updates as you type.", "Some answers have a button to put them straight into your budget.", "Your numbers are remembered on this device."],
+    forecast: ["This guesses your money for the next 12 months from what you've recorded and planned.", "The good and tough lines show what happens if income goes up or down.", "Change the guesses in “Your assumptions”."],
+    settings: ["Download a backup now and then, so you never lose your budget.", "Add, rename or hide categories here.", "You can keep a personal and a business budget side by side."],
+  };
+  const pageOf = (id) => PAGES.find((p) => p[0] === id) || PAGES[0];
+  const greet = () => { const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; };
+  const word = () => (cur() === "NGN" ? "₦aira" : "penny");
+
+  function pageHead(id) {
+    const [, icon, , title, about] = pageOf(id);
+    const help = HELP[id] || [];
+    return `<header class="bpage">
+      ${id !== "home" ? `<button type="button" class="bpage__back" data-view="home">← Home</button>` : ""}
+      <h2 class="bpage__t"><span aria-hidden="true">${icon}</span> ${esc(title)}</h2>
+      <p class="bpage__d">${esc(about)}</p>
+      ${help.length ? `<details class="bhelp"><summary>How does this page work?</summary><ol>${help.map((h) => `<li>${esc(h).replace(/₦0/g, money(0)).replace(/every naira/g, "every " + word())}</li>`).join("")}</ol></details>` : ""}
+    </header>`;
+  }
+
+  function todoList(r, isNow) {
+    const cats = bookCats();
+    const out = [];
+    if (!bookTx().some((t) => t.date.startsWith(month)) && isNow) out.push(["➕", "Record your first money in or out this month", "Do it each time money comes in or goes out. It takes seconds.", "add", "Add money"]);
+    if (r.ready < 0) out.push(["⚠️", `You've planned ${money(-r.ready)} more than you have`, "Lower some amounts on your plan until “Not planned yet” is back to zero.", "go:plan", "Fix my plan"]);
+    else if (r.ready > 0) out.push(["📝", `${money(r.ready)} doesn't have a job yet`, "Give it a job on your plan: a need, a bill, savings or something fun.", "go:plan", "Plan it"]);
+    const over = cats.filter((c) => r.rows[c.id] && r.rows[c.id].avail < 0).sort((a, b) => r.rows[a.id].avail - r.rows[b.id].avail);
+    if (over.length) out.push(["🔴", `${esc(over[0].name)} went over by ${money(-r.rows[over[0].id].avail)}${over.length > 1 ? ` (and ${over.length - 1} more)` : ""}`, "Move money from another line on your plan to cover it.", "go:plan", "Cover it"]);
+    if (r.uncategorised > 0) out.push(["🏷️", `${money(r.uncategorised)} of spending has no category`, "Say what it was for, so your plan stays right.", "go:track", "Sort it"]);
+    const behind = cats.filter((c) => c.type === "pot").map((c) => [c, potNeed(c, r.rows[c.id], month)]).filter(([c, p]) => p && p.monthly && r.rows[c.id].plan + 100 < p.monthly);
+    if (behind.length) out.push(["🏺", `${behind.length} savings pot${behind.length === 1 ? " needs" : "s need"} more this month`, `${esc(behind[0][0].name)} needs ${money(behind[0][1].monthly)} a month to be ready on time.`, "go:plan", "Plan it"]);
+    if (!S.backupAt || Date.now() - S.backupAt > 30 * 864e5) out.push(["💾", "Keep a backup of your budget", "Your budget lives on this device. A backup file means you never lose it.", "go:settings", "Back up"]);
+    return out.slice(0, 4);
+  }
+
+  function viewHome(el) {
+    const r = compute(month);
+    const cats = bookCats();
+    const isNow = month === thisMonth();
+    const daysLeft = isNow ? daysIn(month) - Number(todayStr().slice(8)) + 1 : 0;
+    const flexible = sum(cats.filter((c) => c.type === "spend"), (c) => Math.max(0, r.rows[c.id].avail));
+    const perDay = flexible / Math.max(1, daysLeft);
+    const todo = todoList(r, isNow);
+    const big = !isNow
+      ? `<p class="bbig__k">${mLabel(month, true)}</p><p class="bbig__v">${money(r.spent)} went out</p><p class="bbig__s">and ${money(r.received)} came in. <button type="button" class="blink" data-month-now>Back to this month</button></p>`
+      : !sum(cats, (c) => r.rows[c.id].plan) && r.ready >= 0
+        ? `<p class="bbig__k">Let's get you started</p><p class="bbig__v">Plan your month</p><p class="bbig__s">You have ${money(r.ready)} to work with. Tell the planner how much goes to food, transport, rent and so on, and it will show what you can safely spend each day.</p><button type="button" class="bbtn bbtn--neon bbig__btn" data-do="go:plan">Plan my month →</button>`
+      : r.ready < 0
+        ? `<p class="bbig__k">Careful</p><p class="bbig__v">Your plan is ${money(-r.ready)} more than you have</p><p class="bbig__s">Lower some amounts on your plan so it matches the money you really have.</p>`
+        : `<p class="bbig__k">You can spend about</p><p class="bbig__v">${money(perDay)} a day</p><p class="bbig__s">for the next ${daysLeft} day${daysLeft === 1 ? "" : "s"} on everyday things (food, transport, fun) and stay within your plan.</p>`;
+    const TASKS = [
+      ["add", "➕", "Add money in or out", "Each time you're paid or you spend", true],
+      ["go:plan", "📝", "Plan this month", "Decide how much each thing gets"],
+      ["go:track", "🧾", "See money in & out", "Everything recorded this month"],
+      ["go:pots", "🏺", "Savings pots", "Rent, school fees, emergencies"],
+      ["go:insights", "📊", "Where did my money go?", "Spending compared with your plan"],
+      ["go:advice", "💡", "Money guide", "Is my plan healthy? Tips to apply"],
+      ["go:calc", "🧮", "Calculators", "Loans, savings goals, take-home pay…"],
+      ["go:forecast", "🔭", "Next 12 months", "Where your money is heading"],
+      ["import", "📥", "Bring in a budget I have", "From Excel, Word, PDF, Google or paper"],
+      ["export", "📤", "Download or share", "Excel, Word, PDF, Google Sheets or Docs"],
+      ["go:settings", "⚙️", "Settings and backup", "Categories, backup, your account"],
+    ];
+    el.innerHTML = `
+      <div class="bhome__hi"><h2>${greet()}, ${esc(firstName())} 👋</h2><p>Here's your ${esc(book().name.toLowerCase())} money for <b>${mLabel(month, true)}</b>.</p></div>
+      ${S.uxSeen ? "" : `<div class="bnew" role="note"><span aria-hidden="true">✨</span><p><b>New, simpler look.</b> Everything is where you'd expect, with help on every page.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-tour>Show me around (1 min)</button><button type="button" class="bnew__x" data-ux-ok aria-label="Hide this">×</button></div>`}
+      <section class="bbig ${r.ready < 0 && isNow ? "bbig--bad" : ""}" aria-label="Today">${big}</section>
+      <div class="bthree">
+        <div><span>💰 Came in this month</span><b>${money(r.received)}</b><small>${S.regular[S.book] ? `You expect about ${money(S.expected[S.book] || 0)}` : "Only money that has arrived"}</small></div>
+        <div><span>🛒 Went out this month</span><b>${money(r.spent)}</b><small>Everything you recorded spending</small></div>
+        <div class="${r.ready > 0 ? "is-warn" : r.ready < 0 ? "is-bad" : "is-go"}"><span>📝 Not planned yet</span><b>${money(r.ready)}</b><small>${r.ready === 0 ? `Every ${word()} has a job ✓` : r.ready > 0 ? "Money with no job yet" : "Planned more than you have"}</small></div>
+      </div>
+      <section class="bsec"><h3>What needs your attention</h3>
+        ${todo.length ? `<ul class="btodo">${todo.map(([ic, t, s, act, btn]) => `<li><span class="btodo__i" aria-hidden="true">${ic}</span><div><b>${t}</b><small>${s}</small></div><button type="button" class="bbtn bbtn--sm bbtn--ink" data-do="${act}">${btn}</button></li>`).join("")}</ul>`
+          : `<p class="bok">✅ All good. Keep recording money as it comes and goes.</p>`}
+      </section>
+      <section class="bsec"><h3>What would you like to do?</h3>
+        <div class="btasks">${TASKS.map(([act, ic, t, s, main]) => `<button type="button" class="btask ${main ? "btask--main" : ""}" data-do="${act}"><span class="btask__i" aria-hidden="true">${ic}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>
+      </section>
+      <p class="bhome__foot"><button type="button" class="blink" data-tour>New here? Take the 1-minute tour</button> · Your figures stay on this device. <a href="/budget/privacy/">Privacy</a></p>`;
+  }
+
+  function doAction(act) {
+    if (act === "add") return openAdd();
+    if (act === "import") { if (S.demo) return toast("Start your own budget first, then bring yours in."); return openImport(); }
+    if (act === "export") return openExport();
+    if (act.startsWith("go:")) { view = act.slice(3); render(); window.scrollTo({ top: app.offsetTop - 80 }); }
+  }
+
+  function openMore() {
+    sheet.innerHTML = `<div class="sheet__in">
+      <div class="sheet__top"><h2 id="sheetTitle">Where would you like to go?</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <div class="bmore">${PAGES.map(([id, ic, label, , about]) => `<button type="button" class="bmore__i ${view === id ? "is-on" : ""}" data-more="${id}"><span aria-hidden="true">${ic}</span><b>${esc(label)}</b><small>${esc(about)}</small></button>`).join("")}
+        <button type="button" class="bmore__i" data-more="import"><span aria-hidden="true">📥</span><b>Bring in a budget</b><small>From Excel, Word, PDF, Google or paper.</small></button>
+        <button type="button" class="bmore__i" data-more="export"><span aria-hidden="true">📤</span><b>Download or share</b><small>Excel, Word, PDF, Google Sheets or Docs.</small></button>
+        <button type="button" class="bmore__i" data-more="tour"><span aria-hidden="true">🧭</span><b>Show me around</b><small>A 1-minute tour of the planner.</small></button></div></div>`;
+    sheet.querySelector("[data-close]").addEventListener("click", () => sheet.close());
+    sheet.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.more; sheet.close();
+      if (id === "tour") return openTour();
+      if (id === "import" || id === "export") return doAction(id);
+      doAction("go:" + id);
+    }));
+    sheet.showModal();
+  }
+
+  const TOUR = [
+    ["👋", "Welcome to your budget planner", `This helps you decide what every ${"₦aira"} is for <b>before</b> you spend it, so money stops disappearing. Here's how it works, in four steps.`],
+    ["➕", "1. Record money as it comes and goes", "Each time you're paid or you spend, tap the green <b>+ Add money</b> button. Type the amount and pick what it was for. That's it."],
+    ["📝", "2. Plan the month", "On <b>Plan</b>, type how much each thing gets: food, transport, rent and so on. Keep going until <b>Not planned yet</b> shows zero."],
+    ["🏠", "3. Check Home", "<b>Home</b> tells you how much you can spend each day, and lists anything that needs your attention, with a button to fix it."],
+    ["🧰", "4. Helpful extras, whenever you want them", "Savings pots, calculators, a money guide, bringing in a budget you already have, and downloading yours as Excel, Word or PDF. They're all on Home and in the menu."],
+    ["✅", "You can't break anything", "Everything can be changed later. Each page has a <b>How does this page work?</b> link, and you can take this tour again from Home. Keep a backup in Settings now and then."],
+  ];
+  function openTour(step = 0) {
+    const [ic, t, body] = TOUR[step];
+    const last = step === TOUR.length - 1;
+    sheet.innerHTML = `<div class="sheet__in btour">
+      <div class="sheet__top"><span class="btour__n">Step ${step + 1} of ${TOUR.length}</span><button class="sheet__x" type="button" data-close aria-label="Close the tour">×</button></div>
+      <div class="btour__ic" aria-hidden="true">${ic}</div>
+      <h2 id="sheetTitle">${esc(t)}</h2>
+      <p>${body.replace("₦aira", word())}</p>
+      <div class="btour__dots" aria-hidden="true">${TOUR.map((_, i) => `<i class="${i === step ? "is-on" : ""}"></i>`).join("")}</div>
+      <div class="bbtns btour__btns">
+        ${step ? `<button type="button" class="bbtn" data-tstep="${step - 1}">← Back</button>` : `<button type="button" class="bbtn" data-tskip>Skip</button>`}
+        <button type="button" class="bbtn bbtn--neon" ${last ? "data-tdone" : `data-tstep="${step + 1}"`}>${last ? "Start using it →" : "Next →"}</button>
+      </div></div>`;
+    const done = () => { S.uxSeen = 1; save(); sheet.close(); view = "home"; render(); };
+    sheet.querySelector("[data-close]").addEventListener("click", done);
+    sheet.querySelector("[data-tskip]")?.addEventListener("click", done);
+    sheet.querySelector("[data-tdone]")?.addEventListener("click", done);
+    sheet.querySelectorAll("[data-tstep]").forEach((b) => b.addEventListener("click", () => openTour(Number(b.dataset.tstep))));
+    if (!sheet.open) sheet.showModal();
+    sheet.querySelector(".btour .bbtn--neon").focus();
+  }
+
   // ---------- events ----------
   app.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -2295,7 +2469,13 @@
     if (b.hasAttribute("data-export")) { openExport(); return; }
     if (b.hasAttribute("data-plan-refresh")) { refreshPlan(true); return; }
     if (b.dataset.go) { view = b.dataset.go; render(); window.scrollTo({ top: app.offsetTop - 80 }); return; }
-    if (b.dataset.view) { view = b.dataset.view; render(); }
+    if (b.dataset.do) { doAction(b.dataset.do); return; }
+    if (b.hasAttribute("data-tour")) { openTour(); return; }
+    if (b.hasAttribute("data-ux-ok")) { S.uxSeen = 1; save(); render(); return; }
+    if (b.hasAttribute("data-month-now")) { month = thisMonth(); render(); return; }
+    if (b.hasAttribute("data-nav-add")) { openAdd(); return; }
+    if (b.hasAttribute("data-nav-more")) { openMore(); return; }
+    if (b.dataset.view) { view = b.dataset.view; render(); if (app.getBoundingClientRect().top < 0) window.scrollTo({ top: app.offsetTop - 80 }); }
     else if (b.dataset.book) { S.book = b.dataset.book; save(); render(); }
     else if (b.dataset.month) { month = addMonths(month, Number(b.dataset.month)); render(); }
     else if (b.id === "fab") openAdd();
