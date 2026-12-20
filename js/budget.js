@@ -521,7 +521,7 @@
     el.innerHTML = `
       <div class="bhero">
         <div class="bstat ${readyCls}"><div class="bstat__k">Not planned yet</div><div class="bstat__v">${money(r.ready)}</div><div class="bstat__s">${readyText}</div></div>
-        <div class="bstat"><div class="bstat__k">Came in this month</div><div class="bstat__v">${money(r.received)}</div><div class="bstat__s">${incomeNote(r)}</div></div>
+        <button type="button" class="bstat bstat--btn" data-came-in><div class="bstat__k">Came in this month</div><div class="bstat__v">${money(r.received)}</div><div class="bstat__s">${incomeNote(r)}</div><i class="bthree__go">See or change ›</i></button>
         <div class="bstat"><div class="bstat__k">Went out this month</div><div class="bstat__v">${money(r.spent)}</div><div class="bstat__s">${money(left)} left across your plan</div></div>
         ${isNow ? `<div class="bstat bstat--ink"><div class="bstat__k">You can spend a day</div><div class="bstat__v">${money(flexible / Math.max(1, daysLeft))}</div><div class="bstat__s">on everyday things for the next ${daysLeft} day${daysLeft === 1 ? "" : "s"} (${money(flexible)} left for them)</div></div>` : ""}
       </div>
@@ -1120,8 +1120,47 @@
   function usage() {
     const n = {}; bookTx().forEach((t) => { if (t.cat) n[t.cat] = (n[t.cat] || 0) + 1; }); return n;
   }
-  function openAdd(edit) {
-    const t = edit || { kind: "out", date: todayStr(), acct: S.lastAcct || S.accounts[0] };
+  // "Came in this month": what makes up the figure, and how to change each part
+  function openCameIn() {
+    const r = compute(month);
+    const ins = bookTx().filter((t) => t.kind === "in" && t.date.startsWith(month)).sort((a, b) => b.date.localeCompare(a.date));
+    const start = ins.find((t) => t.start), rest = ins.filter((t) => !t.start);
+    const exp = num(S.expected[S.book]), steady = S.regular[S.book];
+    const day = (d) => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    const row = (t, title, sub) => `<li><b>${esc(title)}</b><span class="bamt is-in">+${money(t.amt)}</span>
+      <span class="bsub"><span>${esc(sub)}</span><span><button type="button" data-ci-edit="${t.id}">✏️ Change</button> · <button type="button" data-ci-del="${t.id}">Delete</button></span></span></li>`;
+    sheet.innerHTML = `<div class="sheet__in bci">
+      <div class="sheet__top"><h2>💰 What came in, ${mLabel(month, true)}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">This total is simply the money you've recorded coming in this month. To change it, change or delete an entry below, or add one you missed.</p>
+      <div class="bci__total"><span>Total so far</span><b>${money(r.received)}</b></div>
+      ${ins.length ? `<ul class="blist">
+        ${start ? row(start, "Money you started with", `Your opening balance · ${day(start.date)} · ${start.acct}`) : ""}
+        ${rest.map((t) => row(t, t.note || "Money in", `${day(t.date)} · ${t.acct}`)).join("")}
+      </ul>` : `<p class="bok">Nothing recorded yet this month. When pay, a sale or a gift arrives, add it below.</p>`}
+      <button type="button" class="bbtn bbtn--neon bci__add" data-ci-add>+ Add money that came in</button>
+      <div class="bci__exp">
+        <div><b>${steady && exp ? `You expect ${money(exp)} a month` : exp ? `You expect about ${money(exp)} a month` : "No monthly amount set"}</b>
+        <small>${steady && exp ? (r.coming > 0 ? `${money(r.coming)} of it hasn't been recorded yet, but because your pay is steady you can already plan it. When it lands, add it above and this gap closes.` : "All of it has arrived ✓") : "Used for your forecasts. Only money you record counts as having arrived."}</small></div>
+        <button type="button" class="bbtn bbtn--sm" data-ci-settings>Change</button>
+      </div>
+    </div>`;
+    sheet.showModal();
+    sheet.querySelector("[data-ci-add]").addEventListener("click", () => { sheet.close(); openAdd(null, { kind: "in" }); });
+    sheet.querySelector("[data-ci-settings]").addEventListener("click", () => {
+      sheet.close(); view = "settings"; render();
+      const f = document.querySelector('#setMain [name="expected"]'); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); f.select(); }
+    });
+    sheet.querySelectorAll("[data-ci-edit]").forEach((b) => b.addEventListener("click", () => { sheet.close(); openAdd(S.tx.find((x) => x.id === b.dataset.ciEdit)); }));
+    sheet.querySelectorAll("[data-ci-del]").forEach((b) => b.addEventListener("click", () => {
+      const t = S.tx.find((x) => x.id === b.dataset.ciDel);
+      if (!t || !confirm(`Delete ${money(t.amt)}${t.start ? " (the money you started with)" : ""}?`)) return;
+      S.tx = S.tx.filter((x) => x.id !== t.id && !(t.link && x.id === t.link.id));
+      save(); render(); openCameIn(); toast("Deleted.");
+    }));
+  }
+
+  function openAdd(edit, preset) {
+    const t = edit || { kind: "out", date: todayStr(), acct: S.lastAcct || S.accounts[0], ...(preset || {}) };
     const n = usage();
     const cats = bookCats().filter((c) => c.id === t.cat || !c.archived).sort((a, b) => (n[b.id] || 0) - (n[a.id] || 0));
     const isBiz = book().kind === "business";
@@ -2453,9 +2492,9 @@
       ${S.uxSeen ? "" : `<div class="bnew" role="note"><span aria-hidden="true">✨</span><p><b>New, simpler look.</b> Everything is where you'd expect, with help on every page.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-tour>Show me around (1 min)</button><button type="button" class="bnew__x" data-ux-ok aria-label="Hide this">×</button></div>`}
       <section class="bbig ${r.ready < 0 && isNow ? "bbig--bad" : ""}" aria-label="Today">${big}</section>
       <div class="bthree">
-        <div><span>💰 Came in this month</span><b>${money(r.received)}</b><small>${incomeNote(r)}</small></div>
-        <div><span>🛒 Went out this month</span><b>${money(r.spent)}</b><small>Everything you recorded spending</small></div>
-        <div class="${r.ready > 0 ? "is-warn" : r.ready < 0 ? "is-bad" : "is-go"}"><span>📝 Not planned yet</span><b>${money(r.ready)}</b><small>${r.ready === 0 ? `Every ${word()} has a job ✓` : r.ready > 0 ? "Money with no job yet" : "Planned more than you have"}</small></div>
+        <button type="button" data-came-in><span>💰 Came in this month</span><b>${money(r.received)}</b><small>${incomeNote(r)}</small><i class="bthree__go">See or change ›</i></button>
+        <button type="button" data-view="track"><span>🛒 Went out this month</span><b>${money(r.spent)}</b><small>Everything you recorded spending</small><i class="bthree__go">See or change ›</i></button>
+        <button type="button" data-view="plan" class="${r.ready > 0 ? "is-warn" : r.ready < 0 ? "is-bad" : "is-go"}"><span>📝 Not planned yet</span><b>${money(r.ready)}</b><small>${r.ready === 0 ? `Every ${word()} has a job ✓` : r.ready > 0 ? "Money with no job yet" : "Planned more than you have"}</small><i class="bthree__go">${r.ready > 0 ? "Plan it ›" : "Open my plan ›"}</i></button>
       </div>
       <section class="bsec"><h3>What needs your attention</h3>
         ${todo.length ? `<ul class="btodo">${todo.map(([ic, t, s, act, btn]) => `<li><span class="btodo__i" aria-hidden="true">${ic}</span><div><b>${t}</b><small>${s}</small></div><button type="button" class="bbtn bbtn--sm bbtn--ink" data-do="${act}">${btn}</button></li>`).join("")}</ul>`
@@ -2547,6 +2586,7 @@
     if (b.hasAttribute("data-ux-ok")) { S.uxSeen = 1; save(); render(); return; }
     if (b.hasAttribute("data-month-now")) { month = thisMonth(); render(); return; }
     if (b.hasAttribute("data-nav-add")) { openAdd(); return; }
+    if (b.hasAttribute("data-came-in")) { openCameIn(); return; }
     if (b.hasAttribute("data-nav-more")) { openMore(); return; }
     if (b.dataset.view) { view = b.dataset.view; render(); if (app.getBoundingClientRect().top < 0) window.scrollTo({ top: app.offsetTop - 80 }); }
     else if (b.dataset.book) { S.book = b.dataset.book; save(); render(); }

@@ -459,7 +459,9 @@
 .bbig--bad .bbig__v { color: #B42318; font-size: clamp(22px, 3.4vw, 30px); }
 .bbig--bad .bbig__s { color: var(--ink); }
 .bthree { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-bottom: 26px; }
-.bthree > div { background: var(--surface); border-radius: var(--radius-sm); padding: 14px 16px; display: grid; gap: 2px; }
+.bthree > div, .bthree > button { background: var(--surface); border-radius: var(--radius-sm); padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.bthree > button { font: inherit; color: inherit; text-align: left; border: 2px solid transparent; cursor: pointer; transition: border-color .15s, transform .15s; }
+.bthree > button:hover { border-color: var(--ink); transform: translateY(-2px); }
 .bthree span { font-weight: 700; font-size: 15px; color: var(--muted); }
 .bthree b { font-size: 24px; letter-spacing: -0.02em; }
 .bthree small { color: var(--muted); font-size: 14px; }
@@ -644,3 +646,15 @@
 .bquick small { color: #B9BCC4; font-size: 14.5px; }
 .bquick .bbtn { background: var(--neon); color: #111214; border-color: var(--neon); }
 @media (min-width: 721px) and (max-height: 820px) { .xcalc__keys button { min-height: 42px; } .xcalc__keys--sci button { min-height: 32px; } .xcalc__screen { min-height: 80px; } .xcalc__v { font-size: 34px; } }
+.bthree__go { font-style: normal; font-weight: 800; font-size: 14px; color: var(--ink); margin-top: 6px; }
+.bstat--btn { font: inherit; color: inherit; text-align: left; cursor: pointer; border: 2px solid transparent; width: 100%; }
+.bstat--btn:hover { border-color: var(--ink); }
+.bci .bmuted { margin: 0 0 14px; }
+.bci__total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px; border-radius: var(--radius-sm); background: #E6FDF1; margin-bottom: 10px; }
+.bci__total span { font-weight: 700; color: #007A3D; }
+.bci__total b { font-size: 26px; letter-spacing: -0.02em; }
+.bci .blist button { font: inherit; font-weight: 700; background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: underline; }
+.bci__add { width: 100%; min-height: 48px; margin: 12px 0 16px; }
+.bci__exp { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--surface); }
+.bci__exp div { display: grid; gap: 4px; }
+.bci__exp small { color: var(--muted); font-size: 14px; }
