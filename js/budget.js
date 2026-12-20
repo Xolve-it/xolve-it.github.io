@@ -1690,7 +1690,7 @@
   const OCR_BASE = (IS_DESKTOP ? SITE : "") + VENDOR + "ocr/";
   const GOOGLE_CLIENT = "870647332127-bhjpcu3tt9i92334ooti658vbcoc67k8.apps.googleusercontent.com";
   // Saving straight into Google Drive needs the Drive API switched on for this Google project. Until then: save the file, then upload it.
-  const GOOGLE_DRIVE_READY = false;
+  const GOOGLE_DRIVE_READY = true;
   const isPro = () => planOf() !== "free";
   const loaded = {};
   function loadScript(src) {
