@@ -4,9 +4,9 @@
    A zero-based ("give every ₦aira a job") budget with envelope
    roll-over, savings pots for lump sums (rent, school fees, ajo),
    two-tap spending entry, and a 12-month cash forecast that works
-   like a small financial model. It can hand its figures to the
+   like a small Financial Model. It can hand its figures to the
    Financial Model order page, and take a monthly plan back from a
-   Xolve financial model (Settings → Import a plan).
+   Xolve Financial Model (Settings → Import a plan).
 
    Everything is stored in this browser only (localStorage). Nothing
    is sent anywhere unless the person chooses "Send my figures to Xolve"
@@ -247,7 +247,7 @@
     const amt = P && S && SYM[S.currency] ? P.label("finance", { plain: true, cur: S.currency }) : "";
     return amt ? "From " + amt + (S.currency === "NGN" ? " (launch offer)" : "") : "";
   };
-  function upsell(where, title, text, cta = "Get my financial model →") {
+  function upsell(where, title, text, cta = "Get my Financial Model →") {
     const price = modelPrice();
     return `<div class="bup" data-up="${where}">
       <div><b>${title}</b><p>${text}${price ? ` <span class="bup__price">${esc(price)}</span>` : ""}</p></div>
@@ -431,7 +431,7 @@
         <div class="bmonth"><span class="bbar__k">Month:</span><button data-month="-1" aria-label="Previous month">‹</button><span class="bmonth__m">${mLabel(month, true)}</span><button data-month="1" aria-label="Next month">›</button>${isNowM ? "" : `<button type="button" class="bmonth__now" data-month-now>Back to this month</button>`}</div>
         <button type="button" class="bme" data-profile aria-label="Your profile, settings and sign out">${avatar(34)}<span class="bme__n">${firstName()}</span><span class="bme__c" aria-hidden="true">▾</span></button>
       </div>
-      <nav class="btabs" aria-label="Sections">${PAGES.map(tab).join("")}</nav>
+      <nav class="btabs" aria-label="Sections">${PAGES.filter((x) => x[0] !== "forecast" || view === "forecast").map(tab).join("")}</nav>
       <div id="viewHead">${view === "home" ? "" : pageHead(view)}</div>
       <div id="viewBody"></div>
       <button class="bfab" id="fab" type="button"><b aria-hidden="true">+</b> Add money in or out</button>
@@ -442,7 +442,7 @@
         ${nb('data-view="track"', "🧾", "In & out", view === "track")}${nb("data-nav-more", "☰", "More", !["home", "plan", "track"].includes(view))}
       </nav>`;
     const body = document.getElementById("viewBody");
-    ({ home: viewHome, plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, advice: viewAdvice, calc: viewCalc, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
+    ({ home: viewHome, plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, advice: viewAdvice, calc: viewCalc, cashflow: viewCashflow, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
   }
 
   // ----- Account first -----
@@ -556,7 +556,7 @@
       </div>
       ${r.carriedOver > 0 ? `<p class="bnote bnote--warn">Last month you spent ${money(r.carriedOver)} more than planned in some categories, so that came out of this month's money.</p>` : ""}
       ${r.uncategorised > 0 ? `<p class="bnote bnote--warn">${money(r.uncategorised)} of spending has no category yet. <button type="button" class="blink" data-view="track">Sort it in Money in &amp; out →</button></p>` : ""}
-      ${isNow && monthsTracked() >= 3 && book().kind === "business" ? upsell("plan-milestone", `${monthsTracked()} months of real records`, "That's what banks and investors ask for. Turn them into a financial model you can take to a lender.") : ""}
+      ${isNow && monthsTracked() >= 3 && book().kind === "business" ? upsell("plan-milestone", `${monthsTracked()} months of real records`, "That's what banks and investors ask for. Turn them into a Financial Model you can take to a lender.") : ""}
       ${r.ready > 0 ? `<p class="bnote">Tip: fill your <b>Needs</b> and <b>bills</b> first, then your <b>pots</b>, then wants. Leftover money in a category rolls into next month.</p>` : ""}
       <details class="btools bnoprint" ${S.toolsOpen ? "open" : ""}>
         <summary><span aria-hidden="true">⚡</span> Fill my plan for me <small>Quick ways to fill in the amounts below</small></summary>
@@ -580,7 +580,7 @@
       const gc = cats.filter((c) => c.group === g);
       return `<section class="bgroup">
         <div class="bgroup__h"><span>${esc(g)}</span><span>${money(sum(gc, (c) => r.rows[c.id].plan))} planned</span></div>
-        <div class="brow brow--head"><span>What it's for</span><span class="brow__num">Planned <small>(type here)</small></span><span class="brow__num brow__spent">Spent</span><span class="brow__num">Left</span></div>
+        <div class="brow brow--head"><span>What it's for</span><span class="brow__num">Planned <small>(type here)</small></span><span class="brow__num brow__spent">Spent <small>(type or slide)</small></span><span class="brow__num">Left</span></div>
         ${gc.map((c) => planRow(c, r.rows[c.id])).join("")}
       </section>`;
     }).join("");
@@ -588,6 +588,28 @@
     el.querySelectorAll("input[data-plan]").forEach((inp) => {
       inp.addEventListener("change", () => setPlan(inp.dataset.plan, num(inp.value)));
       inp.addEventListener("keydown", (e) => { if (e.key === "Enter") inp.blur(); });
+    });
+    // Spent: type a new total, or drag the bar. The figures update as you go; letting go saves.
+    const live = (row, v) => {
+      const budget = num(row.dataset.budget), left = budget - v;
+      const sp = row.querySelector("[data-spent]"); if (sp && document.activeElement !== sp) sp.value = v ? Math.round(v) : "";
+      const lf = row.querySelector(".brow__left"); if (lf) { lf.textContent = money(left); lf.className = "brow__left " + (left < 0 ? "is-neg" : left === 0 ? "is-zero" : ""); }
+      const sl = row.querySelector("[data-slide]");
+      if (sl) {
+        sl.style.setProperty("--p", (Math.min(100, (v / num(sl.max)) * 100)).toFixed(1) + "%");
+        const used = budget > 0 ? v / budget : (v > 0 ? 2 : 0);
+        sl.classList.toggle("is-over", left < 0); sl.classList.toggle("is-near", left >= 0 && used > 0.85);
+        sl.setAttribute("aria-valuetext", `${money(v)} spent, ${money(left)} left`);
+      }
+    };
+    el.querySelectorAll("input[data-spent]").forEach((inp) => {
+      inp.addEventListener("input", () => live(inp.closest(".brow"), num(inp.value)));
+      inp.addEventListener("change", () => setSpent(inp.dataset.spent, num(inp.value)));
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") inp.blur(); });
+    });
+    el.querySelectorAll("input[data-slide]").forEach((sl) => {
+      sl.addEventListener("input", () => live(sl.closest(".brow"), num(sl.value)));
+      sl.addEventListener("change", () => setSpent(sl.dataset.slide, num(sl.value)));
     });
     el.querySelectorAll("[data-fund]").forEach((b) => b.addEventListener("click", () => setPlan(b.dataset.fund, num(b.dataset.amt))));
     document.getElementById("printBtn").addEventListener("click", () => window.print());
@@ -618,6 +640,23 @@
     });
   }
 
+  // Set what's been spent in a category this month. Recorded entries stay as they are; one
+  // "updated on the plan" entry makes up the difference (and goes away when it's back to zero).
+  function setSpent(cid, total) {
+    total = Math.max(0, Math.round(total));
+    const mt = S.tx.filter((t) => t.book === S.book && t.kind === "out" && t.cat === cid && t.date.startsWith(month));
+    const adj = mt.find((t) => t.adj), base = sum(mt.filter((t) => !t.adj), (t) => t.amt);
+    const need = total - base;
+    if (adj) { if (need === 0) S.tx = S.tx.filter((t) => t !== adj); else adj.amt = need; }
+    else if (need !== 0) {
+      const date = month === thisMonth() ? todayStr() : month < thisMonth() ? `${month}-${pad(daysIn(month))}` : `${month}-01`;
+      S.tx.push({ id: uid(), book: S.book, date, kind: "out", amt: need, cat: cid, acct: S.lastAcct || S.accounts[0], note: "Updated on the plan", adj: true });
+    }
+    const c = S.cats.find((k) => k.id === cid);
+    save(); render();
+    toast(`✓ ${c ? c.name : "Spent"}: ${money(total)} spent this month.`);
+  }
+
   function planRow(c, r) {
     const pct = r.plan + r.carry > 0 ? Math.min(100, (r.spent / (r.plan + r.carry)) * 100) : (r.spent > 0 ? 100 : 0);
     const barCls = r.avail < 0 ? "is-over" : pct > 85 ? "is-near" : "";
@@ -629,12 +668,17 @@
         : `<div class="bpotline"><span>Set a target on the <button type="button" class="blink" data-view="pots">Savings pots</button> page to see how much to save each month.</span></div>`;
     }
     const sub = c.type === "bill" ? "Fixed each month" : c.type === "pot" ? "Pot" : "";
-    return `<div class="brow">
+    const budget = r.plan + r.carry;
+    const mx = Math.max(budget > 0 ? budget * 1.25 : 0, r.spent * 1.1, budget > 0 ? 0 : 20000);
+    const step = [50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000].find((v) => v >= mx / 300) || 250000;
+    const top = Math.ceil(mx / step) * step;
+    const slider = c.type !== "pot" ? `<input type="range" class="bslide ${barCls}" data-slide="${c.id}" min="0" max="${top}" step="${step}" value="${Math.round(r.spent)}" style="--p:${Math.min(100, (r.spent / top) * 100).toFixed(1)}%;--mark:${budget > 0 ? ((budget / top) * 100).toFixed(1) : -5}%" aria-label="Slide to set what you've spent on ${esc(c.name)}" aria-valuetext="${esc(money(r.spent))} spent, ${esc(money(r.avail))} left">` : "";
+    return `<div class="brow" data-budget="${budget}">
       <span class="brow__name">${esc(c.name)}${sub ? `<small>${sub}${r.carry > 0 ? " · " + money(r.carry) + " rolled in" : ""}</small>` : r.carry > 0 ? `<small>${money(r.carry)} rolled in</small>` : ""}</span>
       <input class="binp" data-plan="${c.id}" inputmode="decimal" value="${r.plan ? Math.round(r.plan) : ""}" placeholder="0" aria-label="Plan for ${esc(c.name)}">
-      <span class="brow__num brow__spent">${r.spent ? money(r.spent) : "–"}</span>
+      <span class="brow__spent"><input class="binp binp--spent" data-spent="${c.id}" inputmode="decimal" value="${r.spent ? Math.round(r.spent) : ""}" placeholder="0" aria-label="Spent on ${esc(c.name)}"></span>
       <span class="brow__left ${r.avail < 0 ? "is-neg" : r.avail === 0 ? "is-zero" : ""}">${money(r.avail)}</span>
-      ${c.type !== "pot" ? `<div class="bbarline"><i class="${barCls}" style="width:${pct.toFixed(1)}%"></i></div>` : ""}
+      ${slider}
       ${extra}
     </div>`;
   }
@@ -661,7 +705,7 @@
       lastDay = t.date;
       const title = t.kind === "in" ? (t.note || "Money in") : t.kind === "move" ? `Moved ${esc(t.acct)} → ${esc(t.to)}` : esc(catName(t.cat));
       const sub = [t.kind === "out" && t.note ? esc(t.note) : "", t.kind !== "move" ? esc(t.acct) : ""].filter(Boolean).join(" · ");
-      return `${day}<li><b>${t.kind === "in" ? esc(title) : title}</b><span class="bamt ${t.kind === "in" ? "is-in" : ""}">${t.kind === "in" ? "+" : t.kind === "out" ? "−" : ""}${money(t.amt).replace("−", "")}</span>
+      return `${day}<li><b>${t.kind === "in" ? esc(title) : title}</b><span class="bamt ${t.kind === "in" || t.amt < 0 ? "is-in" : ""}">${t.kind === "in" || (t.kind === "out" && t.amt < 0) ? "+" : t.kind === "out" ? "−" : ""}${money(t.amt).replace("−", "")}</span>
         <span class="bsub"><span>${sub}${t.link ? " · linked to " + esc((S.books.find((b) => b.id === t.link.book) || {}).name || "") : ""}</span><span><button data-edit="${t.id}">Edit</button> · <button data-del="${t.id}">Delete</button></span></span></li>`;
     }).join("");
     el.innerHTML = `
@@ -720,7 +764,7 @@
       ${(() => {
         const needs = monthlyNeeds(month);
         const big = pots.filter((c) => num(c.target) && needs && num(c.target) >= needs * 3 && !/rent|school|emergency|december|festiv/i.test(c.name))[0];
-        return big ? `<div style="grid-column:1/-1">${upsell("pots-loan", `Thinking of a loan for ${esc(big.name)}?`, `Saving ${money(num(big.target))} takes time. A financial model shows what a loan would really cost each month, and whether your budget can carry it.`, "See if a loan makes sense →")}</div>` : "";
+        return big ? `<div style="grid-column:1/-1">${upsell("pots-loan", `Thinking of a loan for ${esc(big.name)}?`, `Saving ${money(num(big.target))} takes time. A Financial Model shows what a loan would really cost each month, and whether your budget can carry it.`, "See if a loan makes sense →")}</div>` : "";
       })()}
       <div class="bcard2"><h3>Add a pot</h3><p class="bmuted">A car, a wedding, a new generator, Japa savings… anything with a price and a date.</p>
         <form class="bform" id="newPot"><label class="bf">Name<input name="name" maxlength="60" required></label><div class="bbtns"><button class="bbtn bbtn--sm" type="submit">Add pot</button></div></form></div>
@@ -776,7 +820,7 @@
           <p><b style="font-size:26px">${money(needs)}</b> a month</p>
           <p class="bmuted">What your ${isBiz ? "business needs to keep its doors open" : "household needs for the basics"}: ${isBiz ? "cost of sales, running costs and fixed bills" : "needs and fixed bills"}. Know this number in a slow month.</p>
           ${cover != null ? `<p class="bmuted">Your ${esc(emergency.name.toLowerCase())} covers <b>${cover.toFixed(1)} months</b> of it${cover < 3 ? ". Aim for 3." : ". Well done."}</p>` : ""}</div>
-        ${isBiz ? `<div style="grid-column:1/-1">${upsell("insights-business", "Ready for a loan, an investor or a bigger shop?", monthsTracked() >= 2 ? `You have ${monthsTracked()} months of real figures here. A Xolve financial model turns them into the profit, cash-flow and loan figures a bank expects.` : "Keep tracking for two or three months, then turn your real figures into the profit, cash-flow and loan figures a bank expects.")}</div>` : ""}
+        ${isBiz ? `<div style="grid-column:1/-1">${upsell("insights-business", "Ready for a loan, an investor or a bigger shop?", monthsTracked() >= 2 ? `You have ${monthsTracked()} months of real figures here. A Xolve Financial Model turns them into the profit, cash-flow and loan figures a bank expects.` : "Keep tracking for two or three months, then turn your real figures into the profit, cash-flow and loan figures a bank expects.")}</div>` : ""}
         <div class="bcard2"><h3>Price-rise check</h3>
           <p class="bmuted">Prices in Nigeria rose <b>${INFLATION.rate}%</b> over the last year (food: ${INFLATION.food}%; ${INFLATION.label}).</p>
           <p>If that carries on, your ${money(needs)} of monthly needs will cost about <b>${money(inYear)}</b> this time next year. Plan for it, or find where to trim.</p>
@@ -785,7 +829,85 @@
   }
   const changeText = (a, b) => { if (!b) return ""; const p = ((a - b) / b) * 100; return `${p >= 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(0)}%`; };
 
-  // ----- 12-month forecast: a small financial model built from the budget -----
+  // ----- Cash flow: month by month, the last 3 months, this month and the next 3 -----
+  function cashBefore(m) {
+    return sum(bookTx().filter((t) => t.date.slice(0, 7) < m), (t) => (t.kind === "in" ? t.amt : t.kind === "out" ? -t.amt : 0));
+  }
+  function monthFlow(m) {
+    const tx = bookTx().filter((t) => t.date.startsWith(m));
+    return {
+      m, start: cashBefore(m),
+      opening: sum(tx.filter((t) => t.kind === "in" && t.start), (t) => t.amt),
+      inn: sum(tx.filter((t) => t.kind === "in" && !t.start), (t) => t.amt),
+      out: sum(tx.filter((t) => t.kind === "out"), (t) => t.amt),
+    };
+  }
+  function viewCashflow(el) {
+    const m0 = thisMonth(), isBiz = book().kind === "business";
+    const first = [S.created.slice(0, 7), ...bookTx().map((t) => t.date.slice(0, 7))].sort()[0];
+    const past = [-3, -2, -1, 0].map((i) => addMonths(m0, i)).filter((m) => m >= first).map(monthFlow);
+    past.forEach((r) => { r.net = r.inn - r.out; r.end = r.start + r.opening + r.net; });
+    const now = past[past.length - 1];
+    // What's likely by the end of this month: expected pay still to come, and the rest of the plan spent.
+    const r = compute(m0);
+    const stillToSpend = sum(bookCats().filter((c) => c.type !== "pot"), (c) => Math.max(0, r.rows[c.id] ? r.rows[c.id].avail : 0));
+    const projEnd = now.end + (r.coming || 0) - stillToSpend;
+    const soFar = { inn: now.inn, out: now.out, end: now.end };
+    // This month's column shows the whole month as expected, so it joins up with the forecast.
+    now.inn += r.coming || 0; now.out += stillToSpend; now.net = now.inn - now.out; now.end = projEnd; now.exp = true;
+    const inp = forecastInputs();
+    const ahead = runForecast(inp, { from: addMonths(m0, 1), n: 3, cash: projEnd }).map((x, i, a) => ({ m: x.m, start: i ? a[i - 1].cash : projEnd, inn: x.income, out: x.costs + x.lumps, lumps: x.lumps, lumpNames: x.lumpNames, net: x.income - x.costs - x.lumps, end: x.cash, fc: true }));
+    const full = past.filter((x) => x.m < m0);
+    const avgNet = full.length ? sum(full, (x) => x.net) / full.length : null;
+    const cols = [...past, ...ahead];
+    const maxAbs = Math.max(1, ...cols.map((x) => Math.abs(x.net)));
+    const prev = full[full.length - 1], prev2 = full[full.length - 2];
+    const chg = (a, b) => (b ? Math.round(((a - b) / b) * 100) : null);
+    const notes = [];
+    if (prev && prev2) {
+      const ci = chg(prev.inn, prev2.inn), co = chg(prev.out, prev2.out);
+      if (ci !== null) notes.push(`In ${LONG[Number(prev.m.slice(5)) - 1]}, money in was ${ci >= 0 ? "up" : "down"} <b>${Math.abs(ci)}%</b> on the month before.`);
+      if (co !== null) notes.push(`Money out was ${co >= 0 ? "up" : "down"} <b>${Math.abs(co)}%</b>${co > 10 ? ": worth a look on <button type=\"button\" class=\"blink\" data-view=\"insights\">Where it went</button>" : "."}`);
+    }
+    if ((r.coming || 0) > 0 || stillToSpend > 0) notes.push(`By the end of ${LONG[Number(m0.slice(5)) - 1]} you should have about <b>${money(projEnd)}</b>: that's ${money(soFar.end)} now${(r.coming || 0) > 0 ? `, plus ${money(r.coming)} of pay still to come` : ""}${stillToSpend > 0 ? `, less ${money(stillToSpend)} still to spend on your plan` : ""}.`);
+    if (avgNet !== null) notes.push(avgNet >= 0 ? `On average you keep <b>${money(avgNet)}</b> a month. That's money that can work for you in a pot.` : `On average <b>${money(-avgNet)}</b> more goes out than comes in each month.${now.end > 0 ? ` At that pace, your cash lasts about <b>${Math.max(0, Math.floor(now.end / -avgNet))} month${Math.floor(now.end / -avgNet) === 1 ? "" : "s"}</b>.` : ""}`);
+    const lowAhead = ahead.find((x) => x.end < 0);
+    if (lowAhead) notes.push(`⚠️ Cash looks set to dip below zero in <b>${mLabel(lowAhead.m, true)}</b>${lowAhead.lumps ? ` when ${esc(lowAhead.lumpNames.join(" and "))} is due` : ""}. Plan for it now.`);
+    const th = (x) => `<th class="${x.fc ? "is-fc" : ""} ${x.m === m0 ? "is-now" : ""}">${MONTHS[Number(x.m.slice(5)) - 1]}${x.m === m0 ? "<small>expected</small>" : x.fc ? "<small>forecast</small>" : ""}</th>`;
+    const td = (x, v, cls = "") => `<td class="${x.fc ? "is-fc" : ""} ${x.m === m0 ? "is-now" : ""} ${cls}">${money(v)}</td>`;
+    const plus = hasPlus(book().kind) || S.demo;
+    const advisory = /^business-/.test(planOf());
+    el.innerHTML = `
+      <div class="bhero">
+        <div class="bstat"><div class="bstat__k">Cash now</div><div class="bstat__v">${money(soFar.end)}</div><div class="bstat__s">Across all your accounts</div></div>
+        <div class="bstat ${soFar.inn - soFar.out < 0 ? "bstat--warn" : "bstat--go"}"><div class="bstat__k">This month so far</div><div class="bstat__v">${soFar.inn - soFar.out >= 0 ? "+" : ""}${money(soFar.inn - soFar.out)}</div><div class="bstat__s">${money(soFar.inn)} in, ${money(soFar.out)} out</div></div>
+        ${avgNet !== null ? `<div class="bstat ${avgNet < 0 ? "bstat--warn" : ""}"><div class="bstat__k">An average month</div><div class="bstat__v">${avgNet >= 0 ? "+" : ""}${money(avgNet)}</div><div class="bstat__s">Over the last ${full.length} full month${full.length === 1 ? "" : "s"}</div></div>` : ""}
+        <div class="bstat bstat--ink"><div class="bstat__k">In 3 months</div><div class="bstat__v">${money(ahead[2].end)}</div><div class="bstat__s">Likely cash by the end of ${mLabel(ahead[2].m, true)}</div></div>
+      </div>
+      <div class="bcard2">
+        <h3>Month by month</h3>
+        <div class="bflow" aria-hidden="true">${cols.map((x) => `<div class="bflow__c ${x.fc ? "is-fc" : ""}"><div class="bflow__bar"><i class="${x.net < 0 ? "is-neg" : ""}" style="height:${Math.max(3, (Math.abs(x.net) / maxAbs) * 100).toFixed(0)}%"></i></div><b>${x.net >= 0 ? "+" : "−"}${short(Math.abs(x.net)).replace("−", "")}</b><span>${MONTHS[Number(x.m.slice(5)) - 1]}</span></div>`).join("")}</div>
+        <div class="btable-wrap"><table class="btable bcf"><thead><tr><th></th>${cols.map(th).join("")}</tr></thead><tbody>
+          <tr><th>Cash at start</th>${cols.map((x) => td(x, x.start)).join("")}</tr>
+          ${cols.some((x) => x.opening) ? `<tr><th>Money you started with</th>${cols.map((x) => td(x, x.opening || 0)).join("")}</tr>` : ""}
+          <tr><th>${isBiz ? "Sales and money in" : "Money in"}</th>${cols.map((x) => td(x, x.inn, "is-in")).join("")}</tr>
+          <tr><th>Money out</th>${cols.map((x) => td(x, -x.out)).join("")}</tr>
+          <tr class="bcf__net"><th>Net for the month</th>${cols.map((x) => td(x, x.net, x.net < 0 ? "is-neg" : "is-in")).join("")}</tr>
+          <tr class="bcf__end"><th>Cash at end</th>${cols.map((x) => td(x, x.end, x.end < 0 ? "is-neg" : "")).join("")}</tr>
+        </tbody></table></div>
+        <p class="bsmall bmuted">Past months are what you recorded. The next 3 months use your expected money in, your plan or usual spending (whichever is higher), price rises of ${inp.inflation}% a year and any savings pots that fall due. This month's column is what's recorded so far${(r.coming || 0) > 0 ? ", plus the pay you're expecting" : ""}, with the rest of your plan spent.</p>
+      </div>
+      ${notes.length ? `<div class="bcard2"><h3>💬 What it's telling you</h3><ul class="bcf__notes">${notes.map((n) => `<li>${n}</li>`).join("")}</ul></div>` : ""}
+      <div class="bgrid bcf__more">
+        ${plus ? `<div class="bcard2"><h3>🔭 Your long-range forecast</h3><p class="bmuted">Up to 3 years ahead, with good and tough years and danger-month warnings.</p><div class="bbtns"><button class="bbtn bbtn--ink" type="button" data-view="forecast">Look further ahead</button></div></div>`
+          : `<div class="bcard2 bcf__plus"><p class="kicker">✨ ${isBiz ? "Business Plus" : "Budget Plus"}</p><h3>See up to 3 years ahead</h3><p class="bmuted">A smarter forecast that learns your trend, shows good and tough years, and warns you before cash runs short.</p><div class="bbtns"><button class="bbtn bbtn--neon" type="button" data-upgrade="${isBiz ? "business-plus" : "personal-plus"}">See what's included</button></div></div>`}
+        <div class="bcard2"><h3>📈 A Financial Model</h3><p class="bmuted">For a loan, investors or a big decision: profit and loss, balance sheet and cash flow, built by Xolve from your real figures and ready for a bank.${modelPrice() ? ` <b>${esc(modelPrice())}</b>` : ""}</p><div class="bbtns"><button class="bbtn" type="button" data-model="cashflow">Get my Financial Model →</button></div></div>
+        ${isBiz ? `<div class="bcard2"><h3>🧾 Accounting Advisory</h3><p class="bmuted">Xolve reviews your budget lines and tells you how to treat each one in your books: running cost or asset, what's tax-deductible, VAT, depreciation, and how it shows in your accounts.</p>
+          <div class="bbtns">${advisory ? `<a class="bbtn bbtn--ink" href="mailto:get.xolutions@gmail.com?subject=${encodeURIComponent("Accounting Advisory request (@" + (ACCOUNT ? ACCOUNT.username : "") + ")")}">Ask about my budget lines</a><span class="bsmall bmuted">Included in your plan</span>` : `<button class="bbtn" type="button" data-upgrade="business-plus">Included with Business plans</button>`}</div></div>` : ""}
+      </div>`;
+  }
+
+  // ----- 12-month forecast: a small Financial Model built from the budget -----
   function forecastInputs() {
     const f = S.forecast[S.book] || {};
     const start = thisMonth();
@@ -806,16 +928,16 @@
     return bookCats().filter((c) => c.type !== "pot").map((c) => ({ c, amt: Math.max(num(plan[c.id]), avg[c.id] || 0) }));
   }
 
-  function runForecast(inp, { incomeAdj = 0, priceAdj = 0 } = {}) {
-    const m0 = thisMonth();
+  function runForecast(inp, { incomeAdj = 0, priceAdj = 0, from = thisMonth(), n = 12, cash: startCash } = {}) {
+    const m0 = from;
     const base = costBase();
     const pots = bookCats().filter((c) => c.type === "pot" && num(c.target) && c.due);
     const gIn = Math.pow(1 + inp.growth / 100, 1 / 12);
     const gPx = Math.pow(1 + (inp.inflation + priceAdj) / 100, 1 / 12);
     const variableShare = sum(base.filter((x) => x.c.variable), (x) => x.amt) / Math.max(1, inp.income);
-    let cash = inp.cash;
+    let cash = startCash ?? inp.cash;
     const rows = [];
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < n; i++) {
       const m = addMonths(m0, i);
       const income = inp.income * (1 + incomeAdj) * Math.pow(gIn, i);
       let costs = sum(base.filter((x) => !x.c.variable), (x) => x.amt) * Math.pow(gPx, i);
@@ -828,29 +950,61 @@
     return rows;
   }
 
-  function forecastAll() {
+  function forecastAll(n = 12) {
     const inp = forecastInputs();
-    const base = runForecast(inp);
-    const tough = runForecast(inp, { incomeAdj: -0.2, priceAdj: 5 });
-    const good = runForecast(inp, { incomeAdj: 0.15 });
+    n = Math.max(12, n);
+    const base = runForecast(inp, { n });
+    const tough = runForecast(inp, { incomeAdj: -0.2, priceAdj: 5, n });
+    const good = runForecast(inp, { incomeAdj: 0.15, n });
     const fixed = sum(costBase().filter((x) => !x.c.variable), (x) => x.amt);
     const varRatio = inp.income ? sum(costBase().filter((x) => x.c.variable), (x) => x.amt) / inp.income : 0;
     const breakEven = varRatio < 1 ? fixed / (1 - varRatio) : null;
     return { inp, base, tough, good, breakEven, firstNeg: base.find((r) => r.cash < 0), brief: modelBrief(inp, base, tough, breakEven) };
   }
 
-  function viewForecast(el) {
-    const { inp, base, tough, good, breakEven, firstNeg } = forecastAll();
+  // Income trend from what's been recorded: last 3 months against the 3 before, as a yearly rate.
+  function suggestedGrowth() {
+    const now = avgIncome(thisMonth(), 3), before = avgIncome(addMonths(thisMonth(), -3), 3);
+    if (!now || !before || monthsTracked() < 6) return null;
+    const g = (Math.pow(now / before, 4) - 1) * 100;
+    return Math.max(-50, Math.min(100, Math.round(g)));
+  }
+  function forecastLocked(el) {
     const isBiz = book().kind === "business";
-    const end = base[11].cash, endT = tough[11].cash;
+    el.innerHTML = `<div class="block">
+      <div class="block__art" aria-hidden="true"><svg viewBox="0 0 320 120"><path d="M0 90 C40 80 60 95 100 70 S170 40 210 55 S280 20 320 30" /><path class="t" d="M0 90 C40 85 60 100 100 88 S170 80 210 92 S280 85 320 96" /><path class="g" d="M0 90 C40 70 60 80 100 55 S170 25 210 30 S280 5 320 8" /></svg></div>
+      <p class="kicker">✨ Budget Plus</p>
+      <h2>See years ahead, not weeks</h2>
+      <p class="bmuted">Your free <b>Cash flow</b> page shows the next 3 months. With ${isBiz ? "Business Plus" : "Budget Plus"}, look up to <b>3 years</b> ahead with a forecast that learns from your own records.</p>
+      <ul class="ticks">
+        <li><b>12, 24 or 36 months</b> ahead, month by month</li>
+        <li><b>Good year and tough year</b> lines next to your expected path</li>
+        <li><b>Danger-month warnings</b> before cash runs short, with what's causing it</li>
+        <li><b>Learns your trend</b>: suggests your growth from your real income</li>
+        <li><b>Big payments built in</b>: rent, school fees and other pots land in the right month</li>
+        ${isBiz ? "<li><b>Break-even sales</b>: what you need to sell each month to cover every cost</li>" : ""}
+      </ul>
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="button" data-upgrade="${isBiz ? "business-plus" : "personal-plus"}">Unlock with ${isBiz ? "Business Plus" : "Budget Plus"}</button><button class="bbtn" type="button" data-view="cashflow">Open my free Cash flow</button></div>
+    </div>`;
+  }
+
+  function viewForecast(el) {
+    if (!hasPlus(book().kind) && !S.demo) return forecastLocked(el);
+    const horizon = [12, 24, 36].includes((S.forecast[S.book] || {}).n) ? S.forecast[S.book].n : 12;
+    const { inp, base, tough, good, breakEven, firstNeg } = forecastAll(horizon);
+    const isBiz = book().kind === "business";
+    const last = base.length - 1;
+    const end = base[last].cash, endT = tough[last].cash;
+    const sg = suggestedGrowth();
     el.innerHTML = `
       <div class="bhero">
-        <div class="bstat ${end < 0 ? "bstat--bad" : "bstat--go"}"><div class="bstat__k">Cash in 12 months</div><div class="bstat__v">${money(end)}</div><div class="bstat__s">Base case, ${mLabel(base[11].m)}</div></div>
-        <div class="bstat ${firstNeg ? "bstat--bad" : "bstat--go"}"><div class="bstat__k">Danger month</div><div class="bstat__v">${firstNeg ? mLabel(firstNeg.m) : "None"}</div><div class="bstat__s">${firstNeg ? (firstNeg.lumps ? `${esc(firstNeg.lumpNames.join(" and "))} (${money(firstNeg.lumps)}) is due and cash runs short` : "Cash runs out here unless something changes") : "Cash stays above zero all year"}</div></div>
+        <div class="bstat ${end < 0 ? "bstat--bad" : "bstat--go"}"><div class="bstat__k">Cash in ${horizon} months</div><div class="bstat__v">${money(end)}</div><div class="bstat__s">Base case, ${mLabel(base[last].m)}</div></div>
+        <div class="bstat ${firstNeg ? "bstat--bad" : "bstat--go"}"><div class="bstat__k">Danger month</div><div class="bstat__v">${firstNeg ? mLabel(firstNeg.m) : "None"}</div><div class="bstat__s">${firstNeg ? (firstNeg.lumps ? `${esc(firstNeg.lumpNames.join(" and "))} (${money(firstNeg.lumps)}) is due and cash runs short` : "Cash runs out here unless something changes") : `Cash stays above zero for all ${horizon} months`}</div></div>
         <div class="bstat ${endT < 0 ? "bstat--warn" : ""}"><div class="bstat__k">If times get tough</div><div class="bstat__v">${money(endT)}</div><div class="bstat__s">Money in −20%, prices 5 points higher</div></div>
         ${isBiz && breakEven ? `<div class="bstat bstat--ink"><div class="bstat__k">Break-even sales</div><div class="bstat__v">${money(breakEven)}</div><div class="bstat__s">a month, to cover all costs</div></div>` : ""}
       </div>
-      ${firstNeg ? upsell("forecast-danger", `Cash runs short in ${mLabel(firstNeg.m, true)}. What are your options?`, `A Xolve financial model tests the fixes before you commit: a loan or overdraft, new prices, moving a big payment, or cutting a cost. You get the numbers for each, in plain English.`, "Find my options →") : ""}
+      ${firstNeg ? upsell("forecast-danger", `Cash runs short in ${mLabel(firstNeg.m, true)}. What are your options?`, `A Xolve Financial Model tests the fixes before you commit: a loan or overdraft, new prices, moving a big payment, or cutting a cost. You get the numbers for each, in plain English.`, "Find my options →") : ""}
+      <div class="bhz" role="group" aria-label="How far ahead"><span>How far ahead:</span>${[12, 24, 36].map((n) => `<button type="button" class="bchip ${n === horizon ? "is-on" : ""}" data-hz="${n}" aria-pressed="${n === horizon}">${n / 12} year${n > 12 ? "s" : ""}</button>`).join("")}</div>
       <div class="bgrid">
         <form class="bcard2" id="fcForm">
           <h3>Your assumptions</h3>
@@ -858,7 +1012,7 @@
           <div class="bform bform--2">
             <label class="bf">Cash today<input name="cash" inputmode="decimal" value="${Math.round(inp.cash)}"></label>
             <label class="bf">${isBiz ? "Sales" : "Money in"} a month<input name="income" inputmode="decimal" value="${Math.round(inp.income)}"></label>
-            <label class="bf">${isBiz ? "Sales" : "Income"} growth a year (%)<input name="growth" inputmode="decimal" value="${inp.growth}"></label>
+            <label class="bf">${isBiz ? "Sales" : "Income"} growth a year (%)<input name="growth" inputmode="decimal" value="${inp.growth}">${sg !== null && sg !== inp.growth ? `<small>✨ Your records suggest <b>${sg}%</b>. <button type="button" class="blink" id="useSg">Use it</button></small>` : ""}</label>
             <label class="bf">Price rises a year (%)<input name="inflation" inputmode="decimal" value="${inp.inflation}"><small>Nigeria: ${INFLATION.rate}% (${INFLATION.label})</small></label>
           </div>
           <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="submit">Update forecast</button><button class="bbtn bbtn--sm" type="button" id="fcReset">Reset to my budget</button></div>
@@ -871,7 +1025,7 @@
         </div>
       </div>
       <div class="bcard2" style="margin-top:16px">
-        <h3>Month by month (base case)</h3>
+        <h3>Month by month (base case, ${horizon} months)</h3>
         <div class="btable-wrap"><table class="btable"><thead><tr><th>Month</th><th>${isBiz ? "Sales" : "Money in"}</th><th>Costs</th><th>Big payments</th><th>Cash at month end</th></tr></thead>
         <tbody>${base.map((r) => `<tr class="${r.lumps ? "is-lump" : ""}"><td>${mLabel(r.m)}</td><td>${money(r.income)}</td><td>${money(r.costs)}</td><td title="${esc(r.lumpNames.join(", "))}">${r.lumps ? money(r.lumps) + " <span class='bmuted'>" + esc(r.lumpNames.join(", ")) + "</span>" : "–"}</td><td class="${r.cash < 0 ? "is-neg" : ""}">${money(r.cash)}</td></tr>`).join("")}</tbody></table></div>
       </div>
@@ -879,7 +1033,7 @@
         <div class="bmodel">
           <div>
             <p class="kicker kicker--dark">From budget to bankable</p>
-            <h2 style="font-size:26px;letter-spacing:-.02em">Turn this forecast into a full financial model</h2>
+            <h2 style="font-size:26px;letter-spacing:-.02em">Turn this forecast into a full Financial Model</h2>
             <p class="bmuted">Applying for a loan, pitching investors or planning a big move? Xolve builds a model a bank will trust, starting from your real numbers.</p>
             <ul class="bmuted"><li>Profit and loss, balance sheet and cash flow</li><li>Loan repayments, break-even and scenarios</li><li>A monthly plan you can load straight back into this budget</li></ul>
           </div>
@@ -892,10 +1046,12 @@
     const f = document.getElementById("fcForm");
     f.addEventListener("submit", (e) => {
       e.preventDefault();
-      S.forecast[S.book] = { cash: num(f.cash.value), income: num(f.income.value), growth: num(f.growth.value), inflation: num(f.inflation.value) };
+      S.forecast[S.book] = { cash: num(f.cash.value), income: num(f.income.value), growth: num(f.growth.value), inflation: num(f.inflation.value), n: horizon };
       save(); render(); toast("Forecast updated.");
     });
-    document.getElementById("fcReset").addEventListener("click", () => { delete S.forecast[S.book]; save(); render(); });
+    document.getElementById("fcReset").addEventListener("click", () => { S.forecast[S.book] = horizon !== 12 ? { n: horizon } : undefined; if (!S.forecast[S.book]) delete S.forecast[S.book]; save(); render(); });
+    el.querySelectorAll("[data-hz]").forEach((b) => b.addEventListener("click", () => { S.forecast[S.book] = Object.assign({}, S.forecast[S.book], { n: Number(b.dataset.hz) }); save(); render(); }));
+    const us = document.getElementById("useSg"); if (us) us.addEventListener("click", () => { f.growth.value = sg; f.requestSubmit(); });
     document.getElementById("toModel").addEventListener("click", () => goModel("figures"));
   }
 
@@ -934,11 +1090,12 @@
     let lo = Math.min(...all), hi = Math.max(...all);
     if (hi === lo) hi = lo + 1;
     const padv = (hi - lo) * 0.08; lo -= padv; hi += padv;
-    const x = (i) => L + (i * (W - L - R)) / 11;
+    const len = series[0].length, every = Math.max(2, Math.round(len / 6));
+    const x = (i) => L + (i * (W - L - R)) / Math.max(1, len - 1);
     const y = (v) => T + ((hi - v) * (H - T - B)) / (hi - lo);
     const path = (rows) => rows.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(r.cash).toFixed(1)}`).join(" ");
     const ticks = [hi - padv, (hi + lo) / 2, lo + padv].map((v) => `<text x="${L - 10}" y="${y(v) + 6}" text-anchor="end">${short(v)}</text><line class="axis" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>`).join("");
-    const months = series[0].map((r, i) => (i % 2 === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${MONTHS[Number(r.m.slice(5)) - 1]}</text>` : "")).join("");
+    const months = series[0].map((r, i) => (i % every === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${MONTHS[Number(r.m.slice(5)) - 1]}${len > 12 ? " ’" + r.m.slice(2, 4) : ""}</text>` : "")).join("");
     return `<svg class="bchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cash forecast chart">${ticks}${lo < 0 && hi > 0 ? `<line class="zero" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>` : ""}${months}
       <path class="l-good" d="${path(series[1])}"/><path class="l-tough" d="${path(series[2])}"/><path class="l-base" d="${path(series[0])}"/></svg>`;
   }
@@ -1025,7 +1182,7 @@
           <h3 id="s-move">📦 Bring in &amp; download</h3>
           <p class="bmuted">Already have a budget in Excel, Word, a PDF, Google Sheets or on paper? Bring it in. Need yours as a file? Download it as Excel, Word or PDF, or open it in Google Sheets or Docs.</p>
           <div class="bbtns"><button class="bbtn bbtn--ink" type="button" data-import>📥 Bring in a budget</button><button class="bbtn" type="button" data-export>📤 Download or share</button></div>
-          <details class="bset__more"><summary>Paste a plan from a Xolve financial model</summary>
+          <details class="bset__more"><summary>Paste a plan from a Xolve Financial Model</summary>
             <form id="importPlan">
               <p class="bmuted">Your model's <b>Budget export</b> sheet has one line per category. Paste it here to set ${mLabel(month, true)}'s plan. Any spreadsheet works: category name, then amount.</p>
               <label class="bf">Category, amount<textarea name="csv" rows="5" placeholder="Stock and materials, 450000&#10;Staff wages, 180000&#10;Marketing, 25000"></textarea></label>
@@ -1051,7 +1208,7 @@
         <div class="bcard2 bset__card">
           <h3>✨ More from Xolve</h3>
           <ul class="blist">
-            <li><b>Financial model</b><span class="bamt bsmall">${esc(modelPrice())}</span><span class="bsub"><span>For a loan, investors or a big decision, built from your real figures.</span><span><button type="button" data-model="settings-model">Get started</button></span></span></li>
+            <li><b>Financial Model</b><span class="bamt bsmall">${esc(modelPrice())}</span><span class="bsub"><span>For a loan, investors or a big decision, built from your real figures.</span><span><button type="button" data-model="settings-model">Get started</button></span></span></li>
             <li><b>Ledger Terminal</b><span class="bamt bsmall"></span><span class="bsub"><span>Stock, sales, receipts and who owes you, for a business that has outgrown a budget.</span><span><button type="button" data-site="/start/ledger/">Learn more</button></span></span></li>
             <li><b>Budget Plus</b><span class="bamt bsmall">${esc(planOf() === "free" ? (window.XolvePricing && window.XolvePricing.amount ? "From " + money(window.XolvePricing.amount("budgetPersonal", S.currency), S.currency) + "/month" : "") : PLAN_NAMES[planOf()])}</span><span class="bsub"><span>A money plan made from your own figures, monthly check-ins from the Xolve team, and business reports and tax set-asides for businesses.</span><span><button type="button" data-upgrade="">${planOf() === "free" ? "See plans" : "Change plan"}</button></span></span></li>
           </ul>
@@ -1633,8 +1790,8 @@
     const price = (key, y) => (P && P.amount ? P.amount(key, c, y) : 0);
     const cards = [
       ["personal-plus", "Personal Plus", "budgetPersonal", "Your own money plan, a step-by-step order, a monthly check-in from a Xolve person, help within a working day."],
-      ["business-plus", "Business Plus", "budgetBusiness", "Business money plan, monthly tax set-aside, a monthly one-page report for your bank, 20% off a financial model. Includes Personal Plus."],
-      ["business-pro", "Business Pro", "budgetPro", "Everything in Business Plus, with a Xolve financial model built from your budget and kept up to date. Three levels, from a yearly forecast to a 3-year investor model."],
+      ["business-plus", "Business Plus", "budgetBusiness", "Business money plan, monthly tax set-aside, a monthly one-page report for your bank, 20% off a Financial Model. Includes Personal Plus."],
+      ["business-pro", "Business Pro", "budgetPro", "Everything in Business Plus, with a Xolve Financial Model built from your budget and kept up to date. Three levels, from a yearly forecast to a 3-year investor model."],
     ];
     return `<div class="bplus__cards">${cards.map(([k, name, key, text]) => `<div class="bplus__card ${k === highlight ? "is-star" : ""}">
       <b>${name}</b><span class="bplus__price">${price(key) ? (k === "business-pro" ? "<small>from </small>" : "") + money(price(key), c) + "<small>/month</small>" : ""}</span>
@@ -2444,7 +2601,8 @@
     ["insights", "📊", "Where it went", "Where your money went", "See what you spent on, compared with your plan and past months."],
     ["advice", "💡", "Money guide", "Money guide", "See how your plan compares with good money habits, with tips you can apply."],
     ["calc", "🧮", "Calculators", "Calculators", "An everyday calculator, plus ready-made ones for savings goals, loans, take-home pay and more."],
-    ["forecast", "🔭", "Next 12 months", "The next 12 months", "Where your money is heading if things carry on, in a good year and a tough one."],
+    ["cashflow", "💧", "Cash flow", "Cash flow", "Money in and out month by month: the last 3 months, this month and the next 3."],
+    ["forecast", "🔭", "Look ahead", "Look further ahead", "Up to 3 years ahead, in a good year and a tough one. Part of Budget Plus."],
     ["settings", "⚙️", "Settings", "Settings and backup", "Make the planner yours: the money you started with, your categories, backups and your account."],
   ];
   const HELP = {
@@ -2455,6 +2613,7 @@
     insights: ["The bars compare what you planned with what you spent.", "Look for red lines: those are where money went over.", "Change the month at the top to look back."],
     advice: ["The guide compares your plan with ranges that work for most people.", "Green means you're in a healthy range. Orange means take a look.", "With Budget Plus, answer a few questions for a plan made just for you."],
     calc: ["For quick sums, tap the 🧮 button in the corner on any page. It has Standard and Scientific modes, and can put the answer straight into the box you were typing in.", "Or pick a ready-made calculator below and type your numbers. The answer updates as you type.", "Some answers have a button to put them straight into your budget.", "Your numbers are remembered on this device."],
+    cashflow: ["Each column is a month: what you had at the start, what came in, what went out, and what was left.", "The last three columns are a forecast from your expected money in and your plan.", "Green bars are months you kept money; red bars are months more went out than came in."],
     forecast: ["This guesses your money for the next 12 months from what you've recorded and planned.", "The good and tough lines show what happens if income goes up or down.", "Change the guesses in “Your assumptions”."],
     settings: ["To change the money you started with, what you expect each month or where you keep money, edit “Your budget basics” and press Save changes. A green ✓ tells you it worked.", "Rename, hide or add categories under Categories.", "Download a backup now and then, so you never lose your budget.", "You can keep a personal and a business budget side by side."],
   };
@@ -2511,7 +2670,8 @@
       ["go:insights", "📊", "Where did my money go?", "Spending compared with your plan"],
       ["go:advice", "💡", "Money guide", "Is my plan healthy? Tips to apply"],
       ["go:calc", "🧮", "Calculators", "Loans, savings goals, take-home pay…"],
-      ["go:forecast", "🔭", "Next 12 months", "Where your money is heading"],
+      ["go:cashflow", "💧", "Cash flow", "Month by month, and the next 3 months"],
+      ["go:forecast", "🔭", "Look further ahead", "Up to 3 years, with Budget Plus"],
       ["import", "📥", "Bring in a budget I have", "From Excel, Word, PDF, Google or paper"],
       ["export", "📤", "Download or share", "Excel, Word, PDF, Google Sheets or Docs"],
       ["go:settings", "⚙️", "Settings and backup", "Categories, backup, your account"],
@@ -2612,7 +2772,7 @@
   }
 
   const TOUR = [
-    ["👋", "Welcome to your budget planner", `This helps you decide what every ${"₦aira"} is for <b>before</b> you spend it, so money stops disappearing. Here's how it works, in four steps.`],
+    ["👋", "Welcome to your Budget Planner", `This helps you decide what every ${"₦aira"} is for <b>before</b> you spend it, so money stops disappearing. Here's how it works, in four steps.`],
     ["➕", "1. Record money as it comes and goes", "Each time you're paid or you spend, tap the green <b>+ Add money</b> button. Type the amount and pick what it was for. That's it."],
     ["📝", "2. Plan the month", "On <b>Plan</b>, type how much each thing gets: food, transport, rent and so on. Keep going until <b>Not planned yet</b> shows zero."],
     ["🏠", "3. Check Home", "<b>Home</b> tells you how much you can spend each day, and lists anything that needs your attention, with a button to fix it."],
@@ -2725,7 +2885,7 @@
   window.addEventListener("appinstalled", () => { installPrompt = null; paintGetApp(); });
   paintGetApp();
 
-  // The "Need a full financial model?" band under the planner.
+  // The "Need a full Financial Model?" band under the planner.
   const band = document.getElementById("modelBand");
   function paintModelBand() {
     if (!band) return;

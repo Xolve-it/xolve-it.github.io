@@ -30,7 +30,7 @@
     care:    { NGN: 3000,  was: { NGN: 5000 },  USD: 19,  GBP: 15,  EUR: 17,  per: "month" },
     cloud:   { NGN: 10000, was: { NGN: 20000 }, USD: 149, GBP: 119, EUR: 139 },
     // Budget Plus (Budget Planner subscriptions): price a month, and "yr" = price for a whole year.
-    // The Business Pro tiers include financial models.
+    // The Business Pro tiers include Financial Models.
     budgetPersonal:   { NGN: 1000,  USD: 2,  GBP: 2,  EUR: 2,  per: "month", yr: { NGN: 10000,  USD: 20,  GBP: 16,  EUR: 18 } },
     budgetBusiness:   { NGN: 2500,  USD: 5,  GBP: 4,  EUR: 5,  per: "month", yr: { NGN: 20000,  USD: 40,  GBP: 32,  EUR: 40 } },
     budgetPro:        { NGN: 5000,  USD: 12, GBP: 9,  EUR: 11, per: "month", yr: { NGN: 60000,  USD: 144, GBP: 108, EUR: 132 } },

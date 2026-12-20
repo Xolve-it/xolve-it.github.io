@@ -20,7 +20,7 @@
   const MONEY = { NGN: "₦2 million", USD: "$8,000", GBP: "£6,000", EUR: "€7,000" };
   const XOLUTIONS = {
     finance: {
-      service: "Financial model", price: "finance", title: "Financial model",
+      service: "Financial Model", price: "finance", title: "Financial Model",
       delivery: "usually 1–2 weeks",
       includes: ["A model your bank, investors or board will trust", "Built around how your business really makes money", "A plain-English walkthrough of every number"],
       ask: "Tell us about your business, and what you need the numbers for",
@@ -65,10 +65,10 @@
     business: ["Business money plan: profit, owner's pay, tax and running costs split from your sales and margin, put into your budget in one tap",
       "Tax set-aside: how much VAT and income tax to put away each month, so nothing surprises you",
       "A monthly one-page business report from the Xolve team you can show your bank or partners",
-      "Everything in Personal Plus for your own money", "20% off a Xolve financial model or Ledger Terminal"],
-    pro: ["Everything in Business Plus", "A 12-month financial model built from your budget: sales, costs, profit and cash, ready for a bank",
+      "Everything in Personal Plus for your own money", "20% off a Xolve Financial Model or Ledger Terminal"],
+    pro: ["Everything in Business Plus", "A 12-month Financial Model built from your budget: sales, costs, profit and cash, ready for a bank",
       "Your model updated once a year with your real figures", "A walkthrough of the model with a Xolve analyst"],
-    growth: ["Everything in Pro Starter", "Your financial model updated every quarter with your real figures",
+    growth: ["Everything in Pro Starter", "Your Financial Model updated every quarter with your real figures",
       "A 45-minute review call every quarter: prices, cash and next steps", "Up to 3 businesses or branches"],
     premier: ["Everything in Pro Growth", "A detailed 3-year model: profit and loss, cash flow and balance sheet, with best, expected and tough cases",
       "Updated every month, with a monthly review call", "A loan or investor pack when you need one", "Up to 5 businesses, and same-day replies"],
@@ -78,7 +78,7 @@
     includes: inc, ask: "Anything we should know? (optional)", example,
     tab: "Upgrade", button: "Send me the payment details", deliveryLabel: "Starts",
     foot: "Pay monthly, or yearly for less. We'll send you payment details; your plan switches on as soon as your payment arrives. Cancel any time: it simply stays on until the end of what you paid for."
-      + (/Pro/.test(title) ? " On yearly plans your financial model starts straight away; on monthly plans it's built after your third payment." : ""),
+      + (/Pro/.test(title) ? " On yearly plans your Financial Model starts straight away; on monthly plans it's built after your third payment." : ""),
   });
   XOLUTIONS["budget-personal-plus"] = BUDGET("Personal Plus", "budgetPersonal", BUDGET_INCLUDES.personal, "e.g. I want to save for rent and clear a loan-app debt.");
   XOLUTIONS["budget-business-plus"] = BUDGET("Business Plus", "budgetBusiness", BUDGET_INCLUDES.business, "e.g. I run a provisions shop and never know what's really profit.");
@@ -234,7 +234,7 @@
       budgetBrief = null; wrap.remove();
     });
     const sum = quote.elements.summary;
-    if (!sum.value.trim()) sum.value = "I've been using the Xolve Budget Planner and would like a full financial model built from my figures. It's for: ";
+    if (!sum.value.trim()) sum.value = "I've been using the Xolve Budget Planner and would like a full Financial Model built from my figures. It's for: ";
     const ff = document.getElementById("financeForm");
     const fmt = (n) => ({ NGN: "₦", USD: "$", GBP: "£", EUR: "€" }[budgetBrief.currency] || budgetBrief.currency + " ") + Math.round(n).toLocaleString("en-US");
     if (ff) [["revenue", budgetBrief.revenue], ["costs", budgetBrief.costs]].forEach(([n, v]) => {

@@ -996,7 +996,7 @@
   };
   const WHERE_NAME = {
     "forecast-danger": "Forecast: cash runs short", "insights-business": "Insights: loan or investor", "pots-loan": "Pots: loan for a big buy",
-    "plan-milestone": "Plan: 3 months tracked", "settings-model": "Settings: financial model", band: "Financial model section", other: "Other",
+    "plan-milestone": "Plan: 3 months tracked", "settings-model": "Settings: Financial Model", band: "Financial Model section", other: "Other",
   };
   let regionName = (c) => c;
   try { const dn = new Intl.DisplayNames(["en"], { type: "region" }); regionName = (c) => (/^[A-Z]{2}$/.test(c) ? dn.of(c) : c === "not given" ? "Not given" : c); } catch (e) { /* older browser */ }
@@ -1046,7 +1046,7 @@
         <section class="card"><h2>What they do</h2>${bars(A.byRole, ROLE_NAME, "No sign-ups yet.")}</section>
         <section class="card"><h2>Signed up with</h2>${bars(A.byProvider, VIA_NAME, "No sign-ups yet.")}</section>
         <section class="card"><h2>Country</h2>${bars(A.byCountry.map((c) => ({ key: regionName(c.key), people: c.people })), null, "No sign-ups yet.")}</section>
-        <section class="card"><h2>Offers tapped (to the financial model)</h2>
+        <section class="card"><h2>Offers tapped (to the Financial Model)</h2>
           ${list(r.upsells.map((u) => [WHERE_NAME[u.where] || u.where, `${u.clicks} taps · ${u.people} ${u.people === 1 ? "device" : "devices"}`]), "No offers tapped yet.")}</section>
         <section class="card"><h2>Where they use it</h2>${list(r.byApp.map((a) => [APP_NAME[a.app] || a.app, a.users]), "")}
           ${list(r.byKind.map((k) => [k.kind === "both" ? "Personal and business budget" : k.kind === "not set" ? "No budget set up yet" : k.kind.charAt(0).toUpperCase() + k.kind.slice(1) + " budget", k.users]), "")}</section>
