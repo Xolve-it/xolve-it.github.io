@@ -141,6 +141,34 @@
   }
   let ACCOUNT = loadAccount();
   const firstName = () => esc(String((ACCOUNT && (ACCOUNT.name || ACCOUNT.username)) || "").split(" ")[0]);
+  // Profile picture: shrunk to a small square and kept on this device, per account.
+  const PHOTO_KEY = "xolve-budget-photo";
+  function photo() {
+    try { const p = JSON.parse(localStorage.getItem(PHOTO_KEY) || "null"); return p && ACCOUNT && p.u === ACCOUNT.username ? p.d : ""; } catch (e) { return ""; }
+  }
+  function initials() {
+    const n = String((ACCOUNT && (ACCOUNT.name || ACCOUNT.username)) || "?").trim().split(/\s+/);
+    return esc(((n[0] || "?")[0] + (n.length > 1 ? n[n.length - 1][0] : "")).toUpperCase());
+  }
+  const avatar = (size = 36, cls = "") => {
+    const ph = photo();
+    return `<span class="bav ${cls}" style="--av:${size}px" aria-hidden="true">${ph ? `<img src="${ph}" alt="">` : `<span>${initials()}</span>`}</span>`;
+  };
+  async function setPhoto(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) return toast("Choose a photo: a JPG, PNG or WebP picture.");
+    try {
+      const img = await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error("bad")); i.src = URL.createObjectURL(file); });
+      const side = Math.min(img.naturalWidth, img.naturalHeight), out = 256;
+      const c = document.createElement("canvas"); c.width = c.height = out;
+      const g = c.getContext("2d");
+      g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, out, out);
+      URL.revokeObjectURL(img.src);
+      localStorage.setItem(PHOTO_KEY, JSON.stringify({ u: ACCOUNT.username, d: c.toDataURL("image/jpeg", 0.86) }));
+      toast("✓ Looking good! Your new photo is in.");
+    } catch (e) { toast("That picture couldn't be opened. Try a JPG or PNG photo."); }
+  }
+  function removePhoto() { try { localStorage.removeItem(PHOTO_KEY); } catch (e) { /* blocked */ } toast("Photo removed."); }
   function setAccount(a, isNew) {
     if (!a || !a.username) return;
     const had = !!ACCOUNT;
@@ -401,6 +429,7 @@
       <div class="bbar">
         <div class="bbooks">${S.books.length > 1 ? `<span class="bbar__k">Budget:</span>` + S.books.map((b) => `<button class="bchip ${b.id === S.book ? "is-on" : ""}" data-book="${b.id}" ${b.id === S.book ? 'aria-pressed="true"' : 'aria-pressed="false"'}>${esc(b.name)}</button>`).join("") : `<span class="bbar__k">${esc(bk.name)} budget</span>`}</div>
         <div class="bmonth"><span class="bbar__k">Month:</span><button data-month="-1" aria-label="Previous month">‹</button><span class="bmonth__m">${mLabel(month, true)}</span><button data-month="1" aria-label="Next month">›</button>${isNowM ? "" : `<button type="button" class="bmonth__now" data-month-now>Back to this month</button>`}</div>
+        <button type="button" class="bme" data-profile aria-label="Your profile, settings and sign out">${avatar(34)}<span class="bme__n">${firstName()}</span><span class="bme__c" aria-hidden="true">▾</span></button>
       </div>
       <nav class="btabs" aria-label="Sections">${PAGES.map(tab).join("")}</nav>
       <div id="viewHead">${view === "home" ? "" : pageHead(view)}</div>
@@ -919,11 +948,11 @@
     const a = ACCOUNT;
     if (!a) return "";
     const contact = [a.email ? esc(a.email) + (a.emailVerified ? ' <span class="bok" title="Confirmed">✓</span>' : "") : "", esc(a.phone)].filter(Boolean).join(" · ");
-    return `<div class="bcard2"><h3>Your Xolve account</h3>
-      <p><b>@${esc(a.username)}</b> · ${esc(a.name)}<br><span class="bmuted">${contact}${a.provider ? ` · signed up with ${esc(PROVIDER[a.provider] || a.provider)}` : ""}</span></p>
+    return `<div class="bcard2"><h3>👤 Your Xolve account</h3>
+      <div class="bacct__me">${avatar(56)}<p><b>@${esc(a.username)}</b> · ${esc(a.name)}<br><span class="bmuted">${contact}${a.provider ? ` · signed up with ${esc(PROVIDER[a.provider] || a.provider)}` : ""}</span></p></div>
       <p class="bmuted bsmall">${a.tips ? "You'll get a monthly money tip and Xolve offers." : "We'll only contact you about your account."} To change or delete your account, email get.xolutions@gmail.com.</p>
       <p><span class="bmuted">Plan:</span> <b>${esc(PLAN_NAMES[planOf()])}</b>${planOf() !== "free" && a.planUntil ? ` <span class="bmuted">· paid up to ${esc(a.planUntil)}</span>` : ""}</p>
-      <div class="bbtns"><button class="bbtn bbtn--sm" type="button" data-signout>Sign out on this device</button>${planOf() === "free" ? `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-upgrade="">See Budget Plus</button>` : `<button class="bbtn bbtn--sm" type="button" data-plan-refresh>Check my plan</button>`}</div></div>`;
+      <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="button" data-profile>Open my profile and photo</button><button class="bbtn bbtn--sm" type="button" data-signout>Sign out on this device</button>${planOf() === "free" ? `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-upgrade="">See Budget Plus</button>` : `<button class="bbtn bbtn--sm" type="button" data-plan-refresh>Check my plan</button>`}</div></div>`;
   }
   // ----- Settings -----
   function viewSettings(el) {
@@ -2513,10 +2542,61 @@
     if (act.startsWith("go:")) { view = act.slice(3); render(); window.scrollTo({ top: app.offsetTop - 80 }); }
   }
 
+  function signOut() {
+    if (!confirm("Sign out on this device? Your budget stays here, and you can sign in again any time.")) return false;
+    try { localStorage.removeItem(ACCOUNT_KEY); } catch (e2) { /* blocked */ }
+    ACCOUNT = null; if (sheet.open) sheet.close(); render(); window.scrollTo({ top: 0 }); toast("You're signed out. See you soon 👋");
+    return true;
+  }
+  // ----- Your profile: photo, details, and everything account-related in one place -----
+  function openProfile() {
+    const a = ACCOUNT; if (!a) return;
+    const ph = photo();
+    const contact = [a.email ? esc(a.email) + (a.emailVerified ? ' <span class="bok" title="Confirmed">✓</span>' : "") : "", esc(a.phone)].filter(Boolean).join(" · ");
+    const free = planOf() === "free";
+    const row = (attr, ic, t, sub, extra = "") => `<li><button type="button" ${attr} class="${extra}"><span class="bprof__i" aria-hidden="true">${ic}</span><span class="bprof__t"><b>${t}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="bprof__go" aria-hidden="true">›</span></button></li>`;
+    sheet.innerHTML = `<div class="sheet__in bprof">
+      <div class="sheet__top"><h2 id="sheetTitle">Your profile</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <div class="bprof__me">
+        <label class="bprof__pic" title="Change your photo">${avatar(96, "bav--lg")}<span class="bprof__cam" aria-hidden="true">📷</span><input type="file" accept="image/*" id="photoIn" hidden><span class="sr-only">Change your photo</span></label>
+        <div class="bprof__who"><b>${esc(a.name || a.username)}</b><span>@${esc(a.username)}</span><small>${contact}</small>
+          <span class="bprof__plan ${free ? "" : "is-plus"}">${esc(PLAN_NAMES[planOf()])}${!free && a.planUntil ? ` · until ${esc(a.planUntil)}` : ""}</span></div>
+      </div>
+      <div class="bprof__photo">
+        <label class="bbtn bbtn--sm bbtn--ink">📷 ${ph ? "Change photo" : "Add a photo"}<input type="file" accept="image/*" id="photoIn2" hidden></label>
+        ${ph ? `<button type="button" class="bbtn bbtn--sm" id="photoDel">Remove photo</button>` : ""}
+        <small>Your photo stays on this device. It's never uploaded.</small>
+      </div>
+      <ul class="bprof__menu">
+        ${row('data-p="settings"', "⚙️", "Settings and backup", "Starting money, income, categories, backups")}
+        ${row('data-p="plan"', free ? "✨" : "💳", free ? "Upgrade to Budget Plus" : "My plan", free ? "A plan built from your figures, scanning, monthly check-ins" : "Check or change your plan")}
+        ${row('data-p="tour"', "🧭", "Show me around", "A 1-minute tour of the planner")}
+        ${row('data-p="privacy"', "🔒", "Privacy", "How your data is looked after")}
+        ${row('data-p="account"', "✉️", "Change or delete my account", "Email the Xolve team and we'll sort it")}
+        ${row('data-p="signout"', "🚪", "Sign out", "Your budget stays on this device", "is-bad")}
+      </ul>
+    </div>`;
+    sheet.showModal();
+    const onPick = async (e) => { await setPhoto(e.target.files[0]); render(); openProfile(); };
+    sheet.querySelector("#photoIn").addEventListener("change", onPick);
+    sheet.querySelector("#photoIn2").addEventListener("change", onPick);
+    const del = sheet.querySelector("#photoDel"); if (del) del.addEventListener("click", () => { removePhoto(); render(); openProfile(); });
+    sheet.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.p;
+      if (k === "signout") return signOut();
+      sheet.close();
+      if (k === "settings") { view = "settings"; render(); window.scrollTo({ top: app.offsetTop - 80 }); }
+      else if (k === "plan") upgrade("");
+      else if (k === "tour") openTour();
+      else if (k === "privacy") openSite("/budget/privacy/");
+      else if (k === "account") location.href = "mailto:get.xolutions@gmail.com?subject=" + encodeURIComponent("My Xolve Budget account (@" + a.username + ")");
+    }));
+  }
+
   function openMore() {
     sheet.innerHTML = `<div class="sheet__in">
       <div class="sheet__top"><h2 id="sheetTitle">Where would you like to go?</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
-      <div class="bmore">${PAGES.map(([id, ic, label, , about]) => `<button type="button" class="bmore__i ${view === id ? "is-on" : ""}" data-more="${id}"><span aria-hidden="true">${ic}</span><b>${esc(label)}</b><small>${esc(about)}</small></button>`).join("")}
+      <div class="bmore"><button type="button" class="bmore__i bmore__me" data-more="profile">${avatar(40)}<b>${firstName() || "Your profile"}</b><small>Profile, photo, plan and sign out</small></button>${PAGES.map(([id, ic, label, , about]) => `<button type="button" class="bmore__i ${view === id ? "is-on" : ""}" data-more="${id}"><span aria-hidden="true">${ic}</span><b>${esc(label)}</b><small>${esc(about)}</small></button>`).join("")}
         <button type="button" class="bmore__i" data-more="import"><span aria-hidden="true">📥</span><b>Bring in a budget</b><small>From Excel, Word, PDF, Google or paper.</small></button>
         <button type="button" class="bmore__i" data-more="export"><span aria-hidden="true">📤</span><b>Download or share</b><small>Excel, Word, PDF, Google Sheets or Docs.</small></button>
         <button type="button" class="bmore__i" data-more="tour"><span aria-hidden="true">🧭</span><b>Show me around</b><small>A 1-minute tour of the planner.</small></button></div></div>`;
@@ -2524,6 +2604,7 @@
     sheet.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.more; sheet.close();
       if (id === "tour") return openTour();
+      if (id === "profile") return openProfile();
       if (id === "import" || id === "export") return doAction(id);
       doAction("go:" + id);
     }));
@@ -2570,11 +2651,7 @@
       try { localStorage.removeItem(KEY); } catch (e2) { /* blocked */ }
       S = null; render(); window.scrollTo({ top: app.offsetTop - 80 }); return;
     }
-    if (b.hasAttribute("data-signout")) {
-      if (!confirm("Sign out on this device? Your budget stays here, and you can sign in again any time.")) return;
-      try { localStorage.removeItem(ACCOUNT_KEY); } catch (e2) { /* blocked */ }
-      ACCOUNT = null; render(); window.scrollTo({ top: 0 }); return;
-    }
+    if (b.hasAttribute("data-signout")) { signOut(); return; }
     if (b.dataset.site) { openSite(b.dataset.site); return; }
     if (b.hasAttribute("data-upgrade")) { upgrade(b.dataset.upgrade); return; }
     if (b.hasAttribute("data-import")) { if (S.demo) return toast("Start your own budget first, then bring yours in."); openImport(); return; }
@@ -2587,6 +2664,7 @@
     if (b.hasAttribute("data-month-now")) { month = thisMonth(); render(); return; }
     if (b.hasAttribute("data-nav-add")) { openAdd(); return; }
     if (b.hasAttribute("data-came-in")) { openCameIn(); return; }
+    if (b.hasAttribute("data-profile")) { openProfile(); return; }
     if (b.hasAttribute("data-nav-more")) { openMore(); return; }
     if (b.dataset.view) { view = b.dataset.view; render(); if (app.getBoundingClientRect().top < 0) window.scrollTo({ top: app.offsetTop - 80 }); }
     else if (b.dataset.book) { S.book = b.dataset.book; save(); render(); }
