@@ -2210,15 +2210,18 @@
       client.requestAccessToken();
     }));
   }
+  const driveOn = () => !IS_DESKTOP && GOOGLE_DRIVE_READY;
   async function toGoogle(kind, d) {
+    // Ask Google first, straight from the click: browsers block the permission window if it opens after slow work.
+    const tokenP = driveOn() ? googleToken() : null;
     const blob = kind === "sheets" ? await makeXlsx(d) : await makeDocx(d);
-    if (IS_DESKTOP || !GOOGLE_DRIVE_READY) {
+    if (!tokenP) {
       download(blob, d.file + (kind === "sheets" ? ".xlsx" : ".docx"));
       const url = kind === "sheets" ? "https://docs.google.com/spreadsheets/u/0/?ftv=1" : "https://docs.google.com/document/u/0/?ftv=1";
       if (IS_DESKTOP) openSite(url);
       return { manual: url };
     }
-    const token = await googleToken();
+    const token = await tokenP;
     const meta = { name: d.title, mimeType: kind === "sheets" ? "application/vnd.google-apps.spreadsheet" : "application/vnd.google-apps.document" };
     const form = new FormData();
     form.append("metadata", new Blob([JSON.stringify(meta)], { type: "application/json" }));
@@ -2240,12 +2243,13 @@
         <button type="button" class="bexp__btn" data-exp="xlsx"><b>Excel</b><span>.xlsx: opens in Excel, Google Sheets and Numbers</span></button>
         <button type="button" class="bexp__btn" data-exp="docx"><b>Word</b><span>.docx: a tidy one-page report</span></button>
         <button type="button" class="bexp__btn" data-exp="pdf"><b>PDF</b><span>To print, or send to a bank or partner</span></button>
-        <button type="button" class="bexp__btn" data-exp="sheets"><b>Google Sheets</b><span>${IS_DESKTOP || !GOOGLE_DRIVE_READY ? "Saves a file you upload to Google Sheets" : "Creates it in your Google Drive"}</span></button>
-        <button type="button" class="bexp__btn" data-exp="gdocs"><b>Google Docs</b><span>${IS_DESKTOP || !GOOGLE_DRIVE_READY ? "Saves a file you upload to Google Docs" : "Creates it in your Google Drive"}</span></button>
+        <button type="button" class="bexp__btn" data-exp="sheets"><b>Google Sheets</b><span>${!driveOn() ? "Saves a file you upload to Google Sheets" : "Creates it in your Google Drive"}</span></button>
+        <button type="button" class="bexp__btn" data-exp="gdocs"><b>Google Docs</b><span>${!driveOn() ? "Saves a file you upload to Google Docs" : "Creates it in your Google Drive"}</span></button>
       </div>
       <p class="bsmall bmuted">Excel and Word files you export can be brought back in later with “Bring in a budget”. For a full copy of everything, use Download backup in Settings.</p>
       <div id="expStatus" class="bimp__status" hidden></div></div>`;
     sheet.querySelector("[data-close]").addEventListener("click", () => sheet.close());
+    if (driveOn()) loadScript("https://accounts.google.com/gsi/client").catch(() => {});   // ready before the click
     const st = (html) => { const el = document.getElementById("expStatus"); el.hidden = false; el.innerHTML = html; };
     sheet.querySelectorAll("[data-exp]").forEach((b) => b.addEventListener("click", async () => {
       const kind = b.dataset.exp, d = exportData();
