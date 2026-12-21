@@ -416,6 +416,8 @@
   // ---------- rendering ----------
   function render() {
     paintModelBand();
+    app.classList.toggle("is-plus", isMember());
+    app.classList.toggle("is-pro", isMember() && /^business-pro/.test(planOf()));
     const hero = document.querySelector(".bh");
     if (hero) hero.classList.toggle("bh--slim", !!(ACCOUNT && S));
     document.documentElement.classList.toggle("has-bnav", !!(ACCOUNT && S));
@@ -432,7 +434,7 @@
       <div class="bbar">
         <div class="bbooks">${S.books.length > 1 ? `<span class="bbar__k">Budget:</span>` + S.books.map((b) => `<button class="bchip ${b.id === S.book ? "is-on" : ""}" data-book="${b.id}" ${b.id === S.book ? 'aria-pressed="true"' : 'aria-pressed="false"'}>${esc(b.name)}</button>`).join("") : `<span class="bbar__k">${esc(bk.name)} budget</span>`}</div>
         <div class="bmonth"><span class="bbar__k">Month:</span><button data-month="-1" aria-label="Previous month">‹</button><span class="bmonth__m">${mLabel(month, true)}</span><button data-month="1" aria-label="Next month">›</button>${isNowM ? "" : `<button type="button" class="bmonth__now" data-month-now>Back to this month</button>`}</div>
-        <div class="bwho">${isFree() ? `<button type="button" class="bupg" data-plus="header"><span aria-hidden="true">✨</span> Upgrade</button>` : ""}<button type="button" class="bme" data-profile aria-label="Your profile, settings and sign out">${avatar(34)}<span class="bme__n">${firstName()}</span><span class="bme__c" aria-hidden="true">▾</span></button></div>
+        <div class="bwho">${isFree() ? `<button type="button" class="bupg" data-plus="header"><span aria-hidden="true">✨</span> Upgrade</button>` : isMember() ? `<button type="button" class="bmem" data-member title="Your membership"><span class="bmem__s" aria-hidden="true">✦</span><span class="bmem__l">${esc(PLAN_NAMES[planOf()])}</span><span class="bmem__m">${planShort()}</span></button>` : ""}<button type="button" class="bme" data-profile aria-label="Your profile, settings and sign out">${avatar(34)}<span class="bme__n">${firstName()}</span><span class="bme__c" aria-hidden="true">▾</span></button></div>
       </div>
       <nav class="btabs" aria-label="Sections">${PAGES.filter((x) => x[0] !== "forecast" || view === "forecast").map(tab).join("")}</nav>
       <div id="viewHead">${view === "home" ? "" : pageHead(view)}</div>
@@ -1824,6 +1826,57 @@
     }).catch(() => { if (force) toast("Can't reach Xolve right now. Try again when you're online."); });
   }
 
+
+  // ---------- Members: the premium side of the planner ----------
+  const isMember = () => !!ACCOUNT && planOf() !== "free" && !(S && S.demo);
+  const planShort = () => /^business-pro/.test(planOf()) ? "Pro" : "Plus";
+  const planDaysLeft = () => { const u = ACCOUNT && ACCOUNT.planUntil; if (!u) return null; const d = Math.ceil((new Date(u + "T23:59:59") - Date.now()) / 864e5); return isNaN(d) ? null : d; };
+  const syncLine = () => syncOn() ? (SY.dirty ? "⏳ Backing up your latest changes" : `☁️ Backed up ${esc(ago(SY.at)) || "and safe"}`) : "☁️ Backup and sync is ready to turn on";
+  function memberTools() {
+    const biz = /^business-/.test(planOf());
+    const mail = (subject) => `mailto:get.xolutions@gmail.com?subject=${encodeURIComponent(subject + " (@" + (ACCOUNT ? ACCOUNT.username : "") + ")")}`;
+    const t = [
+      ["data-view=\"forecast\"", "🔭", "Look further ahead", "Your next 12, 24 or 36 months"],
+      ["data-do=\"sync\"", "☁️", "Backup and sync", syncOn() ? (SY.dirty ? "Backing up…" : "On · " + (ago(SY.at) || "safe")) : "Turn it on in a minute"],
+      ["data-view=\"advice\"", "🧭", "My money plan", "Advice built from your own figures"],
+    ];
+    if (biz) t.push([`data-href="${mail("Accounting Advisory request")}"`, "🧾", "Accounting Advisory", "Ask how to treat any budget line"]);
+    t.push([`data-href="${mail("Budget Plus help")}"`, "💬", "Talk to Xolve", "A real person, within 1 working day"]);
+    return t;
+  }
+  const memberToolsHtml = () => `<div class="bperks">${memberTools().map(([attr, ic, t, s]) => {
+    const inner = `<span class="bperk__i" aria-hidden="true">${ic}</span><b>${t}</b><small>${esc(s)}</small>`;
+    return attr.startsWith("data-href") ? `<a class="bperk" href="${attr.slice(11, -1)}">${inner}</a>` : `<button type="button" class="bperk" ${attr}>${inner}</button>`;
+  }).join("")}</div>`;
+  function wireMemberTools(root, after) {
+    root.querySelectorAll("button.bperk").forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (after) after();
+      if (b.dataset.do) return doAction(b.dataset.do);
+      view = b.dataset.view; render(); window.scrollTo({ top: app.offsetTop - 80 });
+    }));
+  }
+  function openMember() {
+    const a = ACCOUNT; if (!a) return;
+    const d = planDaysLeft();
+    const plan = planOf();
+    sheet.innerHTML = `<div class="sheet__in bmemx">
+      <div class="sheet__top"><h2 id="sheetTitle">Your membership</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <div class="bmcard" role="img" aria-label="${esc(PLAN_NAMES[plan])} membership card">
+        <div class="bmcard__top"><span class="bmcard__brand">Xolve</span><span class="bmcard__tier">✦ ${esc(PLAN_NAMES[plan])}</span></div>
+        <div class="bmcard__chip" aria-hidden="true"></div>
+        <div class="bmcard__name">${esc(a.name || a.username)}</div>
+        <div class="bmcard__row"><span>@${esc(a.username)}</span><span>${a.planUntil ? `Paid up to <b>${esc(niceDate(a.planUntil))}</b>` : "Active"}</span></div>
+      </div>
+      ${d !== null && d <= 14 ? `<p class="bnote">${d <= 0 ? "Your plan has ended. Renew to keep your Plus tools." : `Your plan ends in <b>${d} day${d === 1 ? "" : "s"}</b>. Add time now and nothing stops.`}</p>` : ""}
+      <h3 class="bmemx__h">Your ${planShort()} tools</h3>
+      ${memberToolsHtml()}
+      <div class="bbtns bmemx__go"><button class="bbtn bbtn--neon" type="button" data-upgrade="${esc(plan)}">Renew or add time</button>${plan === "personal-plus" ? `<button class="bbtn" type="button" data-upgrade="business-plus">Add a business budget</button>` : ""}</div>
+      <p class="bsmall bmuted">Thank you for backing Xolve. Your membership keeps the planner growing, and you'll always hear first about what's new.</p>
+    </div>`;
+    wireMemberTools(sheet, () => sheet.close());
+    if (!sheet.open) sheet.showModal();
+  }
 
   // ---------- "What you get with Budget Plus": one page, opened from every upgrade moment ----------
   // Leads with the thing the person was just trying to do, then the rest, a price per day, and why it pays for itself.
@@ -3385,7 +3438,7 @@
     return `<header class="bpage">
       ${id !== "home" ? `<button type="button" class="bpage__back" data-view="home">← Home</button>` : ""}
       <h2 class="bpage__t"><span aria-hidden="true">${icon}</span> ${esc(title)}</h2>
-      <p class="bpage__d">${esc(about)}</p>
+      <p class="bpage__d">${esc(hasPlus(book().kind) ? about.replace(" Part of Budget Plus.", " ✦ Included in your plan.") : about)}</p>
       ${help.length ? `<details class="bhelp"><summary>How does this page work?</summary><ol>${help.map((h) => `<li>${esc(h).replace(/₦0/g, money(0)).replace(/every naira/g, "every " + word())}</li>`).join("")}</ol></details>` : ""}
     </header>`;
   }
@@ -3433,16 +3486,16 @@
       ["go:advice", "💡", "Money guide", "Is my plan healthy? Tips to apply"],
       ["go:calc", "🧮", "Calculators", "Loans, savings goals, take-home pay…"],
       ["go:cashflow", "💧", "Cash flow", "Month by month, and the next 3 months"],
-      ["go:forecast", "🔭", "Look further ahead", "Up to 3 years, with Budget Plus"],
+      ["go:forecast", "🔭", "Look further ahead", hasPlus(book().kind) ? "Your next 12, 24 or 36 months" : "Up to 3 years, with Budget Plus"],
       ["statement", "🏦", "Bring in a bank statement", "GTBank, Opay, Kuda and more: fills in your spending"],
       ["import", "📥", "Bring in a budget I have", "From Excel, Word, PDF, Google or paper"],
       ["export", "📤", "Download or share", "Excel, Word, PDF, Google Sheets or Docs"],
       ["go:settings", "⚙️", "Settings and backup", "Categories, backup, your account"],
     ];
     el.innerHTML = `
-      <div class="bhome__hi"><h2>${greet()}, ${esc(firstName())} 👋</h2><p>Here's your ${esc(book().name.toLowerCase())} money for <b>${mLabel(month, true)}</b>.</p></div>
+      <div class="bhome__hi"><h2>${greet()}, ${esc(firstName())} 👋</h2><p>Here's your ${esc(book().name.toLowerCase())} money for <b>${mLabel(month, true)}</b>.</p>${isMember() ? `<button type="button" class="bmemline" data-member><span class="bmemline__t">✦ ${esc(PLAN_NAMES[planOf()])}</span><span>${syncLine()}</span></button>` : ""}</div>
       ${S.uxSeen ? "" : `<div class="bnew" role="note"><span aria-hidden="true">✨</span><p><b>New, simpler look.</b> Everything is where you'd expect, with help on every page.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-tour>Show me around (1 min)</button><button type="button" class="bnew__x" data-ux-ok aria-label="Hide this">×</button></div>`}
-      <section class="bbig ${r.ready < 0 && isNow ? "bbig--bad" : ""}" aria-label="Today">${big}</section>
+      <section class="bbig ${r.ready < 0 && isNow ? "bbig--bad" : ""}" aria-label="Today" data-tier="${isMember() ? esc(PLAN_NAMES[planOf()]) : ""}">${big}</section>
       <div class="bthree">
         <button type="button" data-came-in><span>💰 Came in this month</span><b>${money(r.received)}</b><small>${incomeNote(r)}</small><i class="bthree__go">See or change ›</i></button>
         <button type="button" data-view="track"><span>🛒 Went out this month</span><b>${money(r.spent)}</b><small>Everything you recorded spending</small><i class="bthree__go">See or change ›</i></button>
@@ -3452,9 +3505,10 @@
         ${todo.length ? `<ul class="btodo">${todo.map(([ic, t, s, act, btn]) => `<li><span class="btodo__i" aria-hidden="true">${ic}</span><div><b>${t}</b><small>${s}</small></div><button type="button" class="bbtn bbtn--sm bbtn--ink" data-do="${act}">${btn}</button></li>`).join("")}</ul>`
           : `<p class="bok">✅ All good. Keep recording money as it comes and goes.</p>`}
       </section>
+      ${isMember() ? `<section class="bsec"><h3>Your ${planShort()} tools</h3>${memberToolsHtml()}</section>` : ""}
       ${isFree() ? plusNudge("home", "Get more from your budget", `See up to 3 years ahead, back up automatically and get your own money plan${plusPerDay() ? `, for about ${plusPerDay()} a day` : ""}.`, "See Budget Plus") : ""}
       <section class="bsec"><h3>What would you like to do?</h3>
-        <div class="btasks">${TASKS.map(([act, ic, t, s, main]) => `<button type="button" class="btask ${main ? "btask--main" : ""}" data-do="${act}"><span class="btask__i" aria-hidden="true">${ic}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>
+        <div class="btasks">${TASKS.filter((x) => !(isMember() && x[0] === "go:forecast")).map(([act, ic, t, s, main]) => `<button type="button" class="btask ${main ? "btask--main" : ""}" data-do="${act}"><span class="btask__i" aria-hidden="true">${ic}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>
       </section>
       <p class="bhome__foot"><button type="button" class="blink" data-tour>New here? Take the 1-minute tour</button> · Your figures stay on this device. <a href="/budget/privacy/">Privacy</a></p>`;
   }
@@ -3496,7 +3550,7 @@
       </div>
       <ul class="bprof__menu">
         ${row('data-p="settings"', "⚙️", "Settings and backup", "Starting money, income, categories, backups")}
-        ${row('data-p="plan"', free ? "✨" : "💳", free ? "Upgrade to Budget Plus" : "My plan", free ? "A plan built from your figures, scanning, monthly check-ins" : "Check or change your plan")}
+        ${row('data-p="plan"', free ? "✨" : "✦", free ? "Upgrade to Budget Plus" : "My membership", free ? "A plan built from your figures, scanning, monthly check-ins" : "Your Plus tools, renew or add time")}
         ${row('data-p="tour"', "🧭", "Show me around", "A 1-minute tour of the planner")}
         ${row('data-p="privacy"', "🔒", "Privacy", "How your data is looked after")}
         ${row('data-p="account"', "✉️", "Change or delete my account", "Email the Xolve team and we'll sort it")}
@@ -3513,7 +3567,7 @@
       if (k === "signout") return signOut();
       sheet.close();
       if (k === "settings") { view = "settings"; render(); window.scrollTo({ top: app.offsetTop - 80 }); }
-      else if (k === "plan") { if (free) openPlus("header"); else upgrade(planOf()); }
+      else if (k === "plan") { if (free) openPlus("header"); else openMember(); }
       else if (k === "tour") openTour();
       else if (k === "privacy") openSite("/budget/privacy/");
       else if (k === "account") location.href = "mailto:get.xolutions@gmail.com?subject=" + encodeURIComponent("My Xolve Budget account (@" + a.username + ")");
@@ -3573,6 +3627,7 @@
   // ---------- events ----------
   app.addEventListener("click", (e) => {
     const pl = e.target.closest("[data-plus]"); if (pl) { openPlus(pl.dataset.plus); return; }
+    if (e.target.closest("[data-member]")) { openMember(); return; }
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.model) { goModel(b.dataset.model); return; }
     if (b.dataset.acct) { openAccount(b.dataset.acct); return; }
