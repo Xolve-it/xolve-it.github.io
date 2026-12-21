@@ -82,9 +82,10 @@
     toastEl.textContent = msg; toastEl.hidden = false;
     clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, 2600);
   }
-  function save() {
+  function save(fromSync) {
     try { localStorage.setItem(KEY, JSON.stringify(S)); }
     catch (e) { toast("Couldn't save. Your browser storage may be full or switched off."); }
+    if (!fromSync) markDirty();
   }
   function load() {
     try { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
@@ -140,6 +141,7 @@
     try { const a = JSON.parse(localStorage.getItem(ACCOUNT_KEY) || "null"); return a && a.username ? a : null; } catch (e) { return null; }
   }
   let ACCOUNT = loadAccount();
+  let SY = null;   // Backup and sync settings for this account on this device (see loadSync)
   const firstName = () => esc(String((ACCOUNT && (ACCOUNT.name || ACCOUNT.username)) || "").split(" ")[0]);
   // Profile picture: shrunk to a small square and kept on this device, per account.
   const PHOTO_KEY = "xolve-budget-photo";
@@ -178,6 +180,7 @@
       plan: a.plan || "free", planUntil: a.planUntil || "",
     };
     try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* storage blocked */ }
+    SY = loadSync();
     if (S && S.profile) { delete S.profile; save(); }   // the old sign-up form's details, replaced by the account
     clearInterval(desktopWatch);
     render();
@@ -712,7 +715,7 @@
       <div class="bgrid">
         <div class="bcard2">
           <h2>${mLabel(month, true)}</h2>
-          <p class="bmuted">${tx.length ? tx.length + " entries. Tap Edit to fix one." : "Nothing recorded this month yet. Tap <b>+ Add money in or out</b>; it takes two taps."}</p>
+          <p class="bmuted">${tx.length ? tx.length + " entries. Tap Edit to fix one." : "Nothing recorded this month yet. Tap <b>+ Add money in or out</b>; it takes two taps. Or <button type=\"button\" class=\"blink\" data-statement>bring in your bank statement</button> and we'll fill it in for you."}</p>
           <ul class="blist">${rows}</ul>
           ${tx.length ? `<div class="bbtns"><button class="bbtn bbtn--sm" id="csvM">Download this month (CSV)</button></div>` : ""}
         </div>
@@ -721,7 +724,7 @@
           <p class="bmuted">Balances from everything you've recorded.</p>
           <ul class="blist">${Object.entries(bal).map(([a, v]) => `<li><b>${esc(a)}</b><span class="bamt">${money(v)}</span></li>`).join("")}
             <li><b>Total</b><span class="bamt">${money(sum(Object.values(bal)))}</span></li></ul>
-          <div class="bbtns"><button class="bbtn bbtn--sm" id="moveBtn">Move money between accounts</button></div>
+          <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="button" data-statement>🏦 Bring in a bank statement</button><button class="bbtn bbtn--sm" id="moveBtn">Move money between accounts</button></div>
         </div>
       </div>`;
     el.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
@@ -1108,8 +1111,8 @@
     return `<div class="bcard2"><h3>👤 Your Xolve account</h3>
       <div class="bacct__me">${avatar(56)}<p><b>@${esc(a.username)}</b> · ${esc(a.name)}<br><span class="bmuted">${contact}${a.provider ? ` · signed up with ${esc(PROVIDER[a.provider] || a.provider)}` : ""}</span></p></div>
       <p class="bmuted bsmall">${a.tips ? "You'll get a monthly money tip and Xolve offers." : "We'll only contact you about your account."} To change or delete your account, email get.xolutions@gmail.com.</p>
-      <p><span class="bmuted">Plan:</span> <b>${esc(PLAN_NAMES[planOf()])}</b>${planOf() !== "free" && a.planUntil ? ` <span class="bmuted">· paid up to ${esc(a.planUntil)}</span>` : ""}</p>
-      <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="button" data-profile>Open my profile and photo</button><button class="bbtn bbtn--sm" type="button" data-signout>Sign out on this device</button>${planOf() === "free" ? `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-upgrade="">See Budget Plus</button>` : `<button class="bbtn bbtn--sm" type="button" data-plan-refresh>Check my plan</button>`}</div></div>`;
+      <p><span class="bmuted">Plan:</span> <b>${esc(PLAN_NAMES[planOf()])}</b>${planOf() !== "free" && a.planUntil ? ` <span class="bmuted">· paid up to ${esc(niceDate(a.planUntil))}</span>` : ""}</p>
+      <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="button" data-profile>Open my profile and photo</button><button class="bbtn bbtn--sm" type="button" data-signout>Sign out on this device</button>${planOf() === "free" ? `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-upgrade="">See Budget Plus</button>` : `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-upgrade="${planOf()}">Renew or add time</button><button class="bbtn bbtn--sm" type="button" data-plan-refresh>Check my plan</button>`}</div></div>`;
   }
   // ----- Settings -----
   function viewSettings(el) {
@@ -1121,7 +1124,7 @@
     const KIND = { spend: "Everyday spending", bill: "Fixed bill", pot: "Savings pot" };
     el.innerHTML = `
       <nav class="bjump" aria-label="On this page"><span>Jump to:</span>
-        <a href="#s-basics">💼 Budget basics</a><a href="#s-cats">🏷️ Categories</a><a href="#s-move">📦 Bring in &amp; download</a><a href="#s-safe">💾 Backup</a><a href="#s-acct">👤 Account</a>
+        <a href="#s-basics">💼 Budget basics</a><a href="#s-cats">🏷️ Categories</a><a href="#s-move">📦 Bring in &amp; download</a><a href="#s-safe">💾 Backup</a>${ACCOUNT ? '<a href="#s-sync">☁️ Sync</a>' : ""}<a href="#s-acct">👤 Account</a>
       </nav>
       <div class="bset">
         <form class="bcard2 bset__card" id="setMain" novalidate>
@@ -1203,6 +1206,7 @@
           <p class="bsmall bmuted"><a href="${IS_DESKTOP ? SITE : ""}/budget/privacy/" data-site="/budget/privacy/">How we look after your data</a></p>
         </div>
 
+        ${syncCard()}
         <div id="s-acct" class="bset__acct">${accountCard()}</div>
 
         <div class="bcard2 bset__card">
@@ -1272,6 +1276,7 @@
       });
       save(); render(); toast(n ? `Imported ${n} line${n === 1 ? "" : "s"}${added ? `, ${added} new categor${added === 1 ? "y" : "ies"}` : ""}.` : "Nothing to import. Use: category, amount");
     });
+    wireSyncCard();
     document.getElementById("backup").addEventListener("click", () => { S.backupAt = Date.now(); save(); }, true);
     document.getElementById("backup").addEventListener("click", () => download(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }), `xolve-budget-backup-${todayStr()}.json`));
     document.getElementById("restore").addEventListener("change", async (e) => {
@@ -1800,13 +1805,6 @@
       <p class="bsmall bmuted">Paying yearly costs less. <button type="button" class="blink" data-upgrade="">Compare plans</button></p>`;
   }
 
-  function upgrade(plan) {
-    hello("upsell", { where: "plus-" + (plan || "compare") });
-    let path = "/start/budget/" + (plan ? "?plan=" + plan + "#order" : "");
-    // The Windows / Mac apps can't share the browser's storage: pass who is upgrading after "#" (never sent to a server).
-    if (IS_DESKTOP && ACCOUNT && plan) path = "/start/budget/?plan=" + plan + "#acct=" + b64url(JSON.stringify({ username: ACCOUNT.username, name: ACCOUNT.name }));
-    openSite(path);
-  }
 
   // Ask the server which plan this account is on (set by the Xolve team after payment).
   let planChecked = 0;
@@ -1816,11 +1814,384 @@
     return fetch(API_BASE + "me?id=" + installId(), { cache: "no-store" }).then((r) => r.json()).then((d) => {
       if (!d || !d.signedUp || !d.account || !ACCOUNT) return;
       const was = planOf();
-      ACCOUNT.plan = d.account.plan || "free"; ACCOUNT.planUntil = d.account.planUntil || "";
+      ACCOUNT.plan = d.account.plan || "free"; ACCOUNT.planUntil = d.account.planUntil || ""; ACCOUNT.payOnline = !!d.payOnline;
       try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* storage blocked */ }
       if (planOf() !== was) { render(); if (planOf() !== "free") toast(`${PLAN_NAMES[planOf()]} is on. Thank you!`); }
       else if (force) toast(planOf() === "free" ? "Not switched on yet. It will be as soon as your payment is confirmed." : `You're on ${PLAN_NAMES[planOf()]}.`);
     }).catch(() => { if (force) toast("Can't reach Xolve right now. Try again when you're online."); });
+  }
+
+
+  // ---------- Paying online (Paystack: card, bank transfer or USSD) ----------
+  // The price is set by the Xolve server, never by this page. Each payment covers a month or a year: no automatic charges.
+  const PAY_KEY = "xolve-budget-pay";
+  const PRICE_KEY = { "personal-plus": "budgetPersonal", "business-plus": "budgetBusiness", "business-pro": "budgetPro", "business-pro-growth": "budgetProGrowth", "business-pro-premier": "budgetProPremier" };
+  const apiGet = (path) => fetch(API_BASE + path, { cache: "no-store" }).then(async (r) => Object.assign(await r.json().catch(() => ({})), { _status: r.status }));
+  const apiPost = (path, body) => fetch(API_BASE + path, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) })
+    .then(async (r) => Object.assign(await r.json().catch(() => ({})), { _status: r.status }));
+  const niceDate = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? new Date(iso + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : iso || "");
+  const canPayOnline = (plan) => !!(ACCOUNT && PRICE_KEY[plan] && (!S || S.currency === "NGN"));
+
+  function upgradeByInvoice(plan) {
+    let path = "/start/budget/" + (plan ? "?plan=" + plan + "#order" : "");
+    // The Windows / Mac apps can't share the browser's storage: pass who is upgrading after "#" (never sent to a server).
+    if (IS_DESKTOP && ACCOUNT && plan) path = "/start/budget/?plan=" + plan + "#acct=" + b64url(JSON.stringify({ username: ACCOUNT.username, name: ACCOUNT.name }));
+    openSite(path);
+  }
+  function upgrade(plan) {
+    hello("upsell", { where: "plus-" + (plan || "compare") });
+    if (!canPayOnline(plan)) return upgradeByInvoice(plan);
+    if (ACCOUNT.payOnline === false) return upgradeByInvoice(plan);
+    openPay(plan);
+  }
+
+  function openPay(plan) {
+    const P = window.XolvePricing;
+    const key = PRICE_KEY[plan];
+    const m = P && P.amount ? P.amount(key, "NGN") : 0, y = P && P.amount ? P.amount(key, "NGN", true) : 0;
+    const renewing = planOf() === plan;
+    const needMail = !(ACCOUNT.email);
+    sheet.innerHTML = `<div class="sheet__in">
+      <div class="sheet__top"><h2 id="sheetTitle">${renewing ? "Renew" : "Switch on"} ${esc(PLAN_NAMES[plan])}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">${renewing && ACCOUNT.planUntil ? `You're paid up to <b>${esc(niceDate(ACCOUNT.planUntil))}</b>. Paying again adds time on top of that.` : "Pay with your card, a bank transfer or USSD. It switches on the moment your payment goes through."}</p>
+      <div class="bpay">
+        <button type="button" class="bpay__opt" data-cycle="month"><b>Monthly</b><span class="bpay__amt">${m ? money(m, "NGN") : ""}</span><small>for 1 month</small></button>
+        <button type="button" class="bpay__opt is-star" data-cycle="year"><span class="bpay__tag">Best value</span><b>Yearly</b><span class="bpay__amt">${y ? money(y, "NGN") : ""}</span><small>${m && y && 12 * m > y ? `for 12 months · you save ${money(12 * m - y, "NGN")}` : "for 12 months"}</small></button>
+      </div>
+      ${needMail ? `<label class="bf">Email for your receipt<input type="email" id="payMail" autocomplete="email" placeholder="you@example.com"></label>` : ""}
+      <p class="bpay__safe">🔒 You pay on Paystack's secure page. Xolve never sees your card or bank details.<br>No automatic charges: each payment covers the time you choose, and we'll remind you before it ends.</p>
+      <p id="payMsg" class="bsmall" role="status"></p>
+      <p class="bsmall bmuted">Prefer to pay by invoice? <button type="button" class="blink" data-pay-invoice>Ask Xolve for one</button></p>
+    </div>`;
+    const msg = (t, bad) => { const el = document.getElementById("payMsg"); el.textContent = t; el.className = "bsmall" + (bad ? " bbad" : ""); };
+    sheet.querySelector("[data-pay-invoice]").addEventListener("click", () => { sheet.close(); upgradeByInvoice(plan); });
+    sheet.querySelectorAll("[data-cycle]").forEach((b) => b.addEventListener("click", async () => {
+      const mail = document.getElementById("payMail");
+      if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) { msg("Add your email so Paystack can send your receipt.", true); mail.focus(); return; }
+      sheet.querySelectorAll("[data-cycle]").forEach((x) => { x.disabled = true; });
+      msg("Opening Paystack's secure page…");
+      try {
+        const d = await apiPost("pay/start", { id: installId(), plan, cycle: b.dataset.cycle, email: mail ? mail.value.trim() : undefined, app: APP });
+        if (d._status === 503) { ACCOUNT.payOnline = false; sheet.close(); upgradeByInvoice(plan); return; }
+        if (!d.ok || !d.url) throw new Error(d.error || "The payment page didn't open. Please try again.");
+        try { localStorage.setItem(PAY_KEY, JSON.stringify({ ref: d.reference, plan, at: Date.now() })); } catch (e) { /* storage blocked */ }
+        hello("upsell", { where: "pay-" + plan + "-" + b.dataset.cycle });
+        if (IS_DESKTOP) {
+          openSite(d.url); watchPayment();
+          msg("Finish paying in your browser. This window switches on by itself as soon as it goes through.");
+          return;
+        }
+        location.href = d.url;
+      } catch (e) {
+        msg(e.message || "Can't reach Xolve right now. Check your internet and try again.", true);
+        sheet.querySelectorAll("[data-cycle]").forEach((x) => { x.disabled = false; });
+      }
+    }));
+    if (!sheet.open) sheet.showModal();
+  }
+
+  // Windows / Mac app: the person pays in their browser; keep asking until the plan is on.
+  let payWatch = 0;
+  function watchPayment() {
+    clearInterval(payWatch);
+    const was = planOf(), wasUntil = ACCOUNT && ACCOUNT.planUntil, until = Date.now() + 20 * 60000;
+    payWatch = setInterval(() => {
+      if (Date.now() > until || !ACCOUNT) return clearInterval(payWatch);
+      planChecked = 0;
+      refreshPlan().then(() => {
+        if (ACCOUNT && (planOf() !== was || ACCOUNT.planUntil !== wasUntil)) { clearInterval(payWatch); paidCelebration(planOf(), ACCOUNT.planUntil); }
+      });
+    }, 5000);
+  }
+
+  function paidCelebration(plan, until) {
+    sheet.innerHTML = `<div class="sheet__in bpaid">
+      <div class="sheet__top"><h2 id="sheetTitle">Thank you! 🎉</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <div class="bpaid__badge" aria-hidden="true">✨</div>
+      <p><b>${esc(PLAN_NAMES[plan] || "Budget Plus")} is on${until ? `, paid up to ${esc(niceDate(until))}` : ""}.</b></p>
+      <p class="bmuted">Paystack has emailed you a receipt. Everything in your plan is unlocked on every device you sign in to.</p>
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="button" data-close>Let's go</button>${!syncOn() ? `<button class="bbtn" type="button" id="paidSync">☁️ Turn on Backup and sync</button>` : ""}</div>
+    </div>`;
+    const ps = document.getElementById("paidSync");
+    if (ps) ps.addEventListener("click", openSync);
+    if (!sheet.open) sheet.showModal();
+  }
+
+  // Back from Paystack's page (?paid=1&reference=…): check it went through, then say so.
+  async function takePaymentReturn() {
+    const q = new URLSearchParams(location.search);
+    const ref = q.get("reference") || q.get("trxref");
+    if (!q.has("paid") || !ref) return;
+    history.replaceState(null, "", location.pathname + location.hash);
+    try { localStorage.removeItem(PAY_KEY); } catch (e) { /* storage blocked */ }
+    toast("Checking your payment…");
+    for (let i = 0; i < 8; i++) {
+      try {
+        const d = await apiGet("pay/verify?ref=" + encodeURIComponent(ref));
+        if (d.status === "paid") {
+          if (ACCOUNT) { ACCOUNT.plan = d.plan; ACCOUNT.planUntil = d.planUntil || ""; try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* blocked */ } render(); }
+          return paidCelebration(d.plan, d.planUntil);
+        }
+        if (d.status === "failed") return toast("That payment didn't go through, so nothing was charged. You can try again any time.");
+        if (d._status === 404) return toast("We couldn't find that payment. If money left your account, email get.xolutions@gmail.com.");
+      } catch (e) { /* offline for a moment */ }
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+    toast("Your payment is still being confirmed. Your plan switches on as soon as it is: check back in a few minutes.");
+  }
+
+  // ---------- Backup and sync (Budget Plus) ----------
+  // The budget is compressed and locked on this device with a key made from the person's backup password
+  // (PBKDF2, 310,000 rounds, then AES-GCM). Xolve stores only the locked copy, so it can't read it or reset the password.
+  const SYNC_KEY = "xolve-budget-sync";
+  function loadSync() {
+    try { const s = JSON.parse(localStorage.getItem(SYNC_KEY) || "null"); return s && ACCOUNT && s.u === ACCOUNT.username ? s : null; } catch (e) { return null; }
+  }
+  function saveSync() { try { if (SY) localStorage.setItem(SYNC_KEY, JSON.stringify(SY)); else localStorage.removeItem(SYNC_KEY); } catch (e) { /* storage blocked */ } }
+  const syncOn = () => !!(SY && SY.on && ACCOUNT && SY.u === ACCOUNT.username);
+  const canSyncSave = () => planOf() !== "free";
+  const toB64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+  const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  async function passKey(pass, salt) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass.normalize("NFKC")), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: fromB64(salt), iterations: 310000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
+  }
+  const storedKey = () => crypto.subtle.importKey("raw", fromB64(SY.key), "AES-GCM", false, ["encrypt", "decrypt"]);
+  async function lockBudget(key) {
+    const fflate = await needZip();
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const plain = fflate.gzipSync(new TextEncoder().encode(JSON.stringify(S)), { level: 9 });
+    return { iv: toB64(iv), data: toB64(new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plain))) };
+  }
+  async function unlockBudget(key, v) {
+    const plain = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(v.iv) }, key, fromB64(v.data)));
+    const fflate = await needZip();
+    return JSON.parse(new TextDecoder().decode(fflate.gunzipSync(plain)));
+  }
+  const ago = (iso) => {
+    if (!iso) return "";
+    const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.round(s / 60) + " min ago";
+    if (s < 86400) return Math.round(s / 3600) + " hours ago";
+    return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  };
+  const APP_NAME = { web: "the website", pwa: "the phone app", windows: "the Windows app", mac: "the Mac app" };
+
+  // A fingerprint of the budget as last backed up, so only real changes count (redrawing the screen can re-save the same thing).
+  const fingerprint = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + "." + str.length; };
+  let syncTimer = 0, syncBusy = false;
+  function markDirty() {
+    if (!syncOn() || !canSyncSave() || !S) return;
+    if (SY.h && fingerprint(JSON.stringify(S)) === SY.h) { if (SY.dirty) { SY.dirty = false; saveSync(); } return; }
+    SY.dirty = true; saveSync();
+    clearTimeout(syncTimer); syncTimer = setTimeout(() => pushSync(), 4000);
+  }
+  async function pushSync(force) {
+    if (!syncOn() || syncBusy || !S || S.demo || !canSyncSave()) return false;
+    syncBusy = true;
+    try {
+      const h = fingerprint(JSON.stringify(S));
+      const v = await lockBudget(await storedKey());
+      const d = await apiPost("vault", { id: installId(), rev: SY.rev || 0, force: !!force, salt: SY.salt, iv: v.iv, data: v.data, app: APP });
+      if (d.ok) { SY.rev = d.rev; SY.at = d.updatedAt; SY.h = h; SY.dirty = fingerprint(JSON.stringify(S)) !== h; SY.err = ""; saveSync(); paintSync(); if (SY.dirty) markDirty(); return true; }
+      if (d._status === 409) { syncBusy = false; await pullSync(); return false; }
+      SY.err = d.error || "Backup didn't work. We'll try again."; saveSync(); paintSync();
+    } catch (e) { /* offline: try again later */ }
+    finally { syncBusy = false; }
+    return false;
+  }
+  let pulledAt = 0;
+  async function pullSync(quiet) {
+    if (!syncOn() || syncBusy) return;
+    pulledAt = Date.now();
+    let m;
+    try { m = await apiGet("vault?meta=1&id=" + installId()); } catch (e) { return; }
+    if (!m.ok) return;
+    if (!m.has) { if (SY.rev) { SY.rev = 0; saveSync(); } if (S && !S.demo) pushSync(); return; }
+    if (m.salt !== SY.salt) return askPassword(m, "Your backup password was changed on another device. Enter the new one to keep syncing.");
+    if (m.rev === SY.rev) { if (SY.dirty) pushSync(); return; }
+    if (m.rev > (SY.rev || 0)) {
+      if (SY.dirty) return syncConflict(m);
+      await takeRemote(quiet);
+    }
+  }
+  async function takeRemote(quiet) {
+    const v = await apiGet("vault?id=" + installId());
+    if (!v.ok || !v.has) return;
+    try {
+      const data = await unlockBudget(await storedKey(), v);
+      S = data; save(true);
+      SY.rev = v.rev; SY.at = v.updatedAt; SY.h = fingerprint(JSON.stringify(S)); SY.dirty = false; saveSync();
+      render();
+      if (!quiet) toast(`✓ Updated with changes from ${APP_NAME[v.app] || "your other device"}.`);
+    } catch (e) { askPassword(v, "Enter your backup password to bring in the latest changes."); }
+  }
+  function syncConflict(m) {
+    sheet.innerHTML = `<div class="sheet__in">
+      <div class="sheet__top"><h2 id="sheetTitle">Your budget changed in two places</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p>${esc(APP_NAME[m.app] ? "On " + APP_NAME[m.app] : "On another device")}, changes were saved <b>${esc(ago(m.updatedAt))}</b>. This device also has changes that aren't backed up yet.</p>
+      <p class="bmuted">Which copy should we keep? The other one will be replaced.</p>
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="button" id="cfTheirs">Use the newer backup</button><button class="bbtn" type="button" id="cfMine">Keep this device's copy</button></div>
+      <p class="bsmall bmuted">Not sure? Download this device's copy first from Settings → Keep your budget safe.</p>
+    </div>`;
+    document.getElementById("cfTheirs").addEventListener("click", async () => { sheet.close(); SY.dirty = false; saveSync(); await takeRemote(); });
+    document.getElementById("cfMine").addEventListener("click", async () => { sheet.close(); if (await pushSync(true)) toast("✓ This device's copy is now your backup."); });
+    if (!sheet.open) sheet.showModal();
+  }
+  function askPassword(v, why) {
+    sheet.innerHTML = `<form class="sheet__in" id="pwForm" novalidate>
+      <div class="sheet__top"><h2 id="sheetTitle">Backup password</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p>${esc(why)}</p>
+      <label class="bf">Backup password${pwField("pw", "current-password")}</label>
+      <p id="pwMsg" class="bsmall bbad" role="alert"></p>
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="submit">Unlock</button><button class="bbtn" type="button" data-close>Not now</button></div>
+    </form>`;
+    wirePw();
+    document.getElementById("pwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("pwMsg"); msg.textContent = "Unlocking…"; msg.className = "bsmall";
+      try {
+        const full = v.data ? v : await apiGet("vault?id=" + installId());
+        const key = await passKey(e.target.pw.value, full.salt);
+        const data = await unlockBudget(key, full);
+        SY.key = toB64(new Uint8Array(await crypto.subtle.exportKey("raw", key))); SY.salt = full.salt;
+        S = data; save(true); SY.rev = full.rev; SY.at = full.updatedAt; SY.h = fingerprint(JSON.stringify(S)); SY.dirty = false; saveSync();
+        sheet.close(); render(); toast("✓ Unlocked and up to date.");
+      } catch (err) { msg.className = "bsmall bbad"; msg.textContent = "That password didn't unlock it. Check it and try again."; }
+    });
+    if (!sheet.open) sheet.showModal();
+  }
+  const pwField = (name, ac) => `<span class="bpw"><input type="password" name="${name}" autocomplete="${ac}" minlength="8" required><button type="button" class="bpw__eye" aria-label="Show password" data-eye>👁</button></span>`;
+  function wirePw() {
+    sheet.querySelectorAll("[data-eye]").forEach((b) => b.addEventListener("click", () => {
+      const i = b.previousElementSibling; const show = i.type === "password";
+      i.type = show ? "text" : "password"; b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.classList.toggle("is-on", show);
+    }));
+  }
+
+  // The Backup and sync card in Settings.
+  function syncCard() {
+    if (!ACCOUNT) return "";
+    const on = syncOn();
+    const status = on
+      ? (SY.dirty ? "⏳ Changes waiting to back up" : `✅ Backed up ${esc(ago(SY.at)) || "and ready"}`) + (SY.err ? ` · <span class="bbad">${esc(SY.err)}</span>` : "")
+      : planOf() === "free" ? "Part of Budget Plus" : "Off";
+    return `<div class="bcard2 bset__card bsync" id="s-sync">
+      <h3>☁️ Backup and sync <span class="bsync__state ${on ? "is-on" : ""}" id="syncState">${status}</span></h3>
+      <p class="bmuted">Your budget, safely backed up and the same on your phone, laptop and the Windows or Mac app. It's locked with a password only you know before it leaves this device, so not even Xolve can read it.</p>
+      <div class="bbtns"><button class="bbtn ${on ? "" : "bbtn--neon"}" type="button" id="syncOpen">${on ? "Manage backup and sync" : planOf() === "free" ? "See how it works" : "Turn on Backup and sync"}</button>${on ? `<button class="bbtn" type="button" id="syncNow">Back up now</button>` : ""}</div>
+    </div>`;
+  }
+  function paintSync() {
+    const el = document.getElementById("syncState"); if (!el || !syncOn()) return;
+    el.innerHTML = (SY.dirty ? "⏳ Changes waiting to back up" : `✅ Backed up ${esc(ago(SY.at)) || "and ready"}`) + (SY.err ? ` · <span class="bbad">${esc(SY.err)}</span>` : "");
+    el.classList.add("is-on");
+  }
+  function wireSyncCard() {
+    const o = document.getElementById("syncOpen"); if (o) o.addEventListener("click", openSync);
+    const n = document.getElementById("syncNow");
+    if (n) n.addEventListener("click", async () => { n.disabled = true; n.textContent = "Backing up…"; const ok = await pushSync(); n.disabled = false; n.textContent = "Back up now"; toast(ok ? "✓ Backed up." : "Couldn't back up right now. We'll keep trying."); });
+  }
+
+  async function openSync() {
+    if (!ACCOUNT) return openAccount("signin");
+    sheet.innerHTML = `<div class="sheet__in"><div class="sheet__top"><h2 id="sheetTitle">☁️ Backup and sync</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div><p class="bmuted">Checking your backup…</p></div>`;
+    if (!sheet.open) sheet.showModal();
+    let m = null;
+    try { m = await apiGet("vault?meta=1&id=" + installId()); } catch (e) { /* offline */ }
+    const top = `<div class="sheet__top"><h2 id="sheetTitle">☁️ Backup and sync</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>`;
+    const how = `<ul class="bsync__how"><li>🔒 <b>Locked on your device</b> with a backup password only you know. Xolve stores the locked copy and can't open it.</li><li>📱 <b>Same budget everywhere</b>: sign in on another phone or computer, enter your password, and carry on.</li><li>🔄 <b>Saves by itself</b> a few seconds after each change.</li></ul>`;
+    if (!m || !m.ok) {
+      sheet.querySelector(".sheet__in").innerHTML = `${top}${how}<p class="bbad">Can't reach Xolve right now. Check your internet and try again.</p>`;
+      return;
+    }
+    const inner = sheet.querySelector(".sheet__in");
+    if (syncOn()) {
+      inner.innerHTML = `${top}
+        <p class="bsync__big">${SY.dirty ? "⏳ Changes waiting to back up" : `✅ Backed up ${esc(ago(SY.at || m.updatedAt))}`}</p>
+        <p class="bmuted">Your budget backs up by itself a few seconds after each change, and picks up changes from your other devices when you open it.</p>
+        <div class="bbtns"><button class="bbtn bbtn--neon" type="button" id="syNow">Back up now</button><button class="bbtn" type="button" id="syPw">Change backup password</button></div>
+        <div class="bdanger"><div><b>Turn off on this device</b><small>Stops backing up from here. Your backup and your budget on this device both stay.</small></div><button class="bbtn" type="button" id="syOff">Turn off</button></div>
+        <div class="bdanger"><div><b>Delete my backup from Xolve</b><small>Removes the locked copy from Xolve's servers. Budgets on your devices stay.</small></div><button class="bbtn bbtn--bad" type="button" id="syDel">Delete backup</button></div>`;
+      document.getElementById("syNow").addEventListener("click", async (e) => { e.target.disabled = true; const ok = await pushSync(); e.target.disabled = false; toast(ok ? "✓ Backed up." : "Couldn't back up right now. We'll keep trying."); if (ok) openSync(); });
+      document.getElementById("syPw").addEventListener("click", () => setupSync(true));
+      document.getElementById("syOff").addEventListener("click", () => { if (!confirm("Stop backing up from this device?")) return; SY = null; saveSync(); sheet.close(); render(); toast("Backup and sync is off on this device."); });
+      document.getElementById("syDel").addEventListener("click", () => deleteVault());
+      return;
+    }
+    if (m.has) {
+      inner.innerHTML = `${top}
+        <p>You have a backup from <b>${esc(APP_NAME[m.app] || "another device")}</b>, saved <b>${esc(ago(m.updatedAt))}</b>.</p>
+        <p class="bmuted">Enter your backup password to bring it to this device. ${S && !S.demo && bookTx().length ? "<b>It replaces the budget on this device</b>, so download a copy first if you want to keep it." : ""}</p>
+        <form id="syRestore" novalidate><label class="bf">Backup password${pwField("pw", "current-password")}</label>
+        <p id="syMsg" class="bsmall" role="status"></p>
+        <div class="bbtns"><button class="bbtn bbtn--neon" type="submit">Bring my budget here</button></div></form>
+        <p class="bsmall bmuted">Forgot it? Xolve can't reset it, because we never see it. <button type="button" class="blink" id="syForgot">Delete that backup and start a new one from this device</button></p>`;
+      wirePw();
+      document.getElementById("syForgot").addEventListener("click", () => deleteVault(() => setupSync()));
+      document.getElementById("syRestore").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("syMsg"); msg.className = "bsmall"; msg.textContent = "Unlocking your budget…";
+        try {
+          const v = await apiGet("vault?id=" + installId());
+          const key = await passKey(e.target.pw.value, v.salt);
+          let data;
+          try { data = await unlockBudget(key, v); } catch (x) { throw new Error("That password didn't unlock it. Check it and try again."); }
+          if (S && !S.demo && bookTx().length && !confirm("Replace the budget on this device with your backup?")) { msg.textContent = ""; return; }
+          S = data;
+          SY = { u: ACCOUNT.username, on: true, salt: v.salt, key: toB64(new Uint8Array(await crypto.subtle.exportKey("raw", key))), rev: v.rev, at: v.updatedAt, dirty: false, h: fingerprint(JSON.stringify(S)) };
+          saveSync(); save(true); sheet.close(); view = "home"; render();
+          toast("✓ Your budget is here, and it stays in sync from now on.");
+        } catch (err) { msg.className = "bsmall bbad"; msg.textContent = err.message || "Can't reach Xolve right now."; }
+      });
+      return;
+    }
+    if (!canSyncSave()) {
+      inner.innerHTML = `${top}${how}<p><b>Backup and sync is part of Budget Plus.</b> Never lose your budget, and use it on all your devices.</p>${plusCards(book().kind === "business" ? "business-plus" : "personal-plus")}`;
+      return;
+    }
+    setupSync();
+  }
+
+  function setupSync(changing) {
+    sheet.innerHTML = `<form class="sheet__in" id="sySet" novalidate>
+      <div class="sheet__top"><h2 id="sheetTitle">${changing ? "Change your backup password" : "☁️ Turn on Backup and sync"}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p>${changing ? "Choose a new password. Your other devices will ask for it next time they open." : "Choose a <b>backup password</b>. It locks your budget before it leaves this device, and you'll type it once on each new device."}</p>
+      <label class="bf">Backup password <small>At least 8 characters. A short sentence is easy to remember and hard to guess.</small>${pwField("pw", "new-password")}</label>
+      <label class="bf">Type it again${pwField("pw2", "new-password")}</label>
+      <label class="bcheck"><input type="checkbox" name="ok" required> <span>I've written it down somewhere safe. <b>Xolve can't reset it</b>, because we never see it.</span></label>
+      <p id="syMsg" class="bsmall bbad" role="alert"></p>
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="submit">${changing ? "Change password" : "Turn on and back up now"}</button></div>
+    </form>`;
+    wirePw();
+    document.getElementById("sySet").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target, msg = document.getElementById("syMsg");
+      if (f.pw.value.length < 8) { msg.textContent = "Use at least 8 characters."; return; }
+      if (f.pw.value !== f.pw2.value) { msg.textContent = "The two passwords don't match."; return; }
+      if (!f.ok.checked) { msg.textContent = "Tick the box to show you've kept it safe."; return; }
+      msg.className = "bsmall"; msg.textContent = "Locking and backing up your budget…";
+      const salt = toB64(crypto.getRandomValues(new Uint8Array(16)));
+      const key = await passKey(f.pw.value, salt);
+      const prev = SY;
+      SY = { u: ACCOUNT.username, on: true, salt, key: toB64(new Uint8Array(await crypto.subtle.exportKey("raw", key))), rev: prev && prev.on ? prev.rev : 0, dirty: true };
+      saveSync();
+      if (await pushSync(true)) { sheet.close(); render(); toast(changing ? "✓ Password changed and backed up." : "✓ Backup and sync is on. Your budget is safe."); }
+      else { msg.className = "bsmall bbad"; msg.textContent = (SY && SY.err) || "Couldn't reach Xolve. Check your internet and try again."; SY = prev; saveSync(); }
+    });
+    if (!sheet.open) sheet.showModal();
+  }
+
+  async function deleteVault(then) {
+    if (!confirm("Delete your backup from Xolve? This can't be undone. The budget on this device stays.")) return;
+    try {
+      const d = await apiPost("vault/delete", { id: installId() });
+      if (!d.ok) throw new Error();
+      SY = null; saveSync();
+      toast("Your backup was deleted from Xolve.");
+      if (then) then(); else { sheet.close(); render(); }
+    } catch (e) { toast("Can't reach Xolve right now. Try again when you're online."); }
   }
 
   // ---------- Calculators ----------
@@ -2216,6 +2587,328 @@
     return { cat: "new", group: item.group && groupsOf(cats).includes(item.group) ? item.group : defaultGroup() };
   }
   const defaultGroup = () => (book().kind === "business" ? "Running costs" : "Needs");
+
+
+  // ---------- Bank statements: GTBank, Access, Zenith, First Bank, UBA, Opay, Kuda, Moniepoint, PalmPay and others ----------
+  // Read on this device (PDF, Excel or CSV). We find the table's columns from its headings, turn each line into an entry,
+  // guess its category from the description (and from how this person sorted similar ones before), and skip any already recorded.
+  const ST_HEAD = [
+    ["value", /value\s*d(ate|t)/i],
+    ["date", /^(trans(action)?\.?|txn\.?|tran\.?|posting|post(ed)?|book(ing)?|entry)?\s*(date|time|dt)(\s*\/\s*time)?\.?$|^date\b|^(date|time)\s*\/\s*(date|time)$/i],
+    ["signed", /debit\s*\/\s*credit|credit\s*\/\s*debit|^(dr|cr)\s*\/\s*(cr|dr)\s*amount|^amount\s*\((dr|cr)/i],
+    ["debit", /debit|withdraw|money\s*out|paid\s*out|^dr\.?$|outflow|amount\s*out|^out$/i],
+    ["credit", /credit|deposit|money\s*in|paid\s*in|^cr\.?$|inflow|lodg|amount\s*in|^in$/i],
+    ["type", /^(type|dr\s*\/\s*cr|cr\s*\/\s*dr|direction|d\s*\/\s*c|txn\s*type|trans\.?\s*type)$/i],
+    ["balance", /balance/i],
+    ["amount", /^(transaction\s*|txn\s*)?amount|^amt\b|^value$|^sum$/i],
+    ["desc", /narration|description|details|remarks?|particulars|memo|to\s*\/\s*from|beneficiary|payee|counterparty|sender|receiver/i],
+  ];
+  const stKey = (t) => { const s = String(t || "").replace(/\s+/g, " ").trim(); if (!s || s.length > 40) return null; const h = ST_HEAD.find(([, re]) => re.test(s)); return h ? h[0] : null; };
+  function stHeader(cells) {
+    const keys = cells.map(stKey);
+    const has = (k) => keys.includes(k);
+    const money = has("signed") || has("amount") || (has("debit") && has("credit"));
+    return (has("date") || has("value")) && money && keys.filter(Boolean).length >= 3 ? keys : null;
+  }
+  const MON3 = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
+  function stDate(v, dmy) {
+    const iso = (y, m, d) => (y > 1990 && y < 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31 ? `${y}-${pad(m)}-${pad(d)}` : null);
+    if (typeof v === "number") { if (v < 20000 || v > 80000) return null; const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 864e5); return iso(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); }
+    if (v instanceof Date) return iso(v.getFullYear(), v.getMonth() + 1, v.getDate());
+    let s = String(v || "").trim().replace(/^[A-Za-z]{3,9},?\s+(?=\d)/, "");
+    const yy = (y) => (y < 100 ? 2000 + y : y);
+    let m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(s); if (m) return iso(+m[1], +m[2], +m[3]);
+    const mon = (w) => MON3[w.slice(0, 3).toLowerCase()];
+    m = /^(\d{1,2})(?:st|nd|rd|th)?[-/. ]+([A-Za-z]{3,9})\.?[-/., ]+(\d{2,4})\b/.exec(s); if (m && mon(m[2])) return iso(yy(+m[3]), mon(m[2]), +m[1]);
+    m = /^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{2,4})\b/.exec(s); if (m && mon(m[1])) return iso(yy(+m[3]), mon(m[1]), +m[2]);
+    m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})\b/.exec(s); if (m) return dmy ? iso(yy(+m[3]), +m[2], +m[1]) : iso(yy(+m[3]), +m[1], +m[2]);
+    return null;
+  }
+  // "1,500.00", "₦1,500", "(1,500.00)", "-1,500", "1,500.00 DR" → signed number, or null.
+  function stAmt(v) {
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    let s = String(v || "").trim();
+    if (!s || /^[-–—.]+$/.test(s)) return null;
+    const neg = /^\(.*\)$/.test(s) || /^[-−–]/.test(s) || /\bdr\.?$/i.test(s);
+    s = s.replace(/NGN|₦|\bN(?=\s?\d)|[,\s()+]|\b(cr|dr)\.?$/gi, "").replace(/^[-−–]/, "");
+    if (!/^\d+(\.\d+)?$/.test(s)) return null;
+    return neg ? -parseFloat(s) : parseFloat(s);
+  }
+  const ST_SKIP = /^(opening|closing|balance\s*(b\/?f|c\/?f|brought|carried)|brought\s*forward|carried\s*forward|total|sub-?total|page\s*\d)/i;
+
+  // A table (rows of cells) → entries. Works out the column meanings from the heading row(s).
+  function stFromTable(rows) {
+    let keys = null, dmy = true;
+    // day-first or month-first? Look at every numeric date in the table.
+    const probe = rows.flat().map(String).filter((c) => /^\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}/.test(c.trim()));
+    if (probe.some((c) => +c.trim().split(/[-/.]/)[1] > 12)) dmy = false;
+    if (probe.some((c) => +c.trim().split(/[-/.]/)[0] > 12)) dmy = true;
+    const out = [];
+    for (const row of rows) {
+      const cells = row.map((c) => (c instanceof Date || typeof c === "number" ? c : String(c ?? "").replace(/\s+/g, " ").trim()));
+      const h = stHeader(cells.map(String));
+      if (h) { keys = h; continue; }
+      if (!keys) continue;
+      const pick = (k) => { const i = keys.indexOf(k); return i >= 0 ? cells[i] : ""; };
+      const desc = keys.map((k, i) => (k === "desc" ? cells[i] : "")).filter((x) => x && String(x).trim()).join(" · ");
+      const date = stDate(pick("date"), dmy) || stDate(pick("value"), dmy);
+      let amt = null, d = stAmt(pick("debit")), c = stAmt(pick("credit"));
+      if (keys.includes("debit") && keys.includes("credit") && (d || c)) amt = (c ? Math.abs(c) : 0) - (d ? Math.abs(d) : 0);
+      else if (keys.includes("signed")) amt = stAmt(pick("signed"));
+      else if (keys.includes("amount")) {
+        amt = stAmt(pick("amount"));
+        const t = String(pick("type")).trim();
+        if (amt !== null && t) amt = /^(d|dr|debit|out|withdraw)/i.test(t) ? -Math.abs(amt) : /^(c|cr|credit|in|deposit)/i.test(t) ? Math.abs(amt) : amt;
+      }
+      const bal = stAmt(pick("balance"));
+      if (!date) {
+        // a description carried onto the next line
+        if (out.length && desc && amt === null && !ST_SKIP.test(desc)) out[out.length - 1].desc = (out[out.length - 1].desc + " " + desc).trim();
+        continue;
+      }
+      if (amt === null || amt === 0 || ST_SKIP.test(desc)) continue;
+      out.push({ date, desc: String(desc), amt, bal, signed: keys.includes("debit") && keys.includes("credit") || /[-−(]|dr|cr/i.test(String(pick("signed") || pick("amount"))) || !!String(pick("type")).trim() });
+    }
+    // Where the sign wasn't written down, the running balance tells us which way the money went.
+    const newestFirst = out.length > 1 && out[0].date > out[out.length - 1].date;
+    const seq = newestFirst ? [...out].reverse() : out;
+    for (let i = 1; i < seq.length; i++) {
+      const a = seq[i - 1], b = seq[i];
+      if (a.bal === null || b.bal === null) continue;
+      const delta = Math.round((b.bal - a.bal) * 100) / 100;
+      if (Math.abs(Math.abs(delta) - Math.abs(b.amt)) < 0.01 && (!b.signed || Math.sign(delta) !== Math.sign(b.amt))) b.amt = delta;
+    }
+    return out;
+  }
+
+  // PDF statements: rebuild the table from where each piece of text sits on the page.
+  async function stPdfRows(pdf) {
+    const rows = [];
+    let cols = null;
+    for (let p = 1; p <= Math.min(pdf.numPages, 80); p++) {
+      const page = await pdf.getPage(p);
+      const tc = await page.getTextContent();
+      const items = tc.items.filter((it) => it.str && it.str.trim()).map((it) => ({ x: it.transform[4], y: it.transform[5], w: it.width || 0, h: Math.abs(it.transform[3]) || 8, s: it.str.trim() }));
+      items.sort((a, b) => b.y - a.y || a.x - b.x);
+      const lines = [];
+      for (const it of items) {
+        const line = lines.find((l) => Math.abs(l.y - it.y) <= Math.max(2, it.h * 0.35));
+        if (line) line.items.push(it); else lines.push({ y: it.y, items: [it] });
+      }
+      lines.sort((a, b) => b.y - a.y);
+      for (const l of lines) {
+        l.items.sort((a, b) => a.x - b.x);
+        const cells = [];
+        for (const it of l.items) {
+          const last = cells[cells.length - 1];
+          if (last && it.x - last.x1 < it.h * 0.55) { last.s += (it.x - last.x1 > 0.8 ? " " : "") + it.s; last.x1 = Math.max(last.x1, it.x + it.w); }
+          else cells.push({ x0: it.x, x1: it.x + it.w, s: it.s });
+        }
+        const keys = stHeader(cells.map((c) => c.s));
+        if (keys) { cols = cells.map((c, i) => ({ k: keys[i], x0: c.x0, x1: c.x1 })); rows.push(cells.map((c) => c.s)); continue; }
+        if (!cols) continue;
+        const row = cols.map(() => "");
+        for (const c of cells) {
+          let best = -1, bestScore = -Infinity;
+          cols.forEach((col, i) => {
+            const overlap = Math.min(c.x1, col.x1) - Math.max(c.x0, col.x0);
+            const score = overlap > 0 ? overlap : -Math.abs((c.x0 + c.x1) / 2 - (col.x0 + col.x1) / 2);
+            if (score > bestScore) { bestScore = score; best = i; }
+          });
+          row[best] = (row[best] ? row[best] + " " : "") + c.s;
+        }
+        rows.push(row);
+      }
+    }
+    return rows;
+  }
+  // Last resort for PDFs without a heading we recognise: lines that start with a date and end with amounts.
+  function stFromLines(text) {
+    const out = [];
+    for (const raw of text.split(/\n/)) {
+      const line = raw.replace(/\s+/g, " ").trim();
+      const date = stDate(line, true); if (!date) continue;
+      const nums = line.match(/[-(]?(?:₦|NGN)?\s?\d{1,3}(?:,\d{3})*\.\d{2}\)?/g);
+      if (!nums || nums.length < 2) continue;
+      const amt = stAmt(nums[nums.length - 2]), bal = stAmt(nums[nums.length - 1]);
+      const desc = line.replace(/^\S+(\s\d{1,2}:\d{2}(:\d{2})?)?/, "").replace(nums.slice(-2).join(" "), "").replace(/[-(]?(?:₦|NGN)?\s?\d{1,3}(?:,\d{3})*\.\d{2}\)?/g, "").trim();
+      if (amt) out.push({ date, desc, amt, bal, signed: amt < 0 });
+    }
+    const seq = out.length > 1 && out[0].date > out[out.length - 1].date ? [...out].reverse() : out;
+    for (let i = 1; i < seq.length; i++) { const d = Math.round((seq[i].bal - seq[i - 1].bal) * 100) / 100; if (Math.abs(Math.abs(d) - Math.abs(seq[i].amt)) < 0.01) seq[i].amt = d; }
+    return out;
+  }
+  async function openPdf(buf, password) {
+    const pdfjs = await needPdf();
+    return pdfjs.getDocument({ data: new Uint8Array(buf.slice(0)), password: password || undefined }).promise;
+  }
+  async function readStatement(file, password) {
+    const name = file.name.toLowerCase();
+    const buf = await file.arrayBuffer();
+    if (/\.(xlsx|xlsm|xls|ods|csv|tsv|txt)$/.test(name)) {
+      const XLSX = await needXlsx();
+      const wb = /\.(csv|tsv|txt)$/.test(name) ? XLSX.read(new TextDecoder().decode(buf), { type: "string", raw: true }) : XLSX.read(buf, { type: "array", cellDates: false });
+      let best = [];
+      for (const n of wb.SheetNames) {
+        const tx = stFromTable(XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: "" }));
+        if (tx.length > best.length) best = tx;
+      }
+      return best;
+    }
+    if (/\.pdf$/.test(name) || file.type === "application/pdf") {
+      const pdf = await openPdf(buf, password);
+      const tx = stFromTable(await stPdfRows(pdf));
+      return tx.length ? tx : stFromLines(await readPdfText(pdf));
+    }
+    throw new Error("Choose a PDF, Excel or CSV statement. Most banks let you download one from their app or website.");
+  }
+
+  // Guessing categories. First: how this person sorted the same payee before. Then: common Nigerian payees and narrations.
+  const ST_RULES = [
+    [/\b(atm|cash\s*w(ith)?d(rawal)?|wdl|pos\s*w(ith)?d(rawal)?|cash\s*out|cashout)\b/i, "cash"],
+    [/sms\s*(alert|charge|notif)|stamp\s*duty|\bvat\b|maint(enance)?\s*(fee|charge)|\bcot\b|commission|\be?mtl\b|card\s*(fee|maint|issuance)|(transfer|nip|trf)\s*(fee|charge)|\bcharges?\b|\bfees?\b(?!.*school)|levy/i, /bank|pos|charge/i],
+    [/airtime|\bdata\b|recharge|\bvtu\b|top.?up|\bmtn\b|\bglo\b|airtel|9mobile|smile\b|spectranet|swift\s*net|starlink|ipnx|fibre/i, /data|airtime|phone|internet/i],
+    [/ikedc|ekedc|aedc|phed|ibedc|kedco|eedc|bedc|\bjed\b|yedc|electric|prepaid\s*meter|\bnepa\b|phcn|power\s*token|disco\b/i, /power|electric|fuel/i],
+    [/diesel|generator|cooking\s*gas|gas\s*refill|kerosene|\blpg\b/i, /power|fuel|gas/i],
+    [/uber|\bbolt\b|indrive|taxify|lagride|\bbrt\b|cowry\s*card|filling\s*station|petrol|\bpms\b|nnpc|totalenergies|\bmobil\b|conoil|oando|ardova|mrs\s*oil|\bfuel\b|toll|parking/i, /transport/i],
+    [/dstv|gotv|multichoice|startimes|showmax|netflix|spotify|apple\.com|itunes|google\s*\*|youtube|prime\s*video|boomplay|audiomack|canva|chatgpt|openai|cinema|filmhouse|genesis/i, /\bfun\b|subscri|entertain/i],
+    [/chowdeck|glovo|jumia\s*food|heyfood|kfc|chicken\s*republic|domino|pizza|restaurant|eatery|\bcafe|bukka|tantalizers|mr\s*bigg|cold\s*stone|burger|suya|shawarma|lounge|\bbar\b/i, /eating|\bfun\b/i],
+    [/shoprite|\bspar\b|supermarket|grocer|foodco|justrite|ebeano|market|provision|hubmart|addide|park\s*n\s*shop|foodstuff/i, /food|grocer/i],
+    [/school\s*fees?|tuition/i, [/school fee/i, /school|child/i]],
+    [/school|academy|college|university|polytechnic|waec|jamb|neco|creche|uniform|textbook/i, [/child|school/i]],
+    [/upkeep|family|\bmum\b|\bmom\b|\bdad\b|mummy|daddy|\bparents?\b|in-?law|sibling|allowance|pocket\s*money/i, /family/i],
+    [/\brent\b|landlord|estate\s*(due|levy|fee)|agency\s*fee|caution\s*fee|service\s*charge/i, /rent|house/i],
+    [/hospital|pharm|clinic|\bhmo\b|medic|laborator|diagnost|dental|optical|health/i, /health/i],
+    [/church|tithe|offering|mosque|zakat|donation|charity|seed\s*sowing|ministry/i, /giv|offering|church/i],
+    [/carbon|fairmoney|palmcredit|branch\s*int|renmoney|quickcheck|aella|okash|easemoney|credpal|loan\s*repay|repayment|\bloan\b/i, /loan|debt/i],
+    [/\bajo\b|esusu|thrift|\bcontribution/i, /ajo|esusu/i],
+    [/piggyvest|piggybank|cowrywise|risevest|bamboo|trove|chaka|\bsavings?\b|investment|treasury|t-?bills?|money\s*market|target\s*sav|fixed\s*deposit/i, [/saving|invest|goal/i, /emergency/i]],
+    [/salon|barb|\bspa\b|hair|makeup|cloth|fashion|boutique|tailor|laundry|dry\s*clean/i, /cloth|beauty/i],
+    [/salar|wages|payroll|staff\s*pay/i, /wage|staff|salar/i],
+    [/jumia|konga|amazon|aliexpress|temu|shein/i, /cloth|fun|stock/i],
+  ];
+  const stPayee = (s) => String(s || "").toLowerCase()
+    .replace(/\b(nip|trf|trsf|transfer|mobile|web|pos|purchase|payment|pymt|pmt|to|from|frm|at|via|on|ref|by|for|ussd|nibss|inst|instant|outward|inward|credit|debit|fip|ft)\b/g, " ")
+    .replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim().split(" ").filter((w) => w.length > 2).slice(0, 3).join(" ");
+  const stClean = (s) => String(s || "").replace(/\b\d{9,}\b/g, "").replace(/[|_]+/g, " ").replace(/\s*[/·-]\s*$/, "").replace(/\s+/g, " ").trim().slice(0, 90) || "Bank entry";
+  function stGuess(desc, learned) {
+    const p = stPayee(desc);
+    if (p && learned[p]) return learned[p];
+    const cats = bookCats();
+    for (const [re, target] of ST_RULES) {
+      if (!re.test(desc)) continue;
+      if (target === "cash") return S.accounts.includes("Cash") ? "move:Cash" : "";
+      for (const t of [].concat(target)) { const c = cats.find((k) => t.test(k.name)); if (c) return c.id; }
+    }
+    return "";
+  }
+
+  function openStatement() {
+    if (S.demo) return toast("Start your own budget first, then bring your statement in.");
+    const accts = S.accounts.filter((a) => !/^cash$/i.test(a));
+    const guess = accts.find((a) => /bank/i.test(a)) || accts[0] || S.accounts[0];
+    sheet.innerHTML = `<div class="sheet__in">
+      <div class="sheet__top"><h2 id="sheetTitle">🏦 Bring in a bank statement</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p>Download your statement from your bank's app or website, then choose it here. We turn every line into an entry and guess what each one was for. You check it all before anything is added.</p>
+      <p class="bst__banks">GTBank · Access · Zenith · First Bank · UBA · Opay · Kuda · Moniepoint · PalmPay · Wema · Fidelity · Stanbic · Sterling · FCMB · and more</p>
+      <label class="bf">Which of your accounts is this statement for?
+        <select id="stAcct">${S.accounts.map((a) => `<option ${a === guess ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></label>
+      <label class="bimp__opt"><input type="file" id="stFile" accept=".pdf,.xlsx,.xls,.csv,.txt,application/pdf,text/csv" hidden>
+        <b>Choose my statement</b><span>PDF, Excel or CSV. It's read on this device and never uploaded.</span><span class="bimp__tag">Free</span></label>
+      <form id="stPwForm" class="bform" hidden novalidate><label class="bf">This statement has a password
+        <small>Banks often lock statements with a password from their email, such as part of your account number or date of birth.</small>
+        <span class="bimp__row"><input type="password" name="pw" autocomplete="off"><button class="bbtn bbtn--sm" type="submit">Open it</button></span></label></form>
+      <div id="stStatus" class="bimp__status" hidden></div>
+    </div>`;
+    const status = (msg, bad) => { const el = document.getElementById("stStatus"); el.hidden = !msg; el.innerHTML = `<p class="${bad ? "bbad" : ""}">${msg}</p>`; };
+    let file = null;
+    const go = async (password) => {
+      try {
+        status(`Reading ${esc(file.name)}…`);
+        const tx = await readStatement(file, password);
+        if (!tx.length) throw new Error("We couldn't find any entries in that file. Try the Excel or CSV version from your bank, or email it to get.xolutions@gmail.com and we'll add support for it.");
+        reviewStatement(tx, document.getElementById("stAcct").value, file.name);
+      } catch (e) {
+        if (e && e.name === "PasswordException") {
+          const f = document.getElementById("stPwForm"); f.hidden = false; f.pw.focus();
+          status(e.code === 2 ? "That password didn't open it. Try again." : "", e.code === 2);
+          return;
+        }
+        status(esc(e.message || "That file couldn't be read. Try another."), true);
+      }
+    };
+    document.getElementById("stFile").addEventListener("change", (e) => { file = e.target.files[0]; if (file) { document.getElementById("stPwForm").hidden = true; go(); } });
+    document.getElementById("stPwForm").addEventListener("submit", (e) => { e.preventDefault(); if (file) go(e.target.pw.value); });
+    if (!sheet.open) sheet.showModal();
+  }
+
+  function reviewStatement(list, acct, fileName) {
+    const cats = bookCats();
+    const learned = {};
+    bookTx().filter((t) => t.kind === "out" && t.cat && t.note).sort((a, b) => a.date.localeCompare(b.date)).forEach((t) => { const p = stPayee(t.note); if (p) learned[p] = t.cat; });
+    const have = new Set(bookTx().map((t) => `${t.date}|${Math.round(Math.abs(t.amt))}|${t.kind === "move" ? (t.acct === acct ? "out" : "in") : t.kind}`));
+    const sks = new Set(bookTx().map((t) => t.sk).filter(Boolean));
+    // Money sent to or from your own name is usually you moving it between your accounts, not income or spending.
+    const me = String((ACCOUNT && ACCOUNT.name) || "").toLowerCase().split(/\s+/).filter((w) => w.length > 2);
+    const mine = (d) => me.length >= 2 && me.filter((w) => new RegExp("\\b" + w.replace(/[^a-z]/g, "") + "\\b", "i").test(d)).length >= 2;
+    const otherAcct = S.accounts.find((a) => a !== acct && /bank/i.test(a)) || S.accounts.find((a) => a !== acct && !/cash/i.test(a)) || "";
+    const rows = list.sort((a, b) => a.date.localeCompare(b.date)).map((t, i) => {
+      const kind = t.amt > 0 ? "in" : "out", amt = Math.abs(t.amt);
+      const sk = `${t.date}|${amt}|${stPayee(t.desc)}`;
+      const dup = sks.has(sk) || have.has(`${t.date}|${Math.round(amt)}|${kind}`);
+      const self = otherAcct && mine(t.desc);
+      return { i, date: t.date, desc: stClean(t.desc), kind, amt, sk, dup, pick: self ? (kind === "in" ? "from:" : "move:") + otherAcct : kind === "in" ? "in" : stGuess(t.desc, learned) };
+    });
+    const groups = groupsOf(cats);
+    const outOpts = (sel) => `<option value="" ${!sel ? "selected" : ""}>🏷️ Not sure yet (sort later)</option>`
+      + groups.map((g) => `<optgroup label="${esc(g)}">${cats.filter((c) => c.group === g).map((c) => `<option value="${c.id}" ${sel === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</optgroup>`).join("")
+      + `<optgroup label="Not spending">${S.accounts.filter((a) => a !== acct).map((a) => `<option value="move:${esc(a)}" ${sel === "move:" + a ? "selected" : ""}>↔ Moved to ${esc(a)}</option>`).join("")}</optgroup>`;
+    const inOpts = (sel) => `<option value="in" ${sel === "in" ? "selected" : ""}>💰 Money in</option>`
+      + S.accounts.filter((a) => a !== acct).map((a) => `<option value="from:${esc(a)}" ${sel === "from:" + a ? "selected" : ""}>↔ Moved from ${esc(a)}</option>`).join("");
+    const first = rows[0].date, last = rows[rows.length - 1].date;
+    const fmtD = (d) => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    const dups = rows.filter((r) => r.dup).length;
+    const sorted = rows.filter((r) => r.kind === "out" && r.pick).length, outs = rows.filter((r) => r.kind === "out").length;
+    sheet.classList.add("sheet--wide");
+    sheet.innerHTML = `<form class="sheet__in" id="stForm" novalidate>
+      <div class="sheet__top"><h2 id="sheetTitle">Check your statement</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p><b>${rows.length} entries</b> from ${fmtD(first)} to ${fmtD(last)} in <b>${esc(acct)}</b>: ${money(sum(rows.filter((r) => r.kind === "in"), (r) => r.amt))} in and ${money(sum(rows.filter((r) => r.kind === "out"), (r) => r.amt))} out.</p>
+      <p class="bmuted">We've guessed what ${sorted} of ${outs} payments were for. Change any that are wrong; anything left as "Not sure yet" can be sorted later.${dups ? ` <b>${dups} look${dups === 1 ? "s" : ""} already recorded</b>, so ${dups === 1 ? "it's" : "they're"} unticked.` : ""}</p>
+      <div class="bst__bar"><label class="bcheck"><input type="checkbox" id="stAll" checked> <span>Tick all</span></label><span class="bmuted bsmall" id="stCount"></span></div>
+      <div class="bst__wrap"><table class="bst"><thead><tr><th></th><th>Date</th><th>What the bank says</th><th class="bst__n">Amount</th><th>What it was for</th></tr></thead><tbody>
+        ${rows.map((r) => `<tr class="${r.dup ? "is-dup" : ""}" data-r="${r.i}"><td><input type="checkbox" name="on" value="${r.i}" ${r.dup ? "" : "checked"} aria-label="Bring in this entry"></td>
+          <td class="bst__d">${esc(fmtD(r.date).replace(/ \d{4}$/, ""))}</td><td class="bst__t">${esc(r.desc)}${r.dup ? ' <span class="bst__dup">already in</span>' : ""}</td>
+          <td class="bst__n ${r.kind === "in" ? "is-in" : ""}">${r.kind === "in" ? "+" : "−"}${money(r.amt).replace("−", "")}</td>
+          <td><select name="c${r.i}" aria-label="What it was for">${r.kind === "in" ? inOpts(r.pick) : outOpts(r.pick)}</select></td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="bbtns bst__go"><button class="bbtn bbtn--neon" type="submit" id="stGo">Bring them in</button><button class="bbtn" type="button" data-close>Cancel</button></div>
+    </form>`;
+    const form = document.getElementById("stForm");
+    const count = () => { const n = form.querySelectorAll("input[name=on]:checked").length; document.getElementById("stCount").textContent = `${n} of ${rows.length} ticked`; document.getElementById("stGo").textContent = `Bring in ${n} ${n === 1 ? "entry" : "entries"}`; };
+    form.addEventListener("change", (e) => { if (e.target.id === "stAll") form.querySelectorAll("input[name=on]").forEach((c) => { c.checked = e.target.checked; }); count(); });
+    count();
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const on = new Set([...form.querySelectorAll("input[name=on]:checked")].map((c) => +c.value));
+      let n = 0; const months = {};
+      rows.filter((r) => on.has(r.i)).forEach((r) => {
+        const v = form.elements["c" + r.i].value;
+        const base = { id: uid(), book: S.book, date: r.date, amt: r.amt, note: r.desc, src: "statement", sk: r.sk };
+        if (v.startsWith("move:")) S.tx.push({ ...base, kind: "move", acct, to: v.slice(5) });
+        else if (v.startsWith("from:")) S.tx.push({ ...base, kind: "move", acct: v.slice(5), to: acct });
+        else if (r.kind === "in") S.tx.push({ ...base, kind: "in", acct });
+        else S.tx.push({ ...base, kind: "out", acct, cat: v || undefined });
+        if (r.kind === "out" && v && !v.startsWith("move:")) { const p = stPayee(r.desc); if (p) learned[p] = v; }
+        months[r.date.slice(0, 7)] = (months[r.date.slice(0, 7)] || 0) + 1; n++;
+      });
+      if (!n) return toast("Tick at least one entry to bring in.");
+      save(); sheet.close(); sheet.classList.remove("sheet--wide");
+      month = Object.keys(months).sort().pop(); view = "track"; render();
+      hello("import", { statement: true });
+      toast(`✓ ${n} ${n === 1 ? "entry" : "entries"} from ${fileName} brought in.`);
+    });
+    if (!sheet.open) sheet.showModal();
+  }
 
   // ---------- the "Bring in a budget" sheet ----------
   function openImport() {
@@ -2643,7 +3336,11 @@
     if (r.uncategorised > 0) out.push(["🏷️", `${money(r.uncategorised)} of spending has no category`, "Say what it was for, so your plan stays right.", "go:track", "Sort it"]);
     const behind = cats.filter((c) => c.type === "pot").map((c) => [c, potNeed(c, r.rows[c.id], month)]).filter(([c, p]) => p && p.monthly && r.rows[c.id].plan + 100 < p.monthly);
     if (behind.length) out.push(["🏺", `${behind.length} savings pot${behind.length === 1 ? " needs" : "s need"} more this month`, `${esc(behind[0][0].name)} needs ${money(behind[0][1].monthly)} a month to be ready on time.`, "go:plan", "Plan it"]);
-    if (!S.backupAt || Date.now() - S.backupAt > 30 * 864e5) out.push(["💾", "Keep a backup of your budget", "Your budget lives on this device. A backup file means you never lose it.", "go:settings", "Back up"]);
+    const left = ACCOUNT && planOf() !== "free" && ACCOUNT.planUntil ? Math.round((new Date(ACCOUNT.planUntil + "T23:59") - Date.now()) / 864e5) : 99;
+    if (left <= 7) out.unshift(["✨", `Your ${esc(PLAN_NAMES[planOf()])} ends ${left <= 0 ? "today" : left === 1 ? "tomorrow" : "in " + left + " days"}`, "Renew in a minute with your card, a transfer or USSD, and keep everything unlocked.", "renew", "Renew"]);
+    if (syncOn()) { /* backed up automatically */ }
+    else if (planOf() !== "free" && ACCOUNT) out.push(["☁️", "Turn on Backup and sync", "It's in your plan: your budget backed up by itself, and the same on all your devices.", "sync", "Turn it on"]);
+    else if (!S.backupAt || Date.now() - S.backupAt > 30 * 864e5) out.push(["💾", "Keep a backup of your budget", "Your budget lives on this device. A backup file means you never lose it.", "go:settings", "Back up"]);
     return out.slice(0, 4);
   }
 
@@ -2672,6 +3369,7 @@
       ["go:calc", "🧮", "Calculators", "Loans, savings goals, take-home pay…"],
       ["go:cashflow", "💧", "Cash flow", "Month by month, and the next 3 months"],
       ["go:forecast", "🔭", "Look further ahead", "Up to 3 years, with Budget Plus"],
+      ["statement", "🏦", "Bring in a bank statement", "GTBank, Opay, Kuda and more: fills in your spending"],
       ["import", "📥", "Bring in a budget I have", "From Excel, Word, PDF, Google or paper"],
       ["export", "📤", "Download or share", "Excel, Word, PDF, Google Sheets or Docs"],
       ["go:settings", "⚙️", "Settings and backup", "Categories, backup, your account"],
@@ -2699,6 +3397,9 @@
     if (act === "add") return openAdd();
     if (act === "import") { if (S.demo) return toast("Start your own budget first, then bring yours in."); return openImport(); }
     if (act === "export") return openExport();
+    if (act === "statement") return openStatement();
+    if (act === "renew") return upgrade(planOf());
+    if (act === "sync") return openSync();
     if (act.startsWith("go:")) { view = act.slice(3); render(); window.scrollTo({ top: app.offsetTop - 80 }); }
   }
 
@@ -2757,6 +3458,8 @@
     sheet.innerHTML = `<div class="sheet__in">
       <div class="sheet__top"><h2 id="sheetTitle">Where would you like to go?</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
       <div class="bmore"><button type="button" class="bmore__i bmore__me" data-more="profile">${avatar(40)}<b>${firstName() || "Your profile"}</b><small>Profile, photo, plan and sign out</small></button>${PAGES.map(([id, ic, label, , about]) => `<button type="button" class="bmore__i ${view === id ? "is-on" : ""}" data-more="${id}"><span aria-hidden="true">${ic}</span><b>${esc(label)}</b><small>${esc(about)}</small></button>`).join("")}
+        <button type="button" class="bmore__i" data-more="statement"><span aria-hidden="true">🏦</span><b>Bring in a bank statement</b><small>PDF, Excel or CSV from your bank.</small></button>
+        <button type="button" class="bmore__i" data-more="sync"><span aria-hidden="true">☁️</span><b>Backup and sync</b><small>The same budget on all your devices.</small></button>
         <button type="button" class="bmore__i" data-more="import"><span aria-hidden="true">📥</span><b>Bring in a budget</b><small>From Excel, Word, PDF, Google or paper.</small></button>
         <button type="button" class="bmore__i" data-more="export"><span aria-hidden="true">📤</span><b>Download or share</b><small>Excel, Word, PDF, Google Sheets or Docs.</small></button>
         <button type="button" class="bmore__i" data-more="tour"><span aria-hidden="true">🧭</span><b>Show me around</b><small>A 1-minute tour of the planner.</small></button></div></div>`;
@@ -2765,7 +3468,7 @@
       const id = b.dataset.more; sheet.close();
       if (id === "tour") return openTour();
       if (id === "profile") return openProfile();
-      if (id === "import" || id === "export") return doAction(id);
+      if (id === "import" || id === "export" || id === "statement" || id === "sync") return doAction(id);
       doAction("go:" + id);
     }));
     sheet.showModal();
@@ -2816,6 +3519,7 @@
     if (b.hasAttribute("data-upgrade")) { upgrade(b.dataset.upgrade); return; }
     if (b.hasAttribute("data-import")) { if (S.demo) return toast("Start your own budget first, then bring yours in."); openImport(); return; }
     if (b.hasAttribute("data-export")) { openExport(); return; }
+    if (b.hasAttribute("data-statement")) { openStatement(); return; }
     if (b.hasAttribute("data-plan-refresh")) { refreshPlan(true); return; }
     if (b.dataset.go) { view = b.dataset.go; render(); window.scrollTo({ top: app.offsetTop - 80 }); return; }
     if (b.dataset.do) { doAction(b.dataset.do); return; }
@@ -2900,6 +3604,7 @@
   });
 
   S = load();
+  SY = loadSync();
   const ready = window.XolvePricing ? window.XolvePricing.ready.catch(() => null) : Promise.resolve();
   if (ACCOUNT) refreshPlan();
   window.addEventListener("focus", () => refreshPlan());
@@ -2909,4 +3614,10 @@
   ready.then(() => setTimeout(takeSigninResult, 0));
   // Desktop app: signed up in the browser while the app was closed? Pick it up.
   if (IS_DESKTOP && !ACCOUNT) watchDesktopSignin();
+  // Back from paying on Paystack's page?
+  ready.then(() => takePaymentReturn());
+  // Backup and sync: pick up changes from other devices on opening and when coming back to the planner; save before leaving.
+  if (syncOn()) ready.then(() => pullSync(true));
+  window.addEventListener("focus", () => { if (syncOn() && Date.now() - pulledAt > 60000) pullSync(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && syncOn() && SY.dirty) { clearTimeout(syncTimer); pushSync(); } });
 })();

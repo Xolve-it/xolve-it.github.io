@@ -29,10 +29,13 @@
 </header>
 <main class="wrap pv" id="main">
   <h1>Budget Planner privacy notice</h1>
-  <p class="bmuted">Last updated 20 December 2026. Xolve ("we") runs the Budget Planner on the website, as an installed app, and as Windows and Mac apps.</p>
+  <p class="bmuted">Last updated 21 December 2026. Xolve ("we") runs the Budget Planner on the website, as an installed app, and as Windows and Mac apps.</p>
 
   <h2>Your budget stays on your device</h2>
-  <p>Your amounts, categories, pots, notes and forecasts are saved only on the device you use (in the browser's or app's own storage). We never receive them, and we can't see them. If you clear your browser data or uninstall the app, they are erased, so use <b>Settings → Download backup</b> now and then.</p>
+  <p>Your amounts, categories, pots, notes and forecasts are saved only on the device you use (in the browser's or app's own storage). We never receive them, and we can't see them. If you clear your browser data or uninstall the app, they are erased, so use <b>Settings → Download backup</b> now and then, or turn on Backup and sync.</p>
+
+  <h2>Backup and sync (Budget Plus)</h2>
+  <p>If you turn it on, your budget is compressed and locked on your device with a key made from a backup password you choose (PBKDF2 with 310,000 rounds, then AES-256-GCM encryption). Only that locked copy is sent to Xolve and stored against your account, so your other devices can fetch it. We can't open it, and we can't reset your backup password, because it never leaves your devices. We keep one copy per account, replaced each time you save, until you delete it in <b>Settings → Backup and sync</b> or close your account. If your plan ends, you can still bring your backup back to a device or delete it.</p>
 
   <h2>What we count</h2>
   <p>To know how many people use the planner, each install makes a random number the first time it opens and sends it to us about once a day, with:</p>
@@ -64,6 +67,12 @@
 
   <h2>Bringing in a budget, scanning and calculators</h2>
   <p>When you bring in an existing budget (Excel, CSV, Word, PDF or text), the file is read in your browser or app, on your device. It is not uploaded to Xolve. Scanning a paper budget or photo (Budget Plus) also happens on your device: the reading engine is downloaded from the Xolve website the first time you use it, and your pictures never leave your device. If you paste a Google Sheets or Docs link, your device fetches that file straight from Google, so it must be shared as "Anyone with the link can view". What you type into the calculators is saved on your device only.</p>
+
+  <h2>Bank statements</h2>
+  <p>When you bring in a bank statement (PDF, Excel or CSV), it is read in your browser or app, on your device, and never uploaded to Xolve. If the PDF has a password, you type it on your device to open it; it isn't saved or sent anywhere.</p>
+
+  <h2>Paying for Budget Plus</h2>
+  <p>When you pay online, you pay on Paystack's secure page by card, bank transfer or USSD. Xolve never sees your card or bank details. We send Paystack your email address (for the receipt), the plan and the amount, and Paystack tells us whether the payment went through, so we can switch your plan on. Paystack's own privacy policy covers what it collects.</p>
 
   <h2>Downloading and sharing your budget</h2>
   <p>Excel, Word and PDF files are made on your device and saved where you choose. For Google Sheets or Docs on the website, Google first asks your permission, then the planner saves the file straight into your own Google Drive. That permission covers only the files the planner creates for you, never the rest of your Drive, and the file goes from your device to Google, not through Xolve. In the Windows and Mac apps, the file is saved on your computer for you to upload to Google yourself.</p>
