@@ -62,7 +62,7 @@
   const sum = (arr, f = (x) => x) => arr.reduce((a, x) => a + f(x), 0);
 
   let S = null;            // saved state
-  let lastView = null, viewInTimer = 0; // for page-change animation
+  let lastView = null, lastMonth = null, viewInTimer = 0; // for page-change animation
   let view = "home";       // current section
   let month = thisMonth(); // month on screen
 
@@ -415,6 +415,19 @@
   }
 
   // ---------- rendering ----------
+  // The green line under the selected tab glides from the old tab to the new one.
+  function glideTabInk(from, moved) {
+    const nav = app.querySelector(".btabs"), on = nav && nav.querySelector(".btab.is-on");
+    if (!on || !on.offsetWidth) return;
+    const ink = document.createElement("span"); ink.className = "btabs__ink"; ink.setAttribute("aria-hidden", "true");
+    const at = (r) => { ink.style.transform = `translate(${r.l}px, ${r.t + r.h - 3}px)`; ink.style.width = r.w + "px"; };
+    const to = { l: on.offsetLeft, t: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight };
+    nav.classList.add("has-ink"); nav.appendChild(ink);
+    if (moved && from && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      at(from); ink.getBoundingClientRect(); ink.classList.add("is-moving"); at(to);
+    } else at(to);
+  }
+
   function render() {
     paintModelBand();
     app.classList.toggle("is-plus", isMember());
@@ -428,6 +441,8 @@
     if (!PAGES.some((x) => x[0] === view)) view = "home";
     const isNowM = month === thisMonth();
     const tab = ([k, ic, label]) => `<button class="btab ${view === k ? "is-on" : ""}" data-view="${k}" ${view === k ? 'aria-current="page"' : ""}><span class="btab__i" aria-hidden="true">${ic}</span>${esc(label)}</button>`;
+    // Where the tab underline was before this render, so it can glide to the new tab
+    const oldTab = (() => { const t = app.querySelector(".btabs .btab.is-on"); return t && t.offsetWidth ? { l: t.offsetLeft, t: t.offsetTop, w: t.offsetWidth, h: t.offsetHeight } : null; })();
     const nb = (attr, ic, label, on) => `<button type="button" ${attr} class="${on ? "is-on" : ""}" ${on ? 'aria-current="page"' : ""}><span aria-hidden="true">${ic}</span>${label}</button>`;
     app.innerHTML = `
       ${S.demo ? `<div class="bdemo" role="note"><div><b>Example budget</b><p>These figures are made up, to show you how the planner works. Look around, try the tabs, then start your own.</p></div>
@@ -448,15 +463,22 @@
         ${nb('data-view="track"', "🧾", "In & out", view === "track")}${nb("data-nav-more", "☰", "More", !["home", "plan", "track"].includes(view))}
       </nav>`;
     const body = document.getElementById("viewBody");
-    // Entrance animation only when the page actually changes (never while typing)
+    // Entrance animation only when the page or month actually changes (never while typing).
+    // It flows the way you travel: a page further along the tabs (or a later month) comes in
+    // from the right, one further back comes in from the left.
+    const order = (k) => PAGES.findIndex((x) => x[0] === k);
     const viewChanged = lastView !== null && lastView !== view;
-    lastView = view;
-    if (viewChanged && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) {
+    const monthChanged = !viewChanged && lastMonth !== null && lastMonth !== month;
+    const dir = viewChanged ? (order(view) >= order(lastView) ? "next" : "prev") : monthChanged ? (month > lastMonth ? "next" : "prev") : "";
+    lastView = view; lastMonth = month;
+    if (dir && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) {
       const vh = document.getElementById("viewHead");
-      [vh, body].forEach((el) => { if (el) el.classList.add("bview-in"); });
+      const els = viewChanged ? [vh, body] : [body];
+      els.forEach((el) => { if (el) el.classList.add("bview-in", "bview-" + dir); });
       clearTimeout(viewInTimer);
-      viewInTimer = setTimeout(() => { [vh, body].forEach((el) => { if (el) el.classList.remove("bview-in"); }); }, 520);
+      viewInTimer = setTimeout(() => { [vh, body].forEach((el) => { if (el) el.classList.remove("bview-in", "bview-next", "bview-prev"); }); }, 600);
     }
+    glideTabInk(oldTab, viewChanged);
     ({ home: viewHome, plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, advice: viewAdvice, calc: viewCalc, cashflow: viewCashflow, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
   }
 
