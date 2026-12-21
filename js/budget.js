@@ -432,7 +432,7 @@
       <div class="bbar">
         <div class="bbooks">${S.books.length > 1 ? `<span class="bbar__k">Budget:</span>` + S.books.map((b) => `<button class="bchip ${b.id === S.book ? "is-on" : ""}" data-book="${b.id}" ${b.id === S.book ? 'aria-pressed="true"' : 'aria-pressed="false"'}>${esc(b.name)}</button>`).join("") : `<span class="bbar__k">${esc(bk.name)} budget</span>`}</div>
         <div class="bmonth"><span class="bbar__k">Month:</span><button data-month="-1" aria-label="Previous month">‹</button><span class="bmonth__m">${mLabel(month, true)}</span><button data-month="1" aria-label="Next month">›</button>${isNowM ? "" : `<button type="button" class="bmonth__now" data-month-now>Back to this month</button>`}</div>
-        <button type="button" class="bme" data-profile aria-label="Your profile, settings and sign out">${avatar(34)}<span class="bme__n">${firstName()}</span><span class="bme__c" aria-hidden="true">▾</span></button>
+        <div class="bwho">${isFree() ? `<button type="button" class="bupg" data-plus="header"><span aria-hidden="true">✨</span> Upgrade</button>` : ""}<button type="button" class="bme" data-profile aria-label="Your profile, settings and sign out">${avatar(34)}<span class="bme__n">${firstName()}</span><span class="bme__c" aria-hidden="true">▾</span></button></div>
       </div>
       <nav class="btabs" aria-label="Sections">${PAGES.filter((x) => x[0] !== "forecast" || view === "forecast").map(tab).join("")}</nav>
       <div id="viewHead">${view === "home" ? "" : pageHead(view)}</div>
@@ -880,6 +880,8 @@
     const td = (x, v, cls = "") => `<td class="${x.fc ? "is-fc" : ""} ${x.m === m0 ? "is-now" : ""} ${cls}">${money(v)}</td>`;
     const plus = hasPlus(book().kind) || S.demo;
     const advisory = /^business-/.test(planOf());
+    const lockTh = plus ? "" : `<th class="bcf__lock" data-plus="cashflow">${MONTHS[Number(addMonths(ahead[2].m, 1).slice(5)) - 1]} → <small>🔒 Plus</small></th>`;
+    const lockTd = plus ? "" : `<td class="bcf__lock" data-plus="cashflow" title="See up to 3 years ahead with Budget Plus"><span>${money(Math.round(Math.abs(ahead[2].end) / 1000) * 1000 + 88000)}</span></td>`;
     el.innerHTML = `
       <div class="bhero">
         <div class="bstat"><div class="bstat__k">Cash now</div><div class="bstat__v">${money(soFar.end)}</div><div class="bstat__s">Across all your accounts</div></div>
@@ -889,21 +891,21 @@
       </div>
       <div class="bcard2">
         <h3>Month by month</h3>
-        <div class="bflow" aria-hidden="true">${cols.map((x) => `<div class="bflow__c ${x.fc ? "is-fc" : ""}"><div class="bflow__bar"><i class="${x.net < 0 ? "is-neg" : ""}" style="height:${Math.max(3, (Math.abs(x.net) / maxAbs) * 100).toFixed(0)}%"></i></div><b>${x.net >= 0 ? "+" : "−"}${short(Math.abs(x.net)).replace("−", "")}</b><span>${MONTHS[Number(x.m.slice(5)) - 1]}</span></div>`).join("")}</div>
-        <div class="btable-wrap"><table class="btable bcf"><thead><tr><th></th>${cols.map(th).join("")}</tr></thead><tbody>
-          <tr><th>Cash at start</th>${cols.map((x) => td(x, x.start)).join("")}</tr>
-          ${cols.some((x) => x.opening) ? `<tr><th>Money you started with</th>${cols.map((x) => td(x, x.opening || 0)).join("")}</tr>` : ""}
-          <tr><th>${isBiz ? "Sales and money in" : "Money in"}</th>${cols.map((x) => td(x, x.inn, "is-in")).join("")}</tr>
-          <tr><th>Money out</th>${cols.map((x) => td(x, -x.out)).join("")}</tr>
-          <tr class="bcf__net"><th>Net for the month</th>${cols.map((x) => td(x, x.net, x.net < 0 ? "is-neg" : "is-in")).join("")}</tr>
-          <tr class="bcf__end"><th>Cash at end</th>${cols.map((x) => td(x, x.end, x.end < 0 ? "is-neg" : "")).join("")}</tr>
+        <div class="bflow">${cols.map((x) => `<div class="bflow__c ${x.fc ? "is-fc" : ""}" aria-hidden="true"><div class="bflow__bar"><i class="${x.net < 0 ? "is-neg" : ""}" style="height:${Math.max(3, (Math.abs(x.net) / maxAbs) * 100).toFixed(0)}%"></i></div><b>${x.net >= 0 ? "+" : "−"}${short(Math.abs(x.net)).replace("−", "")}</b><span>${MONTHS[Number(x.m.slice(5)) - 1]}</span></div>`).join("")}${plus ? "" : `<button type="button" class="bflow__lock" data-plus="cashflow"><span class="bflow__ghost" aria-hidden="true"><i></i><i></i><i></i></span><b>🔒 33 more months</b><small>See up to 3 years</small></button>`}</div>
+        <div class="btable-wrap"><table class="btable bcf"><thead><tr><th></th>${cols.map(th).join("")}${lockTh}</tr></thead><tbody>
+          <tr><th>Cash at start</th>${cols.map((x) => td(x, x.start)).join("")}${lockTd}</tr>
+          ${cols.some((x) => x.opening) ? `<tr><th>Money you started with</th>${cols.map((x) => td(x, x.opening || 0)).join("")}${lockTd}</tr>` : ""}
+          <tr><th>${isBiz ? "Sales and money in" : "Money in"}</th>${cols.map((x) => td(x, x.inn, "is-in")).join("")}${lockTd}</tr>
+          <tr><th>Money out</th>${cols.map((x) => td(x, -x.out)).join("")}${lockTd}</tr>
+          <tr class="bcf__net"><th>Net for the month</th>${cols.map((x) => td(x, x.net, x.net < 0 ? "is-neg" : "is-in")).join("")}${lockTd}</tr>
+          <tr class="bcf__end"><th>Cash at end</th>${cols.map((x) => td(x, x.end, x.end < 0 ? "is-neg" : "")).join("")}${lockTd}</tr>
         </tbody></table></div>
         <p class="bsmall bmuted">Past months are what you recorded. The next 3 months use your expected money in, your plan or usual spending (whichever is higher), price rises of ${inp.inflation}% a year and any savings pots that fall due. This month's column is what's recorded so far${(r.coming || 0) > 0 ? ", plus the pay you're expecting" : ""}, with the rest of your plan spent.</p>
       </div>
       ${notes.length ? `<div class="bcard2"><h3>💬 What it's telling you</h3><ul class="bcf__notes">${notes.map((n) => `<li>${n}</li>`).join("")}</ul></div>` : ""}
       <div class="bgrid bcf__more">
         ${plus ? `<div class="bcard2"><h3>🔭 Your long-range forecast</h3><p class="bmuted">Up to 3 years ahead, with good and tough years and danger-month warnings.</p><div class="bbtns"><button class="bbtn bbtn--ink" type="button" data-view="forecast">Look further ahead</button></div></div>`
-          : `<div class="bcard2 bcf__plus"><p class="kicker">✨ ${isBiz ? "Business Plus" : "Budget Plus"}</p><h3>See up to 3 years ahead</h3><p class="bmuted">A smarter forecast that learns your trend, shows good and tough years, and warns you before cash runs short.</p><div class="bbtns"><button class="bbtn bbtn--neon" type="button" data-upgrade="${isBiz ? "business-plus" : "personal-plus"}">See what's included</button></div></div>`}
+          : `<div class="bcard2 bcf__plus"><p class="kicker">✨ ${isBiz ? "Business Plus" : "Budget Plus"}</p><h3>${lowAhead ? `Cash dips in ${MONTHS[Number(lowAhead.m.slice(5)) - 1]}. What happens after?` : "You've seen 3 months. See 36."}</h3><p class="bmuted">A forecast that learns from your own records, shows a good year and a tough year, and warns you months before cash runs short, so you can act while it's still easy.</p><div class="bbtns"><button class="bbtn bbtn--neon" type="button" data-plus="cashflow">See what you get</button></div></div>`}
         <div class="bcard2"><h3>📈 A Financial Model</h3><p class="bmuted">For a loan, investors or a big decision: profit and loss, balance sheet and cash flow, built by Xolve from your real figures and ready for a bank.${modelPrice() ? ` <b>${esc(modelPrice())}</b>` : ""}</p><div class="bbtns"><button class="bbtn" type="button" data-model="cashflow">Get my Financial Model →</button></div></div>
         ${isBiz ? `<div class="bcard2"><h3>🧾 Accounting Advisory</h3><p class="bmuted">Xolve reviews your budget lines and tells you how to treat each one in your books: running cost or asset, what's tax-deductible, VAT, depreciation, and how it shows in your accounts.</p>
           <div class="bbtns">${advisory ? `<a class="bbtn bbtn--ink" href="mailto:get.xolutions@gmail.com?subject=${encodeURIComponent("Accounting Advisory request (@" + (ACCOUNT ? ACCOUNT.username : "") + ")")}">Ask about my budget lines</a><span class="bsmall bmuted">Included in your plan</span>` : `<button class="bbtn" type="button" data-upgrade="business-plus">Included with Business plans</button>`}</div></div>` : ""}
@@ -1112,7 +1114,7 @@
       <div class="bacct__me">${avatar(56)}<p><b>@${esc(a.username)}</b> · ${esc(a.name)}<br><span class="bmuted">${contact}${a.provider ? ` · signed up with ${esc(PROVIDER[a.provider] || a.provider)}` : ""}</span></p></div>
       <p class="bmuted bsmall">${a.tips ? "You'll get a monthly money tip and Xolve offers." : "We'll only contact you about your account."} To change or delete your account, email get.xolutions@gmail.com.</p>
       <p><span class="bmuted">Plan:</span> <b>${esc(PLAN_NAMES[planOf()])}</b>${planOf() !== "free" && a.planUntil ? ` <span class="bmuted">· paid up to ${esc(niceDate(a.planUntil))}</span>` : ""}</p>
-      <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="button" data-profile>Open my profile and photo</button><button class="bbtn bbtn--sm" type="button" data-signout>Sign out on this device</button>${planOf() === "free" ? `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-upgrade="">See Budget Plus</button>` : `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-upgrade="${planOf()}">Renew or add time</button><button class="bbtn bbtn--sm" type="button" data-plan-refresh>Check my plan</button>`}</div></div>`;
+      <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="button" data-profile>Open my profile and photo</button><button class="bbtn bbtn--sm" type="button" data-signout>Sign out on this device</button>${planOf() === "free" ? `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-plus="header">✨ See Budget Plus</button>` : `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-upgrade="${planOf()}">Renew or add time</button><button class="bbtn bbtn--sm" type="button" data-plan-refresh>Check my plan</button>`}</div></div>`;
   }
   // ----- Settings -----
   function viewSettings(el) {
@@ -1202,6 +1204,7 @@
             <label class="bbtn">Restore from a backup<input type="file" id="restore" accept="application/json,.json" hidden></label>
             <button class="bbtn" id="csvAll">All entries as a spreadsheet (CSV)</button>
           </div>
+          ${isFree() ? plusNudge("backup", "Never think about backups again", "Budget Plus backs up by itself after every change, and keeps the same budget on your phone, laptop and computer.") : ""}
           <div class="bdanger"><div><b>Start again from scratch</b><small>Erases this whole budget from this device. Download a backup first.</small></div><button class="bbtn bbtn--bad" id="wipe">Erase everything</button></div>
           <p class="bsmall bmuted"><a href="${IS_DESKTOP ? SITE : ""}/budget/privacy/" data-site="/budget/privacy/">How we look after your data</a></p>
         </div>
@@ -1604,7 +1607,7 @@
           : "Tell us your pay, rent, family, debts and savings. Get your own split of every ₦aira, a step-by-step order (emergency fund, costly debt, rent, then growing your money), then put it into your budget in one tap."}</p></div></div>
         ${planOf() === "personal-plus" && kind === "business" ? `<p class="bnote">You're on Personal Plus, which covers your personal budget. Business budgets need Business Plus.</p>` : ""}
         ${plusCards(want)}
-        <p class="bsmall bmuted">Already paid? It switches on as soon as the Xolve team confirms your payment. <button type="button" class="blink" data-plan-refresh>Check again</button></p>
+        <p class="bsmall bmuted">Paid online? It switches on straight away. Paid by invoice? As soon as Xolve confirms it. <button type="button" class="blink" data-plan-refresh>Check my plan</button></p>
       </div>`;
       return;
     }
@@ -1822,6 +1825,66 @@
   }
 
 
+  // ---------- "What you get with Budget Plus": one page, opened from every upgrade moment ----------
+  // Leads with the thing the person was just trying to do, then the rest, a price per day, and why it pays for itself.
+  const PLUS_PERKS = {
+    forecast: ["🔭", "See up to 3 years ahead", "Your cash month by month for 12, 24 or 36 months, with a good year and a tough year, and a warning before cash runs short."],
+    sync: ["☁️", "Backup and sync", "Never lose your budget. It backs up by itself and stays the same on your phone, laptop and the Windows or Mac app."],
+    plan: ["🧭", "My money plan", "Your own split of every ₦aira, built from your pay, rent, family and debts, with a step-by-step order to follow."],
+    scan: ["📸", "Scan a paper budget", "Take a photo of a written budget and we break it down into your plan."],
+    person: ["💬", "A real person on your side", "A monthly check-in from Xolve on WhatsApp or email, and answers within 1 working day."],
+    tax: ["🧾", "Tax set aside every month", "A monthly amount for VAT and tax, so the bill never catches your business out."],
+    report: ["📄", "A one-page report for your bank", "Every month, your figures in the format banks and partners like to see."],
+    advice: ["🧮", "Accounting Advisory", "Ask Xolve how to treat any budget line: running cost or asset, tax-deductible or not, VAT and depreciation."],
+    model: ["📈", "20% off a Financial Model", "When you're ready for a loan or investors, your budget becomes a full model, for less."],
+  };
+  const PLUS_HOOK = {
+    cashflow: "You've seen the next 3 months. See the next 36.",
+    forecast: "Know where your money is heading, not just where it's been.",
+    sync: "Your budget is only on this device. One lost phone and it's gone.",
+    backup: "Stop remembering to download backups. Let it happen by itself.",
+    statement: "You've brought your bank in. Now keep it safe, everywhere you go.",
+    scan: "Got a budget on paper? Snap it and you're done.",
+    plan: "Advice built from your own figures, not a one-size-fits-all rule.",
+    header: "Everything you have now, plus the tools that make money stick.",
+    home: "Everything you have now, plus the tools that make money stick.",
+  };
+  const FOCUS = { cashflow: "forecast", forecast: "forecast", sync: "sync", backup: "sync", statement: "sync", scan: "scan", plan: "plan" };
+
+  function openPlus(where = "header") {
+    hello("upsell", { where: "plus-sheet-" + where });
+    const biz = book().kind === "business";
+    const want = biz ? "business-plus" : "personal-plus";
+    const P = window.XolvePricing, c = S.currency;
+    const m = P && P.amount ? P.amount(biz ? "budgetBusiness" : "budgetPersonal", c) : 0;
+    const y = P && P.amount ? P.amount(biz ? "budgetBusiness" : "budgetPersonal", c, true) : 0;
+    const perDay = m ? money(Math.round(m / 30), c) : "";
+    const keys = biz ? ["forecast", "tax", "report", "advice", "sync", "plan", "model", "person"] : ["forecast", "sync", "plan", "scan", "person"];
+    const first = FOCUS[where];
+    const order = first ? [first, ...keys.filter((k) => k !== first)] : keys;
+    const own = planOf() !== "free";
+    sheet.classList.add("sheet--wide");
+    sheet.innerHTML = `<div class="sheet__in bplusx">
+      <div class="sheet__top"><h2 id="sheetTitle">✨ ${biz ? "Do more with Business Plus" : "Do more with Budget Plus"}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bplusx__hook">${esc(PLUS_HOOK[where] || PLUS_HOOK.header)}</p>
+      ${own && biz ? `<p class="bnote">You're on Personal Plus, which covers your personal budget. Business budgets need Business Plus.</p>` : ""}
+      <ul class="bplusx__list">${order.map((k, i) => { const [ic, t, d] = PLUS_PERKS[k]; return `<li class="${i === 0 && first ? "is-focus" : ""}"><span aria-hidden="true">${ic}</span><div><b>${t}</b><small>${d}</small></div></li>`; }).join("")}</ul>
+      ${perDay ? `<div class="bplusx__price"><div><b>About ${perDay} a day</b><span>${money(m, c)} a month${y ? `, or ${money(y, c)} a year (${12 * m > y ? "save " + money(12 * m - y, c) : "best value"})` : ""}</span></div>
+        <p>If it helps you hold on to just ${money(m, c)} a month that would otherwise slip away, it has paid for itself.</p></div>` : ""}
+      <div class="bbtns bplusx__go"><button class="bbtn bbtn--neon" type="button" data-upgrade="${want}">Get ${biz ? "Business Plus" : "Personal Plus"}</button>${biz ? `<button class="bbtn" type="button" data-upgrade="">See Business Pro (with a Financial Model)</button>` : `<button class="bbtn" type="button" data-plus-biz>I run a business</button>`}</div>
+      <p class="bplusx__trust">🔒 Pay by card, bank transfer or USSD · No automatic charges: it simply stops when your time ends · Everything you've already recorded stays free, forever</p>
+    </div>`;
+    const bz = sheet.querySelector("[data-plus-biz]");
+    if (bz) bz.addEventListener("click", () => { sheet.close(); sheet.classList.remove("sheet--wide"); upgrade("business-plus"); });
+    sheet.addEventListener("close", () => sheet.classList.remove("sheet--wide"), { once: true });
+    if (!sheet.open) sheet.showModal();
+  }
+  // A small "you've reached a Plus feature" card for the places where people want to go further.
+  const plusNudge = (where, title, text, cta = "See what you get") =>
+    `<div class="bnudge"><span class="bnudge__i" aria-hidden="true">✨</span><div><b>${title}</b><small>${text}</small></div><button type="button" class="bbtn bbtn--sm bbtn--neon" data-plus="${where}">${cta}</button></div>`;
+  const plusPerDay = () => { const P = window.XolvePricing; const m = P && P.amount && S ? P.amount(book().kind === "business" ? "budgetBusiness" : "budgetPersonal", S.currency) : 0; return m ? money(Math.round(m / 30), S.currency) : ""; };
+  const isFree = () => !!ACCOUNT && planOf() === "free" && !(S && S.demo);
+
   // ---------- Paying online (Paystack: card, bank transfer or USSD) ----------
   // The price is set by the Xolve server, never by this page. Each payment covers a month or a year: no automatic charges.
   const PAY_KEY = "xolve-budget-pay";
@@ -1851,6 +1914,7 @@
     const m = P && P.amount ? P.amount(key, "NGN") : 0, y = P && P.amount ? P.amount(key, "NGN", true) : 0;
     const renewing = planOf() === plan;
     const needMail = !(ACCOUNT.email);
+    sheet.classList.remove("sheet--wide");
     sheet.innerHTML = `<div class="sheet__in">
       <div class="sheet__top"><h2 id="sheetTitle">${renewing ? "Renew" : "Switch on"} ${esc(PLAN_NAMES[plan])}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
       <p class="bmuted">${renewing && ACCOUNT.planUntil ? `You're paid up to <b>${esc(niceDate(ACCOUNT.planUntil))}</b>. Paying again adds time on top of that.` : "Pay with your card, a bank transfer or USSD. It switches on the moment your payment goes through."}</p>
@@ -2881,6 +2945,7 @@
           <td class="bst__n ${r.kind === "in" ? "is-in" : ""}">${r.kind === "in" ? "+" : "−"}${money(r.amt).replace("−", "")}</td>
           <td><select name="c${r.i}" aria-label="What it was for">${r.kind === "in" ? inOpts(r.pick) : outOpts(r.pick)}</select></td></tr>`).join("")}
       </tbody></table></div>
+      ${isFree() ? plusNudge("statement", "Keep all of this safe", "With Budget Plus, everything you bring in backs up by itself and shows up on all your devices.", "How it works") : ""}
       <div class="bbtns bst__go"><button class="bbtn bbtn--neon" type="submit" id="stGo">Bring them in</button><button class="bbtn" type="button" data-close>Cancel</button></div>
     </form>`;
     const form = document.getElementById("stForm");
@@ -3340,7 +3405,7 @@
     if (left <= 7) out.unshift(["✨", `Your ${esc(PLAN_NAMES[planOf()])} ends ${left <= 0 ? "today" : left === 1 ? "tomorrow" : "in " + left + " days"}`, "Renew in a minute with your card, a transfer or USSD, and keep everything unlocked.", "renew", "Renew"]);
     if (syncOn()) { /* backed up automatically */ }
     else if (planOf() !== "free" && ACCOUNT) out.push(["☁️", "Turn on Backup and sync", "It's in your plan: your budget backed up by itself, and the same on all your devices.", "sync", "Turn it on"]);
-    else if (!S.backupAt || Date.now() - S.backupAt > 30 * 864e5) out.push(["💾", "Keep a backup of your budget", "Your budget lives on this device. A backup file means you never lose it.", "go:settings", "Back up"]);
+    else if (!S.backupAt || Date.now() - S.backupAt > 30 * 864e5) out.push(["💾", "Keep a backup of your budget", isFree() ? "Your budget lives on this device. Download a backup, or let Budget Plus back it up by itself." : "Your budget lives on this device. A backup file means you never lose it.", "go:settings", "Back up"]);
     return out.slice(0, 4);
   }
 
@@ -3387,6 +3452,7 @@
         ${todo.length ? `<ul class="btodo">${todo.map(([ic, t, s, act, btn]) => `<li><span class="btodo__i" aria-hidden="true">${ic}</span><div><b>${t}</b><small>${s}</small></div><button type="button" class="bbtn bbtn--sm bbtn--ink" data-do="${act}">${btn}</button></li>`).join("")}</ul>`
           : `<p class="bok">✅ All good. Keep recording money as it comes and goes.</p>`}
       </section>
+      ${isFree() ? plusNudge("home", "Get more from your budget", `See up to 3 years ahead, back up automatically and get your own money plan${plusPerDay() ? `, for about ${plusPerDay()} a day` : ""}.`, "See Budget Plus") : ""}
       <section class="bsec"><h3>What would you like to do?</h3>
         <div class="btasks">${TASKS.map(([act, ic, t, s, main]) => `<button type="button" class="btask ${main ? "btask--main" : ""}" data-do="${act}"><span class="btask__i" aria-hidden="true">${ic}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>
       </section>
@@ -3447,7 +3513,7 @@
       if (k === "signout") return signOut();
       sheet.close();
       if (k === "settings") { view = "settings"; render(); window.scrollTo({ top: app.offsetTop - 80 }); }
-      else if (k === "plan") upgrade("");
+      else if (k === "plan") { if (free) openPlus("header"); else upgrade(planOf()); }
       else if (k === "tour") openTour();
       else if (k === "privacy") openSite("/budget/privacy/");
       else if (k === "account") location.href = "mailto:get.xolutions@gmail.com?subject=" + encodeURIComponent("My Xolve Budget account (@" + a.username + ")");
@@ -3506,6 +3572,7 @@
 
   // ---------- events ----------
   app.addEventListener("click", (e) => {
+    const pl = e.target.closest("[data-plus]"); if (pl) { openPlus(pl.dataset.plus); return; }
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.model) { goModel(b.dataset.model); return; }
     if (b.dataset.acct) { openAccount(b.dataset.acct); return; }
@@ -3541,6 +3608,7 @@
     if (e.target === sheet) { sheet.close(); return; }
     // Every pop-up's × (and any "Close" / "Cancel" marked data-close) closes it, wherever the pop-up came from.
     if (e.target.closest("[data-close]")) { if (sheet.open) sheet.close(); return; }
+    const pl = e.target.closest("[data-plus]"); if (pl) { openPlus(pl.dataset.plus); return; }
     const up = e.target.closest("[data-upgrade]");
     if (up) upgrade(up.dataset.upgrade);
   });
