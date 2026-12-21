@@ -27,7 +27,7 @@
   position: sticky; top: var(--header-h); z-index: 5; margin: 14px 0 18px; padding: 8px 0;
   background: var(--paper); border-bottom: 1px solid var(--rule);
 }
-.btab { font: inherit; font-size: 14.5px; font-weight: 700; padding: 8px 9px; border-radius: 10px; border: 0; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.btab { transition: color .18s ease, background-color .2s ease, box-shadow .2s ease; font: inherit; font-size: 14.5px; font-weight: 700; padding: 8px 9px; border-radius: 10px; border: 0; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
 .btab__i { font-size: 16px; line-height: 1; }
 .btab:hover { color: var(--ink); background: var(--surface); }
 .btab.is-on { color: var(--ink); background: var(--surface); box-shadow: inset 0 -3px 0 var(--neon); }
@@ -525,8 +525,9 @@
   .bfab { display: none; }
   .has-bnav body { padding-bottom: 76px; }
   .bnav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--paper); border-top: 1px solid var(--rule); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(0,0,0,.06); }
-  .bnav button { font: inherit; font-size: 12.5px; font-weight: 700; display: grid; justify-items: center; gap: 2px; padding: 6px 2px; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 10px; min-height: 54px; }
+  .bnav button { transition: color .18s ease, background-color .2s ease, transform .12s ease; font: inherit; font-size: 12.5px; font-weight: 700; display: grid; justify-items: center; gap: 2px; padding: 6px 2px; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 10px; min-height: 54px; }
   .bnav button span { font-size: 22px; line-height: 1.1; }
+  .bnav button:active { transform: scale(.95); }
   .bnav button.is-on { color: var(--ink); background: var(--surface); }
   .bnav .bnav__add { color: var(--ink); }
   .bnav .bnav__add span { display: grid; place-items: center; width: 46px; height: 46px; margin-top: -22px; border-radius: 50%; background: var(--neon); font-size: 30px; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
@@ -912,4 +913,54 @@
   .bmem { padding: 7px 11px; }
   .bmem__l { display: none; } .bmem__m { display: inline; }
   .bx.is-plus .bbig:not(.bbig--bad)::after { top: 12px; right: 14px; font-size: 10.5px; }
+}
+
+/* ---------- Smooth transitions (pages, pop-ups, cards, help boxes) ---------- */
+@keyframes bviewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+#viewHead.bview-in, #viewBody.bview-in > * { animation: bviewIn .22s ease-out backwards; }
+#viewBody.bview-in > :nth-child(2) { animation-delay: .03s; }
+#viewBody.bview-in > :nth-child(3) { animation-delay: .06s; }
+#viewBody.bview-in > :nth-child(n+4) { animation-delay: .08s; }
+
+.bcard2, .btodo li { transition: border-color .18s ease, box-shadow .2s ease, background-color .2s ease; }
+.btask, .bthree > button { transition: border-color .18s ease, transform .18s ease, box-shadow .2s ease, background-color .2s ease; }
+.bperk { transition: transform .18s ease, box-shadow .2s ease, filter .18s ease, border-color .18s ease; }
+.btask:active, .bthree > button:active { transform: scale(.985); }
+.bperk:active { transform: scale(.985); }
+.bchip, .bhelp summary, .btools summary { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+
+/* Pop-up sheets: fade + scale in (rise from the bottom on phones), fade out too */
+.sheet {
+  opacity: 0; transform: translateY(6px) scale(.97);
+  transition: opacity .2s ease-out, transform .2s ease-out, overlay .2s allow-discrete, display .2s allow-discrete;
+}
+.sheet[open] { opacity: 1; transform: none; }
+@starting-style { .sheet[open] { opacity: 0; transform: translateY(6px) scale(.97); } }
+.sheet::backdrop {
+  background: rgba(10, 10, 10, 0);
+  transition: background-color .2s ease-out, overlay .2s allow-discrete, display .2s allow-discrete;
+}
+.sheet[open]::backdrop { background: rgba(10, 10, 10, .55); }
+@starting-style { .sheet[open]::backdrop { background: rgba(10, 10, 10, 0); } }
+@media (max-width: 640px) {
+  .sheet { transform: translateY(28px); }
+  .sheet[open] { transform: none; }
+  @starting-style { .sheet[open] { transform: translateY(28px); } }
+}
+
+/* Help boxes open and close smoothly where the browser supports it */
+@supports (selector(::details-content)) {
+  .bhelp, .btools, .bset__more { interpolate-size: allow-keywords; }
+  .bhelp::details-content, .btools::details-content, .bset__more::details-content {
+    block-size: 0; overflow: hidden; opacity: 0;
+    transition: block-size .22s ease, opacity .2s ease, content-visibility .22s allow-discrete;
+  }
+  .bhelp[open]::details-content, .btools[open]::details-content, .bset__more[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #viewHead.bview-in, #viewBody.bview-in > * { animation: none; }
+  .sheet, .sheet::backdrop, .btab, .bnav button, .bcard2, .btask, .bthree > button, .bperk, .bchip,
+  .bhelp::details-content, .btools::details-content, .bset__more::details-content { transition-duration: .01ms !important; }
+  .btask:hover, .bthree > button:hover, .bperk:hover, .btask:active, .bthree > button:active, .bperk:active, .bnav button:active { transform: none; }
 }

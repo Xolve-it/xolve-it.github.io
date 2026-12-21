@@ -62,6 +62,7 @@
   const sum = (arr, f = (x) => x) => arr.reduce((a, x) => a + f(x), 0);
 
   let S = null;            // saved state
+  let lastView = null, viewInTimer = 0; // for page-change animation
   let view = "home";       // current section
   let month = thisMonth(); // month on screen
 
@@ -447,6 +448,15 @@
         ${nb('data-view="track"', "🧾", "In & out", view === "track")}${nb("data-nav-more", "☰", "More", !["home", "plan", "track"].includes(view))}
       </nav>`;
     const body = document.getElementById("viewBody");
+    // Entrance animation only when the page actually changes (never while typing)
+    const viewChanged = lastView !== null && lastView !== view;
+    lastView = view;
+    if (viewChanged && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) {
+      const vh = document.getElementById("viewHead");
+      [vh, body].forEach((el) => { if (el) el.classList.add("bview-in"); });
+      clearTimeout(viewInTimer);
+      viewInTimer = setTimeout(() => { [vh, body].forEach((el) => { if (el) el.classList.remove("bview-in"); }); }, 520);
+    }
     ({ home: viewHome, plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, advice: viewAdvice, calc: viewCalc, cashflow: viewCashflow, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
   }
 
