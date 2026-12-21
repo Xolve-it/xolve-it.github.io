@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T23:00:28Z",
- "next": "2026-12-21T07:00:28Z",
+ "updated": "2026-12-21T05:39:32Z",
+ "next": "2026-12-21T13:39:32Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -849,6 +849,62 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABonL9bUE2YohNvK9KkZCZ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "alignerr-16fac03f-f7fc-4ac6-9533-686a7f342db7",
+   "platform": "alignerr",
+   "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review (Remote)",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$75-250/hr",
+   "url": "https://www.alignerr.com/jobs/16fac03f-f7fc-4ac6-9533-686a7f342db7",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-cb69a97d-0974-4571-bdc0-d4931bfe92cf",
+   "platform": "alignerr",
+   "title": "Quantitative Developer (OCaml) – AI Code Review Specialist",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$75-250/hr",
+   "url": "https://www.alignerr.com/jobs/cb69a97d-0974-4571-bdc0-d4931bfe92cf",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-8618ced8-a79c-420b-ad66-68726bbf45d4",
+   "platform": "alignerr",
+   "title": "Quantitative Developer (OCaml) – AI Financial Code Reviewer",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$75-250/hr",
+   "url": "https://www.alignerr.com/jobs/8618ced8-a79c-420b-ad66-68726bbf45d4",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-0906efb3-4828-4236-924d-41357c6efe8f",
+   "platform": "alignerr",
+   "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$75-250/hr",
+   "url": "https://www.alignerr.com/jobs/0906efb3-4828-4236-924d-41357c6efe8f",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-9318f7f5-c848-42f6-b0bf-6f9f0a7feb37",
    "platform": "micro1",
    "title": "UAS and Robotics SME",
@@ -961,62 +1017,6 @@
    "exclude": []
   },
   {
-   "id": "alignerr-16fac03f-f7fc-4ac6-9533-686a7f342db7",
-   "platform": "alignerr",
-   "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review (Remote)",
-   "team": "Coding",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-14",
-   "pay": "$75-250/hr",
-   "url": "https://www.alignerr.com/jobs/16fac03f-f7fc-4ac6-9533-686a7f342db7",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-cb69a97d-0974-4571-bdc0-d4931bfe92cf",
-   "platform": "alignerr",
-   "title": "Quantitative Developer (OCaml) – AI Code Review Specialist",
-   "team": "Coding",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-14",
-   "pay": "$75-250/hr",
-   "url": "https://www.alignerr.com/jobs/cb69a97d-0974-4571-bdc0-d4931bfe92cf",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-8618ced8-a79c-420b-ad66-68726bbf45d4",
-   "platform": "alignerr",
-   "title": "Quantitative Developer (OCaml) – AI Financial Code Reviewer",
-   "team": "Coding",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-14",
-   "pay": "$75-250/hr",
-   "url": "https://www.alignerr.com/jobs/8618ced8-a79c-420b-ad66-68726bbf45d4",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-0906efb3-4828-4236-924d-41357c6efe8f",
-   "platform": "alignerr",
-   "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review",
-   "team": "Coding",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-14",
-   "pay": "$75-250/hr",
-   "url": "https://www.alignerr.com/jobs/0906efb3-4828-4236-924d-41357c6efe8f",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-d3772eed-33ab-404e-b149-772de1d21bf3",
    "platform": "micro1",
    "title": "US Taxpayer - Paid Data Sourcing Opportunity",
@@ -1113,6 +1113,104 @@
    "posted": "2026-12-11",
    "pay": "$40–$50/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABomLwFrz2T7Zz35JM4oQz&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "turing-122922",
+   "platform": "turing",
+   "title": "Audio Transcribers - Audio Annotation & Diarization (French)",
+   "team": "Linguistics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "",
+   "url": "https://work.turing.com/r/jVkoQtrILU",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-122920",
+   "platform": "turing",
+   "title": "Audio Transcribers - Audio Annotation & Diarization (Arabic)",
+   "team": "Linguistics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "",
+   "url": "https://work.turing.com/r/jmXeBVB7sj",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-122925",
+   "platform": "turing",
+   "title": "Audio Transcribers - Audio Annotation & Diarization (Japanese)",
+   "team": "Linguistics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "",
+   "url": "https://work.turing.com/r/3Ax_3AtZ7J",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-122924",
+   "platform": "turing",
+   "title": "Audio Transcribers - Audio Annotation & Diarization (Italian)",
+   "team": "Linguistics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "",
+   "url": "https://work.turing.com/r/vT_tg046_0",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-122921",
+   "platform": "turing",
+   "title": "Audio Transcribers - Audio Annotation & Diarization (English)",
+   "team": "Linguistics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "",
+   "url": "https://work.turing.com/r/g6mqIGcSVc",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-122923",
+   "platform": "turing",
+   "title": "Audio Transcribers - Audio Annotation & Diarization (German)",
+   "team": "Linguistics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "",
+   "url": "https://work.turing.com/r/t1n7PVzZDM",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-1955d01f-6a68-4d2f-a95e-d4368d7be1e9",
+   "platform": "alignerr",
+   "title": "Technical Project Builder – AI-Assisted Development",
+   "team": "Stem",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-11",
+   "pay": "$60-100/hr",
+   "url": "https://www.alignerr.com/jobs/1955d01f-6a68-4d2f-a95e-d4368d7be1e9",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-06a50705-f4e9-4e6f-9ac6-7d5dddac74f4",
@@ -1481,104 +1579,6 @@
    "exclude": []
   },
   {
-   "id": "turing-122922",
-   "platform": "turing",
-   "title": "Audio Transcribers - Audio Annotation & Diarization (French)",
-   "team": "Linguistics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-11",
-   "pay": "",
-   "url": "https://work.turing.com/r/jVkoQtrILU",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-122920",
-   "platform": "turing",
-   "title": "Audio Transcribers - Audio Annotation & Diarization (Arabic)",
-   "team": "Linguistics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-11",
-   "pay": "",
-   "url": "https://work.turing.com/r/jmXeBVB7sj",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-122925",
-   "platform": "turing",
-   "title": "Audio Transcribers - Audio Annotation & Diarization (Japanese)",
-   "team": "Linguistics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-11",
-   "pay": "",
-   "url": "https://work.turing.com/r/3Ax_3AtZ7J",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-122924",
-   "platform": "turing",
-   "title": "Audio Transcribers - Audio Annotation & Diarization (Italian)",
-   "team": "Linguistics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-11",
-   "pay": "",
-   "url": "https://work.turing.com/r/vT_tg046_0",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-122921",
-   "platform": "turing",
-   "title": "Audio Transcribers - Audio Annotation & Diarization (English)",
-   "team": "Linguistics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-11",
-   "pay": "",
-   "url": "https://work.turing.com/r/g6mqIGcSVc",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-122923",
-   "platform": "turing",
-   "title": "Audio Transcribers - Audio Annotation & Diarization (German)",
-   "team": "Linguistics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-11",
-   "pay": "",
-   "url": "https://work.turing.com/r/t1n7PVzZDM",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-1955d01f-6a68-4d2f-a95e-d4368d7be1e9",
-   "platform": "alignerr",
-   "title": "Technical Project Builder – AI-Assisted Development",
-   "team": "Stem",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-11",
-   "pay": "$60-100/hr",
-   "url": "https://www.alignerr.com/jobs/1955d01f-6a68-4d2f-a95e-d4368d7be1e9",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "countries": [
     "US"
    ],
@@ -1795,6 +1795,50 @@
    "posted": "2026-12-10",
    "pay": "$85/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABol1knbYf-WV9DVpDEq-u&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "turing-122917",
+   "platform": "turing",
+   "title": "Audio/Voice/Annotation Trainer - English (US) Language",
+   "team": "Linguistics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-10",
+   "pay": "",
+   "url": "https://work.turing.com/r/HQ8xnwC6BZ",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-122853",
+   "platform": "turing",
+   "title": "Project lead · Pod Lead / Reviewer (Terminal Bench) · Hourly",
+   "team": "Business",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-10",
+   "pay": "",
+   "url": "https://work.turing.com/r/M3F9kzE5g6",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-122809",
+   "platform": "turing",
+   "title": "Senior Quality Lead",
+   "team": "Analyst",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-10",
+   "pay": "",
+   "url": "https://work.turing.com/r/C3LZwRyj-1",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-d850b322-e699-4b61-9a4f-3433a4bfee47",
@@ -2137,50 +2181,6 @@
    "exclude": []
   },
   {
-   "id": "turing-122917",
-   "platform": "turing",
-   "title": "Audio/Voice/Annotation Trainer - English (US) Language",
-   "team": "Linguistics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "",
-   "url": "https://work.turing.com/r/HQ8xnwC6BZ",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "turing-122853",
-   "platform": "turing",
-   "title": "Project lead · Pod Lead / Reviewer (Terminal Bench) · Hourly",
-   "team": "Business",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "",
-   "url": "https://work.turing.com/r/M3F9kzE5g6",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-122809",
-   "platform": "turing",
-   "title": "Senior Quality Lead",
-   "team": "Analyst",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "",
-   "url": "https://work.turing.com/r/C3LZwRyj-1",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "countries": [
     "US"
    ],
@@ -2275,6 +2275,20 @@
    "posted": "2026-12-09",
    "pay": "$110–$130/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABolkis8fvSQ5YadlDJL9A&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "turing-122744",
+   "platform": "turing",
+   "title": "SWE Bench Engineer - Python",
+   "team": "Software development",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-09",
+   "pay": "",
+   "url": "https://work.turing.com/r/bwz5mwWsjM",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-1ced5129-9994-4722-bfb7-44752ea7106e",
@@ -2431,76 +2445,6 @@
    "exclude": []
   },
   {
-   "id": "turing-122744",
-   "platform": "turing",
-   "title": "SWE Bench Engineer - Python",
-   "team": "Software development",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-09",
-   "pay": "",
-   "url": "https://work.turing.com/r/bwz5mwWsjM",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-8857dc51-2f1d-4b12-b0ef-4ca3ab7a77ff",
-   "platform": "micro1",
-   "title": "Business Professional - Enterprise AI Agent Testing",
-   "team": "Generalist",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-08",
-   "pay": "$25–$45/hr",
-   "url": "https://jobs.micro1.ai/post/8857dc51-2f1d-4b12-b0ef-4ca3ab7a77ff?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-d2db82d2-e25e-44d4-bccd-27d674932903",
-   "platform": "micro1",
-   "title": "Military Intelligence Expert - Romanian Speaking",
-   "team": "Other",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-08",
-   "pay": "$90–$170/hr",
-   "url": "https://jobs.micro1.ai/post/d2db82d2-e25e-44d4-bccd-27d674932903?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-7fe94441-482e-4f42-96f7-daf1b1957b54",
-   "platform": "micro1",
-   "title": "Pathologist",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-08",
-   "pay": "$80–$100/hr",
-   "url": "https://jobs.micro1.ai/post/7fe94441-482e-4f42-96f7-daf1b1957b54?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-214bb4e7-e5e4-40a6-b1fa-857ca9ecc4cc",
-   "platform": "micro1",
-   "title": "Hospitalist Physician | Locum Tenens",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-08",
-   "pay": "$100–$120/hr",
-   "url": "https://jobs.micro1.ai/post/214bb4e7-e5e4-40a6-b1fa-857ca9ecc4cc?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "turing-122587",
    "platform": "turing",
    "title": "Logistic Operations : SME",
@@ -2571,6 +2515,62 @@
    "exclude": []
   },
   {
+   "id": "micro1-8857dc51-2f1d-4b12-b0ef-4ca3ab7a77ff",
+   "platform": "micro1",
+   "title": "Business Professional - Enterprise AI Agent Testing",
+   "team": "Generalist",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-08",
+   "pay": "$25–$45/hr",
+   "url": "https://jobs.micro1.ai/post/8857dc51-2f1d-4b12-b0ef-4ca3ab7a77ff?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-d2db82d2-e25e-44d4-bccd-27d674932903",
+   "platform": "micro1",
+   "title": "Military Intelligence Expert - Romanian Speaking",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-08",
+   "pay": "$90–$170/hr",
+   "url": "https://jobs.micro1.ai/post/d2db82d2-e25e-44d4-bccd-27d674932903?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-7fe94441-482e-4f42-96f7-daf1b1957b54",
+   "platform": "micro1",
+   "title": "Pathologist",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-08",
+   "pay": "$80–$100/hr",
+   "url": "https://jobs.micro1.ai/post/7fe94441-482e-4f42-96f7-daf1b1957b54?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-214bb4e7-e5e4-40a6-b1fa-857ca9ecc4cc",
+   "platform": "micro1",
+   "title": "Hospitalist Physician | Locum Tenens",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-08",
+   "pay": "$100–$120/hr",
+   "url": "https://jobs.micro1.ai/post/214bb4e7-e5e4-40a6-b1fa-857ca9ecc4cc?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "countries": [
     "AU",
     "CA",
@@ -2589,6 +2589,48 @@
    "posted": "2026-12-07",
    "pay": "$85/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABolIOBRxsjrbK1uFLzqXr&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "turing-122492",
+   "platform": "turing",
+   "title": "Management Consultant",
+   "team": "Business",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-07",
+   "pay": "",
+   "url": "https://work.turing.com/r/6WIYA3u_IG",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-122504",
+   "platform": "turing",
+   "title": "Agentic Life Sciences Expert",
+   "team": "Science",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-07",
+   "pay": "",
+   "url": "https://work.turing.com/r/ENbJjVNdVa",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-122373",
+   "platform": "turing",
+   "title": "Medical Experts - Medical Doctor USA",
+   "team": "Healthcare & Medical",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-07",
+   "pay": "",
+   "url": "https://work.turing.com/r/4i5UQZK9Ih",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-734e6aff-6a2a-488c-aa69-fabc32dc91ab",
@@ -2643,48 +2685,6 @@
    "posted": "2026-12-07",
    "pay": "$90–$170/hr",
    "url": "https://jobs.micro1.ai/post/f012b7b2-6e66-4c35-a733-9740f759588c?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-122492",
-   "platform": "turing",
-   "title": "Management Consultant",
-   "team": "Business",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-07",
-   "pay": "",
-   "url": "https://work.turing.com/r/6WIYA3u_IG",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-122504",
-   "platform": "turing",
-   "title": "Agentic Life Sciences Expert",
-   "team": "Science",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-07",
-   "pay": "",
-   "url": "https://work.turing.com/r/ENbJjVNdVa",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-122373",
-   "platform": "turing",
-   "title": "Medical Experts - Medical Doctor USA",
-   "team": "Healthcare & Medical",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-07",
-   "pay": "",
-   "url": "https://work.turing.com/r/4i5UQZK9Ih",
    "countries": [],
    "exclude": []
   },
@@ -3057,6 +3057,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABokLOPqsgb09875NOKKDd&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "turing-122280",
+   "platform": "turing",
+   "title": "Medicine Practitioner",
+   "team": "Healthcare & Medical",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-04",
+   "pay": "",
+   "url": "https://work.turing.com/r/Bqf6bN2Zjk",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-f42afd27-20eb-4660-92c1-1ceaa71b9eec",
    "platform": "micro1",
    "title": "Military Operations Expert – Russian Speaking",
@@ -3239,20 +3253,6 @@
    "exclude": []
   },
   {
-   "id": "turing-122280",
-   "platform": "turing",
-   "title": "Medicine Practitioner",
-   "team": "Healthcare & Medical",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-04",
-   "pay": "",
-   "url": "https://work.turing.com/r/Bqf6bN2Zjk",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "countries": [],
    "exclude": [],
    "id": "mercor-list_AAABojwioFcegDgjE-hJ7JVx",
@@ -3311,6 +3311,35 @@
    "posted": "2026-12-03",
    "pay": "$158/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABojpFe6G80y4H_-lPTrhv&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "turing-122021",
+   "platform": "turing",
+   "title": "AI Assistant Raters - US Based",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-03",
+   "pay": "",
+   "url": "https://work.turing.com/r/sx6a93czMO",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "handshake-e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
+   "platform": "handshake",
+   "title": "Support Specialist, Contract",
+   "team": "Careers",
+   "location": "Remote (USA)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-03",
+   "url": "https://jobs.ashbyhq.com/handshake/e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
   },
   {
    "id": "micro1-823d82cc-fdf0-4c6d-9c21-d14241c38f2e",
@@ -3453,32 +3482,17 @@
    "exclude": []
   },
   {
-   "id": "turing-122021",
+   "id": "turing-122019",
    "platform": "turing",
-   "title": "AI Assistant Raters - US Based",
-   "team": "Other",
+   "title": "Software Engineer – Agentic AI / Data Cloud (Python/Go)",
+   "team": "Software development",
    "location": "Remote",
    "remote": true,
    "type": "gig",
-   "posted": "2026-12-03",
+   "posted": "2026-12-02",
    "pay": "",
-   "url": "https://work.turing.com/r/sx6a93czMO",
+   "url": "https://work.turing.com/r/mxnjEMT42m",
    "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "handshake-e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
-   "platform": "handshake",
-   "title": "Support Specialist, Contract",
-   "team": "Careers",
-   "location": "Remote (USA)",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-03",
-   "url": "https://jobs.ashbyhq.com/handshake/e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
-   "countries": [
-    "US"
-   ],
    "exclude": []
   },
   {
@@ -4108,20 +4122,6 @@
    "posted": "2026-12-02",
    "pay": "$40–$60/hr",
    "url": "https://jobs.micro1.ai/post/029dcd58-c46c-4e47-80cb-c5532910189f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-122019",
-   "platform": "turing",
-   "title": "Software Engineer – Agentic AI / Data Cloud (Python/Go)",
-   "team": "Software development",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-02",
-   "pay": "",
-   "url": "https://work.turing.com/r/mxnjEMT42m",
    "countries": [],
    "exclude": []
   },
@@ -5486,6 +5486,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABohP5Jqaj1-rfqpJFXrRD&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "turing-121174",
+   "platform": "turing",
+   "title": "Senior PCB Design & Simulation Engineer",
+   "team": "Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-25",
+   "pay": "",
+   "url": "https://work.turing.com/r/g4doXsNCg8",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-313ccd2b-f8ef-4b33-a51b-6aed0715e19e",
    "platform": "micro1",
    "title": "Imagery Analyst (Drone & Maritime)",
@@ -5668,20 +5682,6 @@
    "exclude": []
   },
   {
-   "id": "turing-121174",
-   "platform": "turing",
-   "title": "Senior PCB Design & Simulation Engineer",
-   "team": "Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-25",
-   "pay": "",
-   "url": "https://work.turing.com/r/g4doXsNCg8",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "countries": [
     "CA"
    ],
@@ -5696,6 +5696,20 @@
    "posted": "2026-11-24",
    "pay": "$175/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABogy6TN30omdL54pBvZGn&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "turing-121130",
+   "platform": "turing",
+   "title": "Philosophical Logic QA Lead",
+   "team": "Humanities & Interdisciplinary Studies",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-24",
+   "pay": "",
+   "url": "https://work.turing.com/r/r2Tgf1t--2",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-fa161b1d-6445-4a93-8f54-4b0cdd2771ca",
@@ -5782,17 +5796,102 @@
    "exclude": []
   },
   {
-   "id": "turing-121130",
+   "id": "turing-120826",
    "platform": "turing",
-   "title": "Philosophical Logic QA Lead",
-   "team": "Humanities & Interdisciplinary Studies",
+   "title": "Domain Expert: Python",
+   "team": "Software development",
    "location": "Remote",
    "remote": true,
    "type": "gig",
-   "posted": "2026-11-24",
+   "posted": "2026-11-23",
    "pay": "",
-   "url": "https://work.turing.com/r/r2Tgf1t--2",
+   "url": "https://work.turing.com/r/ziDKaWsVbY",
    "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-120772",
+   "platform": "turing",
+   "title": "AI Benchmark Quality Reviewer",
+   "team": "ML/Data Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-23",
+   "pay": "",
+   "url": "https://work.turing.com/r/vK1NTWqPQx",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-120825",
+   "platform": "turing",
+   "title": "Medical Expert – Dermatology",
+   "team": "Healthcare & Medical",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-23",
+   "pay": "",
+   "url": "https://work.turing.com/r/i2Q9gDyA5H",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-120796",
+   "platform": "turing",
+   "title": "Biology & LifeSciences Expert",
+   "team": "Science",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-23",
+   "pay": "",
+   "url": "https://work.turing.com/r/BJOLbKh2ug",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-120873",
+   "platform": "turing",
+   "title": "Engineering Expert - Pod Lead",
+   "team": "Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-23",
+   "pay": "",
+   "url": "https://work.turing.com/r/bsywAnADSj",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-120870",
+   "platform": "turing",
+   "title": "Biology Subject Matter Expert",
+   "team": "Science",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-23",
+   "pay": "",
+   "url": "https://work.turing.com/r/Vh5w0F5ckZ",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "handshake-fbb20e50-434b-4ffd-82b5-33e4c92d7aec",
+   "platform": "handshake",
+   "title": "Recruiting Coordinator (Contract)",
+   "team": "Careers",
+   "location": "India",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-23",
+   "url": "https://jobs.ashbyhq.com/handshake/fbb20e50-434b-4ffd-82b5-33e4c92d7aec",
+   "countries": [
+    "IN"
+   ],
    "exclude": []
   },
   {
@@ -5961,105 +6060,6 @@
    "pay": "$30–$70/hr",
    "url": "https://jobs.micro1.ai/post/aa257e80-a3d6-48a6-9f66-c4cd3c76443d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-120826",
-   "platform": "turing",
-   "title": "Domain Expert: Python",
-   "team": "Software development",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-23",
-   "pay": "",
-   "url": "https://work.turing.com/r/ziDKaWsVbY",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-120772",
-   "platform": "turing",
-   "title": "AI Benchmark Quality Reviewer",
-   "team": "ML/Data Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-23",
-   "pay": "",
-   "url": "https://work.turing.com/r/vK1NTWqPQx",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-120825",
-   "platform": "turing",
-   "title": "Medical Expert – Dermatology",
-   "team": "Healthcare & Medical",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-23",
-   "pay": "",
-   "url": "https://work.turing.com/r/i2Q9gDyA5H",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-120796",
-   "platform": "turing",
-   "title": "Biology & LifeSciences Expert",
-   "team": "Science",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-23",
-   "pay": "",
-   "url": "https://work.turing.com/r/BJOLbKh2ug",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-120873",
-   "platform": "turing",
-   "title": "Engineering Expert - Pod Lead",
-   "team": "Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-23",
-   "pay": "",
-   "url": "https://work.turing.com/r/bsywAnADSj",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-120870",
-   "platform": "turing",
-   "title": "Biology Subject Matter Expert",
-   "team": "Science",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-23",
-   "pay": "",
-   "url": "https://work.turing.com/r/Vh5w0F5ckZ",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "handshake-fbb20e50-434b-4ffd-82b5-33e4c92d7aec",
-   "platform": "handshake",
-   "title": "Recruiting Coordinator (Contract)",
-   "team": "Careers",
-   "location": "India",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-23",
-   "url": "https://jobs.ashbyhq.com/handshake/fbb20e50-434b-4ffd-82b5-33e4c92d7aec",
-   "countries": [
-    "IN"
-   ],
    "exclude": []
   },
   {
@@ -6457,34 +6457,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoe5-EDcz8NJf_69EcIgl&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "micro1-90902472-c9d4-4726-bb0b-a82135b1e5ba",
-   "platform": "micro1",
-   "title": "Executive Presentation Strategy Expert (Business & Technical)",
-   "team": "Sales Marketing",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-18",
-   "pay": "$110–$300/hr",
-   "url": "https://jobs.micro1.ai/post/90902472-c9d4-4726-bb0b-a82135b1e5ba?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-7d556c61-7697-4457-8448-a48872a73b1f",
-   "platform": "micro1",
-   "title": "AI/ML Engineer, Internal Platforms",
-   "team": "Ai Machine Learning",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-18",
-   "pay": "$160–$300/hr",
-   "url": "https://jobs.micro1.ai/post/7d556c61-7697-4457-8448-a48872a73b1f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "turing-120227",
    "platform": "turing",
    "title": "Senior Python Software Engineer – Coding Agent Evaluation",
@@ -6540,6 +6512,34 @@
    "countries": [
     "US"
    ],
+   "exclude": []
+  },
+  {
+   "id": "micro1-90902472-c9d4-4726-bb0b-a82135b1e5ba",
+   "platform": "micro1",
+   "title": "Executive Presentation Strategy Expert (Business & Technical)",
+   "team": "Sales Marketing",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-18",
+   "pay": "$110–$300/hr",
+   "url": "https://jobs.micro1.ai/post/90902472-c9d4-4726-bb0b-a82135b1e5ba?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-7d556c61-7697-4457-8448-a48872a73b1f",
+   "platform": "micro1",
+   "title": "AI/ML Engineer, Internal Platforms",
+   "team": "Ai Machine Learning",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-18",
+   "pay": "$160–$300/hr",
+   "url": "https://jobs.micro1.ai/post/7d556c61-7697-4457-8448-a48872a73b1f?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
    "exclude": []
   },
   {
@@ -6731,20 +6731,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoeb5OZKJV5XRwMBNPbUW&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "micro1-e4103061-f0e7-49a2-8fb2-e1a81e762cd0",
-   "platform": "micro1",
-   "title": "Generalist AI trainer",
-   "team": "Generalist",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-17",
-   "pay": "$21–$45/hr",
-   "url": "https://jobs.micro1.ai/post/e4103061-f0e7-49a2-8fb2-e1a81e762cd0?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "turing-120146",
    "platform": "turing",
    "title": "Research Engineering Expert (Scientific Computing)",
@@ -6829,30 +6815,16 @@
    "exclude": []
   },
   {
-   "id": "micro1-cf351411-3ea6-400b-ae57-369d9b2884c5",
+   "id": "micro1-e4103061-f0e7-49a2-8fb2-e1a81e762cd0",
    "platform": "micro1",
-   "title": "ML Engineer",
-   "team": "Ai Machine Learning",
+   "title": "Generalist AI trainer",
+   "team": "Generalist",
    "location": "Remote",
    "remote": true,
    "type": "gig",
-   "posted": "2026-11-16",
-   "pay": "$60–$120/hr",
-   "url": "https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-539bd8bc-374f-4c75-bf03-0648c3b9c47d",
-   "platform": "micro1",
-   "title": "PhysioNet Competitor (Biomedical Signal Processing & ML)",
-   "team": "Applied Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-16",
-   "pay": "$60–$120/hr",
-   "url": "https://jobs.micro1.ai/post/539bd8bc-374f-4c75-bf03-0648c3b9c47d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "posted": "2026-11-17",
+   "pay": "$21–$45/hr",
+   "url": "https://jobs.micro1.ai/post/e4103061-f0e7-49a2-8fb2-e1a81e762cd0?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -6895,6 +6867,34 @@
     "SI",
     "SK"
    ],
+   "exclude": []
+  },
+  {
+   "id": "micro1-cf351411-3ea6-400b-ae57-369d9b2884c5",
+   "platform": "micro1",
+   "title": "ML Engineer",
+   "team": "Ai Machine Learning",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-16",
+   "pay": "$60–$120/hr",
+   "url": "https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-539bd8bc-374f-4c75-bf03-0648c3b9c47d",
+   "platform": "micro1",
+   "title": "PhysioNet Competitor (Biomedical Signal Processing & ML)",
+   "team": "Applied Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-16",
+   "pay": "$60–$120/hr",
+   "url": "https://jobs.micro1.ai/post/539bd8bc-374f-4c75-bf03-0648c3b9c47d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
    "exclude": []
   },
   {
@@ -7855,34 +7855,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABodU7lw8bP6UCpLRNx5DM&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "micro1-92adefba-ef8c-4d8f-8eee-ed78c1c663b8",
-   "platform": "micro1",
-   "title": "Software Engineer (Staff), Financial Platform & Infra",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-13",
-   "pay": "$7–$8/hr",
-   "url": "https://jobs.micro1.ai/post/92adefba-ef8c-4d8f-8eee-ed78c1c663b8?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-22682b99-ae27-4f3b-be90-188da60d44d2",
-   "platform": "micro1",
-   "title": "Legal Expert (Entertainment Law)",
-   "team": "Law",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-13",
-   "pay": "$80–$130/hr",
-   "url": "https://jobs.micro1.ai/post/22682b99-ae27-4f3b-be90-188da60d44d2?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "turing-119697",
    "platform": "turing",
    "title": "Bioinformatics / Computational Genomics Expert",
@@ -7997,16 +7969,30 @@
    "exclude": []
   },
   {
-   "id": "micro1-7fc07dfa-1d0e-4795-b8b2-805d3d41a48a",
+   "id": "micro1-92adefba-ef8c-4d8f-8eee-ed78c1c663b8",
    "platform": "micro1",
-   "title": "Junior Machine Learning Engineer",
-   "team": "Ai Machine Learning",
+   "title": "Software Engineer (Staff), Financial Platform & Infra",
+   "team": "Software Engineering",
    "location": "Remote",
    "remote": true,
    "type": "gig",
-   "posted": "2026-11-12",
-   "pay": "$60–$120/hr",
-   "url": "https://jobs.micro1.ai/post/7fc07dfa-1d0e-4795-b8b2-805d3d41a48a?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "posted": "2026-11-13",
+   "pay": "$7–$8/hr",
+   "url": "https://jobs.micro1.ai/post/92adefba-ef8c-4d8f-8eee-ed78c1c663b8?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-22682b99-ae27-4f3b-be90-188da60d44d2",
+   "platform": "micro1",
+   "title": "Legal Expert (Entertainment Law)",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-13",
+   "pay": "$80–$130/hr",
+   "url": "https://jobs.micro1.ai/post/22682b99-ae27-4f3b-be90-188da60d44d2?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -8039,6 +8025,20 @@
    "exclude": []
   },
   {
+   "id": "micro1-7fc07dfa-1d0e-4795-b8b2-805d3d41a48a",
+   "platform": "micro1",
+   "title": "Junior Machine Learning Engineer",
+   "team": "Ai Machine Learning",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-12",
+   "pay": "$60–$120/hr",
+   "url": "https://jobs.micro1.ai/post/7fc07dfa-1d0e-4795-b8b2-805d3d41a48a?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "countries": [
     "US"
    ],
@@ -8053,62 +8053,6 @@
    "posted": "2026-11-11",
    "pay": "$130–$140/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABocs4xIYqLBlbNtRKf6Mm&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "id": "micro1-ff8a1e9d-e311-4cae-a30c-2d6de88401b0",
-   "platform": "micro1",
-   "title": "Family Medicine Physician",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-11",
-   "pay": "$20–$35/hr",
-   "url": "https://jobs.micro1.ai/post/ff8a1e9d-e311-4cae-a30c-2d6de88401b0?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-d6e056af-2b3b-4e7c-bfac-4da0c473f551",
-   "platform": "micro1",
-   "title": "Radiologist",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-11",
-   "pay": "$50–$90/hr",
-   "url": "https://jobs.micro1.ai/post/d6e056af-2b3b-4e7c-bfac-4da0c473f551?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-c05fd04c-2a07-44b0-973c-9271f7f4d5d2",
-   "platform": "micro1",
-   "title": "Medical Doctor",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-11",
-   "pay": "$40–$90/hr",
-   "url": "https://jobs.micro1.ai/post/c05fd04c-2a07-44b0-973c-9271f7f4d5d2?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-87b7c0e5-84ca-4d0f-aa7f-db24abf3bb20",
-   "platform": "micro1",
-   "title": "Emergency Medicine Physician",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-11",
-   "pay": "$50–$90/hr",
-   "url": "https://jobs.micro1.ai/post/87b7c0e5-84ca-4d0f-aa7f-db24abf3bb20?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
   },
   {
    "id": "turing-119196",
@@ -8219,6 +8163,62 @@
    "posted": "2026-11-11",
    "pay": "",
    "url": "https://work.turing.com/r/ABJ01hUUS9",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-ff8a1e9d-e311-4cae-a30c-2d6de88401b0",
+   "platform": "micro1",
+   "title": "Family Medicine Physician",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-11",
+   "pay": "$20–$35/hr",
+   "url": "https://jobs.micro1.ai/post/ff8a1e9d-e311-4cae-a30c-2d6de88401b0?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-d6e056af-2b3b-4e7c-bfac-4da0c473f551",
+   "platform": "micro1",
+   "title": "Radiologist",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-11",
+   "pay": "$50–$90/hr",
+   "url": "https://jobs.micro1.ai/post/d6e056af-2b3b-4e7c-bfac-4da0c473f551?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-c05fd04c-2a07-44b0-973c-9271f7f4d5d2",
+   "platform": "micro1",
+   "title": "Medical Doctor",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-11",
+   "pay": "$40–$90/hr",
+   "url": "https://jobs.micro1.ai/post/c05fd04c-2a07-44b0-973c-9271f7f4d5d2?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-87b7c0e5-84ca-4d0f-aa7f-db24abf3bb20",
+   "platform": "micro1",
+   "title": "Emergency Medicine Physician",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-11",
+   "pay": "$50–$90/hr",
+   "url": "https://jobs.micro1.ai/post/87b7c0e5-84ca-4d0f-aa7f-db24abf3bb20?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -8555,6 +8555,20 @@
    "exclude": []
   },
   {
+   "id": "alignerr-fd47d84e-2bdb-4f9d-808b-d539a718249f",
+   "platform": "alignerr",
+   "title": "Software Engineer - Project Creation",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-07",
+   "pay": "$60-90/hr",
+   "url": "https://www.alignerr.com/jobs/fd47d84e-2bdb-4f9d-808b-d539a718249f",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-922fc5ce-a7d1-4cca-ba9e-aa1bcd5f4286",
    "platform": "micro1",
    "title": "Member of Technical Staff, Realm Lab (frontier AI research)",
@@ -8639,34 +8653,6 @@
    "exclude": []
   },
   {
-   "id": "alignerr-fd47d84e-2bdb-4f9d-808b-d539a718249f",
-   "platform": "alignerr",
-   "title": "Software Engineer - Project Creation",
-   "team": "Coding",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-07",
-   "pay": "$60-90/hr",
-   "url": "https://www.alignerr.com/jobs/fd47d84e-2bdb-4f9d-808b-d539a718249f",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-5f5427be-b8f2-4046-b89b-b5987f345812",
-   "platform": "micro1",
-   "title": "Strategic Project Lead, AI Coding & Evaluations",
-   "team": "Other",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-06",
-   "pay": "$80–$90/hr",
-   "url": "https://jobs.micro1.ai/post/5f5427be-b8f2-4046-b89b-b5987f345812?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "alignerr-558ca50f-363d-4eac-af0f-5f9223ebeb08",
    "platform": "alignerr",
    "title": "Finance Expert: AI Financial Reasoning Review",
@@ -8721,6 +8707,20 @@
    "posted": "2026-11-06",
    "pay": "$60-80/hr",
    "url": "https://www.alignerr.com/jobs/f4e30ced-d6ac-4f83-a6cb-71fc1af68122",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-5f5427be-b8f2-4046-b89b-b5987f345812",
+   "platform": "micro1",
+   "title": "Strategic Project Lead, AI Coding & Evaluations",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-06",
+   "pay": "$80–$90/hr",
+   "url": "https://jobs.micro1.ai/post/5f5427be-b8f2-4046-b89b-b5987f345812?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -8837,6 +8837,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoa1gUkpcGLZXlqdBXK5J&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "turing-118766",
+   "platform": "turing",
+   "title": "Image Editing QA",
+   "team": "Design",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-05",
+   "pay": "",
+   "url": "https://work.turing.com/r/PXll8P5jRD",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-23e1f9ab-ca69-46a4-95a0-f780a96d6cf0",
    "platform": "micro1",
    "title": "Tax Preparer, Individual Income Tax (Form 1040), TY2025 (EA/CPA)",
@@ -8861,20 +8875,6 @@
    "posted": "2026-11-05",
    "pay": "$21–$45/hr",
    "url": "https://jobs.micro1.ai/post/98885f6c-0276-4d24-a965-76f7520a8975?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-118766",
-   "platform": "turing",
-   "title": "Image Editing QA",
-   "team": "Design",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-05",
-   "pay": "",
-   "url": "https://work.turing.com/r/PXll8P5jRD",
    "countries": [],
    "exclude": []
   },
@@ -9026,20 +9026,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoZp0wzuyh1qXnV5ADJMG&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "micro1-fc778864-9bfa-4750-95da-4859df2e8caf",
-   "platform": "micro1",
-   "title": "Godot Game Developer",
-   "team": "Other",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-02",
-   "pay": "$20–$60/hr",
-   "url": "https://jobs.micro1.ai/post/fc778864-9bfa-4750-95da-4859df2e8caf?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "alignerr-f1e68ec7-e0f2-40b3-a105-0d87f5724969",
    "platform": "alignerr",
    "title": "Talent Acquisition Specialist: Recruiting and Talent Sourcing",
@@ -9050,6 +9036,20 @@
    "posted": "2026-11-02",
    "pay": "$15-25/hr",
    "url": "https://www.alignerr.com/jobs/f1e68ec7-e0f2-40b3-a105-0d87f5724969",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-fc778864-9bfa-4750-95da-4859df2e8caf",
+   "platform": "micro1",
+   "title": "Godot Game Developer",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-02",
+   "pay": "$20–$60/hr",
+   "url": "https://jobs.micro1.ai/post/fc778864-9bfa-4750-95da-4859df2e8caf?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -9126,6 +9126,76 @@
    "posted": "2026-10-28",
    "pay": "$40/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoYIA_JerHWae4sBExJ8r&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "turing-116973",
+   "platform": "turing",
+   "title": "Retail / Consumer Banking Expert",
+   "team": "Finance",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-28",
+   "pay": "",
+   "url": "https://work.turing.com/r/Ok-LX4s0iz",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-116972",
+   "platform": "turing",
+   "title": "Personal / Consumer Lending Expert",
+   "team": "Finance",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-28",
+   "pay": "",
+   "url": "https://work.turing.com/r/GJUd9rktnA",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-116971",
+   "platform": "turing",
+   "title": "Mortgage & Home Lending Expert",
+   "team": "Finance",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-28",
+   "pay": "",
+   "url": "https://work.turing.com/r/EuaJ_r_PNa",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-116970",
+   "platform": "turing",
+   "title": "Corporate Banking Expert",
+   "team": "Finance",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-28",
+   "pay": "",
+   "url": "https://work.turing.com/r/k_EEJg4g5H",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "turing-116969",
+   "platform": "turing",
+   "title": "Commercial Banking Expert",
+   "team": "Finance",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-28",
+   "pay": "",
+   "url": "https://work.turing.com/r/ClOllH3wcR",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-644f3f12-c2a2-4fb9-8652-57263a807c5e",
@@ -9236,76 +9306,6 @@
    "posted": "2026-10-28",
    "pay": "$50–$90/hr",
    "url": "https://jobs.micro1.ai/post/07eb95d9-2a5a-421e-ac18-c7df55561163?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-116973",
-   "platform": "turing",
-   "title": "Retail / Consumer Banking Expert",
-   "team": "Finance",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-28",
-   "pay": "",
-   "url": "https://work.turing.com/r/Ok-LX4s0iz",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-116972",
-   "platform": "turing",
-   "title": "Personal / Consumer Lending Expert",
-   "team": "Finance",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-28",
-   "pay": "",
-   "url": "https://work.turing.com/r/GJUd9rktnA",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-116971",
-   "platform": "turing",
-   "title": "Mortgage & Home Lending Expert",
-   "team": "Finance",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-28",
-   "pay": "",
-   "url": "https://work.turing.com/r/EuaJ_r_PNa",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-116970",
-   "platform": "turing",
-   "title": "Corporate Banking Expert",
-   "team": "Finance",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-28",
-   "pay": "",
-   "url": "https://work.turing.com/r/k_EEJg4g5H",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-116969",
-   "platform": "turing",
-   "title": "Commercial Banking Expert",
-   "team": "Finance",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-28",
-   "pay": "",
-   "url": "https://work.turing.com/r/ClOllH3wcR",
    "countries": [],
    "exclude": []
   },
@@ -9966,34 +9966,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoWa5lPEq7jlqhxZNLqEJ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "micro1-6ea926f9-3711-40d7-ba08-6b53367ebbb5",
-   "platform": "micro1",
-   "title": "Humanitarian Aid Representative",
-   "team": "Humanities",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-23",
-   "pay": "$80–$150/hr",
-   "url": "https://jobs.micro1.ai/post/6ea926f9-3711-40d7-ba08-6b53367ebbb5?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-21bb587d-cd06-407b-95eb-44a44a5dc803",
-   "platform": "micro1",
-   "title": "Military Legal Advisor",
-   "team": "Law",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-23",
-   "pay": "$80–$170/hr",
-   "url": "https://jobs.micro1.ai/post/21bb587d-cd06-407b-95eb-44a44a5dc803?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "alignerr-432d6a9f-da3c-4fe3-b0bf-cf17eb4fca90",
    "platform": "alignerr",
    "title": "Especialista en Adquisición de Talento – Reclutamiento y Sourcing (Contrato Remoto)",
@@ -10018,6 +9990,34 @@
    "posted": "2026-10-23",
    "pay": "$15-25/hr",
    "url": "https://www.alignerr.com/jobs/62eb97fa-c5aa-4af4-8d71-2ebb8f7e1077",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-6ea926f9-3711-40d7-ba08-6b53367ebbb5",
+   "platform": "micro1",
+   "title": "Humanitarian Aid Representative",
+   "team": "Humanities",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-23",
+   "pay": "$80–$150/hr",
+   "url": "https://jobs.micro1.ai/post/6ea926f9-3711-40d7-ba08-6b53367ebbb5?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-21bb587d-cd06-407b-95eb-44a44a5dc803",
+   "platform": "micro1",
+   "title": "Military Legal Advisor",
+   "team": "Law",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-23",
+   "pay": "$80–$170/hr",
+   "url": "https://jobs.micro1.ai/post/21bb587d-cd06-407b-95eb-44a44a5dc803?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -10085,6 +10085,20 @@
    "posted": "2026-10-22",
    "pay": "$90–$120/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoWUVTB6QpgVqdb5Nkon1&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "id": "alignerr-4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
+   "platform": "alignerr",
+   "title": "Civil Engineering Expert: Building Design and Quality Review",
+   "team": "Coding",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-22",
+   "pay": "$80-90/hr",
+   "url": "https://www.alignerr.com/jobs/4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
+   "countries": [],
+   "exclude": []
   },
   {
    "id": "micro1-fd986cf9-2c5e-4945-ba63-da6b5b9e06d4",
@@ -10213,16 +10227,16 @@
    "exclude": []
   },
   {
-   "id": "alignerr-4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
-   "platform": "alignerr",
-   "title": "Civil Engineering Expert: Building Design and Quality Review",
-   "team": "Coding",
+   "id": "turing-115452",
+   "platform": "turing",
+   "title": "Personal Account Generalist Raters (Android Smartphone Users)",
+   "team": "Other",
    "location": "Remote",
    "remote": true,
    "type": "gig",
-   "posted": "2026-10-22",
-   "pay": "$80-90/hr",
-   "url": "https://www.alignerr.com/jobs/4fde4e40-d0e8-4a9a-ae78-7f9de72fc49a",
+   "posted": "2026-10-21",
+   "pay": "",
+   "url": "https://work.turing.com/r/y95G9NsHVP",
    "countries": [],
    "exclude": []
   },
@@ -10237,20 +10251,6 @@
    "posted": "2026-10-21",
    "pay": "$50–$70/hr",
    "url": "https://jobs.micro1.ai/post/55901470-d138-47d9-a2b2-cc5566df2cea?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "turing-115452",
-   "platform": "turing",
-   "title": "Personal Account Generalist Raters (Android Smartphone Users)",
-   "team": "Other",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-21",
-   "pay": "",
-   "url": "https://work.turing.com/r/y95G9NsHVP",
    "countries": [],
    "exclude": []
   },
@@ -10325,20 +10325,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoUYJgC6FFGQLBmRFJZvf&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "micro1-1fdcfc88-24fa-4378-9e5a-2ca0ac983f8e",
-   "platform": "micro1",
-   "title": "Puzzle Solver (Coding)",
-   "team": "Software Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-10-16",
-   "pay": "$60–$120/hr",
-   "url": "https://jobs.micro1.ai/post/1fdcfc88-24fa-4378-9e5a-2ca0ac983f8e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "turing-113843",
    "platform": "turing",
    "title": "AI Benchmark & Red-Teaming Specialist",
@@ -10363,6 +10349,20 @@
    "posted": "2026-10-16",
    "pay": "$70-90/hr",
    "url": "https://www.alignerr.com/jobs/8ce1d6e1-f11e-4bab-95ed-6bab6acf6b12",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-1fdcfc88-24fa-4378-9e5a-2ca0ac983f8e",
+   "platform": "micro1",
+   "title": "Puzzle Solver (Coding)",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-16",
+   "pay": "$60–$120/hr",
+   "url": "https://jobs.micro1.ai/post/1fdcfc88-24fa-4378-9e5a-2ca0ac983f8e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -13096,6 +13096,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoDrLTtVzOBh5_cNK5rFh&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "turing-102276",
+   "platform": "turing",
+   "title": "Web Research Specialist",
+   "team": "Science",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-08-25",
+   "pay": "",
+   "url": "https://work.turing.com/r/ny_7aGN5tm",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-c4289f4e-1884-4dd0-bdae-af3757d84daf",
    "platform": "micro1",
    "title": "Member of Technical Staff, Forward Deployed (US Gov)",
@@ -13109,20 +13123,6 @@
    "countries": [
     "US"
    ],
-   "exclude": []
-  },
-  {
-   "id": "turing-102276",
-   "platform": "turing",
-   "title": "Web Research Specialist",
-   "team": "Science",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-08-25",
-   "pay": "",
-   "url": "https://work.turing.com/r/ny_7aGN5tm",
-   "countries": [],
    "exclude": []
   },
   {
@@ -13780,20 +13780,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABn8s_5pBqtFNJEKBJyrdM&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "micro1-07d29f55-367b-48a5-a5d8-6f993006d4be",
-   "platform": "micro1",
-   "title": "AI Training Data Contributor (College Students)",
-   "team": "Robotics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-08-03",
-   "pay": "$10–$15/hr",
-   "url": "https://jobs.micro1.ai/post/07d29f55-367b-48a5-a5d8-6f993006d4be?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "turing-97278",
    "platform": "turing",
    "title": "Domain Expert - TV Show & Movies",
@@ -13891,6 +13877,20 @@
    "countries": [
     "US"
    ],
+   "exclude": []
+  },
+  {
+   "id": "micro1-07d29f55-367b-48a5-a5d8-6f993006d4be",
+   "platform": "micro1",
+   "title": "AI Training Data Contributor (College Students)",
+   "team": "Robotics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-08-03",
+   "pay": "$10–$15/hr",
+   "url": "https://jobs.micro1.ai/post/07d29f55-367b-48a5-a5d8-6f993006d4be?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
    "exclude": []
   },
   {
@@ -17626,6 +17626,21 @@
    "pay": "",
    "url": "https://work.turing.com/r/DuhXJRJp0n",
    "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "mercor-505df33d-4051-41b7-baa1-82723f3c1229",
+   "platform": "mercor",
+   "title": "Member of Technical Staff, Enterprise Evals Platform",
+   "team": "Engineering",
+   "location": "New York City",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-21",
+   "url": "https://jobs.ashbyhq.com/mercor/505df33d-4051-41b7-baa1-82723f3c1229",
+   "countries": [
+    "US"
+   ],
    "exclude": []
   },
   {
@@ -23377,24 +23392,10 @@
     "QA"
    ],
    "exclude": []
-  },
-  {
-   "id": "scale-4591782005",
-   "platform": "scale",
-   "title": "Medical Fellow - Human Frontier Collective",
-   "team": "",
-   "location": "Canada; United Kingdom; United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2025-07-30",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4591782005",
-   "countries": [
-    "CA",
-    "GB",
-    "US"
-   ],
-   "exclude": []
   }
  ],
- "errors": []
+ "errors": [
+  "micro1 (micro1_referral:referral): HTTP Error 403: Forbidden",
+  "kept 376 listings from the last good run for: micro1"
+ ]
 }
