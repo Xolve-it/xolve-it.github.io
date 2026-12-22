@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T17:55:01Z",
- "next": "2026-12-22T01:55:01Z",
+ "updated": "2026-12-22T06:43:32Z",
+ "next": "2026-12-22T14:43:32Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -8843,6 +8843,22 @@
     "US"
    ],
    "exclude": [],
+   "id": "mercor-list_AAABoaeNrWp59rmBuyZIepKI",
+   "platform": "mercor",
+   "title": "Lifestyle & Travel Concierge Expert",
+   "team": "Business Operations",
+   "location": "Remote (US)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-04",
+   "pay": "$65/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABoaeNrWp59rmBuyZIepKI&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "US"
+   ],
+   "exclude": [],
    "id": "mercor-list_AAABoaOWz1A9HHs5C2VDcas_",
    "platform": "mercor",
    "title": "Loan Underwriter / Loan Officer — Paid Research Survey (US)",
@@ -17505,6 +17521,21 @@
    "exclude": []
   },
   {
+   "id": "afterquery-5d2505f8-f5c5-464e-908d-0c5fbc9d05c2",
+   "platform": "afterquery",
+   "title": "Strategic Projects Lead - Cybersecurity",
+   "team": "Operations",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-22",
+   "url": "https://jobs.ashbyhq.com/AfterQuery/5d2505f8-f5c5-464e-908d-0c5fbc9d05c2",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "mercor-505df33d-4051-41b7-baa1-82723f3c1229",
    "platform": "mercor",
    "title": "Member of Technical Staff, Enterprise Evals Platform",
@@ -17520,6 +17551,21 @@
    "exclude": []
   },
   {
+   "id": "turing-6301875004",
+   "platform": "turing",
+   "title": "Staff Backend Engineer",
+   "team": "",
+   "location": "Mumbai, Maharashtra, India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-21",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6301875004",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
+  },
+  {
    "id": "turing-6301692004",
    "platform": "turing",
    "title": "Technical Delivery Manager",
@@ -17531,6 +17577,51 @@
    "url": "https://job-boards.greenhouse.io/turing/jobs/6301692004",
    "countries": [
     "IN"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-ae954f04-b92e-49be-90b6-4ca2d17558d5",
+   "platform": "handshake",
+   "title": "Learning & Training Design Lead",
+   "team": "Handshake AI",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-21",
+   "url": "https://jobs.ashbyhq.com/handshake/ae954f04-b92e-49be-90b6-4ca2d17558d5",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-9c8b9739-d5c6-4dc0-bd89-fe0b1171c990",
+   "platform": "handshake",
+   "title": "Manager, Strategic Projects (Safety)",
+   "team": "Handshake AI",
+   "location": "New York, NY",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-21",
+   "url": "https://jobs.ashbyhq.com/handshake/9c8b9739-d5c6-4dc0-bd89-fe0b1171c990",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-3d928aaf-7344-4d02-a0ad-b1b6ed5ce664",
+   "platform": "handshake",
+   "title": "Strategic Project Lead, Model Policy",
+   "team": "Handshake AI",
+   "location": "Seattle, WA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-21",
+   "url": "https://jobs.ashbyhq.com/handshake/3d928aaf-7344-4d02-a0ad-b1b6ed5ce664",
+   "countries": [
+    "US"
    ],
    "exclude": []
   },
@@ -17565,21 +17656,6 @@
    "exclude": []
   },
   {
-   "id": "turing-6301629004",
-   "platform": "turing",
-   "title": "Forward Deployed Engineer",
-   "team": "",
-   "location": "Gurugram, Haryana, India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-12-18",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6301629004",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "id": "turing-6301666004",
    "platform": "turing",
    "title": "Forward Deployed Engineer",
@@ -17589,6 +17665,21 @@
    "type": "job",
    "posted": "2026-12-18",
    "url": "https://job-boards.greenhouse.io/turing/jobs/6301666004",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-6301629004",
+   "platform": "turing",
+   "title": "Forward Deployed Engineer",
+   "team": "",
+   "location": "Gurugram, Haryana, India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-18",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6301629004",
    "countries": [
     "IN"
    ],
@@ -19845,21 +19936,6 @@
    "exclude": []
   },
   {
-   "id": "mercor-58d4f15f-1351-49b9-a771-c2d3b9bf70b5",
-   "platform": "mercor",
-   "title": "ProcOps Specialist",
-   "team": "Finance ",
-   "location": "Mercor HQ, 181 Fremont Street",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-10-28",
-   "url": "https://jobs.ashbyhq.com/mercor/58d4f15f-1351-49b9-a771-c2d3b9bf70b5",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "toloka-5017240101",
    "platform": "toloka",
    "title": "Delivery Lead – AI Data Projects",
@@ -20258,21 +20334,6 @@
    "type": "job",
    "posted": "2026-10-13",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4743370005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4742967005",
-   "platform": "scale",
-   "title": "Engagement Manager, Public Sector (Miami, FL)",
-   "team": "",
-   "location": "Miami, FL",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-10-12",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4742967005",
    "countries": [
     "US"
    ],
@@ -21204,21 +21265,6 @@
    "exclude": []
   },
   {
-   "id": "afterquery-8041b75b-aeda-4363-be56-87ecabef682b",
-   "platform": "afterquery",
-   "title": "Data Acquisition Lead",
-   "team": "Operations",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-08-31",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/8041b75b-aeda-4363-be56-87ecabef682b",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
    "id": "afterquery-b15d8616-e4fc-4fc7-8e34-8d8afb9188a7",
    "platform": "afterquery",
    "title": "Strategic Projects Lead - Consulting",
@@ -21665,21 +21711,6 @@
    "type": "job",
    "posted": "2026-08-04",
    "url": "https://jobs.ashbyhq.com/mercor/de3025e5-10ca-4d55-b688-eff0e647ac8d",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "mercor-3e6e588a-c615-4653-96ce-b1236030271c",
-   "platform": "mercor",
-   "title": "Technical Recruiter",
-   "team": "Talent",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-08-03",
-   "url": "https://jobs.ashbyhq.com/mercor/3e6e588a-c615-4653-96ce-b1236030271c",
    "countries": [
     "US"
    ],
@@ -23375,36 +23406,6 @@
    "type": "job",
    "posted": "2025-01-07",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4513943005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4488520005",
-   "platform": "scale",
-   "title": "Senior / Staff Machine Learning Research Scientist, Agents",
-   "team": "",
-   "location": "San Francisco, CA; Seattle, WA; New York, NY",
-   "remote": false,
-   "type": "job",
-   "posted": "2024-10-25",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4488520005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4481921005",
-   "platform": "scale",
-   "title": "Forward Deployed Software Engineer, Public Sector",
-   "team": "",
-   "location": "Austin, TX; Colorado Springs, CO; Honolulu, HI; Omaha, NE; St. Louis, MO; Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2024-10-09",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4481921005",
    "countries": [
     "US"
    ],
