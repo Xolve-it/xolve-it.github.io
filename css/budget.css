@@ -1099,3 +1099,13 @@ body:has(#viewBody) { overflow-x: clip; }
   .bsteps3 li .bbtn { grid-column: 2; justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) { .bgate__card.is-flash { animation: none; } .bsplit__bar i { transition: none; } }
+
+/* Offer the split to older budgets; sign-up agreement */
+.bsplitlead--home { margin: 4px 0 14px; }
+.bsplitlead__btns { display: grid; gap: 8px; justify-items: start; }
+.bsplitlead__btns p { margin: 0; font-size: 14px; color: #C9CDD2; }
+.bsplitlead .blink { color: #C9CDD2; }
+.bsplitlead .blink:hover { color: var(--neon); }
+.bbtn:disabled, .bbtn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; filter: grayscale(.4); }
+.acct__agree-hint { margin: 8px 0 0; text-align: center; font-size: 13.5px; color: var(--muted); }
+.acct__agree-hint[hidden] { display: none; }

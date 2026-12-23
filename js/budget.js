@@ -354,7 +354,7 @@
         rows[c.id] = { carry, plan: p, spent, avail };
         cumPlan += p;
       });
-      const ready = cumIn - cumPlan - cumOver;
+      const ready = Math.round(cumIn - cumPlan - cumOver); // whole units: leftover kobo is never "money with no job"
       const spentAll = sum(mt.filter((t) => t.kind === "out"), (t) => t.amt);
       const uncategorised = sum(mt.filter((t) => t.kind === "out" && !t.cat), (t) => t.amt);
       out = { m, rows, received: received + opening, coming, ready, over, planned: sum(Object.values(rows), (r) => r.plan), spent: spentAll, uncategorised, carriedOver: cumOver };
@@ -620,10 +620,32 @@
   }
   const managedBySplit = (catId) => { const sp = splitOf(); return !!sp && sp.lines.some((l) => l.cats && catId in l.cats); };
 
-  // Make the categories for a new split and switch it on.
-  function startSplit(bk, lines) {
+  // Switch the split on for a budget. Existing categories are kept (so their history stays):
+  // each goal line takes the categories that match it, everyday needs take the rest,
+  // and a line with nothing to take gets a new category.
+  const SPLIT_MATCH = {
+    wants: (c) => /want/i.test(c.group), emergency: (c) => /emergency/i.test(c.name), rent: (c) => /\brent\b/i.test(c.name),
+    school: (c) => /school fees/i.test(c.name), debt: (c) => /debt|loan/i.test(c.name), invest: (c) => /invest/i.test(c.name + " " + c.group),
+    owner: (c) => !!c.ownerPay, tax: (c) => /tax/i.test(c.name), loan: (c) => /loan/i.test(c.name), equip: (c) => /equipment/i.test(c.name),
+    buffer: (c) => /buffer|emergency/i.test(c.name), profit: (c) => /profit/i.test(c.name),
+  };
+  function startSplit(bk, lines, goals = {}) {
     S.split = S.split || {};
+    const prev = S.split[bk];
+    const cats = bookCats(bk);
+    const plans = S.plans[bk] || {};
+    const plan = plans[thisMonth()] || plans[addMonths(thisMonth(), -1)] || {};
+    const claimed = new Set();
+    const take = (l, list) => list.forEach((c) => { if (claimed.has(c.id)) return; claimed.add(c.id); l.cats[c.id] = Math.max(1, num(plan[c.id])); });
+    lines.forEach((l) => { l.cats = {}; });
+    // 1. what the same goal had before; 2. categories that match the goal; 3. a savings goal by its name
+    if (prev) lines.forEach((l) => { const old = prev.lines.find((o) => o.key === l.key && !!o.anchor === !!l.anchor); if (old) take(l, cats.filter((c) => c.id in (old.cats || {}))); });
+    lines.forEach((l) => { if (!Object.keys(l.cats).length && !l.anchor && SPLIT_MATCH[l.key]) take(l, cats.filter(SPLIT_MATCH[l.key])); });
+    lines.forEach((l) => { if (!Object.keys(l.cats).length && !l.anchor) take(l, cats.filter((c) => c.name.toLowerCase() === l.name.toLowerCase())); });
+    const anchor = lines.find((l) => l.anchor) || lines[0];
+    take(anchor, cats);
     lines.forEach((l) => {
+      if (Object.keys(l.cats).length) return;
       const c = { id: uid(), book: bk, group: l.group, name: l.name, type: l.type };
       if (l.ownerPay) c.ownerPay = true;
       if (l.target) c.target = l.target;
@@ -633,27 +655,7 @@
       S.cats.push(c);
       l.cats = { [c.id]: 1 };
     });
-    S.split[bk] = { on: true, since: thisMonth(), lines: lines.map(({ id, key, name, hint, pct, anchor, cats }) => ({ id, key, name, hint, pct, anchor: !!anchor, cats })), extra: {} };
-  }
-  // Turn an existing, line-by-line budget into a split: one line per group, % from this month's plan.
-  function splitFromGroups(bk = S.book) {
-    const cats = bookCats(bk);
-    const plan = (S.plans[bk] || {})[month] || (S.plans[bk] || {})[addMonths(month, -1)] || {};
-    const total = sum(cats, (c) => num(plan[c.id]));
-    const guess = (g) => /need|running|cost of sales/i.test(g) ? "needs" : /want/i.test(g) ? "wants" : /invest/i.test(g) ? "invest" : /debt|loan/i.test(g) ? "debt" : /owner|tax/i.test(g) ? "owner" : /pot|sav|goal/i.test(g) ? "savings" : "other";
-    const dflt = { needs: 45, wants: 15, savings: 20, invest: 10, debt: 10, owner: 20, other: 10 };
-    let lines = groupsOf(cats).map((g) => {
-      const gc = cats.filter((c) => c.group === g);
-      const gp = sum(gc, (c) => num(plan[c.id]));
-      return { id: uid(), key: guess(g), name: g, hint: gc.map((c) => c.name).slice(0, 4).join(", "), pct: total && gp ? (gp / total) * 100 : dflt[guess(g)], cats: Object.fromEntries(gc.map((c) => [c.id, gp ? Math.max(1, num(plan[c.id])) : 1])) };
-    });
-    const anchorAt = Math.max(0, lines.findIndex((l) => l.key === "needs"));
-    lines.unshift(lines.splice(anchorAt, 1)[0]);
-    lines[0].anchor = true;
-    const t = sum(lines, (l) => l.pct) || 1;
-    lines.slice(1).forEach((l) => { l.pct = Math.round((l.pct / t) * 100); });
-    lines[0].pct = Math.max(0, 100 - sum(lines.slice(1), (l) => l.pct));
-    return lines;
+    S.split[bk] = { on: true, since: thisMonth(), goals, lines: lines.map(({ id, key, name, hint, pct, anchor: a, cats: cs }) => ({ id, key, name, hint, pct, anchor: !!a, cats: cs })), extra: {} };
   }
 
   // ----- The split editor: a coloured bar and a slider for each line -----
@@ -725,55 +727,82 @@
     return goals;
   }
 
-  // Edit the split from the Plan page or Settings, in a pop-up.
-  function openSplitEditor(convert) {
-    const kind = book().kind;
+  const wireClose = () => sheet.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => sheet.close()));
+
+  // Change the % of the split in place (Plan page, Settings).
+  function openSplitEditor() {
     const sp = splitOf();
-    const lines = convert ? splitFromGroups() : sp.lines.map((l) => ({ ...l }));
+    if (!sp) return openSplitSetup();
+    const lines = sp.lines.map((l) => ({ ...l }));
     const base = splitBase(month) || num(S.expected[S.book]);
     sheet.innerHTML = `<div class="sheet__in bsplitx">
-      <div class="sheet__top"><h2 id="sheetTitle">${convert ? "Here's how we'll split it" : "Change your split"}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
-      <p class="bmuted">${convert ? "We grouped your budget and worked out each part's share. Every month, your income is split like this for you." : "Slide to change how much of your income each part gets. It applies from this month."} ${base > 0 ? `Based on <b>${money(base)}</b> a month.` : ""}</p>
+      <div class="sheet__top"><h2 id="sheetTitle">Change your split</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">Slide to change how much of your income each part gets. It applies from this month. ${base > 0 ? `Based on <b>${money(base)}</b>.` : ""}</p>
       ${splitEditorHtml(lines, base)}
-      ${convert ? "" : `<p class="bsmall bmuted">Want to add or change a goal? <button type="button" class="blink" id="splitGoals">Change my goals</button></p>`}
-      <div class="bbtns"><button class="bbtn bbtn--neon" type="button" id="splitSave">${convert ? "Use this plan" : "Save my split"}</button><button class="bbtn" type="button" data-close>Cancel</button></div>
+      <p class="bsmall bmuted">Saving for something new, or a goal is done? <button type="button" class="blink" id="splitGoals">Change my goals</button></p>
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="button" id="splitSave">Save my split</button><button class="bbtn" type="button" data-close>Cancel</button></div>
     </div>`;
     wireSplitEditor(sheet, lines, base);
+    wireClose();
     sheet.querySelector("#splitSave").addEventListener("click", () => {
-      S.split = S.split || {};
-      if (convert) S.split[S.book] = { on: true, since: month < thisMonth() ? thisMonth() : month, lines, extra: {} };
-      else sp.lines = lines;
-      applySplit(month);
-      if (convert) { const rr = compute(month); if (rr.ready > 0) { splitExtra(rr.ready); applySplit(month); } }
-      save(); sheet.close(); render();
-      toast(convert ? "Simple mode is on. Your income is split for you every month." : "Saved. Your plan has been updated.");
+      sp.lines = lines;
+      applySplit(month); save(); sheet.close(); render();
+      toast("Saved. Your plan has been updated.");
     });
-    const g = sheet.querySelector("#splitGoals");
-    if (g) g.addEventListener("click", () => openGoalsEditor(kind));
+    sheet.querySelector("#splitGoals").addEventListener("click", () => openSplitSetup(sp.goals));
     if (!sheet.open) sheet.showModal();
   }
-  // Pick goals again: builds a fresh split (new goal lines get their own categories; old ones are kept but not filled).
-  function openGoalsEditor(kind) {
-    const sp = splitOf();
-    const had = Object.fromEntries(sp.lines.filter((l) => l.key && !l.anchor).map((l) => [l.key, {}]));
-    sheet.innerHTML = `<div class="sheet__in">
-      <div class="sheet__top"><h2 id="sheetTitle">What do you want your money to do?</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
-      <p class="bmuted">Pick everything that fits. We'll suggest a new split.</p>
-      ${goalsHtml(kind, had)}
-      <div class="bbtns"><button class="bbtn bbtn--neon" type="button" id="goalsNext">See my new split →</button><button class="bbtn" type="button" data-close>Cancel</button></div>
-    </div>`;
+
+  // Set up (or redo) the split for the budget in front of you: goals first, then the suggested %.
+  function openSplitSetup(goals) {
+    const kind = book().kind;
+    const sp0 = S.split && S.split[S.book];
+    goals = goals || (sp0 && sp0.goals) || {};
+    sheet.innerHTML = `<form class="sheet__in bsplitx" id="ssGoals" novalidate>
+      <div class="sheet__top"><h2 id="sheetTitle">${kind === "business" ? "What do you want the business's money to do?" : "What do you want your money to do?"}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">Pick everything that fits. Next, we'll suggest how to split ${S.books.length > 1 ? `your <b>${esc(book().name)}</b> budget` : "your money"}.</p>
+      ${goalsHtml(kind, goals)}
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="submit">Show me the split →</button><button class="bbtn" type="button" data-close>Cancel</button></div>
+    </form>`;
     wireGoals(sheet);
-    sheet.querySelector("#goalsNext").addEventListener("click", () => {
-      const goals = readGoals(sheet);
-      const fresh = suggestSplit(kind, goals, splitBase(month) || num(S.expected[S.book]));
-      // Reuse the categories of lines that are still there, so their history stays.
-      fresh.forEach((l) => { const old = sp.lines.find((o) => o.key === l.key); if (old) { l.cats = old.cats; l.name = old.name; } });
-      const keep = fresh.filter((l) => l.cats), make = fresh.filter((l) => !l.cats);
-      if (make.length) { const tmp = S.split[S.book]; startSplit(S.book, make); S.split[S.book] = tmp; }
-      sp.lines = fresh.map(({ id, key, name, hint, pct, anchor, cats }) => ({ id, key, name, hint, pct, anchor: !!anchor, cats }));
-      void keep;
-      applySplit(month); save(); openSplitEditor(false);
-    });
+    wireClose();
+    sheet.querySelector("#ssGoals").addEventListener("submit", (e) => { e.preventDefault(); showSplit(readGoals(sheet)); });
+    if (!sheet.open) sheet.showModal();
+    sheet.scrollTop = 0;
+
+    function showSplit(g) {
+      const base = splitBase(thisMonth()) || num(S.expected[S.book]);
+      const lines = suggestSplit(kind, g, base);
+      const had = bookCats().length > 0;
+      sheet.innerHTML = `<div class="sheet__in bsplitx">
+        <div class="sheet__top"><h2 id="sheetTitle">Here's how we'll split it</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+        <p class="bmuted">${base > 0 ? `Every month, your <b>${money(base)}</b> is split like this.` : "Every time money comes in, it's split like this."} Slide to change any part; ${kind === "business" ? "running costs get" : "everyday needs get"} whatever is left.</p>
+        ${splitEditorHtml(lines, base)}
+        ${had ? `<p class="bsmall bmuted">Your categories and records stay. This month's plan amounts are replaced by the split.</p>` : ""}
+        <div class="bbtns"><button class="bbtn" type="button" id="ssBack">← Back</button><button class="bbtn bbtn--neon" type="button" id="ssUse">Use this plan ✓</button></div>
+      </div>`;
+      wireSplitEditor(sheet, lines, base);
+      wireClose();
+      sheet.querySelector("#ssBack").addEventListener("click", () => openSplitSetup(g));
+      sheet.querySelector("#ssUse").addEventListener("click", () => {
+        startSplit(S.book, lines, g);
+        applySplit(thisMonth());
+        const rr = compute(thisMonth());
+        if (rr.ready > 0) { splitExtra(rr.ready, thisMonth()); applySplit(thisMonth()); }
+        S.justSet = "split";
+        save(); sheet.close(); month = thisMonth(); view = "plan"; render();
+        toast("Done. Your money is split, and new income will be split the same way.");
+      });
+      sheet.scrollTop = 0;
+    }
+  }
+
+  // Start a brand-new budget on this device (after a clear warning).
+  function startFresh() {
+    if (!confirm("Start a fresh budget?\n\nThis erases the budget saved in this browser" + (S.books.length > 1 ? " (" + S.books.map((b) => b.name).join(" and ") + ")" : "") + ". Download a backup from Settings first if you want to keep it.")) return;
+    try { localStorage.removeItem(KEY); } catch (e) { /* blocked */ }
+    S = null; START.step = 1; START.goals = {}; START.lines = null; START.income = ""; START.start = "";
+    view = "home"; render(); window.scrollTo({ top: app.offsetTop - 80 });
   }
 
   // Share an extra amount (money nobody split yet) over the lines by their %, for month m.
@@ -801,7 +830,7 @@
       toast("Simple mode is on. Your income is split for you every month.");
       return;
     }
-    openSplitEditor(true);
+    openSplitSetup();
   }
   // The Plan page in Simple mode: the split, with how much is left in each part.
   function simplePlanCard(r) {
@@ -953,7 +982,7 @@
         const s = newState({ ...base(), noStarter: START.who !== "both" ? [START.who === "business" ? "b" : "p"] : ["p", "b"] });
         S = s;
         const first = S.books[0].id;
-        startSplit(first, START.lines);
+        startSplit(first, START.lines, START.goals);
         if (S.books.length > 1) startSplit("b", suggestSplit("business", { owner: {}, tax: {} }, 0));
         // Money they already have goes to their first savings line, once.
         const keep = START.lines.find((l) => !l.anchor && l.key !== "wants" && l.key !== "debt");
@@ -994,7 +1023,7 @@
       ${r.uncategorised > 0 ? `<p class="bnote bnote--warn">${money(r.uncategorised)} of spending has no category yet. <button type="button" class="blink" data-view="track">Sort it in Money in &amp; out →</button></p>` : ""}
       ${isNow && monthsTracked() >= 3 && book().kind === "business" ? upsell("plan-milestone", `${monthsTracked()} months of real records`, "That's what banks and investors ask for. Turn them into a Financial Model you can take to a lender.") : ""}
       ${!simple && r.ready > 0 && r.planned ? `<p class="bnote">Tip: fill your <b>Needs</b> and <b>bills</b> first, then your <b>pots</b>, then wants. Leftover money in a category rolls into next month.</p>` : ""}
-      ${simple ? simplePlanCard(r) : `${!r.planned && r.ready > 0 ? `<section class="bsplitlead bnoprint"><div><p class="kicker">The quick way</p><h3>Tell us what you earn. We'll split it for you.</h3><p>We'll share ${money(r.ready)} between needs, wants, savings and more by percentage, and do it again every month. Change any part with a slider.</p></div><button class="bbtn bbtn--neon bbtn--lg" type="button" id="splitLead">⚡ Split it for me</button></section>` : ""}<p class="bplan__tag">Give every ${word()} a job.</p>`}
+      ${simple ? simplePlanCard(r) : `${!S.demo && (!(S.split && S.split[S.book]) || (!r.planned && r.ready > 0)) ? `<section class="bsplitlead bnoprint"><div><p class="kicker">The quick way</p><h3>Tell us what you earn. We'll split it for you.</h3><p>Pick your goals and we'll share ${r.ready > 0 ? money(r.ready) : "your income"} between needs, wants, savings and investments by percentage, and do it again every month. No more typing every line.</p></div><button class="bbtn bbtn--neon bbtn--lg" type="button" id="splitLead">⚡ Split it for me</button></section>` : ""}<p class="bplan__tag">Give every ${word()} a job.</p>`}
       <details class="btools bnoprint" ${simple ? "hidden" : S.toolsOpen === 0 ? "" : "open"}>
         <summary><span aria-hidden="true">⚡</span> Fill my plan for me <small>Quick ways to fill in the amounts below</small></summary>
         <div class="btools__grid">
@@ -1014,10 +1043,10 @@
       </div>
       ${simple ? `<details class="bsimple__all"><summary>See every line, or type what you spent</summary><div id="planGroups"></div></details>` : `<div id="planGroups"></div>`}`;
     const pq = (s) => el.querySelector(s);
-    pq("#splitEdit")?.addEventListener("click", () => openSplitEditor(false));
+    pq("#splitEdit")?.addEventListener("click", () => openSplitEditor());
     pq("#splitExtra")?.addEventListener("click", () => { splitExtra(r.ready); applySplit(month); save(); render(); toast("Split ✓ Every part got its share."); });
-    pq("#splitLead")?.addEventListener("click", () => openSplitEditor(true));
-    pq("#splitTool")?.addEventListener("click", () => openSplitEditor(true));
+    pq("#splitLead")?.addEventListener("click", () => openSplitSetup());
+    pq("#splitTool")?.addEventListener("click", () => openSplitSetup());
     const groups = groupsOf(cats);
     document.getElementById("planGroups").innerHTML = groups.map((g) => {
       const gc = cats.filter((c) => c.group === g);
@@ -3901,10 +3930,10 @@
     if (r.ready < 0) out.push(["⚠️", `You've planned ${money(-r.ready)} more than you have`, "Lower some amounts on your plan until “Not planned yet” is back to zero.", "go:plan", "Fix my plan"]);
     else if (r.ready > 0) out.push(["📝", `${money(r.ready)} doesn't have a job yet`, "Give it a job on your plan: a need, a bill, savings or something fun.", "go:plan", "Plan it"]);
     const over = cats.filter((c) => r.rows[c.id] && r.rows[c.id].avail < 0).sort((a, b) => r.rows[a.id].avail - r.rows[b.id].avail);
-    if (over.length) out.push(["🔴", `${esc(over[0].name)} went over by ${money(-r.rows[over[0].id].avail)}${over.length > 1 ? ` (and ${over.length - 1} more)` : ""}`, "Move money from another line on your plan to cover it.", "go:plan", "Cover it"]);
+    if (over.length) out.push(["🔴", `${esc(over[0].name)} went over by ${money(-r.rows[over[0].id].avail)}${over.length > 1 ? ` (and ${over.length - 1} more)` : ""}`, splitOf() ? "Go easy there for the rest of the month, or give it a bigger share of your split." : "Move money from another line on your plan to cover it.", "go:plan", splitOf() ? "See my split" : "Cover it"]);
     if (r.uncategorised > 0) out.push(["🏷️", `${money(r.uncategorised)} of spending has no category`, "Say what it was for, so your plan stays right.", "go:track", "Sort it"]);
     const behind = cats.filter((c) => c.type === "pot").map((c) => [c, potNeed(c, r.rows[c.id], month)]).filter(([c, p]) => p && p.monthly && r.rows[c.id].plan + 100 < p.monthly);
-    if (behind.length) out.push(["🏺", `${behind.length} savings pot${behind.length === 1 ? " needs" : "s need"} more this month`, `${esc(behind[0][0].name)} needs ${money(behind[0][1].monthly)} a month to be ready on time.`, "go:plan", "Plan it"]);
+    if (behind.length && !splitOf()) out.push(["🏺", `${behind.length} savings pot${behind.length === 1 ? " needs" : "s need"} more this month`, `${esc(behind[0][0].name)} needs ${money(behind[0][1].monthly)} a month to be ready on time.`, "go:plan", "Plan it"]);
     const left = ACCOUNT && planOf() !== "free" && ACCOUNT.planUntil ? Math.round((new Date(ACCOUNT.planUntil + "T23:59") - Date.now()) / 864e5) : 99;
     if (left <= 7) out.unshift(["✨", `Your ${esc(PLAN_NAMES[planOf()])} ends ${left <= 0 ? "today" : left === 1 ? "tomorrow" : "in " + left + " days"}`, "Renew in a minute with your card, a transfer or USSD, and keep everything unlocked.", "renew", "Renew"]);
     if (syncOn()) { /* backed up automatically */ }
@@ -3950,6 +3979,11 @@
     el.innerHTML = `
       <div class="bhome__hi"><h2>${greet()}, ${esc(firstName())} 👋</h2><p>Here's your ${esc(book().name.toLowerCase())} money for <b>${mLabel(month, true)}</b>.</p>${isMember() ? `<button type="button" class="bmemline" data-member><span class="bmemline__t">✦ ${esc(PLAN_NAMES[planOf()])}</span><span>${syncLine()}</span></button>` : ""}</div>
       ${S.uxSeen ? "" : `<div class="bnew" role="note"><span aria-hidden="true">✨</span><p><b>New, simpler look.</b> Everything is where you'd expect, with help on every page.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-tour>Show me around (1 min)</button><button type="button" class="bnew__x" data-ux-ok aria-label="Hide this">×</button></div>`}
+      ${isNow && !sp && !S.demo && !(S.splitNo || {})[S.book] ? `<section class="bsplitlead bsplitlead--home">
+        <div><p class="kicker">New</p><h3>Let us split your money for you</h3><p>Tell us your goals and we'll share your income between needs, wants, savings and investments, every month. Then just record what you spend.</p></div>
+        <div class="bsplitlead__btns"><button type="button" class="bbtn bbtn--neon bbtn--lg" data-split-setup>Set up my split (1 min) →</button>
+        <p><button type="button" class="blink" data-split-no>Keep planning line by line</button> · <button type="button" class="blink" data-fresh>Start a fresh budget</button></p></div>
+      </section>` : ""}
       ${isNow ? startSteps(r) : ""}
       <section class="bbig ${r.ready < 0 && isNow ? "bbig--bad" : ""} ${fresh ? "bbig--set" : ""}" aria-label="Today" data-tier="${isMember() ? esc(PLAN_NAMES[planOf()]) : ""}">${big}</section>
       <div class="bthree">
@@ -4090,7 +4124,10 @@
     if (b.dataset.model) { goModel(b.dataset.model); return; }
     if (b.dataset.acct) { openAccount(b.dataset.acct); return; }
     if (b.dataset.mode) { if ((b.dataset.mode === "simple") !== !!splitOf()) setMode(b.dataset.mode); return; }
-    if (b.hasAttribute("data-split-edit")) { openSplitEditor(false); return; }
+    if (b.hasAttribute("data-split-edit")) { openSplitEditor(); return; }
+    if (b.hasAttribute("data-split-setup")) { openSplitSetup(); return; }
+    if (b.hasAttribute("data-split-no")) { S.splitNo = { ...(S.splitNo || {}), [S.book]: 1 }; save(); render(); toast("No problem. You can switch on the split any time from Plan or Settings."); return; }
+    if (b.hasAttribute("data-fresh")) { startFresh(); return; }
     if (b.hasAttribute("data-steps-x")) { S.stepsHidden = 1; save(); render(); return; }
     if (b.hasAttribute("data-demo-end")) {
       if (!confirm("Clear the example figures and set up your own budget?")) return;

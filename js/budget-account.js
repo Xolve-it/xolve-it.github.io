@@ -208,11 +208,17 @@
         <label class="bcheck"><input type="checkbox" name="tips"> Send me a monthly money tip and Xolve offers. I can stop any time.</label>
         <label class="bcheck"><input type="checkbox" name="agree" required> I agree to the <a href="/budget/privacy/" target="_blank" rel="noopener">privacy notice</a>.</label>
         ${errBox()}
-        <button class="bbtn bbtn--neon acct__wide" type="submit">Create my account →</button>
+        <button class="bbtn bbtn--neon acct__wide" type="submit" disabled>Create my account →</button>
+        <p class="acct__agree-hint" id="agreeHint">Tick “I agree to the privacy notice” to create your account.</p>
       </form>`);
     if (phoneMode) document.getElementById("back").addEventListener("click", choose);
     const f = document.getElementById("profileForm");
     const hint = document.getElementById("userHint");
+    const createBtn = f.querySelector("button[type=submit]");
+    const agreeHint = document.getElementById("agreeHint");
+    const syncAgree = () => { createBtn.disabled = !f.agree.checked; agreeHint.hidden = f.agree.checked; };
+    f.agree.addEventListener("change", syncAgree);
+    syncAgree();
     // The country from the connection arrives a moment later: use it unless the person already picked one.
     let countryTouched = false;
     f.country.addEventListener("change", () => { countryTouched = true; });
@@ -255,7 +261,7 @@
         });
         try { sessionStorage.removeItem("xolve-acct-profile"); } catch (e2) { /* ignore */ }
         done(d.account, true);
-      } catch (err) { busy(b, false, "Create my account →"); showErr(f, err.message); if (/expired/i.test(err.message)) setTimeout(choose, 1800); }
+      } catch (err) { busy(b, false, "Create my account →"); b.disabled = !f.agree.checked; showErr(f, err.message); if (/expired/i.test(err.message)) setTimeout(choose, 1800); }
     });
   }
 
