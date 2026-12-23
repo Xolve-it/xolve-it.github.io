@@ -341,11 +341,19 @@
   }
   // The figures sent with a question: this month's totals and categories. No names, notes or single entries.
   // A free AI (st.shared) gets shares of the month's money instead of amounts.
+  // The real amounts stay here, in askShares, and are put back beside each percentage in the answer.
   const moneyText = (n) => money(n);
+  let askShares = new Map();
+  const withAmounts = (html) => html.replace(/(\d+(?:\.\d+)?)%(?!\s*\()/g, (all, p) => (askShares.has(p) ? `${all} (${esc(moneyText(askShares.get(p)))})` : all));
   function aiFacts(shared) {
+    askShares = new Map();
     const r = compute(month);
     const base = Math.max(avgIncome(month, 3) || (S.expected || {})[S.book] || 0, r.received) || sum(bookCats(), (c) => r.rows[c.id].plan) || 1;
-    const money = shared ? (n) => `${Math.round((n / base) * 1000) / 10}%` : moneyText;
+    const money = !shared ? moneyText : (n) => {
+      const p = String(Math.round((n / base) * 1000) / 10);
+      if (Number(p) > 0) askShares.set(p, askShares.has(p) && askShares.get(p) !== n ? Math.round(base * p / 100) : n);
+      return p + "%";
+    };
     const cats = bookCats(), pots = cats.filter((c) => c.type === "pot");
     const l = [`Budget: ${book().kind === "business" ? "business" : "personal"}, ${mLabel(month, true)}${month === thisMonth() ? `, ${daysIn(month) - Number(todayStr().slice(8))} days left in the month` : ""}`,
       `Money in: ${money(r.received)}. Usual money in a month: ${money(avgIncome(month, 3) || (S.expected || {})[S.book] || 0)}. Planned: ${money(sum(cats, (c) => r.rows[c.id].plan))}. Spent: ${money(r.spent)}. Not planned yet: ${money(r.ready)}`,
@@ -362,7 +370,7 @@
       examples: biz ? ["What is costing me the most?", "How much can I pay myself?", "Where should I cut first?"] : ["Where can I cut back?", "Am I saving enough?", "What should I sort out first?"],
       sends: (st) => (st.shared ? "the share of your money each category gets (no amounts)" : "this month's totals for each category (no names or single entries)"),
       go: async (text) => { const r = await XolveAI.ask("ask", { text, facts: aiFacts(XolveAI.state && XolveAI.state.shared), currency: cur() });
-        return `<p>${esc(r.answer)}</p>${r.steps.length ? `<ul>${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}<p class="bsmall bmuted">General guidance to help you budget, not regulated financial advice.</p>`; },
+        return `<p>${withAmounts(esc(r.answer))}</p>${r.steps.length ? `<ul>${r.steps.map((s) => `<li>${withAmounts(esc(s))}</li>`).join("")}</ul>` : ""}<p class="bsmall bmuted">General guidance to help you budget, not regulated financial advice.</p>`; },
     });
   }
   // The tax pot, pointed at; or how to start one.
