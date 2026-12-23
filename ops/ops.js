@@ -536,7 +536,8 @@
     nf && nf.addEventListener("submit", (e) => { e.preventDefault(); act(nf.querySelector("button"), () => api("POST", "lead/note", { id: l.id, text: nf.text.value }), "Note added."); });
     // Draft a reply (shown only when AI help is switched on for Xolve). Nothing is sent from here: they send it themselves.
     const dc = document.getElementById("draftCard");
-    if (dc && window.XolveAI) XolveAI.when(() => {
+    if (dc && window.XolveAI) XolveAI.when((st) => {
+      if (st.shared) return; // a free AI may not be sent customers' enquiries
       dc.hidden = false;
       const go = document.getElementById("draftGo"), err = document.getElementById("draftErr"), text = document.getElementById("draftText");
       const links = () => {

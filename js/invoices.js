@@ -200,7 +200,7 @@
     const el = $("aiMake"); if (!el || !window.XolveAI) return;
     XolveAI.box(el, {
       title: "Say it in your own words and we'll fill in the invoice", account: true, signIn: () => signIn("ai"),
-      placeholder: "e.g. 2 birthday cakes at 15k each for Mrs Ada, delivery 3k, she pays by Friday", button: "Fill it in", rows: 2,
+      placeholder: "e.g. 2 birthday cakes at 15k each, delivery 3k, she pays by Friday", button: "Fill it in", rows: 2,
       go: async (text) => {
         const r = await XolveAI.ask("invoice", { text, currency: S.currency });
         if (!r.items.length) return `<p>${esc(r.missing || "We couldn't find anything to charge for. Say what you sold and the price.")}</p>`;
@@ -210,7 +210,7 @@
         Object.assign(draft, { cust: known ? { name: known.name, phone: known.phone, email: known.email, address: known.address } : { ...draft.cust, name: r.customer }, items: r.items.map((i) => ({ name: i.name, qty: i.qty, price: i.price })), note: r.note || draft.note });
         if (r.dueDays >= 0) draft.due = plusDays(draft.date, r.dueDays);
         draft.tip = r.missing || "";
-        go("edit"); toast("Filled in. Check the names and prices, then save."); return "";
+        go("edit"); toast(r.customer ? "Filled in. Check the names and prices, then save." : "Filled in. Add your customer's name, check the prices, then save."); return "";
       },
     });
   }
@@ -497,7 +497,7 @@
     show(`<div class="sheet__in">${top("Remind " + esc(v.cust.name))}
       <div class="bseg" role="group" aria-label="How should it sound"><button type="button" class="is-on" data-tone="friendly">Friendly</button><button type="button" data-tone="firm">Firm but polite</button></div>
       <label class="bf">Your message<textarea id="remText" rows="7" maxlength="2000">${esc(reminder(v))}</textarea><small>${payLines() ? "We add your payment details and business name underneath." : "We add your business name underneath."}</small></label>
-      <p id="remAi" class="ivai" hidden><button type="button" class="bbtn bbtn--sm" id="remGo">✨ Write it a different way</button> <span class="bsmall bmuted" id="remMsg">Sends your customer's first name and this invoice's number, amount and date to Claude, an AI made by Anthropic.</span></p>
+      <p id="remAi" class="ivai" hidden><button type="button" class="bbtn bbtn--sm" id="remGo">✨ Write it a different way</button> <span class="bsmall bmuted" id="remMsg"></span></p>
       <div class="bbtns"><button type="button" class="bbtn bbtn--neon" id="remWa">💬 Send on WhatsApp</button><button type="button" class="bbtn" id="remMail">✉️ Email</button><button type="button" class="bbtn" id="remCopy">Copy</button></div></div>`);
     const ta = $("remText"); let tone = "friendly";
     sheet.querySelectorAll("[data-tone]").forEach((b) => b.addEventListener("click", () => { tone = b.dataset.tone; sheet.querySelectorAll("[data-tone]").forEach((x) => x.classList.toggle("is-on", x === b)); ta.value = reminder(v, tone === "firm"); }));
@@ -505,13 +505,13 @@
     $("remWa").addEventListener("click", () => openSite(waLink(v, full())));
     $("remMail").addEventListener("click", () => mailto(v, `Reminder: invoice ${v.no}`, full()));
     $("remCopy").addEventListener("click", () => copy(full()));
-    if (window.XolveAI) XolveAI.when(() => { const a = $("remAi"); if (a) a.hidden = false; });
+    if (window.XolveAI) XolveAI.when((st) => { const a = $("remAi"); if (!a) return; a.hidden = false; $("remMsg").textContent = `Sends this invoice's number, amount and date to ${XolveAI.who(st)}. Your customer's name stays here.${st.shared ? " Google may use what it is sent to improve its products." : ""}`; });
     $("remGo").addEventListener("click", async () => {
       if (!ACCOUNT) return signIn("remind");
       const b = $("remGo"), msg = $("remMsg"); b.disabled = true; msg.textContent = "Writing…";
       try {
-        const r = await XolveAI.ask("remind", { tone, currency: v.cur, facts: `Customer: ${v.cust.name.split(" ").slice(0, /^(mr|mrs|ms|miss|dr|chief|alhaji|alhaja|engr|pastor|madam|mama)\.?$/i.test(v.cust.name.split(" ")[0]) ? 2 : 1).join(" ")}\nInvoice number: ${v.no}\nAmount still to pay: ${money(owed(v), v.cur)}\n${v.due ? `Due date: ${niceDate(v.due)} (${isLate(v) ? plural(daysBetween(v.due, today()), "day") + " late" : "not late yet"})` : "No due date was set"}` });
-        ta.value = r.message; msg.textContent = "Read it through before you send it.";
+        const r = await XolveAI.ask("remind", { tone, currency: v.cur, facts: `Customer: [NAME]\nInvoice number: ${v.no}\nAmount still to pay: ${money(owed(v), v.cur)}\n${v.due ? `Due date: ${niceDate(v.due)} (${isLate(v) ? plural(daysBetween(v.due, today()), "day") + " late" : "not late yet"})` : "No due date was set"}` });
+        ta.value = r.message.replaceAll("[NAME]", v.cust.name); msg.textContent = "Read it through before you send it.";
       } catch (e) { msg.textContent = e.message; } finally { b.disabled = false; }
     });
   }

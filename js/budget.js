@@ -301,10 +301,10 @@
   const aiBox = (el, o) => { if (el && window.XolveAI && !(S && S.demo)) XolveAI.box(el, { account: true, ...o }); };
   // Long numbers (account, card and phone numbers) are taken out before a bank line is sent.
   const aiClean = (t) => String(t || "").replace(/\d[\d\s*-]{4,}\d/g, " ").replace(/\s+/g, " ").trim().slice(0, 150) || "-";
-  async function aiSort(lines) {
+  async function aiSort(lines, task) {
     const cats = bookCats(), out = [];
     for (let i = 0; i < lines.length; i += 60) {
-      const r = await XolveAI.ask("sort", { items: lines.slice(i, i + 60).map(aiClean), cats: cats.map((c) => c.name).slice(0, 80) });
+      const r = await XolveAI.ask(task, { items: lines.slice(i, i + 60).map(aiClean), cats: cats.map((c) => c.name).slice(0, 80) });
       out.push(...r.cats.map((n) => (cats.find((c) => c.name === n) || {}).id || ""));
     }
     return out;
@@ -340,11 +340,17 @@
     });
   }
   // The figures sent with a question: this month's totals and categories. No names, notes or single entries.
-  function aiFacts() {
-    const r = compute(month), cats = bookCats(), pots = cats.filter((c) => c.type === "pot");
+  // A free AI (st.shared) gets shares of the month's money instead of amounts.
+  const moneyText = (n) => money(n);
+  function aiFacts(shared) {
+    const r = compute(month);
+    const base = Math.max(avgIncome(month, 3) || (S.expected || {})[S.book] || 0, r.received) || sum(bookCats(), (c) => r.rows[c.id].plan) || 1;
+    const money = shared ? (n) => `${Math.round((n / base) * 1000) / 10}%` : moneyText;
+    const cats = bookCats(), pots = cats.filter((c) => c.type === "pot");
     const l = [`Budget: ${book().kind === "business" ? "business" : "personal"}, ${mLabel(month, true)}${month === thisMonth() ? `, ${daysIn(month) - Number(todayStr().slice(8))} days left in the month` : ""}`,
       `Money in: ${money(r.received)}. Usual money in a month: ${money(avgIncome(month, 3) || (S.expected || {})[S.book] || 0)}. Planned: ${money(sum(cats, (c) => r.rows[c.id].plan))}. Spent: ${money(r.spent)}. Not planned yet: ${money(r.ready)}`,
       "Category: planned, spent, left"];
+    if (shared) l.unshift("Every figure below is a percentage of the person's usual monthly money, not an amount.");
     cats.filter((c) => c.type !== "pot" && (r.rows[c.id].plan || r.rows[c.id].spent)).sort((a, b) => r.rows[b.id].plan - r.rows[a.id].plan).slice(0, 35).forEach((c) => l.push(`${c.name} (${c.group}): ${money(r.rows[c.id].plan)}, ${money(r.rows[c.id].spent)}, ${money(r.rows[c.id].avail)}`));
     if (pots.length) { l.push("Savings pots: saved so far, target"); pots.slice(0, 15).forEach((c) => l.push(`${c.name}: ${money(r.rows[c.id].avail)}, ${c.target ? money(c.target) : "no target"}${c.due ? ", needed by " + c.due : ""}`)); }
     return l.join("\n").slice(0, 3900);
@@ -352,10 +358,10 @@
   function paintAsk(el) {
     const biz = book().kind === "business";
     aiBox(el, {
-      title: "Ask about your money", placeholder: biz ? "e.g. Can I afford to hire someone next month?" : "e.g. Where can I cut ₦20,000 this month?", button: "Ask", max: 500,
+      title: "Ask about your money", placeholder: biz ? "e.g. Can I afford to hire someone next month?" : "e.g. Where can I cut back this month?", button: "Ask", max: 500,
       examples: biz ? ["What is costing me the most?", "How much can I pay myself?", "Where should I cut first?"] : ["Where can I cut back?", "Am I saving enough?", "What should I sort out first?"],
-      sends: "this month's totals for each category (no names or single entries)",
-      go: async (text) => { const r = await XolveAI.ask("ask", { text, facts: aiFacts(), currency: cur() });
+      sends: (st) => (st.shared ? "the share of your money each category gets (no amounts)" : "this month's totals for each category (no names or single entries)"),
+      go: async (text) => { const r = await XolveAI.ask("ask", { text, facts: aiFacts(XolveAI.state && XolveAI.state.shared), currency: cur() });
         return `<p>${esc(r.answer)}</p>${r.steps.length ? `<ul>${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}<p class="bsmall bmuted">General guidance to help you budget, not regulated financial advice.</p>`; },
     });
   }
@@ -4296,21 +4302,23 @@
           <td class="bst__n ${r.kind === "in" ? "is-in" : ""}">${r.kind === "in" ? "+" : "−"}${money(r.amt).replace("−", "")}</td>
           <td><select name="c${r.i}" aria-label="What it was for">${r.kind === "in" ? inOpts(r.pick) : outOpts(r.pick)}</select></td></tr>`).join("")}
       </tbody></table></div>
-      <p id="stAi" class="baisort" hidden><button type="button" class="bbtn bbtn--sm bbtn--ink">✨ Sort the rest with AI</button> <span class="bsmall bmuted">Sends only the wording of the unsorted lines to Claude, an AI made by Anthropic. Amounts, dates and long numbers stay here.</span></p>
+      <p id="stAi" class="baisort" hidden><button type="button" class="bbtn bbtn--sm bbtn--ink">✨ Sort the rest with AI</button> <span class="bsmall bmuted"></span></p>
       ${isFree() ? plusNudge("statement", "Keep all of this safe", "With Budget Plus, everything you bring in backs up by itself and shows up on all your devices.", "How it works") : ""}
       <div class="bbtns bst__go"><button class="bbtn bbtn--neon" type="submit" id="stGo">Bring them in</button><button class="bbtn" type="button" data-close>Cancel</button></div>
     </form>`;
     const form = document.getElementById("stForm");
     const count = () => { const n = form.querySelectorAll("input[name=on]:checked").length; document.getElementById("stCount").textContent = `${n} of ${rows.length} ticked`; document.getElementById("stGo").textContent = `Bring in ${n} ${n === 1 ? "entry" : "entries"}`; };
     const unsorted = () => rows.filter((r) => r.kind === "out" && !form.elements["c" + r.i].value).slice(0, 120);
-    if (window.XolveAI && unsorted().length) XolveAI.when(() => {
+    if (window.XolveAI && unsorted().length) XolveAI.when((st) => {
+      if (st.shared) return; // statement lines often name other people, so a free AI never gets them
       const p = document.getElementById("stAi"); if (!p) return;
+      p.querySelector("span").textContent = `Sends only the wording of the unsorted lines to ${XolveAI.who(st)}. Amounts, dates and long numbers stay here.`;
       const b = p.querySelector("button"), note = p.querySelector("span"); p.hidden = false;
       b.addEventListener("click", async () => {
         const list = unsorted(); if (!list.length) { note.textContent = "Everything is sorted ✓"; return; }
         b.disabled = true; note.textContent = `Looking at ${list.length} ${list.length === 1 ? "line" : "lines"}…`;
         try {
-          const got = await aiSort(list.map((r) => r.desc)); let n = 0;
+          const got = await aiSort(list.map((r) => r.desc), "sort"); let n = 0;
           list.forEach((r, i) => { const s = form.elements["c" + r.i]; if (got[i] && !s.value) { s.value = got[i]; if (s.value) { n++; s.closest("tr").classList.add("is-ai"); } } });
           note.textContent = n ? `Sorted ${n} of ${list.length}, marked in green. Please check them.` : "AI wasn't sure about these. You can sort them later.";
         } catch (e) { note.textContent = e.message; } finally { b.disabled = false; }
@@ -4482,7 +4490,7 @@
         ${rows.map((r, i) => `<tr data-i="${i}"><td><input type="checkbox" data-use ${r.use ? "checked" : ""} aria-label="Include"></td><td><input data-label value="${esc(r.label)}" maxlength="60"></td>
           <td class="brow__num"><input data-amt inputmode="decimal" value="${Math.round(r.amount).toLocaleString("en-US")}"></td><td><select data-cat>${opts(r)}</select></td></tr>`).join("")}
       </tbody></table></div>
-      <p id="impAi" class="baisort" hidden><button type="button" class="bbtn bbtn--sm bbtn--ink">✨ Match the new ones with AI</button> <span class="bsmall bmuted">Sends only the names of these lines to Claude, an AI made by Anthropic. Amounts stay here.</span></p>
+      <p id="impAi" class="baisort" hidden><button type="button" class="bbtn bbtn--sm bbtn--ink">✨ Match the new ones with AI</button> <span class="bsmall bmuted"></span></p>
       <div id="impBreak"></div>
       <label class="bimp__check"><input type="checkbox" id="impExpected" checked> Use the money in as my expected money in each month</label>
       <label class="bimp__check"><input type="checkbox" id="impReplace"> Clear ${mLabel(month, true)}'s other planned amounts first</label>
@@ -4510,14 +4518,15 @@
     };
     tbl.addEventListener("input", sync); tbl.addEventListener("change", sync); sync();
     const unmatched = () => rows.filter((r) => r.use && r.kind === "out" && r.cat === "new").slice(0, 60);
-    if (window.XolveAI && unmatched().length) XolveAI.when(() => {
+    if (window.XolveAI && unmatched().length) XolveAI.when((st) => {
       const p = document.getElementById("impAi"); if (!p) return;
+      p.querySelector("span").textContent = `Sends only the names of these lines to ${XolveAI.who(st)}. Amounts stay here. ${XolveAI.care(st)}`;
       const b = p.querySelector("button"), note = p.querySelector("span"); p.hidden = false;
       b.addEventListener("click", async () => {
         sync(); const list = unmatched(); if (!list.length) { note.textContent = "Everything is matched ✓"; return; }
         b.disabled = true; note.textContent = "Matching…";
         try {
-          const got = await aiSort(list.map((r) => r.label)); let n = 0;
+          const got = await aiSort(list.map((r) => r.label), "match"); let n = 0;
           list.forEach((r, i) => { if (!got[i]) return; const s = tbl.querySelector(`tr[data-i="${rows.indexOf(r)}"] [data-cat]`); s.value = got[i]; n++; });
           sync(); note.textContent = n ? `Matched ${n} of ${list.length} to your categories. Please check them.` : "None of these fit your categories, so they'll be added as new ones.";
         } catch (e) { note.textContent = e.message; } finally { b.disabled = false; }
