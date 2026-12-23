@@ -103,11 +103,14 @@
   XOLUTIONS["budget-business-pro-growth"] = BUDGET("Business Pro Growth", "budgetProGrowth", BUDGET_INCLUDES.growth, "e.g. We have two branches and want to plan cash for an expansion.");
   XOLUTIONS["budget-business-pro-premier"] = BUDGET("Business Pro Premier", "budgetProPremier", BUDGET_INCLUDES.premier, "e.g. We're raising money from investors next year and need a full 3-year model.");
 
+  // Invoice Plus is paid online in Nigeria; from elsewhere (or if online payment is off) it's asked for here.
+  XOLUTIONS["budget-invoice-plus"] = { ...BUDGET("Invoice Plus", "invoicePlus", ["As many invoices as you like, every month", "Your own colour, and no “Made with Xolve” line", "A sales summary: what came in each month, and who buys the most", "Included free with Business Plus and Business Pro"], "e.g. I send about 20 invoices a month."), service: "Invoice Plus" };
+
   const box = document.getElementById("order");
   if (!box) return;
   const params = new URLSearchParams(location.search);
   const key = params.has("care") ? "care"
-    : box.dataset.xolution === "budget" ? "budget-" + (/^(personal-plus|business-plus|business-pro|business-pro-growth|business-pro-premier)$/.test(params.get("plan") || "") ? params.get("plan") : "personal-plus")
+    : box.dataset.xolution === "budget" ? "budget-" + (/^(invoice-plus|personal-plus|business-plus|business-pro|business-pro-growth|business-pro-premier)$/.test(params.get("plan") || "") ? params.get("plan") : "personal-plus")
     : box.dataset.xolution === "tax" ? "tax-" + (/^(check|setup|care)$/.test(params.get("plan") || "") ? params.get("plan") : "check")
     : box.dataset.xolution;
   const X = XOLUTIONS[key];
@@ -136,6 +139,7 @@
         <textarea name="summary" rows="4" maxlength="4000" placeholder="" data-example></textarea>
         <span class="ohelp">Your own words are perfect. No technical terms needed.</span>
       </label>
+      <div id="oAi" hidden></div>
       <div class="ogrid">
         <label class="ofield">Your name
           <input name="name" autocomplete="name" maxlength="100">
@@ -289,6 +293,8 @@
       sum.closest("label").after(tip);
     }
   }
+
+  if (window.XolveAI && !X.plan) XolveAI.wordHelp(box.querySelector("#oAi"), quote.elements.summary, `Service: ${X.service}${X.pack ? ", " + X.pack : ""}`);
 
   // put the optional questions inside the quote form, folded
   if (more) {

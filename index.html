@@ -29,7 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/home.css?v=13">
+<link rel="stylesheet" href="/css/home.css?v=14">
+<link rel="stylesheet" href="/css/xai.css?v=1">
 <link rel="stylesheet" href="/css/bulb.css?v=2">
 <!-- Intro: the logo "switches on" once per visit (skipped with reduced motion). The class is set here so nothing flashes first. -->
 <script>
@@ -162,10 +163,12 @@
     </div>
 
     <nav class="xjump" aria-label="Xolution types">
-      <a href="#fin"><span class="xbadge xbadge--fin">Fin</span> 4 Fin Xolutions</a>
+      <a href="#fin"><span class="xbadge xbadge--fin">Fin</span> 5 Fin Xolutions</a>
       <a href="#tech"><span class="xbadge xbadge--tech">Tech</span> 4 Tech Xolutions</a>
       <a href="#vyxen"><span class="xbadge xbadge--vyx">Vyxen</span> Fashion Xolutions</a>
     </nav>
+
+    <div id="aiGuide" hidden></div>
 
     <!-- ===== FIN XOLUTIONS ===== -->
     <div class="xgroup" id="fin">
@@ -302,6 +305,46 @@
             <a class="btn btn--ink" href="/budget/">Start my free budget <span aria-hidden="true">→</span></a>
           </div>
           <p class="xol__note">Free to use.</p>
+        </div>
+      </article>
+      <!-- Invoice Maker Xolution -->
+      <article class="xol xol--v" id="invoices" data-spot>
+        <div class="xol__viz xol__viz--tax" aria-hidden="true">
+          <svg viewBox="0 0 320 150">
+            <rect class="tx-doc" x="58" y="12" width="118" height="126" rx="8"/>
+            <g class="tx-rows">
+              <rect x="72" y="28" width="52" height="9" rx="3"/><rect x="72" y="50" width="90" height="7" rx="3"/>
+              <rect x="72" y="66" width="76" height="7" rx="3"/><rect x="72" y="82" width="84" height="7" rx="3"/>
+              <rect class="tx-total" x="72" y="108" width="90" height="14" rx="4"/>
+            </g>
+            <path d="M150 62h96a12 12 0 0 1 12 12v26a12 12 0 0 1-12 12h-70l-18 14v-14h-8a12 12 0 0 1-12-12V74a12 12 0 0 1 12-12z" fill="#00F07A"/>
+            <text x="198" y="96" text-anchor="middle" font-size="24" font-weight="800" fill="#0A0A0A">Paid ✓</text>
+          </svg>
+        </div>
+        <div class="xol__body">
+          <div class="xol__head">
+            <span class="xol__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>
+            </span>
+            <div>
+              <p class="xol__tag">Fin Xolution · New</p>
+              <h3>Invoice Maker</h3>
+            </div>
+          </div>
+          <p class="xol__problem">You did the work. Now you need a proper invoice, and you need them to pay it.</p>
+          <ul class="ticks">
+            <li>Type what you sold, and get a clean invoice in a minute</li>
+            <li>Send it as a PDF on WhatsApp or email</li>
+            <li>See who hasn't paid, and remind them kindly</li>
+            <li>Tick it off when they pay, and send a receipt</li>
+            <li>Payments can go straight into your Budget Planner</li>
+          </ul>
+          <p class="xol__who"><b>Built for</b> anyone who sells something. No sign-up to start, no accounting words, nothing to do with tax.</p>
+          <p class="xol__price">Free for 5 invoices a month · No limit for <span data-price="invoicePlus" data-plain></span></p>
+          <div class="xol__ctas">
+            <a class="btn btn--ink" href="/invoices/?new=1">Make an invoice <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="xol__note">Your invoices are saved on your own device.</p>
         </div>
       </article>
       <!-- E-Invoicing and Tax Set-up Xolution -->
@@ -807,6 +850,7 @@
       <label>What's the problem?
         <textarea name="problem" rows="5" required placeholder="A few lines is plenty."></textarea>
       </label>
+      <div id="quickAi" hidden></div>
       <p class="qform__error" id="quickError" role="alert" hidden></p>
       <button class="btn btn--neon" type="submit">Xolve it <span aria-hidden="true">→</span></button>
       <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -830,6 +874,7 @@
         <a href="/start/finance/">Financial Modelling</a>
         <a href="/start/ledger/">Ledger Terminal</a>
         <a href="/budget/">Budget Planner</a>
+        <a href="/invoices/">Invoice Maker</a>
         <a href="/start/tax/">E-Invoicing and Tax</a>
       </nav>
       <nav class="foot__nav" aria-label="Tech Xolutions">
@@ -866,8 +911,9 @@
 <script src="/js/xfield.js?v=3"></script>
 <script src="/js/bulb.js"></script>
 <script src="/js/xhero.js?v=2"></script>
-<script src="/js/home.js?v=3"></script>
-<script src="/js/pricing.js?v=7"></script>
+<script src="/js/xai.js?v=1"></script>
+<script src="/js/home.js?v=4"></script>
+<script src="/js/pricing.js?v=8"></script>
 <script src="/js/xcards.js?v=2"></script>
 </body>
 </html>

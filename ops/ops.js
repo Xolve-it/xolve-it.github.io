@@ -507,6 +507,10 @@
               ${l.email ? `<a class="btn btn--line btn--small" href="mailto:${esc(l.email)}?subject=${encodeURIComponent(`Your Xolve request ${l.id}`)}">Email</a>` : ""}
             </div>
           </section>
+          ${editable && (l.summary || l.details) ? `<section class="card" id="draftCard" hidden><h2>✨ Draft a reply</h2><p class="muted small" style="margin-bottom:10px">AI writes a first draft from what they asked for. Only their first name and request are sent to it, never their contact details. Read and change it before you send.</p>
+            <div class="form"><button class="btn btn--ink btn--small" type="button" id="draftGo">Write a draft</button><p class="err" id="draftErr" hidden></p>
+            <label class="fld" id="draftBox" hidden>Your reply <textarea rows="9" id="draftText"></textarea></label>
+            <div class="quick" id="draftSend" hidden><button class="btn btn--line btn--small" type="button" id="draftCopy">Copy</button>${wa ? `<a class="btn btn--neon btn--small" id="draftWa" target="_blank" rel="noopener">WhatsApp</a>` : ""}${l.email ? `<a class="btn btn--line btn--small" id="draftMail">Email</a>` : ""}</div></div></section>` : ""}
           ${editable ? `<section class="card"><h2>Progress</h2><form class="form" id="statusForm">
             <label class="fld">Status <select name="status">${options(S.d.lists.leadStatuses, l.status)}</select></label>
             <label class="fld">Handled by <select name="assignedTo">${staffOptions(l.assignedTo)}</select></label>
@@ -530,6 +534,25 @@
 
     const nf = document.getElementById("noteForm");
     nf && nf.addEventListener("submit", (e) => { e.preventDefault(); act(nf.querySelector("button"), () => api("POST", "lead/note", { id: l.id, text: nf.text.value }), "Note added."); });
+    // Draft a reply (shown only when AI help is switched on for Xolve). Nothing is sent from here: they send it themselves.
+    const dc = document.getElementById("draftCard");
+    if (dc && window.XolveAI) XolveAI.when(() => {
+      dc.hidden = false;
+      const go = document.getElementById("draftGo"), err = document.getElementById("draftErr"), text = document.getElementById("draftText");
+      const links = () => {
+        const w = document.getElementById("draftWa"), m = document.getElementById("draftMail"), t = encodeURIComponent(text.value);
+        if (w) w.href = `${wa}?text=${t}`;
+        if (m) m.href = `mailto:${l.email}?subject=${encodeURIComponent(`Your Xolve request ${l.id}`)}&body=${t}`;
+      };
+      go.addEventListener("click", async () => {
+        go.disabled = true; go.textContent = "Writing…"; err.hidden = true;
+        try { const r = await api("POST", "lead/draft", { id: l.id }); text.value = r.message; links(); document.getElementById("draftBox").hidden = false; document.getElementById("draftSend").hidden = false; }
+        catch (e) { err.textContent = e.message; err.hidden = false; }
+        finally { go.disabled = false; go.textContent = "Write another draft"; }
+      });
+      text.addEventListener("input", links);
+      document.getElementById("draftCopy").addEventListener("click", () => navigator.clipboard.writeText(text.value).then(() => toast("Copied."), () => toast("Couldn't copy.", true)));
+    });
     const sf = document.getElementById("statusForm");
     sf && sf.addEventListener("submit", (e) => { e.preventDefault(); act(sf.querySelector("button"), () => api("POST", "lead/save", { id: l.id, ...formData(sf) }), "Saved."); });
     const cf = document.getElementById("convertForm");
@@ -1000,7 +1023,7 @@
   };
   let regionName = (c) => c;
   try { const dn = new Intl.DisplayNames(["en"], { type: "region" }); regionName = (c) => (/^[A-Z]{2}$/.test(c) ? dn.of(c) : c === "not given" ? "Not given" : c); } catch (e) { /* older browser */ }
-  const PLAN_NAME = { free: "Free", "personal-plus": "Personal Plus", "business-plus": "Business Plus", "business-pro": "Business Pro Starter", "business-pro-growth": "Business Pro Growth", "business-pro-premier": "Business Pro Premier" };
+  const PLAN_NAME = { free: "Free", "personal-plus": "Personal Plus", "business-plus": "Business Plus", "business-pro": "Business Pro Starter", "business-pro-growth": "Business Pro Growth", "business-pro-premier": "Business Pro Premier", "invoice-plus": "Invoice Plus (add-on, on top of any plan)" };
   async function planner() {
     const intro = `<div class="head"><div><h1>Budget Planner sign-ups</h1><p>Everyone creates a free Xolve account before using the planner. Their budget figures stay on their device and are never sent to us.</p></div></div>`;
     shell("planner", `${intro}<section class="card"><p class="muted">Loading…</p></section>`);
@@ -1072,7 +1095,7 @@
             <td>${esc(VIA_NAME[p.provider] || p.provider || "")}</td><td>${esc(ROLE_NAME[p.role] || p.role || "")}</td><td>${esc(HEARD_NAME[p.heard] || p.heard || "")}</td>
             <td>${esc(p.country ? regionName(p.country) : "")}</td>
             <td>${esc((p.apps || []).map((a) => APP_NAME[a] || a).join(", "))}${p.kind ? `<br><span class="small muted">${esc(p.kind)} budget</span>` : ""}</td>
-            <td>${p.plan && p.plan !== "free" ? `<span class="pill pill--won">${esc(PLAN_NAME[p.plan] || p.plan)}</span><br><span class="small muted">to ${esc(p.planUntil || "")}</span>` : p.planSaved && p.planSaved !== "free" ? `<span class="small muted">Lapsed ${esc(p.planUntil || "")}</span>` : '<span class="small muted">Free</span>'}</td>
+            <td>${p.plan && p.plan !== "free" ? `<span class="pill pill--won">${esc(PLAN_NAME[p.plan] || p.plan)}</span><br><span class="small muted">to ${esc(p.planUntil || "")}</span>` : p.planSaved && p.planSaved !== "free" ? `<span class="small muted">Lapsed ${esc(p.planUntil || "")}</span>` : '<span class="small muted">Free</span>'}${p.invoicesUntil ? `<br><span class="small muted">Invoice Plus to ${esc(p.invoicesUntil)}</span>` : ""}</td>
             <td class="small">${fmtWhen(p.createdAt)}</td><td class="small">${ago(p.lastSeen)}</td><td class="num">${p.daysActive}</td>
             <td class="num">${p.upsellClicks}${p.figuresSent ? " · sent figures" : ""}</td></tr>`;
         }).join("") || `<tr><td colspan="12" class="empty">${r.people.length ? "Nobody matches." : "Nobody has signed up yet."}</td></tr>`}</tbody></table></div>`;

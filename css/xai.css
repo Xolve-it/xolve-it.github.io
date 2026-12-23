@@ -1,0 +1,50 @@
+/* Xolve AI help (js/xai.js): one look wherever it appears */
+.xai { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--neon); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 20px; display: grid; gap: 10px; min-width: 0; color: var(--ink); text-align: left; }
+.xai[hidden] { display: none; }
+.xai p { margin: 0; }
+.xai__t { font-weight: 800; font-size: 17px; letter-spacing: -.01em; }
+.xai__h { color: var(--muted); font-size: 15px; }
+.xai__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.xai textarea { width: 100%; font: inherit; font-size: 16px; font-weight: 500; line-height: 1.45; padding: 11px 13px; border: 1px solid #C9CDD2; border-radius: 10px; background: var(--paper); color: var(--ink); resize: vertical; min-height: 48px; }
+.xai textarea:focus { outline: 2px solid var(--neon); outline-offset: 0; border-color: var(--ink); }
+.xai__go { font: inherit; font-weight: 800; font-size: 15.5px; min-height: 48px; padding: 10px 20px; border-radius: 10px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; white-space: nowrap; }
+.xai__go:hover { background: var(--ink-3); }
+.xai__go:disabled { opacity: .55; cursor: progress; }
+.xai__eg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; color: var(--muted); }
+.xai__eg button { font: inherit; font-weight: 600; text-align: left; padding: 5px 11px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.xai__eg button:hover { border-color: var(--ink); }
+.xai__msg { font-weight: 700; font-size: 15px; }
+.xai__msg.is-bad { color: #B42318; }
+.xai.is-busy .xai__msg::after { content: ""; display: inline-block; width: 13px; height: 13px; margin-left: 8px; vertical-align: -2px; border: 2px solid #C9CDD2; border-top-color: var(--ink); border-radius: 50%; animation: xai-spin .8s linear infinite; }
+@keyframes xai-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .xai.is-busy .xai__msg::after { animation: none; } }
+.xai__out { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; font-size: 16px; display: grid; gap: 10px; }
+.xai__out[hidden] { display: none; }
+.xai__out ul { list-style: disc; padding-left: 20px; display: grid; gap: 4px; }
+.xai__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.xai__btns a, .xai__btns button { font: inherit; font-weight: 800; font-size: 15px; text-decoration: none; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+.xai__btns .is-alt { background: var(--paper); color: var(--ink); border-color: #C9CDD2; }
+.xai__n { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 560px) {
+  .xai { padding: 16px; }
+  .xai__row { grid-template-columns: minmax(0, 1fr); }
+  .xai__go { width: 100%; }
+}
+
+.xaiw { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.xaiw[hidden] { display: none; }
+.xaiw__b { font: inherit; font-weight: 800; font-size: 14.5px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.xaiw__b:hover { background: var(--surface); }
+.xaiw__b:disabled { opacity: .55; cursor: progress; }
+.xaiw__m { font-size: 13px; color: var(--muted); }
+.xaiw .xai__out { flex: 1 1 100%; color: var(--ink); }
+.section--dark .xaiw__m, .cta .xaiw__m { color: var(--muted-dark); }
+
+/* the planner */
+.baisort { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; }
+.baisort[hidden] { display: none; }
+.bst tr.is-ai td { background: #E6FDF1; }
+.baiadd { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.baiadd li { display: grid; grid-template-columns: 22px minmax(0, .8fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px; align-items: end; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.baiadd .bcheck { align-self: center; }
+@media (max-width: 560px) { .baiadd li { grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr); } .baiadd li > :last-child { grid-column: 2 / -1; } }

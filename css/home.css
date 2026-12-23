@@ -495,3 +495,10 @@
 .xflow__s p { color: #2A2E33; font-size: 15.5px; }
 @media (max-width: 860px) { .xflow { padding: 22px 18px; } .xflow ol { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .tx-rows rect, .tx-tick { transform: none; stroke-dashoffset: 0; transition: none; } }
+
+/* An odd last card fills its row instead of leaving a hole beside it. */
+#aiGuide { margin-top: 22px; }
+@media (min-width: 861px) {
+  #fin .xols > .xol:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  #fin .xols > .xol:last-child:nth-child(odd) .ticks { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+}

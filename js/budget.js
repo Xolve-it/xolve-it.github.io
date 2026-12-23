@@ -279,6 +279,86 @@
     try { localStorage.setItem("xolve-tax-brief", JSON.stringify(brief)); } catch (e) { /* storage blocked */ }
     openSite("/start/tax/?from=budget");
   }
+  // ---------- Invoice Maker (/invoices/): same device, same storage ----------
+  const goInvoices = (fresh) => { location.href = (IS_DESKTOP ? "../invoices/index.html" : "/invoices/") + (fresh ? "?new=1" : ""); };
+  function invoicesOwed() {
+    let d = null; try { d = JSON.parse(localStorage.getItem("xolve-invoices-v1") || "null"); } catch (e) { /* storage blocked */ }
+    if (!d || !Array.isArray(d.invoices) || !d.invoices.length) return null;
+    const left = (v) => Math.max(0, sum(v.items || [], (i) => num(i.qty) * num(i.price)) - num(v.discount) + num(v.extra) - sum(v.paid || [], (p) => num(p.amt)));
+    const open = d.invoices.filter((v) => v.cur === cur() && left(v) > 0.004);
+    const late = open.filter((v) => v.due && v.due < todayStr());
+    return { n: open.length, owed: sum(open, left), late: late.length, lateAmt: sum(late, left) };
+  }
+  function invoiceCard() {
+    if (book().kind !== "business" || S.demo) return "";
+    const v = invoicesOwed();
+    return `<div class="bcard2 btaxcard"><h3>📄 ${!v ? "Send a proper invoice in a minute" : v.n ? `Customers owe you ${money(v.owed)}` : "Every invoice is paid ✓"}</h3>
+      <p class="bmuted">${!v ? "Type what you sold and send it on WhatsApp. When they pay, one tick adds the money here." : v.n ? `${v.n} invoice${v.n === 1 ? "" : "s"} not fully paid${v.late ? `, and <b>${v.late} ${v.late === 1 ? "is" : "are"} late (${money(v.lateAmt)})</b>` : ""}. Payments you tick off there are added here as money in.` : "Payments you tick off in the Invoice Maker are added here as money in."}</p>
+      <div class="bbtns"><button class="bbtn bbtn--ink" type="button" data-do="invoice-new">+ New invoice</button>${v ? `<button class="bbtn" type="button" data-do="invoices">${v.late ? "Remind them" : "See my invoices"}</button>` : ""}</div></div>`;
+  }
+
+  // ---------- AI help (js/xai.js): hidden until Xolve switches it on. Nothing is sent unless they press the button. ----------
+  const aiBox = (el, o) => { if (el && window.XolveAI && !(S && S.demo)) XolveAI.box(el, { account: true, ...o }); };
+  // Long numbers (account, card and phone numbers) are taken out before a bank line is sent.
+  const aiClean = (t) => String(t || "").replace(/\d[\d\s*-]{4,}\d/g, " ").replace(/\s+/g, " ").trim().slice(0, 150) || "-";
+  async function aiSort(lines) {
+    const cats = bookCats(), out = [];
+    for (let i = 0; i < lines.length; i += 60) {
+      const r = await XolveAI.ask("sort", { items: lines.slice(i, i + 60).map(aiClean), cats: cats.map((c) => c.name).slice(0, 80) });
+      out.push(...r.cats.map((n) => (cats.find((c) => c.name === n) || {}).id || ""));
+    }
+    return out;
+  }
+  // Entries the AI made from a sentence: checked by the person before anything is saved.
+  function reviewSpend(entries, missing) {
+    const cats = bookCats();
+    sheet.innerHTML = `<form class="sheet__in" id="aiForm" novalidate>
+      <div class="sheet__top"><h2 id="sheetTitle">Is this right?</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      ${missing ? `<p class="bnote">${esc(missing)}</p>` : ""}
+      <ul class="baiadd">${entries.map((e, i) => `<li data-i="${i}"><label class="bcheck"><input type="checkbox" name="on" checked aria-label="Include"></label>
+        <label class="bf">${e.kind === "in" ? "Money in" : "Money out"}<input name="amt" inputmode="decimal" value="${e.amount}"></label>
+        ${e.kind === "in" ? `<label class="bf">From<input name="note" maxlength="80" value="${esc(e.note)}"></label>` : `<label class="bf">For ${e.note ? `<small>${esc(e.note)}</small>` : ""}<select name="cat"><option value="">Pick one…</option>${cats.map((c) => `<option value="${c.id}" ${c.name === e.category ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>`}
+        <label class="bf">Date<input name="date" type="date" value="${e.date}"></label></li>`).join("")}</ul>
+      <label class="bf">Account<select name="acct">${S.accounts.map((a) => `<option ${a === (S.lastAcct || S.accounts[0]) ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></label>
+      <p class="oerr" id="aiErr" hidden style="color:#B42318;margin:0"></p>
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="submit">Yes, save</button><button class="bbtn" type="button" data-close>Cancel</button></div></form>`;
+    const f = document.getElementById("aiForm");
+    f.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const err = (t) => { const e = document.getElementById("aiErr"); e.textContent = t; e.hidden = false; };
+      const add = [];
+      for (const li of f.querySelectorAll("li")) {
+        if (!li.querySelector("[name=on]").checked) continue;
+        const e = entries[+li.dataset.i], amt = num(li.querySelector("[name=amt]").value), cat = li.querySelector("[name=cat]"), note = li.querySelector("[name=note]");
+        if (amt <= 0) return err("One of the amounts is empty.");
+        if (e.kind === "out" && !cat.value) { cat.focus(); return err("Pick what each amount was for."); }
+        add.push({ id: uid(), book: S.book, kind: e.kind, amt, date: li.querySelector("[name=date]").value || todayStr(), acct: f.acct.value, cat: e.kind === "out" ? cat.value : undefined, note: e.kind === "in" ? note.value.trim() : e.note });
+      }
+      if (!add.length) return err("Tick at least one line.");
+      S.tx.push(...add); S.lastAcct = f.acct.value; save(); sheet.close(); render();
+      toast(`Saved ${add.length} ${add.length === 1 ? "entry" : "entries"}.`);
+    });
+  }
+  // The figures sent with a question: this month's totals and categories. No names, notes or single entries.
+  function aiFacts() {
+    const r = compute(month), cats = bookCats(), pots = cats.filter((c) => c.type === "pot");
+    const l = [`Budget: ${book().kind === "business" ? "business" : "personal"}, ${mLabel(month, true)}${month === thisMonth() ? `, ${daysIn(month) - Number(todayStr().slice(8))} days left in the month` : ""}`,
+      `Money in: ${money(r.received)}. Usual money in a month: ${money(avgIncome(month, 3) || (S.expected || {})[S.book] || 0)}. Planned: ${money(sum(cats, (c) => r.rows[c.id].plan))}. Spent: ${money(r.spent)}. Not planned yet: ${money(r.ready)}`,
+      "Category: planned, spent, left"];
+    cats.filter((c) => c.type !== "pot" && (r.rows[c.id].plan || r.rows[c.id].spent)).sort((a, b) => r.rows[b.id].plan - r.rows[a.id].plan).slice(0, 35).forEach((c) => l.push(`${c.name} (${c.group}): ${money(r.rows[c.id].plan)}, ${money(r.rows[c.id].spent)}, ${money(r.rows[c.id].avail)}`));
+    if (pots.length) { l.push("Savings pots: saved so far, target"); pots.slice(0, 15).forEach((c) => l.push(`${c.name}: ${money(r.rows[c.id].avail)}, ${c.target ? money(c.target) : "no target"}${c.due ? ", needed by " + c.due : ""}`)); }
+    return l.join("\n").slice(0, 3900);
+  }
+  function paintAsk(el) {
+    const biz = book().kind === "business";
+    aiBox(el, {
+      title: "Ask about your money", placeholder: biz ? "e.g. Can I afford to hire someone next month?" : "e.g. Where can I cut ₦20,000 this month?", button: "Ask", max: 500,
+      examples: biz ? ["What is costing me the most?", "How much can I pay myself?", "Where should I cut first?"] : ["Where can I cut back?", "Am I saving enough?", "What should I sort out first?"],
+      sends: "this month's totals for each category (no names or single entries)",
+      go: async (text) => { const r = await XolveAI.ask("ask", { text, facts: aiFacts(), currency: cur() });
+        return `<p>${esc(r.answer)}</p>${r.steps.length ? `<ul>${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}<p class="bsmall bmuted">General guidance to help you budget, not regulated financial advice.</p>`; },
+    });
+  }
   // The tax pot, pointed at; or how to start one.
   function openTaxPot() {
     const pot = bookCats().find(isTaxPot);
@@ -2410,6 +2490,7 @@
           <h3>✨ More from Xolve</h3>
           <ul class="blist">
             <li><b>Financial Model</b><span class="bamt bsmall">${esc(modelPrice())}</span><span class="bsub"><span>For a loan, investors or a big decision, built from your real figures.</span><span><button type="button" data-model="settings-model">Get started</button></span></span></li>
+            <li><b>Invoice Maker</b><span class="bamt bsmall">Free to start</span><span class="bsub"><span>Make an invoice, send it on WhatsApp and see who still owes you. Nothing to do with tax.</span><span><button type="button" data-do="invoices">Open it</button></span></span></li>
             <li><b>E-Invoicing and Tax Set-up</b><span class="bamt bsmall"></span><span class="bsub"><span>For businesses in Nigeria: know your date, get set up, and feed clean sales into your Financial Model.</span><span><button type="button" data-tax="settings">Check my date</button></span></span></li>
             <li><b>Ledger Terminal</b><span class="bamt bsmall"></span><span class="bsub"><span>Stock, sales, receipts and who owes you, for a business that has outgrown a budget.</span><span><button type="button" data-site="/start/ledger/">Learn more</button></span></span></li>
             <li><b>Budget Plus</b><span class="bamt bsmall">${esc(planOf() === "free" ? (window.XolvePricing && window.XolvePricing.amount ? "From " + money(window.XolvePricing.amount("budgetPersonal", S.currency), S.currency) + "/month" : "") : PLAN_NAMES[planOf()])}</span><span class="bsub"><span>A money plan made from your own figures, monthly check-ins from the Xolve team, and business reports and tax set-asides for businesses.</span><span><button type="button" data-upgrade="">${planOf() === "free" ? "See plans" : "Change plan"}</button></span></span></li>
@@ -2556,6 +2637,7 @@
     const other = S.books.find((b) => b.id !== S.book);
     sheet.innerHTML = `<form class="sheet__in" id="addForm" method="dialog" novalidate>
       <div class="sheet__top"><h2 id="sheetTitle">${edit ? "Change entry" : "Add money in or out"}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      ${edit ? "" : `<div id="addAi" hidden></div>`}
       <div class="bseg" role="group" aria-label="Money in or out"><button type="button" data-kind="out" class="${t.kind === "out" ? "is-on" : ""}">Money out</button><button type="button" data-kind="in" class="${t.kind === "in" ? "is-on" : ""}">Money in</button></div>
       ${!edit && bookTx().filter((x) => !x.start).length < 3 ? `<p class="baddhelp" id="addHelp"></p>` : ""}
       <label class="bf">Amount<input class="bamount" name="amt" inputmode="decimal" autocomplete="off" value="${t.amt || ""}" placeholder="${SYM[cur()] || ""}0" required></label>
@@ -2574,6 +2656,11 @@
     </form>`;
     const f = document.getElementById("addForm");
     let kind = t.kind;
+    if (!edit && cats.length) aiBox(document.getElementById("addAi"), { title: "Just say it", placeholder: isBiz ? "e.g. bought stock 45k, fuel 8k, sold 60k today" : "e.g. fuel 10k, lunch 3,500 and airtime 2k yesterday", button: "Fill it in", rows: 2, max: 600,
+      sends: "your category names",
+      go: async (text) => { const r = await XolveAI.ask("spend", { text, currency: cur(), cats: cats.map((c) => c.name).slice(0, 80) });
+        if (!r.entries.length) return `<p>${esc(r.missing || "We couldn't find an amount in that. Say what it was and how much.")}</p>`;
+        reviewSpend(r.entries, r.missing); return ""; } });
     const ownerLink = document.getElementById("ownerLink");
     const syncOwner = () => { if (!ownerLink) return; const c = S.cats.find((k) => k.id === (f.querySelector("input[name=cat]:checked") || {}).value); ownerLink.hidden = !(kind === "out" && c && c.ownerPay); };
     f.querySelectorAll(".bseg button").forEach((b) => b.addEventListener("click", () => {
@@ -2771,6 +2858,7 @@
     const margin = kind === "business" && B.inc ? Math.round((1 - B.cos / B.inc) * 100) : null;
     const idle = Math.round(100000 / (1 + INFLATION.rate / 100));
     el.innerHTML = `
+      <div id="askAi" hidden style="margin-bottom:16px"></div>
       <div class="bgrid">
         <div class="bcard2">
           <h3>Allocation guide: ${kind === "business" ? "business" : "personal"} budget</h3>
@@ -2788,6 +2876,7 @@
       </div>
       <div id="moneyPlan"></div>`;
     paintMoneyPlan(document.getElementById("moneyPlan"), kind, r, cats);
+    paintAsk(document.getElementById("askAi"));
   }
 
   // ----- My money plan (Budget Plus) -----
@@ -4139,7 +4228,7 @@
       <label class="bf">Which of your accounts is this statement for?
         <select id="stAcct">${S.accounts.map((a) => `<option ${a === guess ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></label>
       <label class="bimp__opt"><input type="file" id="stFile" accept=".pdf,.xlsx,.xls,.csv,.txt,application/pdf,text/csv" hidden>
-        <b>Choose my statement</b><span>PDF, Excel or CSV. It's read on this device and never uploaded.</span><span class="bimp__tag">Free</span></label>
+        <b>Choose my statement</b><span>PDF, Excel or CSV. The file is read on this device and never uploaded.</span><span class="bimp__tag">Free</span></label>
       <form id="stPwForm" class="bform" hidden novalidate><label class="bf">This statement has a password
         <small>Banks often lock statements with a password from their email, such as part of your account number or date of birth.</small>
         <span class="bimp__row"><input type="password" name="pw" autocomplete="off"><button class="bbtn bbtn--sm" type="submit">Open it</button></span></label></form>
@@ -4206,11 +4295,26 @@
           <td class="bst__n ${r.kind === "in" ? "is-in" : ""}">${r.kind === "in" ? "+" : "−"}${money(r.amt).replace("−", "")}</td>
           <td><select name="c${r.i}" aria-label="What it was for">${r.kind === "in" ? inOpts(r.pick) : outOpts(r.pick)}</select></td></tr>`).join("")}
       </tbody></table></div>
+      <p id="stAi" class="baisort" hidden><button type="button" class="bbtn bbtn--sm bbtn--ink">✨ Sort the rest with AI</button> <span class="bsmall bmuted">Sends only the wording of the unsorted lines to Claude, an AI made by Anthropic. Amounts, dates and long numbers stay here.</span></p>
       ${isFree() ? plusNudge("statement", "Keep all of this safe", "With Budget Plus, everything you bring in backs up by itself and shows up on all your devices.", "How it works") : ""}
       <div class="bbtns bst__go"><button class="bbtn bbtn--neon" type="submit" id="stGo">Bring them in</button><button class="bbtn" type="button" data-close>Cancel</button></div>
     </form>`;
     const form = document.getElementById("stForm");
     const count = () => { const n = form.querySelectorAll("input[name=on]:checked").length; document.getElementById("stCount").textContent = `${n} of ${rows.length} ticked`; document.getElementById("stGo").textContent = `Bring in ${n} ${n === 1 ? "entry" : "entries"}`; };
+    const unsorted = () => rows.filter((r) => r.kind === "out" && !form.elements["c" + r.i].value).slice(0, 120);
+    if (window.XolveAI && unsorted().length) XolveAI.when(() => {
+      const p = document.getElementById("stAi"); if (!p) return;
+      const b = p.querySelector("button"), note = p.querySelector("span"); p.hidden = false;
+      b.addEventListener("click", async () => {
+        const list = unsorted(); if (!list.length) { note.textContent = "Everything is sorted ✓"; return; }
+        b.disabled = true; note.textContent = `Looking at ${list.length} ${list.length === 1 ? "line" : "lines"}…`;
+        try {
+          const got = await aiSort(list.map((r) => r.desc)); let n = 0;
+          list.forEach((r, i) => { const s = form.elements["c" + r.i]; if (got[i] && !s.value) { s.value = got[i]; if (s.value) { n++; s.closest("tr").classList.add("is-ai"); } } });
+          note.textContent = n ? `Sorted ${n} of ${list.length}, marked in green. Please check them.` : "AI wasn't sure about these. You can sort them later.";
+        } catch (e) { note.textContent = e.message; } finally { b.disabled = false; }
+      });
+    });
     form.addEventListener("change", (e) => { if (e.target.id === "stAll") form.querySelectorAll("input[name=on]").forEach((c) => { c.checked = e.target.checked; }); count(); });
     count();
     form.addEventListener("submit", (e) => {
@@ -4377,6 +4481,7 @@
         ${rows.map((r, i) => `<tr data-i="${i}"><td><input type="checkbox" data-use ${r.use ? "checked" : ""} aria-label="Include"></td><td><input data-label value="${esc(r.label)}" maxlength="60"></td>
           <td class="brow__num"><input data-amt inputmode="decimal" value="${Math.round(r.amount).toLocaleString("en-US")}"></td><td><select data-cat>${opts(r)}</select></td></tr>`).join("")}
       </tbody></table></div>
+      <p id="impAi" class="baisort" hidden><button type="button" class="bbtn bbtn--sm bbtn--ink">✨ Match the new ones with AI</button> <span class="bsmall bmuted">Sends only the names of these lines to Claude, an AI made by Anthropic. Amounts stay here.</span></p>
       <div id="impBreak"></div>
       <label class="bimp__check"><input type="checkbox" id="impExpected" checked> Use the money in as my expected money in each month</label>
       <label class="bimp__check"><input type="checkbox" id="impReplace"> Clear ${mLabel(month, true)}'s other planned amounts first</label>
@@ -4403,6 +4508,20 @@
       document.getElementById("impExpected").closest("label").hidden = !income;
     };
     tbl.addEventListener("input", sync); tbl.addEventListener("change", sync); sync();
+    const unmatched = () => rows.filter((r) => r.use && r.kind === "out" && r.cat === "new").slice(0, 60);
+    if (window.XolveAI && unmatched().length) XolveAI.when(() => {
+      const p = document.getElementById("impAi"); if (!p) return;
+      const b = p.querySelector("button"), note = p.querySelector("span"); p.hidden = false;
+      b.addEventListener("click", async () => {
+        sync(); const list = unmatched(); if (!list.length) { note.textContent = "Everything is matched ✓"; return; }
+        b.disabled = true; note.textContent = "Matching…";
+        try {
+          const got = await aiSort(list.map((r) => r.label)); let n = 0;
+          list.forEach((r, i) => { if (!got[i]) return; const s = tbl.querySelector(`tr[data-i="${rows.indexOf(r)}"] [data-cat]`); s.value = got[i]; n++; });
+          sync(); note.textContent = n ? `Matched ${n} of ${list.length} to your categories. Please check them.` : "None of these fit your categories, so they'll be added as new ones.";
+        } catch (e) { note.textContent = e.message; } finally { b.disabled = false; }
+      });
+    });
     sheet.querySelector("[data-close]").addEventListener("click", () => sheet.close());
     sheet.querySelector("[data-close2]").addEventListener("click", () => sheet.close());
     document.getElementById("impApply").addEventListener("click", () => {
@@ -4702,6 +4821,7 @@
       ["go:plan", "📝", sp ? "My split" : "Plan this month", sp ? "How your money is shared out" : "Decide how much each thing gets"],
       ["go:track", "🧾", "See money in & out", "Everything recorded this month"],
       ["go:pots", "🏺", "Savings pots", "Rent, school fees, emergencies"],
+      ...(book().kind === "business" ? [["invoices", "📄", "Invoices and receipts", "Send one on WhatsApp, see who owes you"]] : []),
       ["go:insights", "📊", "Where did my money go?", "Spending compared with your plan"],
       ["go:advice", "💡", "Money guide", "Is my plan healthy? Tips to apply"],
       ["go:calc", "🧮", "Calculators", "Loans, savings goals, take-home pay…"],
@@ -4732,7 +4852,7 @@
         ${todo.length ? `<ul class="btodo">${todo.map(([ic, t, s, act, btn]) => `<li><span class="btodo__i" aria-hidden="true">${ic}</span><div><b>${t}</b><small>${s}</small></div><button type="button" class="bbtn bbtn--sm bbtn--ink" data-do="${act}">${btn}</button></li>`).join("")}</ul>`
           : `<p class="bok">✅ All good. Keep recording money as it comes and goes.</p>`}
       </section>
-      ${isNow && !fresh ? taxCard("home") : ""}
+      ${isNow && !fresh ? invoiceCard() + taxCard("home") : ""}
       ${isMember() ? `<section class="bsec"><h3>Your ${planShort()} tools</h3>${memberToolsHtml()}</section>` : ""}
       ${isFree() ? plusNudge("home", "Get more from your budget", `See up to 3 years ahead, back up automatically and get your own money plan${plusPerDay() ? `, for about ${plusPerDay()} a day` : ""}.`, "See Budget Plus") : ""}
       <section class="bsec"><h3>What would you like to do?</h3>
@@ -4751,6 +4871,7 @@
       { v: "plan", s: ".bsimple .bgrp, #planGroups", ic: "👀", t: "Find the word “left”", b: "It's what you can still spend on each thing this month. Look here before you buy, not after." },
       { v: "plan", s: ".bhero .bstat--ink", ic: "📆", t: "Or just use this number", b: "Stay under it each day and your plan holds." }], { onDone: () => { view = "home"; render(); }, last: "Got it ✓" }); }
     if (act === "taxpot") return openTaxPot();
+    if (act === "invoices" || act === "invoice-new") return goInvoices(act === "invoice-new");
     if (act === "add-in") return openAdd(null, { kind: "in" });
     if (act === "import") { if (S.demo) return toast("Start your own budget first, then bring yours in."); return openImport(); }
     if (act === "export") return openExport();
@@ -4816,6 +4937,7 @@
       <div class="sheet__top"><h2 id="sheetTitle">Where would you like to go?</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
       <div class="bmore"><button type="button" class="bmore__i bmore__me" data-more="profile">${avatar(40)}<b>${firstName() || "Your profile"}</b><small>Profile, photo, plan and sign out</small></button>${PAGES.map(([id, ic, label, , about]) => `<button type="button" class="bmore__i ${view === id ? "is-on" : ""}" data-more="${id}"><span aria-hidden="true">${ic}</span><b>${esc(label)}</b><small>${esc(about)}</small></button>`).join("")}
         <button type="button" class="bmore__i" data-more="statement"><span aria-hidden="true">🏦</span><b>Bring in a bank statement</b><small>PDF, Excel or CSV from your bank.</small></button>
+        <button type="button" class="bmore__i" data-more="invoices"><span aria-hidden="true">📄</span><b>Invoice Maker</b><small>Send an invoice, see who owes you.</small></button>
         <button type="button" class="bmore__i" data-more="sync"><span aria-hidden="true">☁️</span><b>Backup and sync</b><small>The same budget on all your devices.</small></button>
         <button type="button" class="bmore__i" data-more="import"><span aria-hidden="true">📥</span><b>Bring in a budget</b><small>From Excel, Word, PDF, Google or paper.</small></button>
         <button type="button" class="bmore__i" data-more="export"><span aria-hidden="true">📤</span><b>Download or share</b><small>Excel, Word, PDF, Google Sheets or Docs.</small></button>
@@ -4825,7 +4947,7 @@
       const id = b.dataset.more; sheet.close();
       if (id === "guide") return openGuide();
       if (id === "profile") return openProfile();
-      if (id === "import" || id === "export" || id === "statement" || id === "sync") return doAction(id);
+      if (id === "import" || id === "invoices" || id === "export" || id === "statement" || id === "sync") return doAction(id);
       doAction("go:" + id);
     }));
     sheet.showModal();

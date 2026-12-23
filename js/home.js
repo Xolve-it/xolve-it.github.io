@@ -47,6 +47,26 @@
     window.addEventListener("keydown", () => window.xolveSkipIntro(), { once: true });
   }
 
+  /* ---------- "Which one do I need?" and "Help me word this" (hidden while AI help is off) ---------- */
+  if (window.XolveAI) {
+    const GO = {
+      invoices: ["Invoice Maker", "/invoices/", "Make an invoice"], budget: ["Budget Planner", "/budget/", "Start my free budget"],
+      finance: ["Financial Model", "/start/finance/", "Get a free quote"], ledger: ["Ledger Terminal", "/start/ledger/", "Get a free quote"],
+      tax: ["E-Invoicing and Tax Set-up", "/start/tax/", "See my start date"], website: ["Website", "/start/website/", "Get a free quote"],
+      cloud: ["Cloud", "/start/cloud/", "Get a free quote"], gigs: ["AI Gigs", "/gigs/", "See the roles"], talk: ["A quick chat", "#contact", "Talk to us"],
+    };
+    XolveAI.box($("#aiGuide"), {
+      title: "Not sure what you need? Tell us the problem", placeholder: "e.g. People buy from me on credit and I forget who owes me", button: "Find my Xolution", max: 600,
+      examples: ["I just want to send invoices", "The bank wants a forecast", "My website keeps going down"],
+      go: async (text) => {
+        const r = await XolveAI.ask("guide", { text }), g = GO[r.pick] || GO.talk, also = r.also !== "none" && GO[r.also];
+        return `<p><b>${XolveAI.esc(g[0])}</b><br>${XolveAI.esc(r.why)}</p><div class="xai__btns"><a href="${g[1]}">${g[2]} →</a>${also ? `<a class="is-alt" href="${also[1]}">${XolveAI.esc(also[0])} may help too</a>` : ""}</div>`;
+      },
+    });
+    const qf = $("#quickForm");
+    if (qf) XolveAI.wordHelp($("#quickAi"), qf.elements.problem, "Service: not sure yet, they want advice on what they need");
+  }
+
   /* ---------- 1. header state + scroll progress ---------- */
   const top = $(".top");
   const hero = $(".hx");

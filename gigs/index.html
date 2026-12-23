@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/bulb.css">
 <link rel="stylesheet" href="/css/gigs.css?v=4">
+<link rel="stylesheet" href="/css/xai.css?v=1">
 </head>
 <body class="gigs-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +67,7 @@
         <button type="button" class="tab" role="tab" data-scope="country" aria-selected="false" id="tabCountry" hidden><img class="flag" id="tabFlag" src="data:," alt="" width="20" height="15"> <span id="tabCountryName">Your country</span> <i id="tabCountryN"></i></button>
         <button type="button" class="tab is-on" role="tab" data-scope="all" aria-selected="true"><svg class="flag flag--globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> All roles <i id="tabAllN"></i></button>
       </div>
+      <div id="glFit" hidden></div>
       <div class="gl__filters" role="search">
         <label class="gl__search"><span class="sr">Search roles</span>
           <input id="glSearch" type="search" placeholder="Search: e.g. red teamer, finance, remote" autocomplete="off">
@@ -104,7 +106,8 @@
   </div>
 </footer>
 
-<script src="/js/gigs.js?v=6"></script>
+<script src="/js/xai.js?v=1"></script>
+<script src="/js/gigs.js?v=7"></script>
 <script src="/js/xfield.js?v=3"></script>
 <script src="/js/bulb.js?v=2"></script>
 <script src="/js/xcards.js?v=2"></script>

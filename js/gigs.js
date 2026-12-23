@@ -7,7 +7,7 @@
   const list = $("#glList"), count = $("#glCount"), more = $("#glMore"), meta = $("#gxMeta");
   const PAGE = 30;
   let data = null, kind = "gig", plat = "all", remoteOnly = false, q = "", shown = PAGE;
-  let cc = "", scope = "all";
+  let cc = "", scope = "all", fit = []; // fit: words that match what the person said they can do
 
   const CODES = [...new Set(("AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW").split(" "))];
   let regionNames = null;
@@ -79,6 +79,8 @@
   }
 
   /* ---------- the list: "country" tab (roles the visitor can apply for) or "all" tab ---------- */
+  // The first words are the closest fit, so they count for more.
+  const score = (g) => { const t = ` ${g.title} ${g.team || ""} `.toLowerCase(); return fit.reduce((n, w, i) => n + (t.includes(w) ? fit.length - i + 2 : 0), 0); };
   function filtered() {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const rows = data.gigs.filter((g) =>
@@ -86,7 +88,9 @@
       (kind === "all" || g.type === kind) &&
       (plat === "all" || g.platform === plat) &&
       (!remoteOnly || g.remote) &&
+      (!fit.length || score(g) > 0) &&
       words.every((w) => `${g.title} ${g.team} ${g.location} ${platName(g.platform)} ${g.remote ? "remote" : ""} ${countriesOf(g).map(cname).join(" ")}`.toLowerCase().includes(w)));
+    if (fit.length) return rows.sort((a, b) => score(b) - score(a));
     // in the country tab, roles that name the country come first, then the ones open worldwide
     return scope === "country" ? rows.filter((g) => specificTo(g, cc)).concat(rows.filter((g) => !specificTo(g, cc))) : rows;
   }
@@ -214,6 +218,23 @@
   more.addEventListener("click", () => { shown += PAGE; render(); });
   $("#gfCountry").addEventListener("change", (e) => setCountry(e.target.value, true));
 
+  /* ---------- "What can you do?": turns a sentence into search words (hidden while AI help is off) ---------- */
+  function wireFit() {
+    if (!window.XolveAI) return;
+    XolveAI.box($("#glFit"), {
+      title: "Tell us what you can do, and we'll find roles that fit", placeholder: "e.g. I'm a nurse and I speak French", button: "Find my roles", rows: 1, max: 600,
+      go: async (text) => {
+        const r = await XolveAI.ask("gigs", { text });
+        fit = r.words; kind = "all"; shown = PAGE;
+        document.querySelectorAll(".seg__b").forEach((b) => { const on = b.dataset.kind === "all"; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
+        render(); const n = filtered().length;
+        if (!n) { fit = []; render(); return `<p>Nothing on the boards fits that right now. New roles come in several times a day, so try again soon.</p>`; }
+        return `<p><b>${n} ${n === 1 ? "role fits" : "roles fit"}, best first.</b>${r.tip ? " " + esc(r.tip) : ""}</p><div class="xai__btns"><a href="#glCount">See them ↓</a><button type="button" class="is-alt" data-fit-off>Show everything again</button></div>`;
+      },
+    });
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-fit-off]")) { fit = []; shown = PAGE; render(); const o = document.querySelector("#glFit .xai__out"); if (o) o.hidden = true; } });
+
   /* ---------- load ---------- */
   const country = detectCountry();
   fetch("/gigs/gigs.json", { cache: "no-cache" })
@@ -225,6 +246,7 @@
       if (!gigs) { kind = "all"; document.querySelector('.seg__b[data-kind="all"]').classList.add("is-on"); document.querySelector('.seg__b[data-kind="gig"]').classList.remove("is-on"); }
       buildPlatforms(); buildSocials(); buildCountryPicker();
       setCountry(await country, false);
+      wireFit();
     })
     .catch(() => {
       meta.textContent = "We couldn't load the latest roles just now. The platforms below are always open.";

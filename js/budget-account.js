@@ -40,10 +40,12 @@
     flow = {
       id: q.get("id"), app: /^(web|pwa|windows|mac)$/.test(q.get("app") || "") ? q.get("app") : "web",
       back: q.get("back") === "desktop" ? "desktop" : "web", mode: q.get("mode") === "signin" ? "signin" : "signup",
+      then: q.get("then") === "invoices" ? "invoices" : "budget",
     };
     ssSet(FLOW_KEY, flow);
   }
   const desktop = flow.back === "desktop";
+  const HOME = flow.then === "invoices" ? "/invoices/" : "/budget/", PLACE = flow.then === "invoices" ? "your invoices" : "your budget";
   if (desktop) document.getElementById("logoLink").removeAttribute("href");
 
   async function post(path, body) {
@@ -59,7 +61,7 @@
   function card(html) { el.innerHTML = `<div class="acct__card">${html}</div>`; const f = el.querySelector("input:not([type=hidden]):not([readonly])"); if (f && !matchMedia("(pointer: coarse)").matches) f.focus(); }
   function fail(text) {
     card(`<div class="acct__icon acct__icon--bad">!</div><h1>That didn't work</h1><p class="bmuted">${esc(text)}</p>
-      <div class="bbtns"><button class="bbtn bbtn--ink" type="button" id="again">Try again</button>${desktop ? "" : `<a class="bbtn" href="/budget/">Back to the planner</a>`}</div>`);
+      <div class="bbtns"><button class="bbtn bbtn--ink" type="button" id="again">Try again</button>${desktop ? "" : `<a class="bbtn" href="${HOME}">Go back</a>`}</div>`);
     document.getElementById("again").addEventListener("click", choose);
   }
   const errBox = () => `<p class="oerr" role="alert" hidden></p>`;
@@ -274,8 +276,8 @@
         <p class="bmuted">You're signed in as <b>@${esc(account.username)}</b>. Go back to the Xolve Budget app: it carries on by itself in a few seconds. You can close this tab.</p>`);
     }
     try { localStorage.setItem(RESULT_KEY, JSON.stringify({ id: flow.id, account, isNew, at: Date.now() })); } catch (e) { /* storage blocked */ }
-    card(`<div class="acct__icon">✓</div><h1>${isNew ? "Welcome to Xolve" : "Welcome back"}, ${first}</h1><p class="bmuted">Taking you to your budget…</p>`);
-    setTimeout(() => location.replace("/budget/"), 700);
+    card(`<div class="acct__icon">✓</div><h1>${isNew ? "Welcome to Xolve" : "Welcome back"}, ${first}</h1><p class="bmuted">Taking you to ${PLACE}…</p>`);
+    setTimeout(() => location.replace(HOME), 700);
   }
 
   // ---------- start ----------
