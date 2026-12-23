@@ -643,6 +643,7 @@
           <li><b>We split it for you.</b> Tell us what you earn and what you're saving for. We share it between needs, wants, savings and investments, every month.</li>
           <li><b>One account for Xolve.</b> The same account works for the Budget Planner apps and the rest of Xolve.</li>
           <li><b>Free.</b> A monthly money tip only if you ask for one. <a href="/budget/privacy/">Privacy notice</a></li>
+          <li><b>Just need to send an invoice?</b> No account needed. <a href="${IS_DESKTOP ? "../invoices/index.html" : "/invoices/"}">Open the Invoice Maker</a></li>
         </ul>
       </section>`;
   }
@@ -5230,7 +5231,7 @@
     document.addEventListener("click", (e) => {
       const a = e.target.closest("a[href]"); if (!a) return;
       const href = a.getAttribute("href");
-      if (href.startsWith("#")) return;
+      if (href.startsWith("#") || href.startsWith("../")) return; // "../" stays inside the app
       e.preventDefault();
       openSite(href.startsWith("/") || /^https?:/.test(href) ? href : "/" + href);
     });
