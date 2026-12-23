@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22T21:27:55Z",
- "next": "2026-12-23T05:27:55Z",
+ "updated": "2026-12-23T05:59:43Z",
+ "next": "2026-12-23T13:59:43Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,48 @@
   }
  ],
  "gigs": [
+  {
+   "id": "alignerr-d8736bf0-e287-4122-af7a-1431994c290a",
+   "platform": "alignerr",
+   "title": "Chip Design Engineer",
+   "team": "Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-23",
+   "pay": "$100-150/hr",
+   "url": "https://www.alignerr.com/jobs/d8736bf0-e287-4122-af7a-1431994c290a",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-a0433ae5-c68a-41a5-9493-bb490c445c2e",
+   "platform": "alignerr",
+   "title": "Electrical Engineer",
+   "team": "Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-23",
+   "pay": "$90-120/hr",
+   "url": "https://www.alignerr.com/jobs/a0433ae5-c68a-41a5-9493-bb490c445c2e",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-e3cd2b88-e79c-4175-bb5f-3b85f50cba4d",
+   "platform": "alignerr",
+   "title": "Mechanical Engineer",
+   "team": "Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-23",
+   "pay": "$90-120/hr",
+   "url": "https://www.alignerr.com/jobs/e3cd2b88-e79c-4175-bb5f-3b85f50cba4d",
+   "countries": [],
+   "exclude": []
+  },
   {
    "countries": [
     "US"
@@ -4106,6 +4148,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoi-m3Y5GOIkDvptDlaSc&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "alignerr-cd7f6540-02a7-4074-8951-435e11772626",
+   "platform": "alignerr",
+   "title": "STEM Domain Expert: AI Scientific Reasoning Review",
+   "team": "Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-01",
+   "pay": "$75-90/hr",
+   "url": "https://www.alignerr.com/jobs/cd7f6540-02a7-4074-8951-435e11772626",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "alignerr-aa32c0ee-2f2a-41cd-b3ee-96ebccce8ff1",
    "platform": "alignerr",
    "title": "Health Domain Expert: AI Clinical Evaluation",
@@ -4116,20 +4172,6 @@
    "posted": "2026-12-01",
    "pay": "$75-90/hr",
    "url": "https://www.alignerr.com/jobs/aa32c0ee-2f2a-41cd-b3ee-96ebccce8ff1",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-cd7f6540-02a7-4074-8951-435e11772626",
-   "platform": "alignerr",
-   "title": "STEM Domain Expert: AI Scientific Reasoning Review",
-   "team": "Science",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-01",
-   "pay": "$75-90/hr",
-   "url": "https://www.alignerr.com/jobs/cd7f6540-02a7-4074-8951-435e11772626",
    "countries": [],
    "exclude": []
   },
@@ -6158,6 +6200,104 @@
    "posted": "2026-11-21",
    "pay": "$130/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABofvfl94SAaye36JOwo-t&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABofcigrTn7JN3rd9MdKRV",
+   "platform": "mercor",
+   "title": "Architecture, Landscape & Interior / Trade Show Design (Must own MacBook)",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-20",
+   "pay": "$40–$140/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABofcigrTn7JN3rd9MdKRV&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABofciengQ5SgzKihAqqm3",
+   "platform": "mercor",
+   "title": "Hardware Design (Mechanical CAD, CAE, BIM & PCB) (Must own MacBook)",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-20",
+   "pay": "$40–$140/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABofciengQ5SgzKihAqqm3&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABofcbkDgiIuoxe1ZAyZq4",
+   "platform": "mercor",
+   "title": "Astrophysics, High-Energy Physics & Plasma / Fluids (Must own MacBook)",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-20",
+   "pay": "$40–$140/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbkDgiIuoxe1ZAyZq4&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABofcbjm27drKp6eNLVJSx",
+   "platform": "mercor",
+   "title": "Creative, UI/UX & 3D Flagships (Must own MacBook)",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-20",
+   "pay": "$40–$140/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjm27drKp6eNLVJSx&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABofcbjoSEjWGfDGRHbLrd",
+   "platform": "mercor",
+   "title": "Chip Design (EDA, RTL, Analog & FPGA) (Must own MacBook)",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-20",
+   "pay": "$40–$140/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjoSEjWGfDGRHbLrd&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABofcbjsKip_XMQKdBCreP",
+   "platform": "mercor",
+   "title": "Biology, Bioinformatics & Medical Imaging (Must own MacBook)",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-20",
+   "pay": "$40–$140/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjsKip_XMQKdBCreP&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABofcbjXJZRlgupLdGTpgP",
+   "platform": "mercor",
+   "title": "Audio & Music Production (Must own MacBook)",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-20",
+   "pay": "$40–$140/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABofcbjXJZRlgupLdGTpgP&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "id": "turing-120491",
@@ -13037,20 +13177,6 @@
    "exclude": []
   },
   {
-   "id": "alignerr-cfa052f0-e721-4ec5-8d38-d697e534081b",
-   "platform": "alignerr",
-   "title": "Senior Software Engineer – AI Evaluation",
-   "team": "Software",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-05-28",
-   "pay": "$60-120/hr",
-   "url": "https://www.alignerr.com/jobs/cfa052f0-e721-4ec5-8d38-d697e534081b",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "countries": [
     "US"
    ],
@@ -13122,6 +13248,20 @@
    "countries": [
     "PT"
    ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-952ca34f-ddf2-4cbf-8ac2-bdc3750f628c",
+   "platform": "alignerr",
+   "title": "Senior Software Engineer — AI Evaluation & Benchmarks",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-05-13",
+   "pay": "$80-100/hr",
+   "url": "https://www.alignerr.com/jobs/952ca34f-ddf2-4cbf-8ac2-bdc3750f628c",
+   "countries": [],
    "exclude": []
   },
   {
@@ -13911,30 +14051,198 @@
    "exclude": []
   },
   {
-   "id": "alignerr-fd4697d4-e250-4d0a-b9e3-dbbe093d45db",
+   "id": "alignerr-b5156444-c517-4437-ae91-bd6f0c337618",
    "platform": "alignerr",
-   "title": "Formal Verification Scientist (Lean 4 & Mathlib)",
-   "team": "Science",
+   "title": "DevOps / IaC Engineer",
+   "team": "Software",
    "location": "Remote",
    "remote": true,
    "type": "gig",
    "posted": "2026-03-03",
-   "pay": "$170-200/hr",
-   "url": "https://www.alignerr.com/jobs/fd4697d4-e250-4d0a-b9e3-dbbe093d45db",
+   "pay": "$90-120/hr",
+   "url": "https://www.alignerr.com/jobs/b5156444-c517-4437-ae91-bd6f0c337618",
    "countries": [],
    "exclude": []
   },
   {
-   "id": "alignerr-f13bb2ae-ae6f-4857-b6d5-dfdfcadc1348",
+   "id": "alignerr-ed4dd323-2d54-4fc5-90c3-9a196bb5dc2e",
    "platform": "alignerr",
-   "title": "Mathematician (Foundations / Formalization)",
-   "team": "Science",
+   "title": "Software Engineer - Machine Learning",
+   "team": "Software",
    "location": "Remote",
    "remote": true,
    "type": "gig",
    "posted": "2026-03-03",
-   "pay": "$170-200/hr",
-   "url": "https://www.alignerr.com/jobs/f13bb2ae-ae6f-4857-b6d5-dfdfcadc1348",
+   "pay": "$90-120/hr",
+   "url": "https://www.alignerr.com/jobs/ed4dd323-2d54-4fc5-90c3-9a196bb5dc2e",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-d4e72406-684b-452b-ab70-e98e2b2bafb5",
+   "platform": "alignerr",
+   "title": "Software Engineer - Backend",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$90-120/hr",
+   "url": "https://www.alignerr.com/jobs/d4e72406-684b-452b-ab70-e98e2b2bafb5",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-a03f908c-b797-4008-bac7-e2598a2ebbef",
+   "platform": "alignerr",
+   "title": "Frontend JavaScript Engineer",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$60-90/hr",
+   "url": "https://www.alignerr.com/jobs/a03f908c-b797-4008-bac7-e2598a2ebbef",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-b028f20a-9991-436d-9507-b5d578e7f233",
+   "platform": "alignerr",
+   "title": "Python Engineer",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$60-90/hr",
+   "url": "https://www.alignerr.com/jobs/b028f20a-9991-436d-9507-b5d578e7f233",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-9fab29cf-f3f9-4b6d-bdb1-eb0a02b48fe6",
+   "platform": "alignerr",
+   "title": "Rust Engineer",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$60-90/hr",
+   "url": "https://www.alignerr.com/jobs/9fab29cf-f3f9-4b6d-bdb1-eb0a02b48fe6",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-1f724bda-f784-40ff-ac3b-7af97fb93e58",
+   "platform": "alignerr",
+   "title": "Full Stack Engineer",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$60-90/hr",
+   "url": "https://www.alignerr.com/jobs/1f724bda-f784-40ff-ac3b-7af97fb93e58",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-99529e4e-28fa-470d-b498-9a3f97ceb6a9",
+   "platform": "alignerr",
+   "title": "C# Infrastructure Engineer - Data Pipelines",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$50-75/hr",
+   "url": "https://www.alignerr.com/jobs/99529e4e-28fa-470d-b498-9a3f97ceb6a9",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-2028dbeb-a553-4da2-8d14-c1af0cf49cea",
+   "platform": "alignerr",
+   "title": "Lead Backend Engineer - AI Tooling",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$50-75/hr",
+   "url": "https://www.alignerr.com/jobs/2028dbeb-a553-4da2-8d14-c1af0cf49cea",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-60ab4744-d4d1-4127-9537-2c21e3428d8f",
+   "platform": "alignerr",
+   "title": "Systems Software Engineer - Machine Learning Ops",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$50-75/hr",
+   "url": "https://www.alignerr.com/jobs/60ab4744-d4d1-4127-9537-2c21e3428d8f",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-df6afca4-494d-4878-b663-19de053eb4b1",
+   "platform": "alignerr",
+   "title": "C++ Engineer - High Performance Computing (HPC)",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$50-75/hr",
+   "url": "https://www.alignerr.com/jobs/df6afca4-494d-4878-b663-19de053eb4b1",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-a7e2255d-7442-48ca-bc2c-0bce294d54eb",
+   "platform": "alignerr",
+   "title": "Rust Software Engineer - Distributed Systems",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$50-75/hr",
+   "url": "https://www.alignerr.com/jobs/a7e2255d-7442-48ca-bc2c-0bce294d54eb",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-98051bef-ff6b-4bf9-b32b-008413fa34b6",
+   "platform": "alignerr",
+   "title": "Material Science Expert (Masters/PhDs)",
+   "team": "Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$75-90/hr",
+   "url": "https://www.alignerr.com/jobs/98051bef-ff6b-4bf9-b32b-008413fa34b6",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-df2a7761-4957-44c2-bbb0-4e59f31ad305",
+   "platform": "alignerr",
+   "title": "Semiconductor Material Science (Masters/PhDs)",
+   "team": "Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$75-90/hr",
+   "url": "https://www.alignerr.com/jobs/df2a7761-4957-44c2-bbb0-4e59f31ad305",
    "countries": [],
    "exclude": []
   },
@@ -13967,20 +14275,6 @@
    "exclude": []
   },
   {
-   "id": "alignerr-b5156444-c517-4437-ae91-bd6f0c337618",
-   "platform": "alignerr",
-   "title": "DevOps / IaC Engineer",
-   "team": "Software",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-03-03",
-   "pay": "$90-120/hr",
-   "url": "https://www.alignerr.com/jobs/b5156444-c517-4437-ae91-bd6f0c337618",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "alignerr-06a5ce20-0a01-49a1-a939-e4c30b701ce5",
    "platform": "alignerr",
    "title": "Physicist, PhD",
@@ -13991,76 +14285,6 @@
    "posted": "2026-03-03",
    "pay": "$90-120/hr",
    "url": "https://www.alignerr.com/jobs/06a5ce20-0a01-49a1-a939-e4c30b701ce5",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-ed4dd323-2d54-4fc5-90c3-9a196bb5dc2e",
-   "platform": "alignerr",
-   "title": "Software Engineer - Machine Learning",
-   "team": "Software",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-03-03",
-   "pay": "$90-120/hr",
-   "url": "https://www.alignerr.com/jobs/ed4dd323-2d54-4fc5-90c3-9a196bb5dc2e",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-5467215a-e48e-4ba7-8a75-bff54b976566",
-   "platform": "alignerr",
-   "title": "Mathematician, PhD",
-   "team": "Science",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-03-03",
-   "pay": "$90-120/hr",
-   "url": "https://www.alignerr.com/jobs/5467215a-e48e-4ba7-8a75-bff54b976566",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-d4e72406-684b-452b-ab70-e98e2b2bafb5",
-   "platform": "alignerr",
-   "title": "Software Engineer - Backend",
-   "team": "Software",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-03-03",
-   "pay": "$90-120/hr",
-   "url": "https://www.alignerr.com/jobs/d4e72406-684b-452b-ab70-e98e2b2bafb5",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-9bf488f2-363c-4858-a48c-5f17faeedf50",
-   "platform": "alignerr",
-   "title": "Investment Strategy Analyst",
-   "team": "Business",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-03-03",
-   "pay": "$60-120/hr",
-   "url": "https://www.alignerr.com/jobs/9bf488f2-363c-4858-a48c-5f17faeedf50",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-d1ae0750-affc-443d-9365-ba0976499ab9",
-   "platform": "alignerr",
-   "title": "Quantitative Finance Forecasting Analyst",
-   "team": "Business",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-03-03",
-   "pay": "$60-120/hr",
-   "url": "https://www.alignerr.com/jobs/d1ae0750-affc-443d-9365-ba0976499ab9",
    "countries": [],
    "exclude": []
   },
@@ -14089,34 +14313,6 @@
    "posted": "2026-03-03",
    "pay": "$75-90/hr",
    "url": "https://www.alignerr.com/jobs/4f5fbcc9-e00f-40c2-9439-06a64bb8946b",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-a515e416-9db7-4ce0-9dbf-56eae30fea66",
-   "platform": "alignerr",
-   "title": "Mathematics Expert (Masters/PhDs)",
-   "team": "Science",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-03-03",
-   "pay": "$75-90/hr",
-   "url": "https://www.alignerr.com/jobs/a515e416-9db7-4ce0-9dbf-56eae30fea66",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-98051bef-ff6b-4bf9-b32b-008413fa34b6",
-   "platform": "alignerr",
-   "title": "Material Science Expert (Masters/PhDs)",
-   "team": "Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-03-03",
-   "pay": "$75-90/hr",
-   "url": "https://www.alignerr.com/jobs/98051bef-ff6b-4bf9-b32b-008413fa34b6",
    "countries": [],
    "exclude": []
   },
@@ -14159,48 +14355,6 @@
    "posted": "2026-03-03",
    "pay": "$75-90/hr",
    "url": "https://www.alignerr.com/jobs/88b270eb-20c6-4e3a-936d-297203ca4b75",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-df2a7761-4957-44c2-bbb0-4e59f31ad305",
-   "platform": "alignerr",
-   "title": "Semiconductor Material Science (Masters/PhDs)",
-   "team": "Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-03-03",
-   "pay": "$75-90/hr",
-   "url": "https://www.alignerr.com/jobs/df2a7761-4957-44c2-bbb0-4e59f31ad305",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-b028f20a-9991-436d-9507-b5d578e7f233",
-   "platform": "alignerr",
-   "title": "Python Engineer",
-   "team": "Software",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-03-03",
-   "pay": "$60-90/hr",
-   "url": "https://www.alignerr.com/jobs/b028f20a-9991-436d-9507-b5d578e7f233",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-9fab29cf-f3f9-4b6d-bdb1-eb0a02b48fe6",
-   "platform": "alignerr",
-   "title": "Rust Engineer",
-   "team": "Software",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-03-03",
-   "pay": "$60-90/hr",
-   "url": "https://www.alignerr.com/jobs/9fab29cf-f3f9-4b6d-bdb1-eb0a02b48fe6",
    "countries": [],
    "exclude": []
   },
@@ -14271,6 +14425,34 @@
    "posted": "2026-03-03",
    "pay": "$40-80/hr",
    "url": "https://www.alignerr.com/jobs/826d1eb3-240d-41d9-9e54-6abbce5f1358",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-9bf488f2-363c-4858-a48c-5f17faeedf50",
+   "platform": "alignerr",
+   "title": "Investment Strategy Analyst",
+   "team": "Business",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$60-120/hr",
+   "url": "https://www.alignerr.com/jobs/9bf488f2-363c-4858-a48c-5f17faeedf50",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-d1ae0750-affc-443d-9365-ba0976499ab9",
+   "platform": "alignerr",
+   "title": "Quantitative Finance Forecasting Analyst",
+   "team": "Business",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-03-03",
+   "pay": "$60-120/hr",
+   "url": "https://www.alignerr.com/jobs/d1ae0750-affc-443d-9365-ba0976499ab9",
    "countries": [],
    "exclude": []
   },
@@ -16182,6 +16364,81 @@
    "exclude": []
   },
   {
+   "id": "handshake-79a0ae9f-2034-414c-b77b-273d2345fe7f",
+   "platform": "handshake",
+   "title": "Senior Strategic Projects Lead, SWAT",
+   "team": "Handshake AI",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-23",
+   "url": "https://jobs.ashbyhq.com/handshake/79a0ae9f-2034-414c-b77b-273d2345fe7f",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-d78f0b3b-3e8b-4543-9259-0be72ef2f7b1",
+   "platform": "handshake",
+   "title": "Senior Engineering Manager, Forward Deployed Engineering",
+   "team": "Handshake AI",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-23",
+   "url": "https://jobs.ashbyhq.com/handshake/d78f0b3b-3e8b-4543-9259-0be72ef2f7b1",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mercor-63c60be0-6b52-4037-910f-dae8d21aa41d",
+   "platform": "mercor",
+   "title": "Data Partnerships Associate",
+   "team": "Engineering",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-22",
+   "url": "https://jobs.ashbyhq.com/mercor/63c60be0-6b52-4037-910f-dae8d21aa41d",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mercor-de35ed25-a5de-4999-81eb-64778261b99a",
+   "platform": "mercor",
+   "title": "Business Intelligence Engineer, Product",
+   "team": "Engineering",
+   "location": "New York City",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-22",
+   "url": "https://jobs.ashbyhq.com/mercor/de35ed25-a5de-4999-81eb-64778261b99a",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mercor-e2531265-c603-4b18-88eb-fd25f5437c04",
+   "platform": "mercor",
+   "title": "Data Partnerships Lead",
+   "team": "Engineering",
+   "location": "San Francisco",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-22",
+   "url": "https://jobs.ashbyhq.com/mercor/e2531265-c603-4b18-88eb-fd25f5437c04",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "turing-6301865004",
    "platform": "turing",
    "title": "Engineering Lead",
@@ -16197,6 +16454,21 @@
    "exclude": []
   },
   {
+   "id": "turing-6304770004",
+   "platform": "turing",
+   "title": "Product Owner, Client Data & Analytics",
+   "team": "",
+   "location": "New York, New York, United States",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-22",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6304770004",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "handshake-e9002936-cb1e-48d6-a2b3-29f415d82b1f",
    "platform": "handshake",
    "title": "Principal Engineer, De-identification",
@@ -16206,6 +16478,21 @@
    "type": "job",
    "posted": "2026-12-22",
    "url": "https://jobs.ashbyhq.com/handshake/e9002936-cb1e-48d6-a2b3-29f415d82b1f",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-a6509b12-2b8b-4337-89ca-ac2aed2ca7bd",
+   "platform": "handshake",
+   "title": "Head of Supply Operations, Professionals",
+   "team": "Handshake AI",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-22",
+   "url": "https://jobs.ashbyhq.com/handshake/a6509b12-2b8b-4337-89ca-ac2aed2ca7bd",
    "countries": [
     "US"
    ],
@@ -16362,21 +16649,6 @@
    "exclude": []
   },
   {
-   "id": "turing-6301666004",
-   "platform": "turing",
-   "title": "Forward Deployed Engineer",
-   "team": "",
-   "location": "Mumbai, Maharashtra, India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-12-18",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6301666004",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "id": "turing-6301629004",
    "platform": "turing",
    "title": "Forward Deployed Engineer",
@@ -16386,6 +16658,21 @@
    "type": "job",
    "posted": "2026-12-18",
    "url": "https://job-boards.greenhouse.io/turing/jobs/6301629004",
+   "countries": [
+    "IN"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-6301666004",
+   "platform": "turing",
+   "title": "Forward Deployed Engineer",
+   "team": "",
+   "location": "Mumbai, Maharashtra, India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-18",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6301666004",
    "countries": [
     "IN"
    ],
@@ -18426,21 +18713,6 @@
    "type": "job",
    "posted": "2026-11-05",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4750028005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "handshake-a9f89a81-db49-491a-a4ce-35b85b7f4b7f",
-   "platform": "handshake",
-   "title": "Enterprise Customer Success Manager",
-   "team": "Careers",
-   "location": "Remote (USA)",
-   "remote": true,
-   "type": "job",
-   "posted": "2026-11-04",
-   "url": "https://jobs.ashbyhq.com/handshake/a9f89a81-db49-491a-a4ce-35b85b7f4b7f",
    "countries": [
     "US"
    ],
@@ -20552,21 +20824,6 @@
    "type": "job",
    "posted": "2026-07-29",
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4718917005",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "handshake-a4d765fd-567b-4d27-b614-a2735af19f0a",
-   "platform": "handshake",
-   "title": "Enterprise Customer Success Manager",
-   "team": "Careers",
-   "location": "San Francisco, CA",
-   "remote": true,
-   "type": "job",
-   "posted": "2026-07-28",
-   "url": "https://jobs.ashbyhq.com/handshake/a4d765fd-567b-4d27-b614-a2735af19f0a",
    "countries": [
     "US"
    ],
