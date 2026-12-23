@@ -246,6 +246,58 @@
     try { localStorage.setItem(BRIEF_KEY, JSON.stringify(brief)); } catch (e) { /* ignore */ }
     openSite("/start/finance/?from=budget#order");
   }
+  // ----- E-invoicing and tax: when it reaches this business, from its own sales -----
+  // Nigeria only, so only for naira business budgets. The same dates are in js/tax.js: change both together.
+  const TAX_DATES = {
+    large: ["2025-11-01", "November 2025", "April 2026"], medium: ["2026-07-01", "1 July 2026", "January 2027"], small: ["2027-07-01", "1 July 2027", "January 2028"],
+  };
+  const isTaxPot = (c) => c.type === "pot" && /\btax|\bvat\b|lev(y|ies)/i.test(c.name);
+  function taxInfo() {
+    if (!S || book().kind !== "business" || cur() !== "NGN") return null;
+    const month1 = Math.round(avgIncome(thisMonth(), 3) || num(S.expected[S.book]));
+    if (!month1) return null;
+    const year = month1 * 12, [iso, start, enforced] = TAX_DATES[year > 5e9 ? "large" : year >= 1e9 ? "medium" : "small"];
+    const pot = bookCats().find(isTaxPot), row = pot && compute(thisMonth()).rows[pot.id];
+    return { sales: month1, year, start, enforced, live: todayStr() >= iso, small: year <= 1e8, pot, saved: row ? Math.max(0, row.avail) : 0, plan: row ? num(row.plan) : 0 };
+  }
+  function taxCard(where) {
+    const t = taxInfo(); if (!t) return "";
+    return `<div class="bcard2 btaxcard"><h3>🧾 E-invoicing ${t.live ? "is already your turn" : `reaches you on ${t.start}`}</h3>
+      <p class="bmuted">Your sales come to about <b>${money(t.year)}</b> a year. ${t.live ? `Businesses your size started on ${t.start}` : "That's when businesses your size start"}, and enforcement begins in ${t.enforced}. ${t.pot ? (t.saved > 0 ? `You have <b>${money(t.saved)}</b> put aside for tax.` : "Your tax pot is empty so far.") : "You don't have a tax pot yet."}</p>
+      <div class="bbtns"><button class="bbtn bbtn--ink" type="button" data-tax="${where}">Get tax-ready with Xolve →</button><button class="bbtn" type="button" data-do="taxpot">${t.pot ? "Open my tax pot" : "Start a tax pot"}</button></div></div>`;
+  }
+  // Take the sales figures to the E-Invoicing and Tax page. Sent only if they order and leave the box ticked.
+  function goTax(where) {
+    const t = S && !S.demo ? taxInfo() : null;
+    hello("upsell", { where: "tax-" + where });
+    if (!t) return openSite("/start/tax/");
+    const brief = { made: new Date().toISOString(), revenue: t.sales, text: [
+      `XOLVE BUDGET FIGURES FOR TAX SET-UP (${book().name.toUpperCase()}, NGN)`,
+      `Sales per month: ${money(t.sales)}`, `About ${money(t.year)} a year`, `E-invoicing starts: ${t.start}`,
+      `Put aside for tax: ${money(t.saved)}${t.plan ? ` (planning ${money(t.plan)} this month)` : ""}`, `Months recorded: ${monthsTracked()}`].join("\n") };
+    if (IS_DESKTOP) return openSite("/start/tax/?from=budget#tax=" + b64url(JSON.stringify(brief)));
+    try { localStorage.setItem("xolve-tax-brief", JSON.stringify(brief)); } catch (e) { /* storage blocked */ }
+    openSite("/start/tax/?from=budget");
+  }
+  // The tax pot, pointed at; or how to start one.
+  function openTaxPot() {
+    const pot = bookCats().find(isTaxPot);
+    coach([pot ? { v: "pots", s: `[data-pot="${pot.id}"]`, ic: "🧾", t: "This is your tax pot", b: "Set a <b>Target</b> and a <b>Due</b> date, then press <b>Save</b>. We'll tell you how much to put in each month." }
+      : { v: "pots", s: ".bcard2:has(#newPot)", ic: "🧾", t: "Start a tax pot here", b: "Type <b>Tax</b> and press <b>Add pot</b>. Then put a little in from every sale, so the bill never catches you out." }], { last: "Got it ✓" });
+  }
+  // Arriving from the tax page (/budget/?go=tax). Remembered in this tab while someone signs up first.
+  const GO_KEY = "xolve-budget-go";
+  function takeGo() {
+    let go = "";
+    try { if (new URLSearchParams(location.search).get("go") === "tax") { sessionStorage.setItem(GO_KEY, "tax"); history.replaceState(null, "", location.pathname + location.hash); } go = sessionStorage.getItem(GO_KEY) || ""; } catch (e) { /* storage blocked */ }
+    if (go !== "tax" || !ACCOUNT) return;
+    try { sessionStorage.removeItem(GO_KEY); } catch (e) { /* storage blocked */ }
+    if (!S) { START.who = "business"; START.goals = { tax: { way: "c" } }; render(); toast("We've picked tax as a goal for you. Start with your sales."); return; }
+    const biz = S.books.find((b) => b.kind === "business");
+    if (!biz) { view = "settings"; render(); toast("Tax is kept with your business money. Add a business budget here first."); return; }
+    if (S.book !== biz.id) { S.book = biz.id; save(); render(); }
+    openTaxPot();
+  }
   const modelPrice = () => {
     const P = window.XolvePricing;
     const amt = P && S && SYM[S.currency] ? P.label("finance", { plain: true, cur: S.currency }) : "";
@@ -1892,6 +1944,7 @@
             </label>
           </div>
           ${p && p.left > 0 ? `<p class="bmuted" style="margin-top:10px">Save <b>${money(p.monthly)}</b> a month for ${p.monthsLeft} month${p.monthsLeft === 1 ? "" : "s"}${p.due ? " to be ready by " + mLabel(p.due, true) : ""}.</p>` : p ? `<p class="bmuted" style="margin-top:10px">✓ Ready.</p>` : ""}
+          ${isTaxPot(c) && taxInfo() ? `<p class="bsmall" style="margin-top:8px">🧾 E-invoicing ${taxInfo().live ? "is already your turn" : `reaches you on ${taxInfo().start}`}. <button type="button" class="blink" data-tax="pots">Get ready →</button></p>` : ""}
           <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="submit">Save</button>${p && p.monthly ? `<button class="bbtn bbtn--sm" type="button" data-fund="${c.id}" data-amt="${p.monthly}">Plan ${money(p.monthly)} this month</button>` : ""}</div>
         </form>`;
       }).join("")}
@@ -2038,6 +2091,7 @@
         ${plus ? `<div class="bcard2"><h3>🔭 Your long-range forecast</h3><p class="bmuted">Up to 3 years ahead, with good and tough years and danger-month warnings.</p><div class="bbtns"><button class="bbtn bbtn--ink" type="button" data-view="forecast">Look further ahead</button></div></div>`
           : `<div class="bcard2 bcf__plus"><p class="kicker">✨ ${isBiz ? "Business Plus" : "Budget Plus"}</p><h3>${lowAhead ? `Cash dips in ${MONTHS[Number(lowAhead.m.slice(5)) - 1]}. What happens after?` : "You've seen 3 months. See 36."}</h3><p class="bmuted">A forecast that learns from your own records, shows a good year and a tough year, and warns you months before cash runs short, so you can act while it's still easy.</p><div class="bbtns"><button class="bbtn bbtn--neon" type="button" data-plus="cashflow">See what you get</button></div></div>`}
         <div class="bcard2"><h3>📈 A Financial Model</h3><p class="bmuted">For a loan, investors or a big decision: profit and loss, balance sheet and cash flow, built by Xolve from your real figures and ready for a bank.${modelPrice() ? ` <b>${esc(modelPrice())}</b>` : ""}</p><div class="bbtns"><button class="bbtn" type="button" data-model="cashflow">Get my Financial Model →</button></div></div>
+        ${taxCard("cashflow")}
         ${isBiz ? `<div class="bcard2"><h3>🧾 Accounting Advisory</h3><p class="bmuted">Xolve reviews your budget lines and tells you how to treat each one in your books: running cost or asset, what's tax-deductible, VAT, depreciation, and how it shows in your accounts.</p>
           <div class="bbtns">${advisory ? `<a class="bbtn bbtn--ink" href="mailto:get.xolutions@gmail.com?subject=${encodeURIComponent("Accounting Advisory request (@" + (ACCOUNT ? ACCOUNT.username : "") + ")")}">Ask about my budget lines</a><span class="bsmall bmuted">Included in your plan</span>` : `<button class="bbtn" type="button" data-upgrade="business-plus">Included with Business plans</button>`}</div></div>` : ""}
       </div>`;
@@ -2205,6 +2259,7 @@
       `Cash today: ${money(inp.cash)}`,
       `${bk.kind === "business" ? "Sales" : "Money in"} per month: ${money(inp.income)} (growth assumed ${inp.growth}% a year)`,
       `Price rises assumed: ${inp.inflation}% a year`,
+      ...((t) => (t ? [`E-invoicing: ${t.live ? "started" : "starts"} ${t.start}; ${money(t.saved)} put aside for tax`] : []))(taxInfo()),
       "Monthly costs by group:",
       ...byGroup.map((x) => `  - ${x.group}: ${money(x.monthly)}`),
       ...cats.filter((c) => c.type === "pot" && num(c.target)).map((c) => `  - Big payment: ${c.name} ${money(num(c.target))}${c.due ? " due " + mLabel(potDue(c, m)) : ""}`),
@@ -2355,6 +2410,7 @@
           <h3>✨ More from Xolve</h3>
           <ul class="blist">
             <li><b>Financial Model</b><span class="bamt bsmall">${esc(modelPrice())}</span><span class="bsub"><span>For a loan, investors or a big decision, built from your real figures.</span><span><button type="button" data-model="settings-model">Get started</button></span></span></li>
+            <li><b>E-Invoicing and Tax Set-up</b><span class="bamt bsmall"></span><span class="bsub"><span>For businesses in Nigeria: know your date, get set up, and feed clean sales into your Financial Model.</span><span><button type="button" data-tax="settings">Check my date</button></span></span></li>
             <li><b>Ledger Terminal</b><span class="bamt bsmall"></span><span class="bsub"><span>Stock, sales, receipts and who owes you, for a business that has outgrown a budget.</span><span><button type="button" data-site="/start/ledger/">Learn more</button></span></span></li>
             <li><b>Budget Plus</b><span class="bamt bsmall">${esc(planOf() === "free" ? (window.XolvePricing && window.XolvePricing.amount ? "From " + money(window.XolvePricing.amount("budgetPersonal", S.currency), S.currency) + "/month" : "") : PLAN_NAMES[planOf()])}</span><span class="bsub"><span>A money plan made from your own figures, monthly check-ins from the Xolve team, and business reports and tax set-asides for businesses.</span><span><button type="button" data-upgrade="">${planOf() === "free" ? "See plans" : "Change plan"}</button></span></span></li>
           </ul>
@@ -4676,6 +4732,7 @@
         ${todo.length ? `<ul class="btodo">${todo.map(([ic, t, s, act, btn]) => `<li><span class="btodo__i" aria-hidden="true">${ic}</span><div><b>${t}</b><small>${s}</small></div><button type="button" class="bbtn bbtn--sm bbtn--ink" data-do="${act}">${btn}</button></li>`).join("")}</ul>`
           : `<p class="bok">✅ All good. Keep recording money as it comes and goes.</p>`}
       </section>
+      ${isNow && !fresh ? taxCard("home") : ""}
       ${isMember() ? `<section class="bsec"><h3>Your ${planShort()} tools</h3>${memberToolsHtml()}</section>` : ""}
       ${isFree() ? plusNudge("home", "Get more from your budget", `See up to 3 years ahead, back up automatically and get your own money plan${plusPerDay() ? `, for about ${plusPerDay()} a day` : ""}.`, "See Budget Plus") : ""}
       <section class="bsec"><h3>What would you like to do?</h3>
@@ -4693,6 +4750,7 @@
     if (act === "show-left") { S.sawLeft = 1; save(); return coach([
       { v: "plan", s: ".bsimple .bgrp, #planGroups", ic: "👀", t: "Find the word “left”", b: "It's what you can still spend on each thing this month. Look here before you buy, not after." },
       { v: "plan", s: ".bhero .bstat--ink", ic: "📆", t: "Or just use this number", b: "Stay under it each day and your plan holds." }], { onDone: () => { view = "home"; render(); }, last: "Got it ✓" }); }
+    if (act === "taxpot") return openTaxPot();
     if (act === "add-in") return openAdd(null, { kind: "in" });
     if (act === "import") { if (S.demo) return toast("Start your own budget first, then bring yours in."); return openImport(); }
     if (act === "export") return openExport();
@@ -4996,6 +5054,7 @@
     if (e.target.closest("[data-member]")) { openMember(); return; }
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.model) { goModel(b.dataset.model); return; }
+    if (b.dataset.tax) { goTax(b.dataset.tax); return; }
     if (b.dataset.acct) { openAccount(b.dataset.acct); return; }
     if (b.dataset.mode) { if ((b.dataset.mode === "simple") !== !!splitOf()) setMode(b.dataset.mode); return; }
     if (b.hasAttribute("data-split-edit")) { openSplitEditor(); return; }
@@ -5125,6 +5184,7 @@
   if (IS_DESKTOP && !ACCOUNT) watchDesktopSignin();
   // Back from paying on Paystack's page?
   ready.then(() => takePaymentReturn());
+  ready.then(() => setTimeout(takeGo, 50));
   // Backup and sync: pick up changes from other devices on opening and when coming back to the planner; save before leaving.
   if (syncOn()) ready.then(() => pullSync(true));
   window.addEventListener("focus", () => { if (syncOn() && Date.now() - pulledAt > 60000) pullSync(); });

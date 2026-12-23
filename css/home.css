@@ -476,3 +476,22 @@
   .top__nav a { font-size: 13.5px; }
   .top__vyx-go { display: none; }
 }
+
+/* E-Invoicing and Tax card, and the strip that joins the money Xolutions */
+.tx-doc { fill: #1C1F23; stroke: #3A3F45; stroke-width: 1.5; }
+.tx-rows rect { fill: #3A3F45; transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); transition: transform .6s cubic-bezier(.2, .7, .1, 1); }
+.tx-rows rect:nth-child(2) { transition-delay: .1s; } .tx-rows rect:nth-child(3) { transition-delay: .18s; } .tx-rows rect:nth-child(4) { transition-delay: .26s; } .tx-rows rect:nth-child(5) { transition-delay: .36s; }
+.tx-rows .tx-total { fill: #1F8F55; }
+.is-in .tx-rows rect { transform: none; }
+.tx-seal { fill: var(--neon); }
+.tx-tick { fill: none; stroke: #0A0A0A; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .5s .7s; }
+.is-in .tx-tick { stroke-dashoffset: 0; }
+.xflow { margin-top: 24px; padding: 28px 30px; background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; }
+.xflow h3 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.03em; }
+.xflow ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; counter-reset: f; }
+.xflow__s { counter-increment: f; display: grid; gap: 6px; align-content: start; justify-items: start; padding: 18px 20px; background: var(--surface); border-radius: 14px; border-top: 4px solid var(--neon); }
+.xflow__s b { font-size: 18px; }
+.xflow__s b::before { content: counter(f) " · "; }
+.xflow__s p { color: #2A2E33; font-size: 15.5px; }
+@media (max-width: 860px) { .xflow { padding: 22px 18px; } .xflow ol { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .tx-rows rect, .tx-tick { transform: none; stroke-dashoffset: 0; transition: none; } }

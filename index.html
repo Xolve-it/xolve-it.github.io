@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/home.css?v=12">
+<link rel="stylesheet" href="/css/home.css?v=13">
 <link rel="stylesheet" href="/css/bulb.css?v=2">
 <!-- Intro: the logo "switches on" once per visit (skipped with reduced motion). The class is set here so nothing flashes first. -->
 <script>
@@ -162,7 +162,7 @@
     </div>
 
     <nav class="xjump" aria-label="Xolution types">
-      <a href="#fin"><span class="xbadge xbadge--fin">Fin</span> 2 Fin Xolutions</a>
+      <a href="#fin"><span class="xbadge xbadge--fin">Fin</span> 4 Fin Xolutions</a>
       <a href="#tech"><span class="xbadge xbadge--tech">Tech</span> 4 Tech Xolutions</a>
       <a href="#vyxen"><span class="xbadge xbadge--vyx">Vyxen</span> Fashion Xolutions</a>
     </nav>
@@ -304,7 +304,59 @@
           <p class="xol__note">Free to use.</p>
         </div>
       </article>
+      <!-- E-Invoicing and Tax Set-up Xolution -->
+      <article class="xol xol--v" id="tax" data-spot>
+        <div class="xol__viz xol__viz--tax" aria-hidden="true">
+          <svg viewBox="0 0 320 150">
+            <rect class="tx-doc" x="70" y="12" width="118" height="126" rx="8"/>
+            <g class="tx-rows">
+              <rect x="84" y="28" width="52" height="9" rx="3"/><rect x="84" y="50" width="90" height="7" rx="3"/>
+              <rect x="84" y="66" width="76" height="7" rx="3"/><rect x="84" y="82" width="84" height="7" rx="3"/>
+              <rect class="tx-total" x="84" y="108" width="90" height="14" rx="4"/>
+            </g>
+            <circle class="tx-seal" cx="222" cy="75" r="28"/>
+            <path class="tx-tick" d="M209 76 L219 86 L236 65" pathLength="100"/>
+          </svg>
+        </div>
+        <div class="xol__body">
+          <div class="xol__head">
+            <span class="xol__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+            </span>
+            <div>
+              <p class="xol__tag">Fin Xolution · New</p>
+              <h3>E-Invoicing and Tax Set-up</h3>
+            </div>
+          </div>
+          <p class="xol__problem">Electronic invoices are coming to every size of business in Nigeria, and nobody has explained what you need to do.</p>
+          <ul class="ticks">
+            <li>See your own start date in ten seconds, from your sales</li>
+            <li>A Readiness Check: what applies to you, what's missing, what's next</li>
+            <li>Accredited invoicing software, set up with you</li>
+            <li>Training for you and your staff</li>
+            <li>Monthly support, so rejected invoices get fixed</li>
+            <li>Works with your Budget Planner and Financial Model</li>
+          </ul>
+          <p class="xol__who"><b>Built for</b> growing businesses in Nigeria, their suppliers, and professional firms of any size.</p>
+          <p class="xol__price">Readiness Check <span data-price="taxCheck"></span></p>
+          <div class="xol__ctas">
+            <a class="btn btn--ink" href="/start/tax/">Xolve my tax set-up <span aria-hidden="true">→</span></a>
+            <a class="link" href="/start/tax/#check">When is it my turn?</a>
+          </div>
+          <p class="xol__note">You or an accredited tax agent file the returns. We get everything ready.</p>
+        </div>
+      </article>
     </div>
+
+    <!-- How the money Xolutions feed each other -->
+    <section class="xflow" aria-labelledby="xflowT">
+      <h3 id="xflowT">One set of figures, carried all the way through.</h3>
+      <ol>
+        <li class="xflow__s"><b>Plan it</b><p>Budget Planner puts tax aside from every sale.</p><a class="link" href="/budget/?go=tax">Put tax aside</a></li>
+        <li class="xflow__s"><b>Get it right</b><p>E-Invoicing and Tax turns those sales into proper invoices.</p><a class="link" href="/start/tax/">Get tax-ready</a></li>
+        <li class="xflow__s"><b>Grow with it</b><p>Your Financial Model is built on sales a bank can check.</p><a class="link" href="/start/finance/?from=tax#order">Build my model</a></li>
+      </ol>
+    </section>
     </div>
 
     <!-- ===== TECH XOLUTIONS ===== -->
@@ -733,6 +785,7 @@
         <div class="contact__ctas">
           <a class="btn btn--neon" href="/start/finance/">Financial Modelling <span aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="/start/ledger/">Ledger Terminal <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/start/tax/">E-Invoicing and Tax <span aria-hidden="true">→</span></a>
         </div>
         <p class="contact__group"><span class="xbadge xbadge--tech">Tech</span> Get a free quote</p>
         <div class="contact__ctas">
@@ -777,6 +830,7 @@
         <a href="/start/finance/">Financial Modelling</a>
         <a href="/start/ledger/">Ledger Terminal</a>
         <a href="/budget/">Budget Planner</a>
+        <a href="/start/tax/">E-Invoicing and Tax</a>
       </nav>
       <nav class="foot__nav" aria-label="Tech Xolutions">
         <b>Tech Xolutions</b>
@@ -813,7 +867,7 @@
 <script src="/js/bulb.js"></script>
 <script src="/js/xhero.js?v=2"></script>
 <script src="/js/home.js?v=3"></script>
-<script src="/js/pricing.js?v=6"></script>
-<script src="/js/xcards.js?v=1"></script>
+<script src="/js/pricing.js?v=7"></script>
+<script src="/js/xcards.js?v=2"></script>
 </body>
 </html>

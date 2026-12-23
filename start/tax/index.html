@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The GitHub Pages copy forwards visitors to the main Cloudflare address (some mobile carriers block GitHub Pages). -->
+<script>if (location.hostname === "xolve-it.github.io") location.replace("https://xolve-it.pages.dev" + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Invoicing and Tax Set-up — Xolve</title>
+<meta name="description" content="Find out when e-invoicing reaches your Nigerian business, then let Xolve set you up, train your team and stay on hand every month.">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="E-Invoicing and Tax Set-up — Xolve">
+<meta property="og:description" content="Know your date. Get set up. Keep it running.">
+<meta property="og:image" content="https://xolve-it.pages.dev/og-image-1200x630.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/brief.css">
+<link rel="stylesheet" href="/css/order.css?v=3">
+<link rel="stylesheet" href="/css/bulb.css">
+<link rel="stylesheet" href="/css/plans.css?v=2">
+<link rel="stylesheet" href="/css/tax.css?v=1">
+</head>
+<body class="brief-page">
+
+<header class="top" data-xfield="compact">
+  <div class="wrap top__inner">
+    <a class="top__logo" href="/" aria-label="Xolve home">
+      <img src="/assets/brand/xolve-wordmark-reversed.svg" alt="Xolve" width="120" height="40">
+    </a>
+    <span class="top__title">Fin Xolution · E-Invoicing and Tax</span>
+    <a class="top__back" href="/#fin">← All Xolutions</a>
+  </div>
+</header>
+
+<main class="wrap brief" id="main">
+  <div class="brief__intro">
+    <p class="kicker">E-Invoicing and Tax Set-up</p>
+    <h1>Get tax-ready before the deadline finds you.</h1>
+    <p class="section__lead">Nigeria is moving businesses to electronic invoices, group by group. We'll tell you when it's your turn, set you up, train your team and stay on hand. No jargon, no panic.</p>
+  </div>
+
+  <!-- When is it my turn? -->
+  <section class="txcheck" id="check" aria-labelledby="checkT">
+    <h2 id="checkT">When is it my turn?</h2>
+    <p class="txcheck__fill" id="txFill" hidden></p>
+    <form id="txForm" class="txcheck__f" novalidate>
+      <label class="ofield">About how much do customers pay you in a month?
+        <span class="txmoney"><b aria-hidden="true">₦</b><input id="txSales" inputmode="numeric" autocomplete="off" placeholder="e.g. 2,500,000"></span>
+        <span class="ohelp">A rough figure is fine. It stays on this device.</span>
+      </label>
+      <div class="ofield">Do you mainly sell a professional service?
+        <div class="ochips" role="radiogroup" aria-label="Do you mainly sell a professional service?">
+          <label class="ochip"><input type="radio" name="pro" value="no" checked><span>No</span></label>
+          <label class="ochip"><input type="radio" name="pro" value="yes"><span>Yes</span></label>
+        </div>
+        <span class="ohelp">For example legal, accounting or consulting work.</span>
+      </div>
+    </form>
+    <div class="txout" id="txOut" aria-live="polite"></div>
+    <details class="txdates">
+      <summary>See every date</summary>
+      <table>
+        <thead><tr><th>Yearly sales</th><th>E-invoicing starts</th><th>Enforcement starts</th></tr></thead>
+        <tbody>
+          <tr data-band="large"><td>Above ₦5 billion</td><td>November 2025</td><td>April 2026</td></tr>
+          <tr data-band="medium"><td>₦1 billion to ₦5 billion</td><td>1 July 2026</td><td>January 2027</td></tr>
+          <tr data-band="small"><td>Below ₦1 billion</td><td>1 July 2027</td><td>January 2028</td></tr>
+        </tbody>
+      </table>
+      <p class="ohelp">Dates from the Nigeria Revenue Service's February 2026 notice, as <a href="https://sovos.com/regulatory-updates/vat/nigeria-nrs-publishes-e-invoicing-timeline/" target="_blank" rel="noopener">reported by Sovos</a>. They can change, so we check again before we start with you.</p>
+    </details>
+  </section>
+
+  <!-- Packages -->
+  <h2 class="txh">Pick where you want to start</h2>
+  <p class="txlead">Not sure? Start with the Readiness Check. Its price comes off your set-up.</p>
+  <div class="plans" id="plans">
+    <article class="plan" data-pack="check">
+      <h2>Readiness Check</h2><p class="plan__for">Know where you stand</p>
+      <p class="plan__price"><b data-price="taxCheck" data-plain></b></p>
+      <ul>
+        <li>What applies to your business, in plain words</li>
+        <li>What you already have, and what's missing</li>
+        <li>A simple plan with dates</li>
+        <li>Taken off the price if you go on to set-up</li>
+      </ul>
+      <a class="btn btn--outline" href="?plan=check#order">Check my business</a>
+    </article>
+    <article class="plan plan--star" data-pack="setup">
+      <p class="plan__tag">Done with you</p>
+      <h2>Set-up and Training</h2><p class="plan__for">From paper to electronic invoices</p>
+      <p class="plan__price"><span>From </span><b data-price="taxSetup" data-plain></b></p>
+      <ul>
+        <li>Help with your Tax ID and registration, if you need them</li>
+        <li>Invoicing software from an accredited provider, set up with you</li>
+        <li>Your customers and products loaded in</li>
+        <li>Training for you and your staff</li>
+        <li>We sit with you for your first real invoices</li>
+      </ul>
+      <a class="btn btn--neon" href="?plan=setup#order">Set me up</a>
+    </article>
+    <article class="plan" data-pack="care">
+      <h2>Monthly Support</h2><p class="plan__for">Somebody to call</p>
+      <p class="plan__price"><span>From </span><b data-price="taxCare" data-plain></b></p>
+      <ul>
+        <li>Your invoices checked every month</li>
+        <li>Rejected invoices found and fixed</li>
+        <li>Records tidy and ready for whoever files your returns</li>
+        <li>A reminder before each due date</li>
+      </ul>
+      <a class="btn btn--outline" href="?plan=care#order">Keep me on track</a>
+    </article>
+  </div>
+  <p class="plnote">Software subscriptions and any official fees are separate. We'll show you those costs before you agree to anything.</p>
+
+  <!-- The three that work as one -->
+  <section class="txflow" aria-labelledby="flowT">
+    <h2 class="txh" id="flowT">One set of figures. Three jobs done.</h2>
+    <p class="txlead">Type your sales once, and carry them from one Xolution to the next.</p>
+    <ol class="txflow__g">
+      <li class="plan">
+        <p class="txflow__n">1 · Plan it</p>
+        <h3>Budget Planner</h3>
+        <p>Put tax aside from every sale, so the money is there when the bill comes. Your sales then fill in the date checker above.</p>
+        <a class="btn btn--outline" href="/budget/?go=tax">Put tax aside, free</a>
+      </li>
+      <li class="plan txflow__here">
+        <p class="txflow__n">2 · Get it right</p>
+        <h3>E-Invoicing and Tax</h3>
+        <p>Every sale gets a proper invoice, and VAT is kept apart from the money that's really yours.</p>
+        <a class="btn btn--neon" href="#order">Get tax-ready</a>
+      </li>
+      <li class="plan">
+        <p class="txflow__n">3 · Grow with it</p>
+        <h3>Financial Model</h3>
+        <p>Clean invoices become sales history a bank or investor can check. We build the model on it, with tax already counted.</p>
+        <a class="btn btn--outline" href="/start/finance/?from=tax#order" data-to-model>Build my model</a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="obox" id="order" data-xolution="tax"></section>
+
+  <details class="more" id="more">
+    <summary>More details (optional)</summary>
+    <p class="more__lead">Answer any of these if you like. Skip the rest; we'll cover them on a short call.</p>
+    <form class="bform" id="taxForm" novalidate data-brief data-key="xolve-tax-details-v1" data-title="E-INVOICING AND TAX DETAILS">
+      <fieldset class="bcard">
+        <legend><span class="bcard__n">1</span> Your business</legend>
+        <div class="grid2">
+          <label class="field">Business name
+            <input name="org" autocomplete="organization">
+          </label>
+          <label class="field">What does it do?
+            <input name="about" placeholder="e.g. wholesale, logistics, consulting">
+          </label>
+        </div>
+        <p class="help help--gap">Who do you sell to?</p>
+        <div class="chips" data-q="Sells to">
+          <label class="chipbox"><input type="checkbox" name="buyers" value="Everyday customers"><span>Everyday customers</span></label>
+          <label class="chipbox"><input type="checkbox" name="buyers" value="Other businesses"><span>Other businesses</span></label>
+          <label class="chipbox"><input type="checkbox" name="buyers" value="Large companies"><span>Large companies</span></label>
+          <label class="chipbox"><input type="checkbox" name="buyers" value="Government"><span>Government</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="bcard">
+        <legend><span class="bcard__n">2</span> Where are you now?</legend>
+        <p class="help">What do you already have?</p>
+        <div class="chips" data-q="Already has">
+          <label class="chipbox"><input type="checkbox" name="has" value="Business registered (CAC)"><span>Registered business (CAC)</span></label>
+          <label class="chipbox"><input type="checkbox" name="has" value="Tax ID"><span>Tax ID</span></label>
+          <label class="chipbox"><input type="checkbox" name="has" value="VAT registration"><span>VAT registration</span></label>
+          <label class="chipbox"><input type="checkbox" name="has" value="An accountant or tax agent"><span>An accountant or tax agent</span></label>
+          <label class="chipbox"><input type="checkbox" name="has" value="Not sure"><span>Not sure</span></label>
+        </div>
+        <p class="help help--gap">How do you write invoices today?</p>
+        <div class="chips" data-q="Invoices today">
+          <label class="chipbox"><input type="radio" name="invoices" value="By hand or receipt book"><span>By hand</span></label>
+          <label class="chipbox"><input type="radio" name="invoices" value="Word, Excel or PDF"><span>Word, Excel or PDF</span></label>
+          <label class="chipbox"><input type="radio" name="invoices" value="Accounting or POS software"><span>Accounting or POS software</span></label>
+          <label class="chipbox"><input type="radio" name="invoices" value="No invoices yet"><span>No invoices yet</span></label>
+        </div>
+        <label class="field field--gap">If you use software, which one?
+          <input name="software" placeholder="e.g. Zoho Books, QuickBooks, Sage">
+        </label>
+      </fieldset>
+      <fieldset class="bcard">
+        <legend><span class="bcard__n">3</span> What else would help?</legend>
+        <div class="chips" data-q="Also interested in">
+          <label class="chipbox"><input type="checkbox" name="also" value="A Financial Model built from my invoices"><span>A Financial Model from my invoices</span></label>
+          <label class="chipbox"><input type="checkbox" name="also" value="A business budget with tax set aside"><span>A business budget with tax set aside</span></label>
+          <label class="chipbox"><input type="checkbox" name="also" value="A Ledger Terminal for stock and sales"><span>A Ledger Terminal for stock and sales</span></label>
+        </div>
+      </fieldset>
+    </form>
+  </details>
+
+  <h2 class="txh">Straight answers</h2>
+  <div class="txfaq">
+    <details><summary>Will Xolve file my tax returns?</summary><p>No. By law, returns are filed by you or by an accredited tax agent, and Xolve isn't one. We get your invoices and records in order, so filing is quick for whoever does it.</p></details>
+    <details><summary>My business is very small. Do I need this?</summary><p>Maybe not yet. If your yearly sales are ₦100 million or less and your fixed assets are ₦250 million or less, you don't have to register for VAT or charge it, unless you sell professional services. How e-invoicing will treat businesses in that group isn't fully clear yet. Ask us, and if you don't need us, we'll say so.</p></details>
+    <details><summary>I sell to a big company. Does that change things?</summary><p>It can. Big companies are already on electronic invoices, and may ask their suppliers for the same. Being ready early makes you easier to buy from.</p></details>
+    <details><summary>Is Xolve the software?</summary><p>No. The software comes from providers on the <a href="https://mbs.gov.ng/service-providers-directory" target="_blank" rel="noopener">official directory</a>, and the account is in your name. If you already use one that works, we'll set that up instead.</p></details>
+    <details><summary>What will you never ask me for?</summary><p>Your passwords, card PIN or one-time codes. You type those yourself, on your own device.</p></details>
+  </div>
+  <p class="plnote">General information, not tax advice. A chartered tax practitioner can confirm what applies to your business.</p>
+</main>
+
+<footer class="foot foot--slim" data-xfield>
+  <div class="wrap foot__base">
+    <span>Xolve · Every problem has a Xolution.</span>
+    <a href="mailto:get.xolutions@gmail.com?subject=E-Invoicing%20and%20Tax">Questions or support: get.xolutions@gmail.com</a>
+  </div>
+</footer>
+
+<script src="/js/pricing.js?v=7"></script>
+<script src="/js/tax.js?v=1"></script>
+<script src="/js/brief.js?v=2"></script>
+<script src="/js/order.js?v=9"></script>
+<script src="/js/xfield.js?v=3"></script>
+<script src="/js/bulb.js?v=2"></script>
+<script src="/js/xcards.js?v=2"></script>
+</body>
+</html>

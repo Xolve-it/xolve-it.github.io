@@ -29,6 +29,11 @@
     website: { NGN: 15000, was: { NGN: 35000 }, USD: 249, GBP: 199, EUR: 229 },
     care:    { NGN: 3000,  was: { NGN: 5000 },  USD: 19,  GBP: 15,  EUR: 17,  per: "month" },
     cloud:   { NGN: 10000, was: { NGN: 20000 }, USD: 149, GBP: 119, EUR: 139 },
+    // E-Invoicing and Tax Set-up: only for businesses in Nigeria, so naira only (every visitor sees naira).
+    // "flat" = one fixed price, shown without "From".
+    taxCheck: { NGN: 10000, flat: true },
+    taxSetup: { NGN: 75000 },
+    taxCare:  { NGN: 20000, per: "month" },
     // Budget Plus (Budget Planner subscriptions): price a month, and "yr" = price for a whole year.
     // The Business Pro tiers include Financial Models.
     budgetPersonal:   { NGN: 1000,  USD: 2,  GBP: 2,  EUR: 2,  per: "month", yr: { NGN: 10000,  USD: 20,  GBP: 16,  EUR: 18 } },
@@ -55,15 +60,18 @@
     return SYMBOL[cur] + Math.round(amount).toLocaleString("en-US");
   }
 
+  // Naira-only prices stay in naira whatever the visitor's currency.
+  const curFor = (p, cur) => (p[cur] == null ? "NGN" : cur);
   const wasOf = (p, cur) => (p.was && p.was[cur] > p[cur] ? p.was[cur] : 0);
 
   /** Plain text, e.g. "From ₦10,000* (launch offer, usually ₦25,000)" or "From $199*". */
   function label(key, { plain = false, cur = currency } = {}) {
     const p = PRICES[key];
     if (!p || !cur) return "";
+    cur = curFor(p, cur);
     const per = p.per ? `/${p.per}` : "";
     const amount = format(p[cur], cur) + per;
-    if (plain) return amount;
+    if (plain || p.flat) return amount;
     const was = wasOf(p, cur);
     return "From " + amount + "*" + (was ? ` (launch offer, usually ${format(was, cur)}${per})` : "");
   }
@@ -72,7 +80,9 @@
   function html(key, cur = currency) {
     const p = PRICES[key];
     if (!p || !cur) return "";
+    cur = curFor(p, cur);
     const per = p.per ? `/${p.per}` : "";
+    if (p.flat) return `<b class="price-now">${format(p[cur], cur)}${per}</b>`;
     const was = wasOf(p, cur);
     return "From " + (was ? `<s class="price-was" aria-label="usually ${format(was, cur)}${per}">${format(was, cur)}</s> ` : "") +
       `<b class="price-now">${format(p[cur], cur)}${per}*</b>` + (was ? ' <span class="price-tag">Launch offer</span>' : "");

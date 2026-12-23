@@ -1,0 +1,55 @@
+/* E-Invoicing and Tax Set-up (/start/tax/), and the "tax-ready" band on the Financial Model page */
+.txcheck { margin-top: 34px; padding: 28px 30px; background: var(--ink); color: var(--paper); border-radius: 20px; }
+.txcheck h2 { font-size: clamp(24px, 3.2vw, 32px); letter-spacing: -.03em; }
+.txcheck__f { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px 28px; margin-top: 18px; align-items: start; }
+.txcheck .ohelp { color: var(--muted-dark); }
+.txcheck .ohelp a { color: var(--paper); }
+.txcheck .ochip span { background: transparent; color: var(--paper); border-color: #5B6068; }
+.txcheck .ochip input:checked + span { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.txmoney { display: flex; align-items: center; background: var(--paper); color: var(--ink); border-radius: 12px; padding-left: 16px; }
+.txmoney:focus-within { box-shadow: 0 0 0 3px var(--neon); }
+.txmoney b { font-size: 20px; }
+.ofield .txmoney input { border: 0; box-shadow: none; background: transparent; font-size: 20px; font-weight: 700; padding: 12px 14px 12px 8px; min-width: 0; }
+.txcheck__fill { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 14px; padding: 12px 16px; border: 1px solid #3A3F45; border-radius: 12px; font-size: 15px; font-weight: 600; }
+.txcheck__fill[hidden] { display: none; }
+.txcheck__fill button { font: inherit; font-weight: 800; color: var(--ink); background: var(--neon); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.txout:empty { display: none; }
+.txout { margin-top: 20px; padding: 20px 22px; background: var(--ink-2); border: 1px solid #3A3F45; border-left: 5px solid var(--neon); border-radius: 14px; }
+.txout__d { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.txout p + p { margin-top: 8px; }
+.txout p:not(.txout__d) { color: #C9CDD2; font-size: 16px; }
+.txout__b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.txout__b .btn--ghost { color: var(--paper); }
+.txdates { margin-top: 18px; }
+.txdates summary, .txfaq summary { cursor: pointer; font-weight: 700; }
+.txdates table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+.txdates th, .txdates td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid #3A3F45; vertical-align: top; }
+.txdates th { color: var(--muted-dark); font-size: 13.5px; }
+.txdates tr.is-you td { font-weight: 800; box-shadow: inset 0 -2px 0 var(--neon); }
+
+.txh { margin: 52px 0 6px; font-size: clamp(26px, 3.6vw, 36px); font-weight: 600; letter-spacing: -.035em; }
+.txlead { color: var(--muted); margin-bottom: 24px; }
+.plan .plan__price span { font-weight: 700; }
+.plan .plan__price b { font-size: 27px; white-space: nowrap; }
+.plan[data-pack="care"] .plan__price b { font-size: 23px; }
+.txflow__g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.txflow__g h3 { font-size: 21px; }
+.txflow__g p { flex: 1; color: #2A2E33; font-size: 15.5px; }
+.txflow__g .txflow__n { flex: none; font-size: 13.5px; font-weight: 800; color: var(--muted); }
+.txflow__here { border: 2px solid var(--ink); }
+.txfaq { display: grid; gap: 10px; margin-top: 18px; }
+.txfaq details { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 20px; }
+.txfaq p { margin-top: 10px; color: #2A2E33; }
+
+.txband { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 22px; padding: 22px 26px; background: var(--ink); color: var(--paper); border-radius: 18px; }
+.txband div { flex: 1 1 320px; }
+.txband b { font-size: 19px; letter-spacing: -.02em; }
+.txband p { color: #C9CDD2; font-size: 15.5px; margin-top: 4px; }
+
+@media (max-width: 720px) {
+  .txcheck { padding: 22px 18px; border-radius: 16px; }
+  .txcheck__f, .txflow__g { grid-template-columns: minmax(0, 1fr); }
+  .txout { padding: 18px 16px; }
+  .txout__b .btn { width: 100%; justify-content: center; }
+  .txdates table { font-size: 14px; }
+}

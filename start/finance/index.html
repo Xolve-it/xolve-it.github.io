@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/css/brief.css?v=2">
 <link rel="stylesheet" href="/css/order.css?v=3">
 <link rel="stylesheet" href="/css/bulb.css">
+<link rel="stylesheet" href="/css/tax.css?v=1">
 </head>
 <body class="brief-page">
 
@@ -41,6 +42,12 @@
   </div>
 
   <section class="obox" id="order" data-xolution="finance"></section>
+
+  <aside class="txband" aria-label="E-Invoicing and Tax Set-up">
+    <div><b>In Nigeria? Make sure your invoices back up your numbers.</b>
+      <p>Banks and investors trust sales they can check. We can set up your e-invoicing and tax records, then build your model on them.</p></div>
+    <a class="btn btn--neon" href="/start/tax/?from=model">Get tax-ready <span aria-hidden="true">→</span></a>
+  </aside>
 
   <details class="more" id="more">
     <summary>More details (optional)</summary>
@@ -96,6 +103,13 @@
           <label class="chipbox"><input type="radio" name="records" value="Only bank statements"><span>Only bank statements</span></label>
           <label class="chipbox"><input type="radio" name="records" value="No records yet"><span>No records yet</span></label>
         </div>
+        <p class="help help--gap">Invoices and tax</p>
+        <div class="chips" data-q="Invoices and tax">
+          <label class="chipbox"><input type="checkbox" name="tax" value="We charge VAT"><span>We charge VAT</span></label>
+          <label class="chipbox"><input type="checkbox" name="tax" value="We already send e-invoices"><span>We already send e-invoices</span></label>
+          <label class="chipbox"><input type="checkbox" name="tax" value="Show tax set aside in my model"><span>Show tax set aside in my model</span></label>
+          <label class="chipbox"><input type="checkbox" name="tax" value="Help me set up e-invoicing too"><span>Help me set up e-invoicing too</span></label>
+        </div>
       </fieldset>
 
       <fieldset class="bcard">
@@ -135,11 +149,11 @@
   </div>
 </footer>
 
-<script src="/js/pricing.js?v=6"></script>
+<script src="/js/pricing.js?v=7"></script>
 <script src="/js/brief.js?v=2"></script>
-<script src="/js/order.js?v=8"></script>
+<script src="/js/order.js?v=9"></script>
 <script src="/js/xfield.js?v=3"></script>
 <script src="/js/bulb.js?v=2"></script>
-<script src="/js/xcards.js?v=1"></script>
+<script src="/js/xcards.js?v=2"></script>
 </body>
 </html>

@@ -56,6 +56,22 @@
     },
   };
 
+  // E-Invoicing and Tax Set-up: one page (/start/tax/), the package comes from ?plan=check|setup|care
+  const TAX = (pack, price, delivery, inc, example, deliveryLabel) => ({
+    service: "E-Invoicing and Tax Set-up", pack, price, title: pack, delivery, deliveryLabel, naira: true, includes: inc,
+    ask: "Tell us about your business, and how you write invoices today", example,
+    foot: (pack === "Readiness Check" ? "One fixed price. If you go on to set-up, we take it off that bill. " : "Your exact price depends on your business, and you'll see and agree it before any work begins. ") + "Software and official fees are separate. Please don't send passwords, card PINs or one-time codes. Prices are in ₦aira.",
+  });
+  XOLUTIONS["tax-check"] = TAX("Readiness Check", "taxCheck", "usually within a week",
+    ["What applies to your business, in plain words", "What you have, what's missing, and a simple plan with dates", "The price comes off your set-up if you go ahead"],
+    "e.g. I supply drinks to hotels and write invoices by hand. I want to know what I need to do.");
+  XOLUTIONS["tax-setup"] = TAX("Set-up and Training", "taxSetup", "usually 1–3 weeks",
+    ["Invoicing software from an accredited provider, set up with you", "Your customers and products loaded in", "Training for you and your staff, and help with your first real invoices"],
+    "e.g. We have 4 staff and about 60 customers. Our invoices are in Excel, and a big customer wants electronic ones.");
+  XOLUTIONS["tax-care"] = TAX("Monthly Support", "taxCare", "as soon as you're set up",
+    ["Your invoices checked every month, and rejected ones fixed", "Records tidy and ready for whoever files your returns", "A reminder before each due date"],
+    "e.g. We already use Zoho Books, but some invoices get rejected and nobody has time to chase them.", "Starts");
+
   // Budget Plus: one page (/start/budget/), the plan comes from ?plan=
   const BUDGET_INCLUDES = {
     personal: ["My money plan: your own split of every ₦aira, built from your pay, rent, family and debts, and put into your budget in one tap",
@@ -92,6 +108,7 @@
   const params = new URLSearchParams(location.search);
   const key = params.has("care") ? "care"
     : box.dataset.xolution === "budget" ? "budget-" + (/^(personal-plus|business-plus|business-pro|business-pro-growth|business-pro-premier)$/.test(params.get("plan") || "") ? params.get("plan") : "personal-plus")
+    : box.dataset.xolution === "tax" ? "tax-" + (/^(check|setup|care)$/.test(params.get("plan") || "") ? params.get("plan") : "check")
     : box.dataset.xolution;
   const X = XOLUTIONS[key];
   if (!X) return;
@@ -192,7 +209,7 @@
     </div>
 
     <p class="ofoot">${X.foot ? esc(X.foot) : `*Starting price for a simple ${esc(X.title.toLowerCase())} project. Your exact quote depends on what you need, and you'll see and agree it before any work begins. Asking is free.`}
-      <span data-offer-note hidden>Launch offer prices are for a limited time. </span>Prices in <select class="ocur" data-currency-pick aria-label="Currency"></select></p>
+      ${X.naira ? "" : `<span data-offer-note hidden>Launch offer prices are for a limited time. </span>Prices in <select class="ocur" data-currency-pick aria-label="Currency"></select>`}</p>
   `;
 
   const quote = box.querySelector("#quoteForm");
@@ -203,21 +220,23 @@
   // Figures handed over from the Budget Planner (/budget/ → "Send my figures to Xolve").
   // Kept in this browser only; attached to the request only if the box stays ticked.
   let budgetBrief = null;
-  if (key === "finance") {
+  const HAND = key === "finance" ? { store: "xolve-budget-brief", hash: /#brief=([A-Za-z0-9_-]+)/ }
+    : /^tax-/.test(key) ? { store: "xolve-tax-brief", hash: /#tax=([A-Za-z0-9_-]+)/ } : null;
+  if (HAND) {
     // The Windows / Mac apps can't share this browser's storage, so they pass the summary in the
     // address after "#" (never sent to any server). Move it into storage and tidy the address.
-    const m = /#brief=([A-Za-z0-9_-]+)/.exec(location.hash);
+    const m = HAND.hash.exec(location.hash);
     if (m) {
       try {
         const bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
         const json = new TextDecoder().decode(Uint8Array.from(bin, (ch) => ch.charCodeAt(0)));
         const b = JSON.parse(json);
-        if (b && typeof b.text === "string" && b.text.length < 20000) localStorage.setItem("xolve-budget-brief", JSON.stringify(b));
+        if (b && typeof b.text === "string" && b.text.length < 20000) localStorage.setItem(HAND.store, JSON.stringify(b));
       } catch (e) { /* not a valid summary */ }
       history.replaceState(null, "", location.pathname + location.search + "#order");
     }
     try {
-      const b = JSON.parse(localStorage.getItem("xolve-budget-brief") || "null");
+      const b = JSON.parse(localStorage.getItem(HAND.store) || "null");
       if (b && b.text && Date.now() - Date.parse(b.made) < 30 * 864e5) budgetBrief = b;
     } catch (e) { /* storage blocked */ }
   }
@@ -225,16 +244,18 @@
     const wrap = document.createElement("div");
     wrap.className = "obudget";
     wrap.innerHTML = `
-      <label class="obudget__chk"><input type="checkbox" id="budgetFigs" checked> Attach my figures from the Xolve Budget Planner</label>
+      <label class="obudget__chk"><input type="checkbox" id="budgetFigs" checked> Attach my ${budgetBrief.source === "tax" ? "sales figures from the e-invoicing page" : "figures from the Xolve Budget Planner"}</label>
       <details><summary>See exactly what will be sent</summary><pre>${esc(budgetBrief.text)}</pre></details>
       <button type="button" class="obudget__x">Remove them from this browser</button>`;
     box.querySelector(".omore").before(wrap);
     wrap.querySelector(".obudget__x").addEventListener("click", () => {
-      try { localStorage.removeItem("xolve-budget-brief"); } catch (e) { /* storage blocked */ }
+      try { localStorage.removeItem(HAND.store); } catch (e) { /* storage blocked */ }
       budgetBrief = null; wrap.remove();
     });
     const sum = quote.elements.summary;
-    if (!sum.value.trim()) sum.value = "I've been using the Xolve Budget Planner and would like a full Financial Model built from my figures. It's for: ";
+    if (!sum.value.trim() && key === "finance") sum.value = budgetBrief.source === "tax"
+      ? "I'm getting my invoices and tax in order, and would like a Financial Model built from my real sales. It's for: "
+      : "I've been using the Xolve Budget Planner and would like a full Financial Model built from my figures. It's for: ";
     const ff = document.getElementById("financeForm");
     const fmt = (n) => ({ NGN: "₦", USD: "$", GBP: "£", EUR: "€" }[budgetBrief.currency] || budgetBrief.currency + " ") + Math.round(n).toLocaleString("en-US");
     if (ff) [["revenue", budgetBrief.revenue], ["costs", budgetBrief.costs]].forEach(([n, v]) => {
@@ -293,7 +314,7 @@
   };
   paintExample();
   if (P) {
-    box.querySelector(".ocur").innerHTML = ["NGN", "USD", "GBP", "EUR"].map((c) => `<option value="${c}">${{ NGN: "Naira (₦)", USD: "US dollars ($)", GBP: "Pounds (£)", EUR: "Euros (€)" }[c]}</option>`).join("");
+    if (box.querySelector(".ocur")) box.querySelector(".ocur").innerHTML = ["NGN", "USD", "GBP", "EUR"].map((c) => `<option value="${c}">${{ NGN: "Naira (₦)", USD: "US dollars ($)", GBP: "Pounds (£)", EUR: "Euros (€)" }[c]}</option>`).join("");
     P.ready.then(() => { P.paint(box); paintExample(); });
     P.onChange(paintExample);
   }
@@ -356,7 +377,7 @@
 
   // the optional extra answers, as readable text
   function extras() {
-    const parts = [];
+    const parts = X.pack ? [`Package: ${X.pack}`] : [];
     const tick = document.getElementById("budgetFigs");
     if (budgetBrief && tick && tick.checked) parts.push(budgetBrief.text);
     if (more && window.XolveBrief) {
@@ -379,7 +400,7 @@
     err.hidden = true;
     const by = (f.querySelector("input[name=contactBy]:checked") || {}).value || "email";
     const when = (f.querySelector("input[name=when]:checked") || {}).value || "";
-    const summary = isCall ? [val(f, "summary"), when ? `Best time: ${when}` : ""].filter(Boolean).join("\n") : val(f, "summary");
+    const summary = isCall ? [X.pack ? `About: ${X.pack}` : "", val(f, "summary"), when ? `Best time: ${when}` : ""].filter(Boolean).join("\n") : val(f, "summary");
     const payload = {
       kind: isCall ? "callback" : "order",
       service: X.service,
@@ -405,7 +426,7 @@
         throw new Error(msgs.join(" "));
       }
       store.clear();
-      if (budgetBrief) { try { localStorage.removeItem("xolve-budget-brief"); } catch (e) { /* storage blocked */ } }
+      if (budgetBrief) { try { localStorage.removeItem(HAND.store); } catch (e) { /* storage blocked */ } }
       box.querySelector("#doneRef").textContent = data.reference || "";
       const how = by === "whatsapp" ? "on WhatsApp" : by === "call" ? "by phone" : "by email";
       box.querySelector("#doneNext").textContent =

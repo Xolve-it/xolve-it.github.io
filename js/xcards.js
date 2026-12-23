@@ -11,7 +11,7 @@
   const CARDS = [
     ".xol", ".xol-custom", ".vyx", ".pstep", ".scard", ".num", ".values li", ".founder", ".qform",  // home
     ".gc", ".pcard",                                                                               // AI Gigs
-    ".plan", ".bcard", ".obox", ".step", ".work__card",                                            // plans and order pages
+    ".plan", ".bcard", ".obox", ".step", ".xflow__s,.work__card",                                            // plans and order pages
   ].join(",");
   const APP_CARDS = ".bcard2, .bgrp, .btask, .bthree > button, .bstat, .btool, .bperk, .bcheck, .btodo > li, .bgate__why > li";
 
