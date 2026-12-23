@@ -11,7 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/budget.css?v=8">
+<link rel="stylesheet" href="/css/nav.css?v=1">
+<script src="/js/nav.js?v=1"></script>
+<link rel="stylesheet" href="/css/budget.css?v=26">
 <style>
   .pv { max-width: 760px; padding-top: 40px; padding-bottom: 80px; }
   .pv h1 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.03em; margin: 0 0 8px; }
@@ -22,11 +24,32 @@
 <body>
 <header class="top" data-xfield="compact">
   <div class="wrap top__inner">
-    <a class="top__logo" href="/" aria-label="Xolve home"><img src="/assets/brand/xolve-wordmark-reversed.svg" alt="Xolve" width="120" height="40"></a>
-    <span class="top__title">Budget Planner · Privacy</span>
-    <a class="top__back" href="/budget/">← Back to the planner</a>
+    <a class="top__logo" href="/" aria-label="Xolve home">
+      <img src="/assets/brand/xolve-wordmark-reversed.svg" alt="Xolve" width="120" height="40">
+    </a>
+    <nav class="top__nav" id="nav" aria-label="Main">
+      <a href="/#fin" aria-current="true" class="is-active">Fin Xolutions</a>
+      <a href="/#tech">Tech Xolutions</a>
+      <a href="/#process">How we Xolve it</a>
+      <a href="/#work">Work</a>
+      <a href="/#team">Team</a>
+      <a href="/gigs/">AI Gigs</a>
+      <a href="/#contact">Contact</a>
+      <span class="top__sep" aria-hidden="true"></span>
+      <a class="top__vyx" href="https://x-vyxen.pages.dev/" target="_blank" rel="noopener" aria-label="Vyxen, a Xolve company (opens its own site)"><span class="top__vyx-star" aria-hidden="true">✦</span>Vyxen<span class="top__vyx-go" aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="btn btn--neon btn--sm top__cta" href="/#xolutions">Xolve it</a>
+    <button class="top__menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
   </div>
 </header>
+<div class="crumb">
+  <div class="wrap crumb__in">
+    <a class="crumb__back" href="/budget/">← Back to the planner</a>
+    <span class="crumb__title">Budget Planner · Privacy</span>
+  </div>
+</div>
 <main class="wrap pv" id="main">
   <h1>Budget Planner privacy notice</h1>
   <p class="bmuted">Last updated 23 December 2026. Xolve ("we") runs the Budget Planner and the Invoice Maker on the website, as an installed app, and as Windows and Mac apps.</p>

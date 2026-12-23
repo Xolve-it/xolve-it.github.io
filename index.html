@@ -29,16 +29,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/home.css?v=14">
+<link rel="stylesheet" href="/css/nav.css?v=1">
+<script src="/js/nav.js?v=1"></script>
+<link rel="stylesheet" href="/css/home.css?v=15">
 <link rel="stylesheet" href="/css/xai.css?v=1">
 <link rel="stylesheet" href="/css/bulb.css?v=2">
-<!-- Intro: the logo "switches on" once per visit (skipped with reduced motion). The class is set here so nothing flashes first. -->
+<!-- Intro: the logo "switches on" once per visit (skipped with reduced motion, or when the link goes to one section). The class is set here so nothing flashes first. -->
 <script>
 (function () {
   /* Intro timing lives here (not in a separate file) so the intro always clears, even if a script fails to load.
      intro-on   = the intro screen is showing
      intro-wait = the hero waits; when it's removed, "xolve:lit" fires and the hero starts */
   var d = document.documentElement, seen = false;
+  /* Coming from another page's toolbar to one section (/#work): go straight there, with no intro and no long glide.
+     Once everything has loaded, line it up again in case pictures or fonts moved it, unless they've started moving around. */
+  if (location.hash.length > 1) {
+    var moved = false, mark = function () { moved = true; };
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (n) { addEventListener(n, mark, { once: true, passive: true }); });
+    d.style.scrollBehavior = "auto";
+    addEventListener("load", function () {
+      var el = null; try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+      if (el && !moved) el.scrollIntoView();
+      setTimeout(function () { d.style.scrollBehavior = ""; }, 100);
+    });
+    try { sessionStorage.setItem("xolveIntro", "1"); } catch (e) {}
+    return;
+  }
   try { seen = !!sessionStorage.getItem("xolveIntro"); sessionStorage.setItem("xolveIntro", "1"); } catch (e) {}
   if (seen || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
   d.classList.add("intro-on", "intro-wait");
@@ -907,7 +923,7 @@
   </div>
 </footer>
 
-<script src="/js/main.js?v=3"></script>
+<script src="/js/main.js?v=4"></script>
 <script src="/js/xfield.js?v=3"></script>
 <script src="/js/bulb.js"></script>
 <script src="/js/xhero.js?v=2"></script>

@@ -3,12 +3,14 @@
    Styles, scripts, fonts and icons: saved copy first, refreshed in the background.
    The budget itself lives in localStorage and is never touched here.
    Bump VERSION whenever budget/index.html changes its ?v= numbers. */
-const VERSION = "xolve-budget-38";
+const VERSION = "xolve-budget-39";
 const PRECACHE = [
   "/budget/",
   "/budget/manifest.webmanifest",
   "/css/style.css",
-  "/css/budget.css?v=25",
+  "/css/nav.css?v=1",
+  "/js/nav.js?v=1",
+  "/css/budget.css?v=26",
   "/js/xcalc.js?v=1",
   "/js/xcards.js?v=2",
   "/js/budget.js?v=35",
@@ -40,7 +42,7 @@ self.addEventListener("fetch", (e) => {
 
   if (req.mode === "navigate") {
     e.respondWith(fetch(req)
-      .then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put("/budget/", copy)); return res; })
+      .then((res) => { const copy = res.clone(); if (/^\/budget\/(index\.html)?$/.test(url.pathname) && res.ok) caches.open(VERSION).then((c) => c.put("/budget/", copy)); return res; })
       .catch(() => caches.match("/budget/")));
     return;
   }

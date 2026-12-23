@@ -23,6 +23,7 @@ Static site (HTML, CSS, JavaScript). Main address: https://xolve-it.pages.dev (C
 
 ## Common edits
 
+- **Toolbar (every page):** edit the list in `scripts/toolbar.py` and run `python scripts/toolbar.py`; it writes the same bar into all pages.
 - **Contact email:** search for `get.xolutions@gmail.com` (in `index.html`, both brief pages and both JS files).
 - **Founder link:** the "About me" button in the About section points to https://jaegarp.pages.dev.
 - **Receiving finance briefs automatically:** set `endpoint` in the `window.FMI_CONFIG` block near the top of

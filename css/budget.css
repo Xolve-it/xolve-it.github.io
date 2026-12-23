@@ -241,7 +241,7 @@
 .bh__hint { color: #C9CDD2; font-size: 14px; }
 .bbtn--ghost { background: transparent; color: var(--paper); border-color: rgba(255, 255, 255, .35); }
 .bbtn--ghost:hover { border-color: var(--paper); }
-.is-desktop .top__back, .is-desktop .foot--slim a { display: none; }
+.is-desktop .foot--slim a { display: none; }
 
 /* sign-up */
 .bsign { border: 2px solid var(--ink); border-radius: var(--radius); padding: 16px 18px 6px; margin: 0; display: grid; gap: 10px; background: #F5FFF9; }
@@ -308,8 +308,6 @@
 
 /* account page (/budget/signin/) */
 .acct-page { background: var(--surface); min-height: 100vh; }
-.acct-top { background: var(--ink); color: var(--muted-dark); display: flex; align-items: center; gap: 14px; padding: 12px 20px; font-weight: 700; font-size: 14px; }
-.acct-logo img { display: block; }
 .acct { padding: 40px 16px 60px; }
 .acct__card { max-width: 480px; margin: 0 auto; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: 28px; box-shadow: 0 10px 30px rgba(10, 10, 10, .06); }
 .acct__card h1 { font-size: clamp(24px, 4vw, 28px); letter-spacing: -0.02em; margin: 6px 0 8px; }

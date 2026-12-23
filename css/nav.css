@@ -1,0 +1,96 @@
+/* =====================================================================
+   XOLVE TOOLBAR: the black bar at the top of every page (js/nav.js runs its phone menu).
+   It stands on its own, so pages that don't load style.css can use it too.
+   The HTML is written into each page by scripts/toolbar.py: change it there, not page by page.
+   ===================================================================== */
+:root { --header-h: 68px; }
+@media (max-width: 860px) { :root { --header-h: 60px; } }
+html { scroll-padding-top: calc(var(--header-h) + 12px); }
+
+.top, .top *, .crumb, .crumb * { box-sizing: border-box; }
+.top, .crumb { font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.5; color: #fff; }
+.top {
+  position: sticky; top: 0; z-index: 50;
+  background: #0A0A0A;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.top .wrap, .crumb .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.top .top__inner { display: flex; align-items: center; gap: 28px; height: var(--header-h); }
+.top__logo { flex: none; }
+.top__logo img { display: block; height: 34px; width: auto; }
+.top__nav { display: flex; gap: 26px; margin-left: auto; }
+.top__nav a { text-decoration: none; font-size: 15px; font-weight: 600; color: #A4A9B0; white-space: nowrap; transition: color .15s; }
+.top__nav a:hover, .top__nav a.is-active { color: #fff; }
+.top__nav a[aria-current] { text-decoration: underline; text-decoration-color: #00F07A; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.top__menu { display: none; }
+.top__nav a:focus-visible, .top__logo:focus-visible, .top__menu:focus-visible, .top__cta:focus-visible, .crumb a:focus-visible { outline: 3px solid #00F07A; outline-offset: 3px; border-radius: 4px; }
+.top .top__cta {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; flex: none;
+  border: 0; border-radius: 999px; background: #00F07A; color: #0A0A0A; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.top .top__cta:hover { background: #00D46B; }
+
+/* Vyxen, set apart at the end of the menu */
+.top__sep { align-self: center; width: 1px; height: 18px; background: rgba(255, 255, 255, .2); margin: 0 -6px; }
+.top__nav a.top__vyx { display: inline-flex; align-items: center; gap: 6px; color: #CDB8FF; text-transform: uppercase; letter-spacing: .16em; font-size: 13.5px; }
+.top__vyx-star { font-size: 12px; transition: transform .3s ease; }
+.top__vyx-go { font-size: 12px; opacity: .7; transition: transform .2s ease, opacity .2s; }
+.top__nav a.top__vyx:hover { color: #E9DEFF; }
+.top__vyx:hover .top__vyx-star { transform: rotate(90deg) scale(1.15); }
+.top__vyx:hover .top__vyx-go { transform: translate(2px, -2px); opacity: 1; }
+
+/* where you are, and the way back: a slim strip under the toolbar that scrolls away with the page */
+.crumb { background: #0A0A0A; border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: 14px; }
+.crumb__in { display: flex; align-items: center; gap: 14px; min-height: 42px; }
+.crumb__back { color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; padding: 9px 0; }
+.crumb__back:hover { text-decoration: underline; text-decoration-color: #00F07A; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.crumb__back:not([href]) { display: none; }
+.crumb__title { color: #A4A9B0; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crumb__back[href] + .crumb__title { padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, .2); }
+
+@media (min-width: 861px) and (max-width: 1240px) {
+  .top__nav { gap: 18px; }
+  .top__nav a { font-size: 14px; }
+  .top__nav a.top__vyx { font-size: 12.5px; letter-spacing: .12em; }
+  .top .top__inner { gap: 18px; }
+}
+@media (min-width: 861px) and (max-width: 1020px) {
+  .top__nav { gap: 13px; }
+  .top__nav a { font-size: 13.5px; }
+  .top__vyx-go { display: none; }
+}
+@media (max-width: 860px) {
+  .top .top__inner { gap: 12px; }
+  .top__logo img { height: 30px; }
+  .top .top__cta { margin-left: auto; }
+  .top__menu {
+    display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; padding: 0;
+    background: none; border: 1px solid rgba(255, 255, 255, .2); border-radius: 10px; cursor: pointer;
+  }
+  .top__menu span { display: block; width: 18px; height: 2px; background: #fff; border-radius: 2px; transition: transform .2s; }
+  .top__menu[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .top__menu[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .top__nav {
+    position: absolute; left: 0; right: 0; top: var(--header-h);
+    flex-direction: column; gap: 0; margin: 0; padding: 8px 16px 16px;
+    max-height: calc(100vh - var(--header-h)); max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain;
+    background: #0A0A0A; border-bottom: 1px solid rgba(255, 255, 255, .1);
+    display: none;
+  }
+  .top__nav.is-open { display: flex; }
+  .top__nav a { padding: 14px 8px; font-size: 17px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+  .top__sep { width: auto; height: 1px; margin: 10px 0 0; align-self: stretch; flex: none; }
+  .top__nav a.top__vyx { font-size: 15px; padding-top: 16px; border-bottom: 0; }
+}
+@media (max-width: 600px) {
+  .top .wrap, .crumb .wrap { padding: 0 16px; }
+  .top .top__cta { display: none; }
+  .top__menu { margin-left: auto; }
+}
+
+/* The Windows and Mac apps are not the website: just the logo, the name of the tool and the way back. */
+.is-app .top__nav, .is-app .top .top__cta, .is-app .top__menu, .is-app .crumb, .is-desktop .crumb__back { display: none; }
+.is-app .top .crumb__back { margin-left: auto; }
+.is-app .top .crumb__title { padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, .2); font-size: 15px; }
+
+@media print { .top, .crumb { display: none !important; } }

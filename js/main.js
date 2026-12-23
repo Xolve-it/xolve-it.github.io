@@ -1,4 +1,4 @@
-/* Xolve — small page behaviours: mobile menu, active nav link,
+/* Xolve — small page behaviours: active nav link (the phone menu is js/nav.js),
    footer year and the "Xolve something else" email form. */
 (() => {
   document.documentElement.classList.add("js");
@@ -8,21 +8,8 @@
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
-  /* ---------- mobile menu ---------- */
-  const menuBtn = document.querySelector(".top__menu");
-  const nav = document.getElementById("nav");
-  if (menuBtn && nav) {
-    const setOpen = (open) => {
-      nav.classList.toggle("is-open", open);
-      menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    };
-    menuBtn.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
-    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
-  }
-
   /* ---------- highlight the nav link for the section in view ---------- */
+  const nav = document.getElementById("nav");
   const links = nav ? [...nav.querySelectorAll('a[href^="#"]')] : [];
   const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   if ("IntersectionObserver" in window && sections.length) {

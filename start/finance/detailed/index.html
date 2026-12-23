@@ -17,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/nav.css?v=1">
+<script src="/js/nav.js?v=1"></script>
 <link rel="stylesheet" href="/css/bulb.css">
 
 <!--
@@ -60,7 +62,6 @@ window.FMI_CONFIG = {
 /* header */
 #fmi .fmi-top{position:sticky;top:0;z-index:5;background:var(--fmi-paper);border-bottom:1px solid var(--fmi-rule)}
 #fmi .fmi-top-inner{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:baseline;gap:16px}
-#fmi .fmi-brand{font-weight:700;font-size:17px;letter-spacing:-.01em}
 #fmi .fmi-formname{color:var(--fmi-muted);font-size:15px}
 #fmi .fmi-saved{margin-left:auto;color:var(--fmi-muted);font-size:13.5px;white-space:nowrap}
 #fmi .fmi-bar{height:3px;background:var(--fmi-rule)}
@@ -69,9 +70,8 @@ window.FMI_CONFIG = {
 /* Xolve branding: black header with the reversed wordmark, neon progress bar */
 #fmi .fmi-top{background:#0A0A0A;border-bottom:0;color:#FFFFFF}
 #fmi .fmi-top-inner{align-items:center}
-#fmi .fmi-brand{display:inline-flex;line-height:0}
-#fmi .fmi-brand img{height:30px;width:auto}
-#fmi .fmi-formname{color:#C9CDD2;padding-left:16px;border-left:1px solid rgba(255,255,255,.2)}
+#fmi .fmi-top{top:var(--header-h)} /* sits under the Xolve toolbar, which has the logo */
+#fmi .fmi-formname{color:#C9CDD2}
 #fmi .fmi-saved{color:#A4A9B0}
 #fmi .fmi-home{color:#FFFFFF;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
 #fmi .fmi-home:hover{text-decoration:underline;text-decoration-color:#00F07A;text-decoration-thickness:3px;text-underline-offset:6px}
@@ -82,7 +82,7 @@ window.FMI_CONFIG = {
 
 /* layout */
 #fmi .fmi-body{max-width:1180px;margin:0 auto;padding:32px 24px 80px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px}
-#fmi .fmi-rail{position:sticky;top:84px;align-self:start}
+#fmi .fmi-rail{position:sticky;top:calc(var(--header-h) + 72px);align-self:start}
 #fmi .fmi-rail ol{list-style:none;margin:0;padding:0}
 #fmi .fmi-rail button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;width:100%;padding:7px 8px;border-radius:var(--fmi-radius);font-size:14.5px}
 #fmi .fmi-rail button:hover{background:var(--fmi-paper)}
@@ -228,6 +228,28 @@ window.FMI_CONFIG = {
 </style>
 </head>
 <body style="margin:0">
+<header class="top" data-xfield="compact">
+  <div class="wrap top__inner">
+    <a class="top__logo" href="/" aria-label="Xolve home">
+      <img src="/assets/brand/xolve-wordmark-reversed.svg" alt="Xolve" width="120" height="40">
+    </a>
+    <nav class="top__nav" id="nav" aria-label="Main">
+      <a href="/#fin" aria-current="true" class="is-active">Fin Xolutions</a>
+      <a href="/#tech">Tech Xolutions</a>
+      <a href="/#process">How we Xolve it</a>
+      <a href="/#work">Work</a>
+      <a href="/#team">Team</a>
+      <a href="/gigs/">AI Gigs</a>
+      <a href="/#contact">Contact</a>
+      <span class="top__sep" aria-hidden="true"></span>
+      <a class="top__vyx" href="https://x-vyxen.pages.dev/" target="_blank" rel="noopener" aria-label="Vyxen, a Xolve company (opens its own site)"><span class="top__vyx-star" aria-hidden="true">✦</span>Vyxen<span class="top__vyx-go" aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="btn btn--neon btn--sm top__cta" href="/#xolutions">Xolve it</a>
+    <button class="top__menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
 <div id="fmi" aria-live="polite"></div>
 
 <script type="application/json" id="fmi-schema">
@@ -616,7 +638,7 @@ window.FMI_CONFIG = {
     var key = st[stepIndex];
     root.textContent = "";
     var top = h("div", {class: "fmi-top"},
-      h("div", {class: "fmi-top-inner"}, h("a", {class: "fmi-brand", href: "/", "aria-label": "Xolve home"}, h("img", {src: "/assets/brand/xolve-wordmark-reversed.svg", alt: "Xolve", width: "120", height: "40"})), h("span", {class: "fmi-formname", text: S.title}), h("span", {class: "fmi-saved"}), h("a", {class: "fmi-home", href: "/#xolutions", text: "← All Xolutions"})),
+      h("div", {class: "fmi-top-inner"}, h("span", {class: "fmi-formname", text: S.title}), h("span", {class: "fmi-saved"}), h("a", {class: "fmi-home", href: "/#xolutions", text: "← All Xolutions"})),
       h("div", {class: "fmi-bar", role: "progressbar", "aria-label": "Questions answered", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(Math.round(overall() * 100))}, h("span")));
     root.appendChild(top);
     var rail = h("nav", {class: "fmi-rail", "aria-label": "Form sections"}, h("ol", null, sections().map(function (s) {
