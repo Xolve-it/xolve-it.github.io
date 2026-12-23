@@ -1199,3 +1199,75 @@ input.bcat__amt:hover, input.bcat__amt:focus { border-color: var(--ink); backgro
 @media (max-width: 340px) { .bways__g { grid-template-columns: 1fr; } }
 .bstart--wide { max-width: 1120px; }
 .bstart > .bmuted { margin-bottom: 14px; }
+
+/* ---------- Beginner's guide, first steps, walkthrough ---------- */
+.bcoach { position: fixed; inset: 0; z-index: 2000; }
+.bcoach__hole { position: fixed; border-radius: 14px; box-shadow: 0 0 0 200vmax rgba(10, 10, 10, .62); outline: 3px solid var(--neon); transition: left .32s cubic-bezier(.22, .8, .3, 1), top .32s cubic-bezier(.22, .8, .3, 1), width .32s cubic-bezier(.22, .8, .3, 1), height .32s cubic-bezier(.22, .8, .3, 1); }
+.bcoach__hole.is-none { outline: 0; }
+.bcoach__card { position: fixed; width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 20px); overflow: auto; background: var(--paper); color: var(--ink); border-radius: 18px; padding: 16px 18px 18px; box-shadow: 0 24px 64px rgba(0, 0, 0, .35); }
+.bcoach__card.is-next { animation: bviewNext .32s cubic-bezier(.22, .8, .3, 1); }
+.bcoach__card.is-prev { animation: bviewPrev .32s cubic-bezier(.22, .8, .3, 1); }
+.bcoach__top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 14px; font-weight: 700; }
+.bcoach__card h2 { margin: 2px 0 6px; font-size: 20px; letter-spacing: -0.02em; line-height: 1.25; }
+.bcoach__card p { margin: 0; font-size: 16px; line-height: 1.5; }
+.bcoach__card .btour__dots { justify-content: flex-start; margin: 14px 0 0; }
+.bcoach__btns { display: flex; gap: 8px; justify-content: space-between; margin-top: 14px; }
+.bcoach__btns .bbtn { min-height: 44px; }
+.bcoach__btns .bbtn--neon { margin-left: auto; }
+
+.bpath { border: 2px solid var(--ink); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; background: var(--paper); }
+.bpath__h { display: flex; justify-content: space-between; align-items: flex-start; }
+.bpath h3 { margin: 0; font-size: 19px; }
+.bpath__h small, .bpath li small { color: var(--muted); font-size: 13.5px; }
+.bpath__bar { height: 6px; border-radius: 3px; background: var(--surface); margin: 10px 0 6px; overflow: hidden; }
+.bpath__bar i { display: block; height: 100%; border-radius: 3px; background: var(--neon); transition: width .4s ease; }
+.bpath ol { list-style: none; margin: 0; padding: 0; }
+.bpath li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 8px 0; align-items: start; }
+.bpath li > div { padding-top: 3px; }
+.bpath li b { font-weight: 700; }
+.bpath li p { margin: 4px 0 12px; font-size: 15.5px; max-width: 46em; }
+.bpath li small { display: block; }
+.bpath__n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--surface); }
+.bpath li.is-done .bpath__n { background: var(--neon); }
+.bpath li:not(.is-next) b { color: var(--muted); }
+.bpath li.is-next .bpath__n { background: var(--ink); color: var(--paper); }
+.bpath__f { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
+.bpath--done { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.bpath--done p { margin: 0; }
+
+.bpage__show { margin: 4px 8px 8px 0; }
+.bhelp--in { margin: 4px 0 14px; }
+.bhelp--in p { margin: 8px 0 0; }
+.bpickme { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+.baddhelp { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--surface); font-size: 14.5px; line-height: 1.55; }
+.baddhelp b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 12px; }
+.bhabits { list-style: none; counter-reset: h; margin: 0; padding: 0; display: grid; gap: 12px; }
+.bhabits li { counter-increment: h; position: relative; padding-left: 42px; min-height: 30px; }
+.bhabits li::before { content: counter(h); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--ink); color: var(--paper); }
+.bhabits b { display: block; }
+.bhabits small { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.bhabits small b { display: inline; color: var(--ink); }
+.bguidebook__h { margin: 10px 0 0; font-size: 18px; scroll-margin-top: 12px; }
+.bwords { margin: 0; display: grid; }
+.bwords > div { padding: 10px 0; border-top: 1px solid var(--rule); }
+.bwords dt { font-weight: 800; }
+.bwords dd { margin: 2px 0 0; }
+.bwords small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+.bnext3 { list-style: none; counter-reset: n; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 0; padding: 0; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+.bnext3 li { counter-increment: n; }
+.bnext3 li::before { content: counter(n); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; margin-bottom: 6px; background: var(--surface); color: var(--ink); font-weight: 800; }
+
+/* ---------- Cards and steps slide the way you're going ---------- */
+.bgo-next { animation: bviewNext .34s cubic-bezier(.22, .8, .3, 1) backwards; }
+.bgo-prev { animation: bviewPrev .34s cubic-bezier(.22, .8, .3, 1) backwards; }
+#viewBody.bview-next :is(.btask, .bthree > button, .bstat, .bgrid > .bcard2, .bgrp, .btool, .bperk) { animation: bviewNext .42s cubic-bezier(.22, .8, .3, 1) backwards; }
+#viewBody.bview-prev :is(.btask, .bthree > button, .bstat, .bgrid > .bcard2, .bgrp, .btool, .bperk) { animation: bviewPrev .42s cubic-bezier(.22, .8, .3, 1) backwards; }
+#viewBody:is(.bview-next, .bview-prev) :is(.btask, .bthree > button, .bstat, .bcard2, .bgrp, .btool, .bperk):nth-child(2) { animation-delay: .06s; }
+#viewBody:is(.bview-next, .bview-prev) :is(.btask, .bthree > button, .bstat, .bcard2, .bgrp, .btool, .bperk):nth-child(3) { animation-delay: .12s; }
+#viewBody:is(.bview-next, .bview-prev) :is(.btask, .bthree > button, .bstat, .bcard2, .bgrp, .btool, .bperk):nth-child(4) { animation-delay: .18s; }
+#viewBody:is(.bview-next, .bview-prev) :is(.btask, .bthree > button, .bstat, .bcard2, .bgrp, .btool, .bperk):nth-child(n+5) { animation-delay: .24s; }
+@media (prefers-reduced-motion: reduce) {
+  .bgo-next, .bgo-prev, .bcoach__card.is-next, .bcoach__card.is-prev,
+  #viewBody:is(.bview-next, .bview-prev) :is(.btask, .bthree > button, .bstat, .bcard2, .bgrp, .btool, .bperk), #viewHead:is(.bview-next, .bview-prev), #viewBody:is(.bview-next, .bview-prev) > * { animation: none; }
+  .bcoach__hole, .bpath__bar i { transition: none; }
+}

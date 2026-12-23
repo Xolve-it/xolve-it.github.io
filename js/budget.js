@@ -475,16 +475,18 @@
     const viewChanged = lastView !== null && lastView !== view;
     const monthChanged = !viewChanged && lastMonth !== null && lastMonth !== month;
     const dir = viewChanged ? (order(view) >= order(lastView) ? "next" : "prev") : monthChanged ? (month > lastMonth ? "next" : "prev") : "";
+    const firstPaint = lastView === null;
     lastView = view; lastMonth = month;
     if (dir && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) {
       const vh = document.getElementById("viewHead");
       const els = viewChanged ? [vh, body] : [body];
       els.forEach((el) => { if (el) el.classList.add("bview-in", "bview-" + dir); });
       clearTimeout(viewInTimer);
-      viewInTimer = setTimeout(() => { [vh, body].forEach((el) => { if (el) el.classList.remove("bview-in", "bview-next", "bview-prev"); }); }, 600);
+      viewInTimer = setTimeout(() => { [vh, body].forEach((el) => { if (el) el.classList.remove("bview-in", "bview-next", "bview-prev"); }); }, 900);
     }
     glideTabInk(oldTab, viewChanged);
     ({ home: viewHome, plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, advice: viewAdvice, calc: viewCalc, cashflow: viewCashflow, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
+    if ((viewChanged || monthChanged || firstPaint) && window.XCards) XCards.scan(body);
   }
 
   // ----- Account first -----
@@ -501,6 +503,7 @@
             ${btn("email", "Continue with email", ICON_MAIL)}
             ${btn("phone", "Sign up with phone number", ICON_PHONE)}
           </div>
+          ${S ? "" : `<ol class="bnext3" aria-label="What happens next"><li>Create your account</li><li>Answer a few easy questions</li><li>We split your money for you</li></ol>`}
           <p class="acct__switch">Already have a Xolve account? <button type="button" class="acct__link" data-acct="signin">Sign in</button></p>
         </div>
         <ul class="bgate__why">
@@ -1232,7 +1235,7 @@
       rate: () => inp(k, f, "Interest a year (%)", "e.g. 30"),
       order: () => sel(k, f, "More than one debt?", [["", "Just one"], ["rate", "Highest interest first (saves most)"], ["small", "Smallest first (quick wins)"]], ""),
     }[f])();
-    return `<div class="bgoals">${SPLIT_GOALS[kind].map(([k, ic, t, s, list]) => `<div class="bgoal ${goals[k] ? "is-on" : ""}" data-goal="${k}">
+    return `<p class="bpickme"><span>Not sure what to pick?</span> <button type="button" class="bbtn bbtn--sm bbtn--ink" data-pickme>Choose a safe start for me</button></p><div class="bgoals">${SPLIT_GOALS[kind].map(([k, ic, t, s, list]) => `<div class="bgoal ${goals[k] ? "is-on" : ""}" data-goal="${k}">
       <label class="bgoal__pick"><input type="checkbox" name="goal" value="${k}" ${goals[k] ? "checked" : ""}><span class="bgoal__ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></label>
       ${list.length ? `<div class="bgoal__more">${list.map((f) => field(k, f)).join("")}</div>` : ""}
       ${k === "track" ? "" : `<div class="bways" data-ways="${k}"></div>`}
@@ -1281,6 +1284,18 @@
       else if (t.closest(".bgoal__more")) paint();
     });
     root.addEventListener("input", (e) => { if (e.target.closest(".bgoal__more")) paint(); });
+    // A safe start: something for surprises (business: pay yourself, tax and a buffer), at the gentle pace.
+    root.querySelector("[data-pickme]").addEventListener("click", () => {
+      const want = o.kind === "business" ? ["owner", "tax", "buffer"] : ["emergency"];
+      root.querySelectorAll("input[name=goal]").forEach((q) => {
+        if (q.value === "track") q.checked = false; else if (want.includes(q.value)) { q.checked = true; chosen[q.value] = "c"; }
+        q.closest(".bgoal").classList.toggle("is-on", q.checked);
+      });
+      paint();
+      const first = root.querySelector(`.bgoal[data-goal="${want[0]}"]`);
+      first.scrollIntoView({ behavior: "smooth", block: "center" });
+      toast(o.kind === "business" ? "Picked: your pay, tax and a cash buffer, at a gentle pace." : "Picked: an emergency fund, at a gentle pace. It comes before every other goal.");
+    });
     paint();
   }
   function readGoals(root) {
@@ -1335,6 +1350,7 @@
   }
 
   // Set up (or redo) the split for the budget in front of you: about you, your goals, then the split.
+  let splitShown = 0;
   function openSplitSetup(goals, about, step = 1) {
     const kind = bookKind(), c = cur();
     const sp0 = S.split && S.split[S.book];
@@ -1342,7 +1358,13 @@
     about = withAbout(kind, about || (sp0 && sp0.about), c);
     const income = splitBase(thisMonth()) || num(S.expected[S.book]) || Math.round(avgIncome(thisMonth(), 3));
     const head = (n, t) => `<div class="sheet__top"><div><span class="btour__n">Step ${n} of 3</span><h2 id="sheetTitle">${t}</h2></div><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>`;
-    const show = () => { wireClose(); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; };
+    const show = () => {
+      wireClose();
+      if (!sheet.open) splitShown = 0;
+      if (splitShown && splitShown !== step) sheet.firstElementChild.classList.add(step > splitShown ? "bgo-next" : "bgo-prev");
+      splitShown = step;
+      if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0;
+    };
     if (step === 1) {
       sheet.innerHTML = `<form class="sheet__in bsplitx bsplitx--wide" id="ssAbout" novalidate>${head(1, kind === "business" ? "Tell us about the business" : "Tell us a little about you")}
         <p class="bmuted">A few taps, so ${S.books.length > 1 ? `your <b>${esc(book().name)}</b> budget` : "your budget"} only has what you really pay for.</p>
@@ -1366,6 +1388,7 @@
     const had = bookCats().length > 0;
     sheet.innerHTML = `<div class="sheet__in bsplitx bsplitx--wide">${head(3, "Here's how we'll split it")}
       <p class="bmuted">${base > 0 ? `Every month, your <b>${money(base)}</b> is split like this.` : "Every time money comes in, it's split like this."} Slide any part, or type an amount.</p>
+      ${splitHelp()}
       ${fitNote(lines, kind)}
       ${splitEditorHtml()}
       ${had ? `<p class="bsmall bmuted">Your categories and records stay${monthsTracked() ? ", and we've leaned towards what you really spend" : ""}. This month's plan amounts are replaced by the split.</p>` : ""}
@@ -1473,31 +1496,39 @@
       <p class="bsmall bmuted">Want to plan every line yourself? <button type="button" class="blink" data-mode="detailed">Switch to Detailed planning</button></p>
     </section>`;
   }
-  // Home: "What should I do now?" for new budgets.
+  // Home: "Your first steps" for new budgets. One thing at a time, ticked off as they go.
   function startSteps(r) {
     if (S.demo || S.stepsHidden) return "";
-    const hasIncome = num(S.expected[S.book]) > 0 || bookTx().some((t) => t.kind === "in" && !t.start);
-    const planned = sum(Object.values(r.rows), (x) => x.plan) > 0;
-    const spent = bookTx().some((t) => t.kind === "out");
-    if (hasIncome && planned && spent) return "";
+    const outs = bookTx().filter((t) => t.kind === "out");
+    if (new Set(outs.map((t) => t.date.slice(0, 7))).size > 1) return ""; // already in the habit
+    const days = new Set(outs.map((t) => t.date)).size;
     const simple = !!splitOf();
     const steps = [
-      [hasIncome, "Add your income", hasIncome ? "Done ✓" : "What comes in each month", "add-in", "Add income"],
-      [planned, simple ? "Your split" : "Split your money", planned ? (simple ? "Done for you ✓" : "Done ✓") : "We'll split it for you in one tap", "go:plan", planned ? "See it" : "Split it for me"],
-      [spent, "Record your first spending", spent ? "Done ✓" : "Each time you spend, tap + Add money", "add", "Record spending"],
+      [num(S.expected[S.book]) > 0 || bookTx().some((t) => t.kind === "in" && !t.start), "Tell us what comes in", "Your salary, sales or anything else you're paid.", "add-in", "Add income"],
+      [sum(Object.values(r.rows), (x) => x.plan) > 0, "Split your money", "We share it between food, rent, savings and the rest. One tap, and you can change any part.", "go:plan", "Split it for me"],
+      [outs.length > 0, "Record one thing you bought", "Think of the last thing you paid for: a meal, transport, data. Put it in now, so you know how it feels.", "show-add", "Show me how"],
+      [!!S.sawLeft, "See what you have left", "Before you spend, check how much is left for that thing. It takes a second.", "show-left", "Show me where"],
+      [days >= 3, "Record on 3 different days", `You've done ${days} of 3. Do it as it happens, and by day three it's a habit.`, "add", "Add money"],
+      [!!S.backupAt || syncOn(), "Keep a copy safe", "Download a backup, so a lost phone or a cleared browser doesn't take your budget with it.", "show-backup", "Show me where"],
     ];
-    const next = steps.findIndex((s) => !s[0]);
-    return `<section class="bsteps3" aria-label="What should I do now?">
-      <div class="bsteps3__h"><h3>What should I do now?</h3><button type="button" class="bnew__x" data-steps-x aria-label="Hide this">×</button></div>
-      <ol>${steps.map(([done, t, s, act, btn], i) => `<li class="${done ? "is-done" : i === next ? "is-next" : ""}">
-        <span class="bsteps3__n" aria-hidden="true">${done ? "✓" : i + 1}</span>
-        <div><b>${t}</b><small>${s}</small></div>
-        ${done && act !== "go:plan" ? "" : `<button type="button" class="bbtn bbtn--sm ${i === next ? "bbtn--neon" : ""}" data-do="${act}">${btn}</button>`}
-      </li>`).join("")}</ol>
+    const doneN = steps.filter((x) => x[0]).length;
+    if (doneN === steps.length) return `<section class="bpath bpath--done" aria-label="Your first steps"><p><b>🎉 You've got the hang of it.</b> Keep recording, and look at your plan once a week.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-steps-x>Hide this</button></section>`;
+    const next = steps.findIndex((x) => !x[0]);
+    return `<section class="bpath" aria-label="Your first steps">
+      <div class="bpath__h"><div><h3>Your first steps</h3><small>${doneN} of ${steps.length} done</small></div><button type="button" class="bnew__x" data-steps-x aria-label="Hide these steps">×</button></div>
+      <div class="bpath__bar" aria-hidden="true"><i style="width:${(doneN / steps.length) * 100}%"></i></div>
+      <ol>${steps.map(([done, t, s, act, btn], i) => `<li class="${done ? "is-done" : i === next ? "is-next" : ""}"><span class="bpath__n" aria-hidden="true">${done ? "✓" : i + 1}</span><div><b>${t}${done ? '<span class="sr-only"> (done)</span>' : ""}</b>${i === next ? `<p>${s}</p><button type="button" class="bbtn bbtn--neon" data-do="${act}">${btn} →</button>` : i === 1 && done && simple ? "<small>Done for you</small>" : ""}</div></li>`).join("")}</ol>
+      <p class="bpath__f">New to budgeting? <button type="button" class="blink" data-guidebook="top">Open the beginner's guide</button></p>
     </section>`;
   }
 
   // ----- Start / onboarding: 1 income, 2 about you, 3 goals and how hard to go, 4 your split -----
+  let startShown = 0; // the setup step on screen, so the next one slides in from the right side
+  // "Not sure?" help inside the setup steps.
+  const incomeHelp = (biz) => `<details class="bhelp bhelp--in"><summary>How do I work this out?</summary><ol>${(biz
+    ? ["Write down what customers paid you in each of the last 3 months.", "Add the three together and divide by 3.", "If sales go up and down a lot, use the lowest month. Planning low is safer."]
+    : ["Use what lands in your account, after tax and other deductions.", "Add anything else you can count on: a side job, rent you collect, money from family.", "If it changes, think of the last 3 months and use the lowest one.", "Paid weekly? Multiply one week by 4."]).map((x) => `<li>${x}</li>`).join("")}</ol></details>`;
+  const splitHelp = () => `<details class="bhelp bhelp--in"><summary>What am I looking at?</summary><ol><li>Each line is something you pay for, or save for. The <b>%</b> is its share of your money.</li><li>If a number looks wrong for you, slide it or type the amount you really spend.</li><li>The bar at the bottom tells you if you've shared out too much or too little. <b>Fix it for me</b> sorts it out.</li><li>Happy with it? Tap <b>Use this plan</b>. You can change it any time.</li></ol></details>`;
   const START = { step: 1, who: "personal", currency: "", income: "", regular: "1", start: "", about: null, goals: {}, lines: null };
   function renderStart() {
     const c = START.currency || (window.XolvePricing && window.XolvePricing.currency) || "NGN";
@@ -1505,11 +1536,14 @@
     const sym = SYM[c] || "";
     const kind = START.who === "business" ? "business" : "personal";
     const steps = `<ol class="bsteps" aria-label="Setting up">${["Income", kind === "business" ? "The business" : "About you", "Goals", "Your split"].map((t, i) => `<li class="${i + 1 === START.step ? "is-on" : i + 1 < START.step ? "is-done" : ""}"><span>${i + 1 < START.step ? "✓" : i + 1}</span>${t}</li>`).join("")}</ol>`;
+    const dir = !startShown || startShown === START.step ? "" : START.step > startShown ? "bgo-next" : "bgo-prev";
+    startShown = START.step;
     let body = "";
     if (START.step === 1) {
       body = `
         <h2>Welcome, ${esc(firstName())}. Let's set up your budget</h2>
-        <p class="bmuted">Tell us what comes in, and we'll split it for you. A rough figure is fine; you can change everything later.</p>
+        <p class="bmuted">Tell us what comes in, and we'll split it for you. A rough figure is fine; you can change everything later. Four short steps, about two minutes.</p>
+        <details class="bhelp bhelp--in"><summary>Never made a budget before? Read this first (20 seconds)</summary><p>A budget is a plan for your money, made <b>before</b> you spend it. You decide what's for food, what's for rent and what you're keeping. Then you check it before you buy things. That's all it is. You don't need to be good at maths; we do the sums.</p></details>
         <form class="bform" id="startForm" novalidate>
           <div class="bf">Who is this budget for?
             <div class="bcards3">
@@ -1518,8 +1552,9 @@
           </div>
           <label class="bf bf--big">${START.who === "business" ? "Roughly how much comes into the business each month?" : "How much do you earn in a month?"}
             <span class="bf__money"><select name="currency" aria-label="Currency">${Object.keys(SYM).map((k) => `<option value="${k}" ${k === c ? "selected" : ""}>${k} (${SYM[k]})</option>`).join("")}</select><input name="income" inputmode="decimal" placeholder="${sym}0" value="${esc(START.income)}" autocomplete="off"></span>
-            <small>${START.who === "both" ? "Your own pay. Set up the business's money after." : "All of it together: salary, business, side hustles."}</small>
+            <small>${START.who === "both" ? "Your own pay. Set up the business's money after." : START.who === "business" ? "Everything customers pay you, before costs." : "All of it together: salary, business, side hustles."}</small>
           </label>
+          ${incomeHelp(START.who === "business")}
           <p class="bbad" id="incomeErr" hidden>Please put in roughly how much comes in each month, so we can split it for you.</p>
           <div class="bf">Is it about the same each month?
             <div class="bcards3 bcards3--2">
@@ -1556,12 +1591,13 @@
       body = `
         <h2>Here's how we'll split it</h2>
         <p class="bmuted">Every month, your ${money(inc, c)} is split like this, so you don't have to work it out again. Slide any part, or type an amount.</p>
+        ${splitHelp()}
         ${fitNote(START.lines, kind)}
         ${splitEditorHtml()}
         <div class="bbtns bstart__go"><button class="bbtn" type="button" id="back">← Back</button><button class="bbtn bbtn--neon bbtn--lg" type="button" id="useSplit">Use this plan ✓</button></div>
         <p class="bsmall bmuted">Prefer to plan every line yourself? <button type="button" class="blink" id="detailed">Set it up line by line instead</button></p>`;
     }
-    app.innerHTML = `<section class="bstart ${START.step > 2 ? "bstart--wide" : ""}">${steps}${body}</section>`;
+    app.innerHTML = `<section class="bstart ${START.step > 2 ? "bstart--wide" : ""}">${steps}<div class="bstart__b ${dir}">${body}</div></section>`;
 
     const finish = (s, why) => { S = s; save(); hello("open", why ? { kind: why } : undefined); try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e2) { /* storage blocked */ } view = "home"; month = thisMonth(); };
     const base = () => ({ who: START.who, start: START.start, income: START.income, regular: START.regular === "1", currency: START.currency });
@@ -2465,6 +2501,7 @@
     sheet.innerHTML = `<form class="sheet__in" id="addForm" method="dialog" novalidate>
       <div class="sheet__top"><h2 id="sheetTitle">${edit ? "Change entry" : "Add money in or out"}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
       <div class="bseg" role="group" aria-label="Money in or out"><button type="button" data-kind="out" class="${t.kind === "out" ? "is-on" : ""}">Money out</button><button type="button" data-kind="in" class="${t.kind === "in" ? "is-on" : ""}">Money in</button></div>
+      ${!edit && bookTx().filter((x) => !x.start).length < 3 ? `<p class="baddhelp" id="addHelp"></p>` : ""}
       <label class="bf">Amount<input class="bamount" name="amt" inputmode="decimal" autocomplete="off" value="${t.amt || ""}" placeholder="${SYM[cur()] || ""}0" required></label>
       <div class="bf" id="catPick" ${t.kind === "in" ? "hidden" : ""}>Category
         <div class="bpick">${cats.map((c) => `<label><input type="radio" name="cat" value="${c.id}" ${t.cat === c.id ? "checked" : ""}><span>${esc(c.name)}</span></label>`).join("")}</div>
@@ -2487,9 +2524,16 @@
       kind = b.dataset.kind;
       f.querySelectorAll(".bseg button").forEach((x) => x.classList.toggle("is-on", x === b));
       document.getElementById("catPick").hidden = kind === "in"; document.getElementById("inFrom").hidden = kind !== "in"; document.getElementById("noteF").hidden = kind === "in";
-      syncOwner();
+      syncOwner(); paintHelp();
     }));
     f.addEventListener("change", syncOwner); syncOwner();
+    const addHelp = document.getElementById("addHelp");
+    const paintHelp = () => {
+      if (!addHelp) return;
+      const eg = cats.find((c) => /food|stock/i.test(c.name)) || cats[0];
+      addHelp.innerHTML = kind === "in" ? `<b>1</b> Type the amount. <b>2</b> Say who it came from. <b>3</b> Save.` : `<b>1</b> Type the amount. <b>2</b> Tap what it was for. <b>3</b> Save.${eg ? ` For example, ${isBiz ? "you restock" : "you buy food"} for ${egMoney("", "3,500")}: type ${num(cur() === "NGN" ? 3500 : 35)}, then tap ${esc(eg.name)}.` : ""} Not sure which? Pick the closest; you can change it later.`;
+    };
+    paintHelp();
     sheet.querySelector("[data-close]").addEventListener("click", () => sheet.close());
     const submit = (again) => {
       const err = document.getElementById("addErr");
@@ -4552,6 +4596,7 @@
       ${id !== "home" ? `<button type="button" class="bpage__back" data-view="home">← Home</button>` : ""}
       <h2 class="bpage__t"><span aria-hidden="true">${icon}</span> ${esc(title)}</h2>
       <p class="bpage__d">${esc(hasPlus(book().kind) ? about.replace(" Part of Budget Plus.", " ✦ Included in your plan.") : about)}</p>
+      ${PAGE_GUIDE[id] ? `<button type="button" class="bbtn bbtn--sm bpage__show" data-guide="${id}"><span aria-hidden="true">👉</span> Show me on this page</button>` : ""}
       ${help.length ? `<details class="bhelp"><summary>How does this page work?</summary><ol>${help.map((h) => `<li>${esc(h).replace(/₦0/g, money(0)).replace(/every naira/g, "every " + word())}</li>`).join("")}</ol></details>` : ""}
     </header>`;
   }
@@ -4610,10 +4655,11 @@
       ["import", "📥", "Bring in a budget I have", "From Excel, Word, PDF, Google or paper"],
       ["export", "📤", "Download or share", "Excel, Word, PDF, Google Sheets or Docs"],
       ["go:settings", "⚙️", "Settings and backup", "Categories, backup, your account"],
+      ["guide", "🎓", "Beginner's guide", "New to this? Start here. Money words made simple"],
     ];
     el.innerHTML = `
       <div class="bhome__hi"><h2>${greet()}, ${esc(firstName())} 👋</h2><p>Here's your ${esc(book().name.toLowerCase())} money for <b>${mLabel(month, true)}</b>.</p>${isMember() ? `<button type="button" class="bmemline" data-member><span class="bmemline__t">✦ ${esc(PLAN_NAMES[planOf()])}</span><span>${syncLine()}</span></button>` : ""}</div>
-      ${S.uxSeen ? "" : `<div class="bnew" role="note"><span aria-hidden="true">✨</span><p><b>New, simpler look.</b> Everything is where you'd expect, with help on every page.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-tour>Show me around (1 min)</button><button type="button" class="bnew__x" data-ux-ok aria-label="Hide this">×</button></div>`}
+      ${S.uxSeen ? "" : `<div class="bnew" role="note"><span aria-hidden="true">✨</span><p><b>New: we'll show you how.</b> Every page can now point at the buttons and tell you what to do.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-tour>Show me around (1 min)</button><button type="button" class="bnew__x" data-ux-ok aria-label="Hide this">×</button></div>`}
       ${isNow && !sp && !S.demo && !(S.splitNo || {})[S.book] ? `<section class="bsplitlead bsplitlead--home">
         <div><p class="kicker">New</p><h3>Let us split your money for you</h3><p>Tell us your goals and we'll share your income between needs, wants, savings and investments, every month. Then just record what you spend.</p></div>
         <div class="bsplitlead__btns"><button type="button" class="bbtn bbtn--neon bbtn--lg" data-split-setup>Set up my split (1 min) →</button>
@@ -4635,12 +4681,18 @@
       <section class="bsec"><h3>What would you like to do?</h3>
         <div class="btasks">${TASKS.filter((x) => !(isMember() && x[0] === "go:forecast")).map(([act, ic, t, s, main]) => `<button type="button" class="btask ${main ? "btask--main" : ""}" data-do="${act}"><span class="btask__i" aria-hidden="true">${ic}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>
       </section>
-      <p class="bhome__foot"><button type="button" class="blink" data-tour>New here? Take the 1-minute tour</button> · Your figures stay on this device. <a href="/budget/privacy/">Privacy</a></p>`;
+      <p class="bhome__foot"><button type="button" class="blink" data-guidebook="top">New to budgeting? Open the beginner's guide</button> · Your figures stay on this device. <a href="/budget/privacy/">Privacy</a></p>`;
   }
 
   function doAction(act) {
     if (act === "add") return openAdd();
     if (act === "stepup") return stepUp();
+    if (act === "guide") return openGuide();
+    if (act === "show-add") return coach([{ v: "home", s: ADD_BTN, ic: "➕", t: "Tap this button", b: "Then type the amount, tap what it was for, and press <b>Save</b>. Try it with the last thing you bought." }], { last: "Let me try", onDone: () => openAdd() });
+    if (act === "show-backup") return coach([{ v: "settings", s: ".bset__card:has(#s-safe)", ic: "💾", t: "Download a copy here", b: "Keep the file somewhere safe: your email, a flash drive or Google Drive. If you ever need it, <b>Restore</b> puts everything back." }], { last: "Got it ✓" });
+    if (act === "show-left") { S.sawLeft = 1; save(); return coach([
+      { v: "plan", s: ".bsimple .bgrp, #planGroups", ic: "👀", t: "Find the word “left”", b: "It's what you can still spend on each thing this month. Look here before you buy, not after." },
+      { v: "plan", s: ".bhero .bstat--ink", ic: "📆", t: "Or just use this number", b: "Stay under it each day and your plan holds." }], { onDone: () => { view = "home"; render(); }, last: "Got it ✓" }); }
     if (act === "add-in") return openAdd(null, { kind: "in" });
     if (act === "import") { if (S.demo) return toast("Start your own budget first, then bring yours in."); return openImport(); }
     if (act === "export") return openExport();
@@ -4678,7 +4730,7 @@
       <ul class="bprof__menu">
         ${row('data-p="settings"', "⚙️", "Settings and backup", "Starting money, income, categories, backups")}
         ${row('data-p="plan"', free ? "✨" : "✦", free ? "Upgrade to Budget Plus" : "My membership", free ? "A plan built from your figures, scanning, monthly check-ins" : "Your Plus tools, renew or add time")}
-        ${row('data-p="tour"', "🧭", "Show me around", "A 1-minute tour of the planner")}
+        ${row('data-p="guide"', "🎓", "Beginner's guide", "Show me around, and money words made simple")}
         ${row('data-p="privacy"', "🔒", "Privacy", "How your data is looked after")}
         ${row('data-p="account"', "✉️", "Change or delete my account", "Email the Xolve team and we'll sort it")}
         ${row('data-p="signout"', "🚪", "Sign out", "Your budget stays on this device", "is-bad")}
@@ -4695,7 +4747,7 @@
       sheet.close();
       if (k === "settings") { view = "settings"; render(); window.scrollTo({ top: app.offsetTop - 80 }); }
       else if (k === "plan") { if (free) openPlus("header"); else openMember(); }
-      else if (k === "tour") openTour();
+      else if (k === "guide") openGuide();
       else if (k === "privacy") openSite("/budget/privacy/");
       else if (k === "account") location.href = "mailto:get.xolutions@gmail.com?subject=" + encodeURIComponent("My Xolve Budget account (@" + a.username + ")");
     }));
@@ -4709,11 +4761,11 @@
         <button type="button" class="bmore__i" data-more="sync"><span aria-hidden="true">☁️</span><b>Backup and sync</b><small>The same budget on all your devices.</small></button>
         <button type="button" class="bmore__i" data-more="import"><span aria-hidden="true">📥</span><b>Bring in a budget</b><small>From Excel, Word, PDF, Google or paper.</small></button>
         <button type="button" class="bmore__i" data-more="export"><span aria-hidden="true">📤</span><b>Download or share</b><small>Excel, Word, PDF, Google Sheets or Docs.</small></button>
-        <button type="button" class="bmore__i" data-more="tour"><span aria-hidden="true">🧭</span><b>Show me around</b><small>A 1-minute tour of the planner.</small></button></div></div>`;
+        <button type="button" class="bmore__i" data-more="guide"><span aria-hidden="true">🎓</span><b>Beginner's guide</b><small>Show me around, and money words made simple.</small></button></div></div>`;
     sheet.querySelector("[data-close]").addEventListener("click", () => sheet.close());
     sheet.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.more; sheet.close();
-      if (id === "tour") return openTour();
+      if (id === "guide") return openGuide();
       if (id === "profile") return openProfile();
       if (id === "import" || id === "export" || id === "statement" || id === "sync") return doAction(id);
       doAction("go:" + id);
@@ -4721,35 +4773,221 @@
     sheet.showModal();
   }
 
-  const TOUR = [
-    ["👋", "Welcome to your Budget Planner", `This helps you decide what every ${"₦aira"} is for <b>before</b> you spend it, so money stops disappearing. Here's how it works, in four steps.`],
-    ["➕", "1. Record money as it comes and goes", "Each time you're paid or you spend, tap the green <b>+ Add money</b> button. Type the amount and pick what it was for. That's it."],
-    ["📝", "2. Plan the month", "On <b>Plan</b>, type how much each thing gets: food, transport, rent and so on. Keep going until <b>Not planned yet</b> shows zero."],
-    ["🏠", "3. Check Home", "<b>Home</b> tells you how much you can spend each day, and lists anything that needs your attention, with a button to fix it."],
-    ["🧰", "4. Helpful extras, whenever you want them", "Savings pots, calculators, a money guide, bringing in a budget you already have, and downloading yours as Excel, Word or PDF. They're all on Home and in the menu."],
-    ["✅", "You can't break anything", "Everything can be changed later. Each page has a <b>How does this page work?</b> link, and you can take this tour again from Home. Keep a backup in Settings now and then."],
+  // ---------- Beginner's guide: a walkthrough on the real screen, plain-word meanings, small habits ----------
+  // Each stop: { v: page to be on, s: what to point at (first one on screen wins), ic, t: title, b: words }.
+  // Example amounts are written in ₦; elsewhere they're shown in the person's own currency at an everyday size.
+  const egMoney = (m, d) => { const n = num(d); return money(cur() === "NGN" || n < 1000 ? n : n / 100); };
+  let coachStop = null;
+  function coach(stops, { onDone, last = "Done ✓" } = {}) {
+    if (coachStop) coachStop();
+    if (sheet.open) sheet.close();
+    const from = document.activeElement;
+    const el = document.createElement("div");
+    el.className = "bcoach"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "coachT");
+    el.innerHTML = `<div class="bcoach__hole" aria-hidden="true"></div><div class="bcoach__card"></div>`;
+    document.body.appendChild(el);
+    const hole = el.firstChild, card = el.lastChild;
+    let i = -1, target = null, timers = [];
+    const find = (sel) => [...document.querySelectorAll(sel)].find((x) => { const r = x.getBoundingClientRect(); return r.width > 4 && r.height > 4; });
+    const place = () => {
+      const st = stops[i]; if (!st) return;
+      if (st.s && (!target || !target.isConnected)) target = find(st.s);
+      const W = window.innerWidth, H = window.innerHeight, small = W < 640;
+      if (!st.s || !target) {
+        hole.style.cssText = `left:${W / 2}px;top:${H / 2}px;width:0;height:0;`; hole.classList.add("is-none");
+        card.style.left = Math.max(12, (W - card.offsetWidth) / 2) + "px"; card.style.top = Math.max(12, (H - card.offsetHeight) / 2) + "px";
+        return;
+      }
+      hole.classList.remove("is-none");
+      const r = target.getBoundingClientRect(), p = 7;
+      const x = Math.max(4, r.left - p), y = Math.max(4, r.top - p);
+      const w = Math.min(W - 4, r.right + p) - x, h = Math.min(H - 4, r.bottom + p, y + H * 0.46) - y;
+      hole.style.cssText = `left:${x}px;top:${y}px;width:${Math.max(0, w)}px;height:${Math.max(0, h)}px;`;
+      const ch = card.offsetHeight, cw = card.offsetWidth;
+      const top = y + h + 14 + ch <= H - 8 ? y + h + 14 : y - ch - 14 >= 8 ? y - ch - 14 : H - ch - 10;
+      card.style.top = top + "px";
+      card.style.left = (small ? (W - cw) / 2 : Math.min(W - cw - 12, Math.max(12, x + w / 2 - cw / 2))) + "px";
+    };
+    const stop = (done) => {
+      if (!el.isConnected) return;
+      timers.forEach(clearTimeout);
+      window.removeEventListener("resize", place); window.removeEventListener("scroll", place, true); document.removeEventListener("keydown", onKey, true);
+      el.remove(); coachStop = null;
+      if (done && onDone) onDone();
+      else if (from && from.isConnected) from.focus({ preventScroll: true });
+    };
+    const go = (n) => {
+      const dir = n > i ? 1 : -1;
+      if (n >= stops.length) return stop(true);
+      if (n < 0) return;
+      const st = stops[n];
+      if (st.v && st.v !== view) { view = st.v; render(); }
+      if (st.open) document.querySelectorAll(st.open).forEach((d) => { d.open = true; });
+      target = st.s ? find(st.s) : null;
+      if (target && window.XCards) XCards.show(target);
+      if (st.s && !target) { stops.splice(n, 1); return go(dir > 0 ? n : n - 1); } // not on this screen: leave it out
+      i = n;
+      if (target && getComputedStyle(target).position !== "fixed" && !target.closest(".bnav, .bfab")) {
+        const r = target.getBoundingClientRect(), H = window.innerHeight;
+        const want = r.height > H * 0.4 ? 150 : (H - r.height) / 3;
+        window.scrollTo({ top: Math.max(0, window.scrollY + r.top - want), behavior: "instant" });
+      }
+      card.innerHTML = `<div class="bcoach__top"><span>${stops.length > 1 ? `${n + 1} of ${stops.length}` : ""}</span><button type="button" class="sheet__x" data-c="x" aria-label="Close the guide">×</button></div>
+        <h2 id="coachT"><span aria-hidden="true">${st.ic}</span> ${st.t.replace(/₦aira/g, word())}</h2><p>${st.b.replace(/₦aira/g, word()).replace(/₦(\d[\d,]*)/g, egMoney)}</p>
+        ${stops.length > 1 ? `<div class="btour__dots" aria-hidden="true">${stops.map((_, k) => `<i class="${k === n ? "is-on" : ""}"></i>`).join("")}</div>` : ""}
+        <div class="bcoach__btns">${n ? `<button type="button" class="bbtn" data-c="b">← Back</button>` : stops.length > 1 ? `<button type="button" class="bbtn" data-c="x">Skip</button>` : ""}<button type="button" class="bbtn bbtn--neon" data-c="n">${n === stops.length - 1 ? last : "Next →"}</button></div>`;
+      card.classList.remove("is-next", "is-prev"); void card.offsetWidth; card.classList.add(dir > 0 ? "is-next" : "is-prev");
+      place();
+      timers.forEach(clearTimeout); timers = [90, 340, 640].map((t) => setTimeout(place, t)); // pages slide in: settle on the final spot
+      card.querySelector('[data-c="n"]').focus({ preventScroll: true });
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); stop(); }
+      else if (e.key === "ArrowRight") go(i + 1);
+      else if (e.key === "ArrowLeft") go(i - 1);
+      else if (e.key === "Tab") {
+        const b = [...card.querySelectorAll("button")], k = b.indexOf(document.activeElement);
+        e.preventDefault(); b[(k + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+      }
+    };
+    card.addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (!b) return; if (b.dataset.c === "x") stop(true); else go(i + (b.dataset.c === "n" ? 1 : -1)); });
+    window.addEventListener("resize", place); window.addEventListener("scroll", place, true); document.addEventListener("keydown", onKey, true);
+    coachStop = () => stop();
+    go(0);
+  }
+
+  const ADD_BTN = "[data-nav-add], #fab";
+  function tourStops() {
+    const split = !!splitOf();
+    return [
+      { v: "home", ic: "👋", t: `Welcome${firstName() ? ", " + firstName() : ""}`, b: "Never kept a budget before? You're in the right place. We'll point at the real buttons, one at a time. It takes about a minute, and <b>you can't break anything</b>." },
+      { v: "home", s: ".bbig", ic: "👀", t: "Look here first", b: split ? "This box tells you how you're doing today. Once you start recording, it shows <b>how much you can safely spend a day</b>." : "This box tells you how you're doing today, and how much you can safely spend a day once your plan is filled in." },
+      { v: "home", s: ADD_BTN, ic: "➕", t: "Tap here every time money moves", b: "Bought food? Got paid? Tap this, type the amount, pick what it was for, and save. <b>This is the one habit that matters.</b>" },
+      split
+        ? { v: "plan", s: ".bsimple .bgrps, .bsimple", ic: "📝", t: "Your money, already shared out", b: "Each line is one thing you pay for. The <b>%</b> is its share of your income, and <b>left</b> is what you can still spend on it this month." }
+        : { v: "plan", s: ".bsplitlead, #planGroups", ic: "📝", t: "Give every ₦aira a job", b: "Type how much each thing gets this month, until <b>Not planned yet</b> shows zero. Or let us split it for you in one tap." },
+      { v: "plan", s: "#splitEdit", ic: "🎚️", t: "Don't like a number? Change it", b: "Slide it or type your own. We check that everything still adds up." },
+      { v: "track", s: "#viewBody .bcard2", ic: "🧾", t: "Everything you record lands here", b: "Made a mistake? Tap a line to change or delete it." },
+      { v: "track", s: "[data-guide]", ic: "🆘", t: "Stuck on a page?", b: "Tap <b>Show me on this page</b>. Every page has it, and it points at what to do." },
+      { v: "home", s: ".bpath", ic: "✅", t: "Your first steps", b: "Follow these from top to bottom. We tick each one off for you as you go." },
+    ];
+  }
+  const PAGE_GUIDE = {
+    plan: () => splitOf() ? [
+      { s: ".bhero", ic: "💰", t: "Your month in four numbers", b: "What came in, what went out, what has no job yet, and what you can spend a day." },
+      { s: ".bsimple .bgrp", ic: "📝", t: "One line for each thing you pay for", b: "The amount is this month's share. <b>Left</b> goes down each time you record spending on it." },
+      { s: "#splitEdit", ic: "🎚️", t: "Change any share", b: "Give one thing more and another less. You can also change your goals here." },
+      { s: ".bchecks", ic: "🩺", t: "Is my plan healthy?", b: "Tap this to see which money rules your plan already follows, and what to fix first." },
+    ] : [
+      { s: ".bstat", ic: "🎯", t: "Get this to zero", b: "It's the money you haven't given a job yet. Zero means every ₦aira is spoken for." },
+      { s: "#planGroups", ic: "⌨️", t: "Type an amount next to each line", b: "Start with food, rent and transport, then savings, then fun." },
+      { s: ".btools, .bsplitlead", ic: "⚡", t: "Or let us fill it in", b: "Split it by percentage, copy last month, or use what you usually spend." },
+    ],
+    track: () => [
+      { s: ADD_BTN, ic: "➕", t: "Add money in or out", b: "Do it as it happens. Waiting till the weekend is how things get forgotten." },
+      { s: "#viewBody .bcard2", ic: "✏️", t: "Fix a mistake", b: "Tap any line to change the amount, the date or what it was for." },
+      { s: "[data-statement]", ic: "🏦", t: "Or bring in your bank statement", b: "Download it from your bank app as a PDF or Excel file, choose it here, and we sort the lines for you." },
+    ],
+    pots: () => [
+      { s: "[data-pot]", ic: "🏺", t: "A pot is money you're keeping for later", b: "Say how much you need and when. We work out what to put in each month." },
+      { s: "[data-pot] .bbtns", ic: "📅", t: "Save it, then plan it", b: "Rent of ₦600,000 due in 12 months is ₦50,000 a month. Much easier than finding it all at once." },
+      { s: "#newPot", ic: "➕", t: "Make your own pot", b: "A phone, a wedding, a trip: anything with a price and a date." },
+    ],
+    insights: () => [
+      { s: ".bhero", ic: "📊", t: "The short version", b: "How much came in, went out and stayed with you." },
+      { s: ".bh-bars, .bcard2", ic: "📏", t: "Two bars for each thing", b: "Light is what you planned. Dark is what you spent. <b>Dark longer than light</b> means you went over." },
+      { s: ".bgrid .bcard2:nth-child(2)", ic: "🔎", t: "Your biggest costs", b: "Start here if you want to save. A small cut in a big cost beats a big cut in a small one." },
+    ],
+    advice: () => [
+      { s: ".bguide", ic: "💡", t: "The green zone is the usual range", b: "The marker is you. Outside the zone isn't wrong; it's a nudge to take a look." },
+      { s: ".btips", ic: "🌱", t: "Good habits, one at a time", b: "Pick one this month. That's plenty." },
+    ],
+    calc: () => [
+      { s: ".bquick", ic: "🧮", t: "An ordinary calculator", b: "It opens over any page, so you can add things up while you type." },
+      { s: ".bcalc", ic: "✍️", t: "Ready-made sums", b: "Type your numbers in the boxes. The answer changes as you type. Nothing here changes your budget unless you ask it to." },
+    ],
+    cashflow: () => [
+      { s: ".bflow", ic: "💧", t: "Will money run out?", b: "Green means you kept money that month. Red means more went out than came in." },
+      { s: ".btable-wrap", ic: "📅", t: "Read it from left to right", b: "Past months first, then this one, then our best guess at the next three." },
+      { s: ".bcf__notes", ic: "💬", t: "In plain words", b: "What the numbers are telling you, and what to watch for." },
+    ],
+    forecast: () => [{ s: "#viewBody .bhero, #viewBody .bcard2", ic: "🔭", t: "Our best guess at the months ahead", b: "It uses what you've recorded and planned. The more you record, the better the guess." }],
+    settings: () => [
+      { s: ".bmode", ic: "🧭", t: "Two ways to plan", b: "<b>Simple</b> splits your money for you. <b>Detailed</b> lets you type every line. New to this? Stay on Simple." },
+      { s: "#setMain", ic: "💼", t: "Your income and starting money", b: "Got a raise, or typed something wrong at the start? Change it here, then press <b>Save changes</b>." },
+      { s: ".bset__card:has(#s-safe)", ic: "💾", t: "Keep a copy", b: "Download a backup now and then. If your phone or laptop dies, your budget doesn't." },
+    ],
+  };
+
+  const WORDS = [
+    ["Budget", "A plan for your money, made before you spend it.", "₦200,000 comes in. You decide ₦60,000 is for food, ₦50,000 for rent, and so on."],
+    ["Income", "Money that comes to you: salary, sales, gifts, side jobs.", ""],
+    ["Category", "One thing you spend on, like Food or Transport.", ""],
+    ["Split", "How your income is shared between your categories, in %.", "30% for food means ₦30 of every ₦100 you earn goes to food."],
+    ["Needs and wants", "Needs keep life going: food, rent, transport. Wants are nice to have: eating out, new shoes.", ""],
+    ["Left", "What you can still spend on something this month.", "Food gets ₦60,000 and you've spent ₦20,000. You have ₦40,000 left."],
+    ["Not planned yet", "Money you have that doesn't have a job yet.", ""],
+    ["Savings pot", "Money you put aside bit by bit for one big cost.", "Rent of ₦600,000 a year is ₦50,000 a month in the Rent pot."],
+    ["Emergency fund", "Money kept only for bad surprises: hospital, a lost job, a broken phone you need for work.", ""],
+    ["Interest", "The extra you pay for borrowing, or earn for saving.", "Borrow ₦100,000 at 30% a year and you owe about ₦130,000 after a year."],
+    ["Cash flow", "Money coming in and going out, month by month.", ""],
+    ["Conservative or aggressive", "How hard you push for a goal. Conservative is slow and gentle. Aggressive is fast, with little left for fun.", ""],
+    ["Profit", "What a business keeps after paying all its costs. It isn't the same as sales.", "Sell for ₦100,000, spend ₦80,000 making it: your profit is ₦20,000."],
+    ["Backup", "A copy of your budget, kept somewhere safe.", ""],
   ];
-  function openTour(step = 0) {
-    const T = splitOf() ? TOUR.map((x, i) => (i === 2 ? ["📝", "2. Your plan is done for you", "Your income is already split between food, transport, home, savings, fun and your goals, each with its own share. New income is split the same way. Want a different split? Open <b>Plan</b> and tap <b>Change my split</b>."] : x)) : TOUR;
-    const [ic, t, body] = T[step];
-    const last = step === T.length - 1;
-    sheet.innerHTML = `<div class="sheet__in btour">
-      <div class="sheet__top"><span class="btour__n">Step ${step + 1} of ${T.length}</span><button class="sheet__x" type="button" data-close aria-label="Close the tour">×</button></div>
-      <div class="btour__ic" aria-hidden="true">${ic}</div>
-      <h2 id="sheetTitle">${esc(t)}</h2>
-      <p>${body.replace("₦aira", word())}</p>
-      <div class="btour__dots" aria-hidden="true">${T.map((_, i) => `<i class="${i === step ? "is-on" : ""}"></i>`).join("")}</div>
-      <div class="bbtns btour__btns">
-        ${step ? `<button type="button" class="bbtn" data-tstep="${step - 1}">← Back</button>` : `<button type="button" class="bbtn" data-tskip>Skip</button>`}
-        <button type="button" class="bbtn bbtn--neon" ${last ? "data-tdone" : `data-tstep="${step + 1}"`}>${last ? "Start using it →" : "Next →"}</button>
-      </div></div>`;
-    const done = () => { S.uxSeen = 1; save(); sheet.close(); view = "home"; render(); };
-    sheet.querySelector("[data-close]").addEventListener("click", done);
-    sheet.querySelector("[data-tskip]")?.addEventListener("click", done);
-    sheet.querySelector("[data-tdone]")?.addEventListener("click", done);
-    sheet.querySelectorAll("[data-tstep]").forEach((b) => b.addEventListener("click", () => openTour(Number(b.dataset.tstep))));
+  function openGuide(at) {
+    const cash = (t) => t.replace(/₦(\d[\d,]*)/g, egMoney);
+    sheet.innerHTML = `<div class="sheet__in bguidebook">
+      <div class="sheet__top"><h2 id="sheetTitle">🎓 Beginner's guide</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">New to this? Everyone starts somewhere. Three things are enough:</p>
+      <ol class="bhabits">
+        <li><b>Record it when it happens</b><small>10 seconds each time you spend or get paid. Tap the green <b>+</b> button.</small></li>
+        <li><b>Look at Home before you spend</b><small>It tells you what's safe to spend today.</small></li>
+        <li><b>Check once a week</b><small>Pick a day. Open <b>Plan</b>, see what's running low, and slow down there.</small></li>
+      </ol>
+      <button type="button" class="bbtn bbtn--neon" data-g="tour">Show me around the planner (1 min) →</button>
+      <h3 class="bguidebook__h" id="gWords">Money words, made simple</h3>
+      <dl class="bwords">${WORDS.map(([w, m, x]) => `<div><dt>${w}</dt><dd>${m}${x ? `<small>For example: ${cash(x)}</small>` : ""}</dd></div>`).join("")}</dl>
+      <p class="bmuted">Still stuck? <a href="mailto:get.xolutions@gmail.com?subject=${encodeURIComponent("Help with my budget")}">Email the Xolve team</a>. No question is too small.</p>
+    </div>`;
+    sheet.querySelector("[data-close]").addEventListener("click", () => sheet.close());
+    sheet.querySelector('[data-g="tour"]').addEventListener("click", () => { sheet.close(); openTour(); });
     if (!sheet.open) sheet.showModal();
-    sheet.querySelector(".btour .bbtn--neon").focus();
+    sheet.scrollTop = 0;
+    if (at === "words") sheet.querySelector("#gWords").scrollIntoView();
+  }
+
+  function openTour() {
+    const done = () => { S.uxSeen = 1; save(); view = "home"; render(); window.scrollTo({ top: Math.max(0, app.offsetTop - 80) }); };
+    coach(tourStops(), { onDone: done, last: "Start using it →" });
+  }
+  function openPageGuide(id) {
+    const g = PAGE_GUIDE[id]; if (g) coach(g());
+  }
+
+  // After "Windows" or "Mac": the download starts by itself; this says what to do with it.
+  function openInstallSteps(os) {
+    const win = os === "win";
+    const steps = win ? [
+      ["Wait for the download", "Look for <b>Xolve-Budget-Setup.exe</b> at the top or bottom of your browser, or in your <b>Downloads</b> folder."],
+      ["Open the file", "Double-click it."],
+      ["Windows may say “Windows protected your PC”", "It says this about new apps it hasn't seen much yet. Click <b>More info</b>, then <b>Run anyway</b>. Only do this for the file you got from this page."],
+      ["Click Next until it finishes", "The usual choices are fine."],
+      ["Open Xolve Budget and sign in", "Find it in your Start menu. Use the same account as here."],
+    ] : [
+      ["Wait for the download", "Look for <b>Xolve-Budget.dmg</b> in your <b>Downloads</b> folder."],
+      ["Open it, then drag Xolve Budget into Applications", "Both are in the window that opens."],
+      ["Open Xolve Budget from Applications", "Your Mac may say it can't check the app. That's because it's new. Click <b>Done</b>."],
+      ["Allow it, once", "Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. Only do this for the file you got from this page."],
+      ["Sign in", "Use the same account as here."],
+    ];
+    sheet.innerHTML = `<div class="sheet__in">
+      <div class="sheet__top"><h2 id="sheetTitle">Your download has started</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">Five small steps and you're in.</p>
+      <ol class="bhabits">${steps.map(([t, d]) => `<li><b>${t}</b><small>${d}</small></li>`).join("")}</ol>
+      <p class="bmuted">Your budget stays on each device. To see the budget you made here in the app, download a backup in <b>Settings</b> here and restore it in the app, or use Backup and sync on Budget Plus.</p>
+      <button type="button" class="bbtn bbtn--ink" data-close style="justify-content:center;text-align:center">Got it</button></div>`;
+    if (!sheet.open) sheet.showModal();
   }
 
   // ---------- events ----------
@@ -4780,6 +5018,8 @@
     if (b.dataset.go) { view = b.dataset.go; render(); window.scrollTo({ top: app.offsetTop - 80 }); return; }
     if (b.dataset.do) { doAction(b.dataset.do); return; }
     if (b.hasAttribute("data-tour")) { openTour(); return; }
+    if (b.dataset.guide) { openPageGuide(b.dataset.guide); return; }
+    if (b.hasAttribute("data-guidebook")) { openGuide(b.dataset.guidebook); return; }
     if (b.hasAttribute("data-ux-ok")) { S.uxSeen = 1; save(); render(); return; }
     if (b.hasAttribute("data-month-now")) { month = thisMonth(); render(); return; }
     if (b.hasAttribute("data-nav-add")) { openAdd(); return; }
@@ -4841,10 +5081,11 @@
     if (installPrompt) parts.push(`<button class="bh__dl" type="button" id="installBtn">Install the app</button>`);
     else if (ios) parts.push(`<span class="bh__hint">On iPhone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</span>`);
     const dl = getApp.dataset;
-    if (dl.win) parts.push(`<a class="bh__dl" href="${dl.win}">Windows</a>`);
-    if (dl.mac) parts.push(`<a class="bh__dl" href="${dl.mac}">Mac</a>`);
+    if (dl.win) parts.push(`<a class="bh__dl" data-dl="win" href="${dl.win}">Windows</a>`);
+    if (dl.mac) parts.push(`<a class="bh__dl" data-dl="mac" href="${dl.mac}">Mac</a>`);
     getApp.innerHTML = parts.length ? `<span class="bh__get-l">Get the app:</span>${parts.join("")}` : "";
     getApp.hidden = !parts.length;
+    getApp.querySelectorAll("[data-dl]").forEach((x) => x.addEventListener("click", () => setTimeout(() => openInstallSteps(x.dataset.dl), 60)));
     const ib = document.getElementById("installBtn");
     if (ib) ib.addEventListener("click", async () => {
       installPrompt.prompt();

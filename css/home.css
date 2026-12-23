@@ -143,8 +143,7 @@
 @keyframes flow { to { stroke-dashoffset: -56; } }
 
 .xol--v::after { top: 0; border-radius: 0 0 3px 3px; }
-.js .xol.reveal.is-in:hover { transform: translateY(-4px); }
-.js .values li.reveal.is-in:hover { transform: translateX(4px); }
+.xol:hover { transform: translateY(-4px); }
 
 .xol-custom { transition: border-color .2s; }
 .xol-custom:hover { border-color: var(--ink); }

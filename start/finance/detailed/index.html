@@ -652,9 +652,13 @@ window.FMI_CONFIG = {
     });
   }
   function go(i) {
-    var st = steps(); stepIndex = Math.max(0, Math.min(i, st.length - 1));
+    var st = steps(), was = stepIndex; stepIndex = Math.max(0, Math.min(i, st.length - 1));
     if (submitState && submitState.status !== "sending" && submitState.status !== "failed") submitState = null;
     render(); save();
+    // the next section slides in from the right, an earlier one from the left
+    var main = root.querySelector(".fmi-main");
+    if (main && main.animate && was !== stepIndex && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      main.animate([{opacity: 0, transform: "translateX(" + (stepIndex > was ? 48 : -48) + "px)"}, {opacity: 1, transform: "none"}], {duration: 360, easing: "cubic-bezier(.22,.8,.3,1)"});
     var t = root.querySelector("#fmi-sec-title"); if (t) t.focus({preventScroll: true});
     try { root.scrollIntoView({block: "start"}); } catch (e) {}
   }

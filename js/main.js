@@ -1,5 +1,5 @@
 /* Xolve — small page behaviours: mobile menu, active nav link,
-   reveal-on-scroll, footer year and the "Xolve something else" email form. */
+   footer year and the "Xolve something else" email form. */
 (() => {
   document.documentElement.classList.add("js");
   const EMAIL = "get.xolutions@gmail.com";
@@ -34,18 +34,6 @@
       { rootMargin: "-45% 0px -50% 0px" }
     );
     sections.forEach((s) => spy.observe(s));
-  }
-
-  /* ---------- reveal on scroll ---------- */
-  const revealEls = document.querySelectorAll(".xol, .xol-custom, .step, .work__card, .values li, .founder, .qform");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
-      }),
-      { rootMargin: "0px 0px -8% 0px" }
-    );
-    revealEls.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
   }
 
   /* ---------- "Xolve something else": compose an email ---------- */
