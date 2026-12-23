@@ -294,13 +294,13 @@
     });
   }
 
-  function newState({ who, start, income, regular, currency }) {
+  function newState({ who, start, income, regular, currency, noStarter }) {
     const books = [];
     if (who !== "business") books.push({ id: "p", name: "Personal", kind: "personal" });
     if (who !== "personal") books.push({ id: "b", name: "Business", kind: "business" });
     const s = {
       v: 1, currency, created: todayStr(), book: books[0].id, books,
-      cats: books.flatMap((b) => makeCats(b.id, b.kind)),
+      cats: books.flatMap((b) => ((noStarter || []).includes(b.id) ? [] : makeCats(b.id, b.kind))),
       plans: {}, tx: [], expected: {}, regular: {},
       accounts: ["Cash", "Bank", "POS / card", "Mobile money"],
       forecast: {},
@@ -433,10 +433,13 @@
     app.classList.toggle("is-plus", isMember());
     app.classList.toggle("is-pro", isMember() && /^business-pro/.test(planOf()));
     const hero = document.querySelector(".bh");
+    const heroCta = document.getElementById("heroCta");
+    if (heroCta) heroCta.hidden = !!ACCOUNT;
     if (hero) hero.classList.toggle("bh--slim", !!(ACCOUNT && S));
     document.documentElement.classList.toggle("has-bnav", !!(ACCOUNT && S));
     if (!ACCOUNT) return renderGate();
     if (!S) return renderStart();
+    if (splitOf()) { const s1 = applySplit(thisMonth()); const s2 = month > thisMonth() && applySplit(month); if (s1 || s2) save(); }
     const bk = book();
     if (!PAGES.some((x) => x[0] === view)) view = "home";
     const isNowM = month === thisMonth();
@@ -500,72 +503,467 @@
         </div>
         <ul class="bgate__why">
           <li><b>Your figures stay yours.</b> Your budget is saved on your device. No bank login, and your figures are never sent to us.</li>
-          <li><b>Plan, track and look ahead.</b> Give every ₦aira a job, fill your rent and school-fees pots, and see the next 12 months.</li>
+          <li><b>We split it for you.</b> Tell us what you earn and what you're saving for. We share it between needs, wants, savings and investments, every month.</li>
           <li><b>One account for Xolve.</b> The same account works for the Budget Planner apps and the rest of Xolve.</li>
           <li><b>Free.</b> A monthly money tip only if you ask for one. <a href="/budget/privacy/">Privacy notice</a></li>
         </ul>
       </section>`;
   }
 
-  // ----- Start / onboarding -----
+  // ---------- Simple mode: tell us what you earn, we split it for you ----------
+  // Each book can have a split: a few lines (Needs, Wants, savings goals...) with a % each.
+  // Every month the planner fills the plan from the income by those %, so nobody has to plan line by line.
+  // The first line ("Everyday needs" / "Stock and running costs") takes whatever the others leave.
+  const SPLIT_COLORS = { needs: "#2F3A45", wants: "#F5A524", emergency: "#00C46A", save: "#14B8A6", invest: "#7C5CFF", debt: "#F04438", rent: "#3B82F6", school: "#38BDF8", savings: "#00C46A", running: "#2F3A45", owner: "#00C46A", tax: "#C08A1E", profit: "#7C5CFF", loan: "#F04438", equip: "#14B8A6", buffer: "#38BDF8", other: "#9AA3AD" };
+  const splitOf = (bk) => { const b = bk || (S && S.book); const sp = S && S.split && S.split[b]; return sp && sp.on ? sp : null; };
+
+  // The goals people can pick. f: the extra questions a goal asks (what / amount / by / monthly).
+  const SPLIT_GOALS = {
+    personal: [
+      ["emergency", "🛟", "Build an emergency fund", "Money for surprises, about 3 months of costs", []],
+      ["save", "🎯", "Save for something", "A car, a wedding, a new phone, travel…", ["what", "amount", "by"]],
+      ["invest", "📈", "Invest and grow my money", "Put some aside every month to grow", []],
+      ["debt", "💳", "Pay off a debt", "A loan, a credit card, money you owe", ["monthly"]],
+      ["rent", "🏠", "Rent is coming up", "Put a little aside each month so it's ready", ["amount", "by"]],
+      ["school", "🎓", "School fees are coming up", "Ready before the term starts", ["amount", "by"]],
+      ["track", "👀", "Just keep track for now", "A simple split; add goals any time", []],
+    ],
+    business: [
+      ["owner", "💼", "Pay myself a steady amount", "A salary from the business, every month", ["monthly"]],
+      ["tax", "🧾", "Put tax aside", "So the tax bill never catches you out", []],
+      ["loan", "🏦", "Pay off a loan", "A bank, cooperative or family loan", ["monthly"]],
+      ["equip", "🛠️", "Save for equipment or a new shop", "A machine, a vehicle, a bigger space…", ["what", "amount", "by"]],
+      ["buffer", "🛟", "Keep a cash buffer", "About 2 months of costs, for slow months", []],
+      ["profit", "📈", "Grow profit and savings", "Keep some profit every month", []],
+    ],
+  };
+
+  // Suggest a split from the goals. Returns lines with a whole-number pct each, adding up to 100.
+  function suggestSplit(kind, goals, income) {
+    const monthsTo = (by) => (by ? Math.max(1, monthDiff(thisMonth(), by) + 1) : 12);
+    const pctOf = (monthly, dflt, cap = 30) => (monthly > 0 && income > 0 ? Math.min(cap, Math.max(1, Math.round((monthly / income) * 100))) : dflt);
+    const g = (k) => goals[k];
+    const lines = [];
+    const add = (o) => lines.push({ id: uid(), ...o });
+    if (kind === "business") {
+      add({ key: "running", name: "Stock and running costs", hint: "Stock, staff, rent, power, transport", type: "spend", group: "Running costs", anchor: true, pct: 0 });
+      if (g("owner")) add({ key: "owner", name: "Owner's pay", hint: "Your salary from the business", type: "bill", group: "Owner, tax and loans", ownerPay: true, pct: pctOf(num(g("owner").monthly), 20, 35) });
+      if (g("tax")) add({ key: "tax", name: "Tax set-aside", hint: "Ready when the tax bill comes", type: "pot", group: "Owner, tax and loans", every: 12, due: addMonths(thisMonth(), 6), pct: 10 });
+      if (g("loan")) add({ key: "loan", name: "Loan repayment", hint: "Every month until it's paid", type: "bill", group: "Owner, tax and loans", pct: pctOf(num(g("loan").monthly), 10, 35) });
+      if (g("equip")) { const t = num(g("equip").amount); add({ key: "equip", name: (g("equip").what || "Equipment fund").trim(), hint: "Saving towards it", type: "pot", group: "Savings and goals", target: t || undefined, due: g("equip").by || undefined, pct: pctOf(t / monthsTo(g("equip").by), 10) }); }
+      if (g("buffer")) add({ key: "buffer", name: "Cash buffer", hint: "For slow months", type: "pot", group: "Savings and goals", coverMonths: 2, pct: 5 });
+      if (g("profit") || lines.length === 1) add({ key: "profit", name: "Profit and savings", hint: "Profit you keep", type: "pot", group: "Savings and goals", pct: lines.length === 1 ? 10 : 5 });
+    } else {
+      add({ key: "needs", name: "Everyday needs", hint: "Food, transport, power, data, family", type: "spend", group: "Needs", anchor: true, pct: 0 });
+      add({ key: "wants", name: "Wants and fun", hint: "Eating out, clothes, outings, treats", type: "spend", group: "Wants", pct: 15 });
+      if (g("emergency")) add({ key: "emergency", name: "Emergency fund", hint: "For surprises", type: "pot", group: "Savings and goals", coverMonths: 3, pct: 10 });
+      if (g("save")) { const t = num(g("save").amount); add({ key: "save", name: (g("save").what || "My savings goal").trim(), hint: t ? "Saving towards it" : "Saving every month", type: "pot", group: "Savings and goals", target: t || undefined, due: g("save").by || undefined, pct: pctOf(t / monthsTo(g("save").by), 10) }); }
+      if (g("invest")) add({ key: "invest", name: "Investments", hint: "Money set aside to grow", type: "pot", group: "Investments", pct: 10 });
+      if (g("debt")) add({ key: "debt", name: "Debt repayment", hint: "Every month until it's cleared", type: "bill", group: "Debt", pct: pctOf(num(g("debt").monthly), 10, 35) });
+      if (g("rent")) { const t = num(g("rent").amount); add({ key: "rent", name: "Rent", hint: "Ready on time", type: "pot", group: "Savings and goals", every: 12, target: t || undefined, due: g("rent").by || undefined, pct: pctOf(t / monthsTo(g("rent").by), 10, 35) }); }
+      if (g("school")) { const t = num(g("school").amount); add({ key: "school", name: "School fees", hint: "Ready before term starts", type: "pot", group: "Savings and goals", every: 4, target: t || undefined, due: g("school").by || undefined, pct: pctOf(t / monthsTo(g("school").by), 10, 35) }); }
+      if (lines.length === 2) add({ key: "savings", name: "Savings", hint: "A little kept every month", type: "pot", group: "Savings and goals", pct: 10 });
+      const goalsPct = sum(lines.filter((l) => !l.anchor && l.key !== "wants"), (l) => l.pct);
+      lines.find((l) => l.key === "wants").pct = goalsPct > 25 ? 10 : 15;
+    }
+    // The first line keeps at least 40%; if the goals want more, shrink them fairly.
+    const floor = 40;
+    const others = lines.filter((l) => !l.anchor);
+    const room = 100 - floor;
+    const asked = sum(others, (l) => l.pct);
+    if (asked > room) others.forEach((l) => { l.pct = Math.max(1, Math.floor((l.pct * room) / asked)); });
+    lines[0].pct = 100 - sum(others, (l) => l.pct);
+    return lines;
+  }
+
+  // Split an amount over a line's categories by their weights (whole hundreds; the remainder goes to the biggest).
+  function shareLine(line, amt, into) {
+    const ids = Object.keys(line.cats || {});
+    if (!ids.length) return;
+    const tw = sum(ids, (id) => line.cats[id]) || ids.length;
+    let given = 0;
+    const big = ids.reduce((a, b) => (line.cats[b] > line.cats[a] ? b : a), ids[0]);
+    ids.forEach((id) => { if (id === big) return; const v = Math.round((amt * (line.cats[id] || 1)) / tw / 100) * 100; into[id] = (into[id] || 0) + v; given += v; });
+    into[big] = (into[big] || 0) + Math.max(0, amt - given);
+  }
+  // The money a month's split works from: expected pay for steady income (or more, if more came in), otherwise what has arrived.
+  function splitBase(m, bk = S.book) {
+    const got = sum(bookTx(bk).filter((t) => t.kind === "in" && !t.start && t.date.startsWith(m)), (t) => t.amt);
+    return S.regular[bk] ? Math.max(num(S.expected[bk]), got) : got;
+  }
+  function splitAmounts(sp, base) {
+    const out = {};
+    let used = 0;
+    sp.lines.forEach((l) => { if (l.anchor) return; const a = Math.round((base * l.pct) / 100 / 100) * 100; out[l.id] = a; used += a; });
+    const anchor = sp.lines.find((l) => l.anchor) || sp.lines[0];
+    out[anchor.id] = Math.max(0, Math.round(base) - used);
+    return out;
+  }
+  // Fill month m's plan from the split. Returns true if anything changed.
+  function applySplit(m, bk = S.book) {
+    const sp = splitOf(bk);
+    if (!sp || m < sp.since || m < thisMonth()) return false;
+    const amounts = splitAmounts(sp, splitBase(m, bk));
+    const want = {};
+    sp.lines.forEach((l) => shareLine(l, amounts[l.id] || 0, want));
+    Object.entries((sp.extra || {})[m] || {}).forEach(([id, a]) => { want[id] = (want[id] || 0) + num(a); });
+    const managed = new Set(sp.lines.flatMap((l) => Object.keys(l.cats || {})));
+    S.plans[bk] = S.plans[bk] || {};
+    const p = S.plans[bk][m] || {};
+    let changed = false;
+    managed.forEach((id) => {
+      const v = Math.round(want[id] || 0);
+      if ((num(p[id]) || 0) !== v) { changed = true; if (v) p[id] = v; else delete p[id]; }
+    });
+    if (changed) S.plans[bk][m] = p;
+    return changed;
+  }
+  const managedBySplit = (catId) => { const sp = splitOf(); return !!sp && sp.lines.some((l) => l.cats && catId in l.cats); };
+
+  // Make the categories for a new split and switch it on.
+  function startSplit(bk, lines) {
+    S.split = S.split || {};
+    lines.forEach((l) => {
+      const c = { id: uid(), book: bk, group: l.group, name: l.name, type: l.type };
+      if (l.ownerPay) c.ownerPay = true;
+      if (l.target) c.target = l.target;
+      if (l.due) c.due = l.due;
+      if (l.every) { c.every = l.every; if (!c.due) c.due = addMonths(thisMonth(), l.every); }
+      if (l.coverMonths) c.coverMonths = l.coverMonths;
+      S.cats.push(c);
+      l.cats = { [c.id]: 1 };
+    });
+    S.split[bk] = { on: true, since: thisMonth(), lines: lines.map(({ id, key, name, hint, pct, anchor, cats }) => ({ id, key, name, hint, pct, anchor: !!anchor, cats })), extra: {} };
+  }
+  // Turn an existing, line-by-line budget into a split: one line per group, % from this month's plan.
+  function splitFromGroups(bk = S.book) {
+    const cats = bookCats(bk);
+    const plan = (S.plans[bk] || {})[month] || (S.plans[bk] || {})[addMonths(month, -1)] || {};
+    const total = sum(cats, (c) => num(plan[c.id]));
+    const guess = (g) => /need|running|cost of sales/i.test(g) ? "needs" : /want/i.test(g) ? "wants" : /invest/i.test(g) ? "invest" : /debt|loan/i.test(g) ? "debt" : /owner|tax/i.test(g) ? "owner" : /pot|sav|goal/i.test(g) ? "savings" : "other";
+    const dflt = { needs: 45, wants: 15, savings: 20, invest: 10, debt: 10, owner: 20, other: 10 };
+    let lines = groupsOf(cats).map((g) => {
+      const gc = cats.filter((c) => c.group === g);
+      const gp = sum(gc, (c) => num(plan[c.id]));
+      return { id: uid(), key: guess(g), name: g, hint: gc.map((c) => c.name).slice(0, 4).join(", "), pct: total && gp ? (gp / total) * 100 : dflt[guess(g)], cats: Object.fromEntries(gc.map((c) => [c.id, gp ? Math.max(1, num(plan[c.id])) : 1])) };
+    });
+    const anchorAt = Math.max(0, lines.findIndex((l) => l.key === "needs"));
+    lines.unshift(lines.splice(anchorAt, 1)[0]);
+    lines[0].anchor = true;
+    const t = sum(lines, (l) => l.pct) || 1;
+    lines.slice(1).forEach((l) => { l.pct = Math.round((l.pct / t) * 100); });
+    lines[0].pct = Math.max(0, 100 - sum(lines.slice(1), (l) => l.pct));
+    return lines;
+  }
+
+  // ----- The split editor: a coloured bar and a slider for each line -----
+  function splitEditorHtml(lines, base, c = cur()) {
+    const amounts = splitAmounts({ lines }, base);
+    return `<div class="bsplit">
+      <div class="bsplit__bar" aria-hidden="true">${lines.map((l) => `<i data-seg="${l.id}" style="width:${l.pct}%;background:${SPLIT_COLORS[l.key] || SPLIT_COLORS.other}"></i>`).join("")}</div>
+      <ul class="bsplit__rows">${lines.map((l) => `<li data-line="${l.id}">
+        <span class="bsplit__dot" style="background:${SPLIT_COLORS[l.key] || SPLIT_COLORS.other}" aria-hidden="true"></span>
+        <span class="bsplit__name"><b>${esc(l.name)}</b><small>${l.anchor ? "Gets whatever is left" : esc(l.hint || "")}</small></span>
+        <span class="bsplit__pct" data-pct="${l.id}">${l.pct}%</span>
+        <b class="bsplit__amt" data-amt="${l.id}">${base > 0 ? money(amounts[l.id], c) : "–"}</b>
+        ${l.anchor ? `<span class="bsplit__fixed"></span>` : `<input type="range" class="bsplit__slide" min="0" max="80" step="1" value="${l.pct}" data-slide="${l.id}" aria-label="${esc(l.name)}: share of your income" style="--c:${SPLIT_COLORS[l.key] || SPLIT_COLORS.other}">`}
+      </li>`).join("")}</ul>
+    </div>`;
+  }
+  // Moving a slider takes from (or gives back to) the first line, which can't go below zero.
+  function wireSplitEditor(root, lines, base, onChange, c = cur()) {
+    const anchor = lines.find((l) => l.anchor) || lines[0];
+    const paint = () => {
+      const a = splitAmounts({ lines }, base);
+      lines.forEach((l) => {
+        root.querySelector(`[data-pct="${l.id}"]`).textContent = l.pct + "%";
+        root.querySelector(`[data-amt="${l.id}"]`).textContent = base > 0 ? money(a[l.id], c) : "–";
+        root.querySelector(`[data-seg="${l.id}"]`).style.width = l.pct + "%";
+      });
+    };
+    root.querySelectorAll("[data-slide]").forEach((s) => {
+      s.addEventListener("input", () => {
+        const l = lines.find((x) => x.id === s.dataset.slide);
+        const others = sum(lines.filter((x) => !x.anchor && x !== l), (x) => x.pct);
+        const v = Math.min(Number(s.value), 100 - others);
+        s.value = v; l.pct = v; anchor.pct = 100 - others - v;
+        paint();
+      });
+      s.addEventListener("change", () => { if (onChange) onChange(); });
+    });
+  }
+
+  // The goals step, shared by setup and "Change my goals".
+  function goalsHtml(kind, goals = {}) {
+    const sym = SYM[S ? cur() : START.currency || "NGN"] || "";
+    const f =(k, key, label, type, ph) => `<label class="bf bgoal__f">${label}<input name="${k}-${key}" ${type === "month" ? 'type="month"' : 'inputmode="decimal"'} placeholder="${ph}" value="${esc(goals[k] && goals[k][key] ? goals[k][key] : "")}"></label>`;
+    const fields = (k, list) => list.map((x) => x === "what" ? `<label class="bf bgoal__f">What is it?<input name="${k}-what" placeholder="${kind === "business" ? "A generator, a delivery bike…" : "A car, a wedding, a new phone…"}" value="${esc(goals[k] && goals[k].what ? goals[k].what : "")}"></label>`
+      : x === "amount" ? f(k, "amount", "How much? (optional)", "num", sym + "0")
+      : x === "by" ? f(k, "by", "By when? (optional)", "month", "")
+      : f(k, "monthly", "How much each month? (optional)", "num", sym + "0")).join("");
+    return `<div class="bgoals">${SPLIT_GOALS[kind].map(([k, ic, t, s, list]) => `<div class="bgoal ${goals[k] ? "is-on" : ""}" data-goal="${k}">
+      <label class="bgoal__pick"><input type="checkbox" name="goal" value="${k}" ${goals[k] ? "checked" : ""}><span class="bgoal__ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></label>
+      ${list.length ? `<div class="bgoal__more">${fields(k, list)}</div>` : ""}
+    </div>`).join("")}</div>`;
+  }
+  function wireGoals(root) {
+    root.querySelectorAll(".bgoal input[name=goal]").forEach((cb) => cb.addEventListener("change", () => {
+      const card = cb.closest(".bgoal");
+      if (cb.value === "track" && cb.checked) root.querySelectorAll(".bgoal input[name=goal]").forEach((o) => { if (o !== cb) { o.checked = false; o.closest(".bgoal").classList.remove("is-on"); } });
+      if (cb.value !== "track" && cb.checked) { const t = root.querySelector('.bgoal input[value="track"]'); if (t) { t.checked = false; t.closest(".bgoal").classList.remove("is-on"); } }
+      card.classList.toggle("is-on", cb.checked);
+      if (cb.checked) { const first = card.querySelector(".bgoal__more input"); if (first) setTimeout(() => first.focus(), 50); }
+    }));
+  }
+  function readGoals(root) {
+    const goals = {};
+    root.querySelectorAll(".bgoal input[name=goal]:checked").forEach((cb) => {
+      const k = cb.value, o = {};
+      root.querySelectorAll(`.bgoal[data-goal="${k}"] .bgoal__more input`).forEach((i) => { o[i.name.split("-")[1]] = i.value.trim(); });
+      goals[k] = o;
+    });
+    return goals;
+  }
+
+  // Edit the split from the Plan page or Settings, in a pop-up.
+  function openSplitEditor(convert) {
+    const kind = book().kind;
+    const sp = splitOf();
+    const lines = convert ? splitFromGroups() : sp.lines.map((l) => ({ ...l }));
+    const base = splitBase(month) || num(S.expected[S.book]);
+    sheet.innerHTML = `<div class="sheet__in bsplitx">
+      <div class="sheet__top"><h2 id="sheetTitle">${convert ? "Here's how we'll split it" : "Change your split"}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">${convert ? "We grouped your budget and worked out each part's share. Every month, your income is split like this for you." : "Slide to change how much of your income each part gets. It applies from this month."} ${base > 0 ? `Based on <b>${money(base)}</b> a month.` : ""}</p>
+      ${splitEditorHtml(lines, base)}
+      ${convert ? "" : `<p class="bsmall bmuted">Want to add or change a goal? <button type="button" class="blink" id="splitGoals">Change my goals</button></p>`}
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="button" id="splitSave">${convert ? "Use this plan" : "Save my split"}</button><button class="bbtn" type="button" data-close>Cancel</button></div>
+    </div>`;
+    wireSplitEditor(sheet, lines, base);
+    sheet.querySelector("#splitSave").addEventListener("click", () => {
+      S.split = S.split || {};
+      if (convert) S.split[S.book] = { on: true, since: month < thisMonth() ? thisMonth() : month, lines, extra: {} };
+      else sp.lines = lines;
+      applySplit(month);
+      if (convert) { const rr = compute(month); if (rr.ready > 0) { splitExtra(rr.ready); applySplit(month); } }
+      save(); sheet.close(); render();
+      toast(convert ? "Simple mode is on. Your income is split for you every month." : "Saved. Your plan has been updated.");
+    });
+    const g = sheet.querySelector("#splitGoals");
+    if (g) g.addEventListener("click", () => openGoalsEditor(kind));
+    if (!sheet.open) sheet.showModal();
+  }
+  // Pick goals again: builds a fresh split (new goal lines get their own categories; old ones are kept but not filled).
+  function openGoalsEditor(kind) {
+    const sp = splitOf();
+    const had = Object.fromEntries(sp.lines.filter((l) => l.key && !l.anchor).map((l) => [l.key, {}]));
+    sheet.innerHTML = `<div class="sheet__in">
+      <div class="sheet__top"><h2 id="sheetTitle">What do you want your money to do?</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">Pick everything that fits. We'll suggest a new split.</p>
+      ${goalsHtml(kind, had)}
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="button" id="goalsNext">See my new split →</button><button class="bbtn" type="button" data-close>Cancel</button></div>
+    </div>`;
+    wireGoals(sheet);
+    sheet.querySelector("#goalsNext").addEventListener("click", () => {
+      const goals = readGoals(sheet);
+      const fresh = suggestSplit(kind, goals, splitBase(month) || num(S.expected[S.book]));
+      // Reuse the categories of lines that are still there, so their history stays.
+      fresh.forEach((l) => { const old = sp.lines.find((o) => o.key === l.key); if (old) { l.cats = old.cats; l.name = old.name; } });
+      const keep = fresh.filter((l) => l.cats), make = fresh.filter((l) => !l.cats);
+      if (make.length) { const tmp = S.split[S.book]; startSplit(S.book, make); S.split[S.book] = tmp; }
+      sp.lines = fresh.map(({ id, key, name, hint, pct, anchor, cats }) => ({ id, key, name, hint, pct, anchor: !!anchor, cats }));
+      void keep;
+      applySplit(month); save(); openSplitEditor(false);
+    });
+  }
+
+  // Share an extra amount (money nobody split yet) over the lines by their %, for month m.
+  function splitExtra(amt, m = month) {
+    const sp = splitOf();
+    if (!sp || !(amt > 0)) return;
+    sp.extra = sp.extra || {};
+    const x = sp.extra[m] = sp.extra[m] || {};
+    const a = splitAmounts(sp, amt);
+    sp.lines.forEach((l) => { const id = Object.keys(l.cats || {})[0]; if (id && a[l.id]) x[id] = (num(x[id]) || 0) + a[l.id]; });
+  }
+  // Simple or Detailed planning for this budget.
+  function setMode(m) {
+    S.split = S.split || {};
+    const sp = S.split[S.book];
+    if (m === "detailed") {
+      if (sp) sp.on = false;
+      save(); render();
+      toast("Detailed planning is on. Type an amount for every line on Plan.");
+      return;
+    }
+    if (sp && sp.lines && sp.lines.length) {
+      sp.on = true; sp.since = thisMonth();
+      applySplit(thisMonth()); save(); render();
+      toast("Simple mode is on. Your income is split for you every month.");
+      return;
+    }
+    openSplitEditor(true);
+  }
+  // The Plan page in Simple mode: the split, with how much is left in each part.
+  function simplePlanCard(r) {
+    const sp = splitOf();
+    const base = splitBase(month);
+    const color = (l) => SPLIT_COLORS[l.key] || SPLIT_COLORS.other;
+    const rows = sp.lines.map((l) => {
+      const ids = Object.keys(l.cats || {}).filter((id) => r.rows[id]);
+      const plan = sum(ids, (id) => r.rows[id].plan), carry = sum(ids, (id) => r.rows[id].carry);
+      const spent = sum(ids, (id) => r.rows[id].spent), left = sum(ids, (id) => r.rows[id].avail);
+      const have = plan + carry;
+      const pct = have > 0 ? Math.min(100, (spent / have) * 100) : spent > 0 ? 100 : 0;
+      return `<li class="bsimple__row">
+        <span class="bsplit__dot" style="background:${color(l)}" aria-hidden="true"></span>
+        <span class="bsplit__name"><b>${esc(l.name)}</b><small>${l.pct}% · ${money(plan)} this month${carry > 0 ? ` · ${money(carry)} rolled in` : ""}</small></span>
+        <span class="bsimple__left ${left < 0 ? "is-neg" : ""}">${money(left)}<small>${left < 0 ? "over" : "left"}</small></span>
+        <span class="bsimple__bar" aria-hidden="true"><i class="${left < 0 ? "is-over" : pct > 85 ? "is-near" : ""}" style="width:${pct.toFixed(1)}%"></i></span>
+      </li>`;
+    }).join("");
+    const waiting = !base ? (S.regular[S.book] ? `Put your monthly income in <button type="button" class="blink" data-view="settings">Settings</button> and we'll split it for you.` : "Record money as it comes in, and we'll split it for you straight away.") : `${money(base)} ${S.regular[S.book] ? "a month" : "came in"}, split for you automatically.`;
+    return `<section class="bcard2 bsimple">
+      <div class="bsimple__h">
+        <div><p class="kicker">Simple mode</p><h3>How your money is split</h3><p class="bmuted">${waiting}</p></div>
+        <button class="bbtn bbtn--sm" type="button" id="splitEdit">Change my split</button>
+      </div>
+      <div class="bsplit__bar" aria-hidden="true">${sp.lines.map((l) => `<i style="width:${l.pct}%;background:${color(l)}"></i>`).join("")}</div>
+      <ul class="bsimple__rows">${rows}</ul>
+      ${r.ready > 0 && month >= thisMonth() ? `<div class="bsimple__extra"><p><b>${money(r.ready)} isn't split yet.</b> Money you had before, or extra that came in.</p><button class="bbtn bbtn--sm bbtn--neon" type="button" id="splitExtra">Split it for me</button></div>` : ""}
+      <p class="bsimple__how">Each time you spend, tap <b>+ Add money</b> and pick a part. ${S.regular[S.book] ? "" : "New income is split the moment you record it."}</p>
+      <p class="bsmall bmuted">Want to plan every line yourself? <button type="button" class="blink" data-mode="detailed">Switch to Detailed planning</button></p>
+    </section>`;
+  }
+  // Home: "What should I do now?" for new budgets.
+  function startSteps(r) {
+    if (S.demo || S.stepsHidden) return "";
+    const hasIncome = num(S.expected[S.book]) > 0 || bookTx().some((t) => t.kind === "in" && !t.start);
+    const planned = sum(Object.values(r.rows), (x) => x.plan) > 0;
+    const spent = bookTx().some((t) => t.kind === "out");
+    if (hasIncome && planned && spent) return "";
+    const simple = !!splitOf();
+    const steps = [
+      [hasIncome, "Add your income", hasIncome ? "Done ✓" : "What comes in each month", "add-in", "Add income"],
+      [planned, simple ? "Your split" : "Split your money", planned ? (simple ? "Done for you ✓" : "Done ✓") : "We'll split it for you in one tap", "go:plan", planned ? "See it" : "Split it for me"],
+      [spent, "Record your first spending", spent ? "Done ✓" : "Each time you spend, tap + Add money", "add", "Record spending"],
+    ];
+    const next = steps.findIndex((s) => !s[0]);
+    return `<section class="bsteps3" aria-label="What should I do now?">
+      <div class="bsteps3__h"><h3>What should I do now?</h3><button type="button" class="bnew__x" data-steps-x aria-label="Hide this">×</button></div>
+      <ol>${steps.map(([done, t, s, act, btn], i) => `<li class="${done ? "is-done" : i === next ? "is-next" : ""}">
+        <span class="bsteps3__n" aria-hidden="true">${done ? "✓" : i + 1}</span>
+        <div><b>${t}</b><small>${s}</small></div>
+        ${done && act !== "go:plan" ? "" : `<button type="button" class="bbtn bbtn--sm ${i === next ? "bbtn--neon" : ""}" data-do="${act}">${btn}</button>`}
+      </li>`).join("")}</ol>
+    </section>`;
+  }
+
+  // ----- Start / onboarding: 1 income, 2 goals, 3 your split -----
+  const START = { step: 1, who: "personal", currency: "", income: "", regular: "1", start: "", goals: {}, lines: null };
   function renderStart() {
-    const c = (window.XolvePricing && window.XolvePricing.currency) || "NGN";
-    app.innerHTML = `
-      <section class="bstart">
-        <h2>Welcome, ${firstName()}. Let's set up your budget</h2>
-        <p class="bmuted">Three quick questions. You can change everything later. Signed in as <b>@${esc(ACCOUNT.username)}</b>.</p>
+    const c = START.currency || (window.XolvePricing && window.XolvePricing.currency) || "NGN";
+    START.currency = c;
+    const sym = SYM[c] || "";
+    const kind = START.who === "business" ? "business" : "personal";
+    const steps = `<ol class="bsteps" aria-label="Setting up">${["Your income", "Your goals", "Your plan"].map((t, i) => `<li class="${i + 1 === START.step ? "is-on" : i + 1 < START.step ? "is-done" : ""}"><span>${i + 1 < START.step ? "✓" : i + 1}</span>${t}</li>`).join("")}</ol>`;
+    let body = "";
+    if (START.step === 1) {
+      body = `
+        <h2>Welcome, ${esc(firstName())}. Let's set up your budget</h2>
+        <p class="bmuted">Tell us what comes in, and we'll split it for you. A rough figure is fine; you can change everything later.</p>
         <form class="bform" id="startForm" novalidate>
           <div class="bf">Who is this budget for?
             <div class="bcards3">
-              <label class="bopt"><input type="radio" name="who" value="personal" checked><span><b>Me and my household</b><small>Salary, family, rent, school fees</small></span></label>
-              <label class="bopt"><input type="radio" name="who" value="business"><span><b>My business</b><small>Sales, stock, staff, shop rent</small></span></label>
-              <label class="bopt"><input type="radio" name="who" value="both"><span><b>Both, kept apart</b><small>Pay yourself from the business, properly</small></span></label>
+              ${[["personal", "Me and my household", "Salary, family, rent, school fees"], ["business", "My business", "Sales, stock, staff, shop rent"], ["both", "Both, kept apart", "Pay yourself from the business, properly"]].map(([v, t, s]) => `<label class="bopt"><input type="radio" name="who" value="${v}" ${START.who === v ? "checked" : ""}><span><b>${t}</b><small>${s}</small></span></label>`).join("")}
             </div>
           </div>
-          <div class="bform bform--2">
-            <label class="bf">Money you have right now
-              <input name="start" inputmode="decimal" placeholder="${SYM[c] || ""}0">
-              <small>All your cash and bank accounts together. A rough figure is fine.</small>
-            </label>
-            <label class="bf">Currency
-              <select name="currency">${Object.keys(SYM).map((k) => `<option value="${k}" ${k === c ? "selected" : ""}>${k} (${SYM[k]})</option>`).join("")}</select>
-            </label>
-          </div>
-          <div class="bf">How does money come in?
-            <div class="bcards3">
-              <label class="bopt"><input type="radio" name="regular" value="1" checked><span><b>About the same each month</b><small>e.g. a salary. You'll be able to plan the month before payday</small></span></label>
-              <label class="bopt"><input type="radio" name="regular" value="0"><span><b>It changes</b><small>Sales, contracts, side hustles. We'll plan with money you actually have.</small></span></label>
-            </div>
-          </div>
-          <label class="bf" id="incomeField">Roughly how much comes in each month?
-            <input name="income" inputmode="decimal" placeholder="${SYM[c] || ""}0">
-            <small>Used for your 12-month forecast. You'll record real money as it arrives.</small>
+          <label class="bf bf--big">${START.who === "business" ? "Roughly how much comes into the business each month?" : "How much do you earn in a month?"}
+            <span class="bf__money"><select name="currency" aria-label="Currency">${Object.keys(SYM).map((k) => `<option value="${k}" ${k === c ? "selected" : ""}>${k} (${SYM[k]})</option>`).join("")}</select><input name="income" inputmode="decimal" placeholder="${sym}0" value="${esc(START.income)}" autocomplete="off"></span>
+            <small>${START.who === "both" ? "Your own pay. Set up the business's money after." : "All of it together: salary, business, side hustles."}</small>
           </label>
-          <div class="bbtns">
-            <button class="bbtn bbtn--ink" type="submit">Start my budget →</button>
-            <button class="bbtn" type="button" id="demo">Look at an example budget first</button>
+          <p class="bbad" id="incomeErr" hidden>Please put in roughly how much comes in each month, so we can split it for you.</p>
+          <div class="bf">Is it about the same each month?
+            <div class="bcards3 bcards3--2">
+              <label class="bopt"><input type="radio" name="regular" value="1" ${START.regular === "1" ? "checked" : ""}><span><b>Yes, about the same</b><small>e.g. a salary. We'll plan the month before payday</small></span></label>
+              <label class="bopt"><input type="radio" name="regular" value="0" ${START.regular === "0" ? "checked" : ""}><span><b>No, it changes</b><small>Sales, contracts, side hustles. We split money as it arrives</small></span></label>
+            </div>
           </div>
-          <p class="bimp__start">Already have a budget in Excel, Word, a PDF or on paper? <button type="button" class="blink" id="startImport">Set up and bring it in →</button></p>
+          <label class="bf">Money you have right now <small class="bopt__opt">(optional)</small>
+            <input name="start" inputmode="decimal" placeholder="${sym}0" value="${esc(START.start)}">
+            <small>All your cash and bank accounts together.</small>
+          </label>
+          <div class="bbtns"><button class="bbtn bbtn--neon bbtn--lg" type="submit">Next: my goals →</button></div>
+          <p class="bimp__start"><button class="blink" type="button" id="demo">Look at an example budget first</button> · Already have a budget in Excel, Word, a PDF or on paper? <button type="button" class="blink" id="startImport">Bring it in →</button></p>
           <p class="bmuted bsmall">Your budget is saved on this device only: no bank login, and your figures are never sent to us. <a href="/budget/privacy/">Privacy notice</a></p>
-        </form>
-      </section>`;
-    const f = document.getElementById("startForm");
-    f.addEventListener("submit", (e) => {
-      e.preventDefault();
-      S = newState({ who: f.who.value, start: f.start.value, income: f.income.value, regular: f.regular.value === "1", currency: f.currency.value });
-      save();
-      hello("open");
-      try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e2) { /* storage blocked */ }
-      view = "home"; month = thisMonth(); render(); openTour();
-    });
-    document.getElementById("startImport").addEventListener("click", () => {
-      S = newState({ who: f.who.value, start: f.start.value, income: f.income.value, regular: f.regular.value === "1", currency: f.currency.value });
-      save(); hello("open"); view = "plan"; month = thisMonth(); render(); openImport();
-    });
-    document.getElementById("demo").addEventListener("click", () => {
-      S = demoState(f.currency.value); S.demo = true; save(); hello("open", { kind: "demo" });
-      view = "home"; month = thisMonth(); render(); window.scrollTo({ top: app.offsetTop - 80 });
-    });
+        </form>`;
+    } else if (START.step === 2) {
+      body = `
+        <h2>${kind === "business" ? "What do you want the business's money to do?" : "What do you want your money to do?"}</h2>
+        <p class="bmuted">Pick everything that fits. This is how we work out your split.</p>
+        <form class="bform" id="goalForm" novalidate>
+          ${goalsHtml(kind, START.goals)}
+          <div class="bbtns"><button class="bbtn" type="button" id="back">← Back</button><button class="bbtn bbtn--neon bbtn--lg" type="submit">Show me my plan →</button></div>
+        </form>`;
+    } else {
+      const inc = num(START.income);
+      body = `
+        <h2>Here's how we'll split it</h2>
+        <p class="bmuted">Every month, your ${money(inc, c)} is split like this, so you don't have to plan every ${c === "NGN" ? "₦aira" : "line"} yourself. Slide to change any part; ${kind === "business" ? "running costs get" : "everyday needs get"} whatever is left.</p>
+        <div class="bcard2">${splitEditorHtml(START.lines, inc, c)}</div>
+        <div class="bbtns bstart__go"><button class="bbtn" type="button" id="back">← Back</button><button class="bbtn bbtn--neon bbtn--lg" type="button" id="useSplit">Use this plan ✓</button></div>
+        <p class="bsmall bmuted">Prefer to plan every line yourself? <button type="button" class="blink" id="detailed">Set it up line by line instead</button></p>`;
+    }
+    app.innerHTML = `<section class="bstart">${steps}${body}</section>`;
+
+    const finish = (s, why) => { S = s; save(); hello("open", why ? { kind: why } : undefined); try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e2) { /* storage blocked */ } view = "home"; month = thisMonth(); };
+    const base = () => ({ who: START.who, start: START.start, income: START.income, regular: START.regular === "1", currency: START.currency });
+
+    if (START.step === 1) {
+      const f = document.getElementById("startForm");
+      f.querySelectorAll("input[name=who]").forEach((r) => r.addEventListener("change", () => { START.who = r.value; START.income = f.income.value; START.start = f.start.value; START.currency = f.currency.value; renderStart(); }));
+      f.addEventListener("submit", (e) => {
+        e.preventDefault();
+        START.income = f.income.value; START.start = f.start.value; START.regular = f.regular.value; START.currency = f.currency.value;
+        if (!(num(START.income) > 0)) { document.getElementById("incomeErr").hidden = false; f.income.focus(); return; }
+        START.step = 2; renderStart(); window.scrollTo({ top: app.offsetTop - 80 });
+      });
+      document.getElementById("startImport").addEventListener("click", () => {
+        START.currency = f.currency.value; START.income = f.income.value; START.start = f.start.value; START.regular = f.regular.value;
+        finish(newState(base())); view = "plan"; render(); openImport();
+      });
+      document.getElementById("demo").addEventListener("click", () => {
+        S = demoState(f.currency.value); S.demo = true; save(); hello("open", { kind: "demo" });
+        view = "home"; month = thisMonth(); render(); window.scrollTo({ top: app.offsetTop - 80 });
+      });
+    } else if (START.step === 2) {
+      const f = document.getElementById("goalForm");
+      wireGoals(f);
+      document.getElementById("back").addEventListener("click", () => { START.goals = readGoals(f); START.step = 1; renderStart(); });
+      f.addEventListener("submit", (e) => {
+        e.preventDefault();
+        START.goals = readGoals(f);
+        START.lines = suggestSplit(kind, START.goals, num(START.income));
+        START.step = 3; renderStart(); window.scrollTo({ top: app.offsetTop - 80 });
+      });
+    } else {
+      wireSplitEditor(app, START.lines, num(START.income), null, START.currency);
+      document.getElementById("back").addEventListener("click", () => { START.step = 2; renderStart(); });
+      document.getElementById("detailed").addEventListener("click", () => { finish(newState(base())); S.justSet = "detailed"; save(); render(); openTour(); });
+      document.getElementById("useSplit").addEventListener("click", () => {
+        const s = newState({ ...base(), noStarter: START.who !== "both" ? [START.who === "business" ? "b" : "p"] : ["p", "b"] });
+        S = s;
+        const first = S.books[0].id;
+        startSplit(first, START.lines);
+        if (S.books.length > 1) startSplit("b", suggestSplit("business", { owner: {}, tax: {} }, 0));
+        // Money they already have goes to their first savings line, once.
+        const keep = START.lines.find((l) => !l.anchor && l.key !== "wants" && l.key !== "debt");
+        if (keep && num(START.start) > 0) { const id = Object.keys(keep.cats)[0]; S.split[first].extra = { [thisMonth()]: { [id]: num(START.start) } }; }
+        applySplit(thisMonth(), first);
+        S.justSet = "split";
+        finish(S);
+        render(); openTour();
+      });
+    }
   }
 
   // What the "Came in" tile says: steady pay is counted before it lands; changing income only once it arrives.
@@ -580,7 +978,8 @@
     const cats = bookCats();
     const isNow = month === thisMonth();
     const readyCls = r.ready < 0 ? "bstat--bad" : r.ready > 0 ? "bstat--warn" : "bstat--go";
-    const readyText = r.ready < 0 ? "You've planned more than you have: lower some amounts" : r.ready > 0 ? "Money with no job yet: give it one below" : "Every " + (cur() === "NGN" ? "₦aira" : "unit") + " has a job";
+    const simple = !!splitOf();
+    const readyText = simple && r.ready === 0 ? "All split for you ✓" : r.ready < 0 ? "You've planned more than you have: lower some amounts" : r.ready > 0 ? "Money with no job yet: give it one below" : "Every " + (cur() === "NGN" ? "₦aira" : "unit") + " has a job";
     const left = sum(cats, (c) => Math.max(0, r.rows[c.id] ? r.rows[c.id].avail : 0));
     const daysLeft = isNow ? daysIn(month) - Number(todayStr().slice(8)) + 1 : 0;
     const flexible = sum(cats.filter((c) => c.type === "spend"), (c) => Math.max(0, r.rows[c.id].avail));
@@ -594,10 +993,12 @@
       ${r.carriedOver > 0 ? `<p class="bnote bnote--warn">Last month you spent ${money(r.carriedOver)} more than planned in some categories, so that came out of this month's money.</p>` : ""}
       ${r.uncategorised > 0 ? `<p class="bnote bnote--warn">${money(r.uncategorised)} of spending has no category yet. <button type="button" class="blink" data-view="track">Sort it in Money in &amp; out →</button></p>` : ""}
       ${isNow && monthsTracked() >= 3 && book().kind === "business" ? upsell("plan-milestone", `${monthsTracked()} months of real records`, "That's what banks and investors ask for. Turn them into a Financial Model you can take to a lender.") : ""}
-      ${r.ready > 0 ? `<p class="bnote">Tip: fill your <b>Needs</b> and <b>bills</b> first, then your <b>pots</b>, then wants. Leftover money in a category rolls into next month.</p>` : ""}
-      <details class="btools bnoprint" ${S.toolsOpen ? "open" : ""}>
+      ${!simple && r.ready > 0 && r.planned ? `<p class="bnote">Tip: fill your <b>Needs</b> and <b>bills</b> first, then your <b>pots</b>, then wants. Leftover money in a category rolls into next month.</p>` : ""}
+      ${simple ? simplePlanCard(r) : `${!r.planned && r.ready > 0 ? `<section class="bsplitlead bnoprint"><div><p class="kicker">The quick way</p><h3>Tell us what you earn. We'll split it for you.</h3><p>We'll share ${money(r.ready)} between needs, wants, savings and more by percentage, and do it again every month. Change any part with a slider.</p></div><button class="bbtn bbtn--neon bbtn--lg" type="button" id="splitLead">⚡ Split it for me</button></section>` : ""}<p class="bplan__tag">Give every ${word()} a job.</p>`}
+      <details class="btools bnoprint" ${simple ? "hidden" : S.toolsOpen === 0 ? "" : "open"}>
         <summary><span aria-hidden="true">⚡</span> Fill my plan for me <small>Quick ways to fill in the amounts below</small></summary>
         <div class="btools__grid">
+          <button class="btool btool--main" type="button" id="splitTool"><b>⚡ Split it for me</b><small>Share your money by % (needs, wants, savings) every month</small></button>
           <button class="btool" id="copyPrev"><b>Copy last month's plan</b><small>Use the same amounts as last month</small></button>
           <button class="btool" id="useAvg"><b>Plan from what I usually spend</b><small>Uses your average over the last 3 months</small></button>
           <button class="btool" id="fundPots"><b>Plan my savings pots</b><small>Puts in what each pot needs to be ready on time</small></button>
@@ -611,7 +1012,12 @@
         <button class="bbtn bbtn--sm" type="button" data-export>📤 Download or share</button>
         <button class="bbtn bbtn--sm" id="printBtn">🖨️ Print</button>
       </div>
-      <div id="planGroups"></div>`;
+      ${simple ? `<details class="bsimple__all"><summary>See every line, or type what you spent</summary><div id="planGroups"></div></details>` : `<div id="planGroups"></div>`}`;
+    const pq = (s) => el.querySelector(s);
+    pq("#splitEdit")?.addEventListener("click", () => openSplitEditor(false));
+    pq("#splitExtra")?.addEventListener("click", () => { splitExtra(r.ready); applySplit(month); save(); render(); toast("Split ✓ Every part got its share."); });
+    pq("#splitLead")?.addEventListener("click", () => openSplitEditor(true));
+    pq("#splitTool")?.addEventListener("click", () => openSplitEditor(true));
     const groups = groupsOf(cats);
     document.getElementById("planGroups").innerHTML = groups.map((g) => {
       const gc = cats.filter((c) => c.group === g);
@@ -712,7 +1118,7 @@
     const slider = c.type !== "pot" ? `<input type="range" class="bslide ${barCls}" data-slide="${c.id}" min="0" max="${top}" step="${step}" value="${Math.round(r.spent)}" style="--p:${Math.min(100, (r.spent / top) * 100).toFixed(1)}%;--mark:${budget > 0 ? ((budget / top) * 100).toFixed(1) : -5}%" aria-label="Slide to set what you've spent on ${esc(c.name)}" aria-valuetext="${esc(money(r.spent))} spent, ${esc(money(r.avail))} left">` : "";
     return `<div class="brow" data-budget="${budget}">
       <span class="brow__name">${esc(c.name)}${sub ? `<small>${sub}${r.carry > 0 ? " · " + money(r.carry) + " rolled in" : ""}</small>` : r.carry > 0 ? `<small>${money(r.carry)} rolled in</small>` : ""}</span>
-      <input class="binp" data-plan="${c.id}" inputmode="decimal" value="${r.plan ? Math.round(r.plan) : ""}" placeholder="0" aria-label="Plan for ${esc(c.name)}">
+      <input class="binp" data-plan="${c.id}" ${managedBySplit(c.id) && month >= thisMonth() ? 'readonly title="Set by your split. Use Change my split to change it."' : ""} inputmode="decimal" value="${r.plan ? Math.round(r.plan) : ""}" placeholder="0" aria-label="Plan for ${esc(c.name)}">
       <span class="brow__spent"><input class="binp binp--spent" data-spent="${c.id}" inputmode="decimal" value="${r.spent ? Math.round(r.spent) : ""}" placeholder="0" aria-label="Spent on ${esc(c.name)}"></span>
       <span class="brow__left ${r.avail < 0 ? "is-neg" : r.avail === 0 ? "is-zero" : ""}">${money(r.avail)}</span>
       ${slider}
@@ -1160,9 +1566,17 @@
     const KIND = { spend: "Everyday spending", bill: "Fixed bill", pot: "Savings pot" };
     el.innerHTML = `
       <nav class="bjump" aria-label="On this page"><span>Jump to:</span>
-        <a href="#s-basics">💼 Budget basics</a><a href="#s-cats">🏷️ Categories</a><a href="#s-move">📦 Bring in &amp; download</a><a href="#s-safe">💾 Backup</a>${ACCOUNT ? '<a href="#s-sync">☁️ Sync</a>' : ""}<a href="#s-acct">👤 Account</a>
+        <a href="#s-mode">🧭 Simple or Detailed</a><a href="#s-basics">💼 Budget basics</a><a href="#s-cats">🏷️ Categories</a><a href="#s-move">📦 Bring in &amp; download</a><a href="#s-safe">💾 Backup</a>${ACCOUNT ? '<a href="#s-sync">☁️ Sync</a>' : ""}<a href="#s-acct">👤 Account</a>
       </nav>
       <div class="bset">
+        <div class="bcard2 bset__card bmode">
+          <h3 id="s-mode">🧭 How do you want to plan?</h3>
+          <div class="bmode__opts">
+            <button type="button" class="bmode__opt ${splitOf() ? "is-on" : ""}" data-mode="simple" aria-pressed="${!!splitOf()}"><b>Simple: we split it for you</b><small>Tell us what you earn. It's shared between needs, wants, savings and your goals by percentage, every month.</small></button>
+            <button type="button" class="bmode__opt ${splitOf() ? "" : "is-on"}" data-mode="detailed" aria-pressed="${!splitOf()}"><b>Detailed: line by line</b><small>Give every ${word()} a job yourself: an amount for food, transport, rent and every other line.</small></button>
+          </div>
+          ${splitOf() ? `<div class="bbtns"><button class="bbtn bbtn--sm" type="button" data-split-edit>Change my split</button></div>` : ""}
+        </div>
         <form class="bcard2 bset__card" id="setMain" novalidate>
           <h3 id="s-basics">💼 Your budget basics</h3>
           <p class="bmuted">The foundations everything else is built on. Change anything here, then press <b>Save changes</b>.</p>
@@ -3465,8 +3879,13 @@
   const word = () => (cur() === "NGN" ? "₦aira" : "penny");
 
   function pageHead(id) {
-    const [, icon, , title, about] = pageOf(id);
-    const help = HELP[id] || [];
+    let [, icon, , title, about] = pageOf(id);
+    let help = HELP[id] || [];
+    if (id === "plan" && S && splitOf()) {
+      title = "Your split";
+      about = "Your income is shared out for you by percentage. Just record what you spend.";
+      help = ["Your income is split between a few parts, like needs, wants, savings and your goals. Each part gets its % every month, by itself.", "Each time you spend, tap + Add money and pick the part it came from. “Left” shows what's still there.", "Want different percentages? Tap Change my split and slide. Needs get whatever the others leave.", "Money you don't use in a part rolls into next month.", "Prefer to type an amount for every line? Switch to Detailed planning at the bottom of the split, or in Settings."];
+    }
     return `<header class="bpage">
       ${id !== "home" ? `<button type="button" class="bpage__back" data-view="home">← Home</button>` : ""}
       <h2 class="bpage__t"><span aria-hidden="true">${icon}</span> ${esc(title)}</h2>
@@ -3502,16 +3921,20 @@
     const flexible = sum(cats.filter((c) => c.type === "spend"), (c) => Math.max(0, r.rows[c.id].avail));
     const perDay = flexible / Math.max(1, daysLeft);
     const todo = todoList(r, isNow);
-    const big = !isNow
+    const sp = splitOf();
+    const fresh = isNow && sp && S.justSet === "split" && !bookTx().some((t) => t.kind === "out");
+    const big = fresh
+      ? `<p class="bbig__k">You're set ✓</p><p class="bbig__v">Just record money as you spend it</p><p class="bbig__s">Your ${money(splitBase(month))} is already split: ${sp.lines.slice(0, 4).map((l) => `${esc(l.name)} ${l.pct}%`).join(" · ")}${sp.lines.length > 4 ? " and more" : ""}.</p><button type="button" class="bbtn bbtn--neon bbig__btn" data-do="add">+ Record spending</button> <button type="button" class="blink bbig__more" data-view="plan">See my plan</button>`
+      : !isNow
       ? `<p class="bbig__k">${mLabel(month, true)}</p><p class="bbig__v">${money(r.spent)} went out</p><p class="bbig__s">and ${money(r.received)} came in. <button type="button" class="blink" data-month-now>Back to this month</button></p>`
       : !sum(cats, (c) => r.rows[c.id].plan) && r.ready >= 0
-        ? `<p class="bbig__k">Let's get you started</p><p class="bbig__v">Plan your month</p><p class="bbig__s">You have ${money(r.ready)} to work with. Tell the planner how much goes to food, transport, rent and so on, and it will show what you can safely spend each day.</p><button type="button" class="bbtn bbtn--neon bbig__btn" data-do="go:plan">Plan my month →</button>`
+        ? `<p class="bbig__k">Let's get you started</p><p class="bbig__v">Let us split it for you</p><p class="bbig__s">You have ${money(r.ready)} to work with. One tap shares it between needs, wants and savings, then this page shows what you can safely spend each day.</p><button type="button" class="bbtn bbtn--neon bbig__btn" data-do="go:plan">⚡ Split it for me</button>`
       : r.ready < 0
         ? `<p class="bbig__k">Careful</p><p class="bbig__v">Your plan is ${money(-r.ready)} more than you have</p><p class="bbig__s">Lower some amounts on your plan so it matches the money you really have.</p>`
         : `<p class="bbig__k">You can spend about</p><p class="bbig__v">${money(perDay)} a day</p><p class="bbig__s">for the next ${daysLeft} day${daysLeft === 1 ? "" : "s"} on everyday things (food, transport, fun) and stay within your plan.</p>`;
     const TASKS = [
       ["add", "➕", "Add money in or out", "Each time you're paid or you spend", true],
-      ["go:plan", "📝", "Plan this month", "Decide how much each thing gets"],
+      ["go:plan", "📝", sp ? "My split" : "Plan this month", sp ? "How your money is shared out" : "Decide how much each thing gets"],
       ["go:track", "🧾", "See money in & out", "Everything recorded this month"],
       ["go:pots", "🏺", "Savings pots", "Rent, school fees, emergencies"],
       ["go:insights", "📊", "Where did my money go?", "Spending compared with your plan"],
@@ -3527,7 +3950,8 @@
     el.innerHTML = `
       <div class="bhome__hi"><h2>${greet()}, ${esc(firstName())} 👋</h2><p>Here's your ${esc(book().name.toLowerCase())} money for <b>${mLabel(month, true)}</b>.</p>${isMember() ? `<button type="button" class="bmemline" data-member><span class="bmemline__t">✦ ${esc(PLAN_NAMES[planOf()])}</span><span>${syncLine()}</span></button>` : ""}</div>
       ${S.uxSeen ? "" : `<div class="bnew" role="note"><span aria-hidden="true">✨</span><p><b>New, simpler look.</b> Everything is where you'd expect, with help on every page.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-tour>Show me around (1 min)</button><button type="button" class="bnew__x" data-ux-ok aria-label="Hide this">×</button></div>`}
-      <section class="bbig ${r.ready < 0 && isNow ? "bbig--bad" : ""}" aria-label="Today" data-tier="${isMember() ? esc(PLAN_NAMES[planOf()]) : ""}">${big}</section>
+      ${isNow ? startSteps(r) : ""}
+      <section class="bbig ${r.ready < 0 && isNow ? "bbig--bad" : ""} ${fresh ? "bbig--set" : ""}" aria-label="Today" data-tier="${isMember() ? esc(PLAN_NAMES[planOf()]) : ""}">${big}</section>
       <div class="bthree">
         <button type="button" data-came-in><span>💰 Came in this month</span><b>${money(r.received)}</b><small>${incomeNote(r)}</small><i class="bthree__go">See or change ›</i></button>
         <button type="button" data-view="track"><span>🛒 Went out this month</span><b>${money(r.spent)}</b><small>Everything you recorded spending</small><i class="bthree__go">See or change ›</i></button>
@@ -3547,6 +3971,7 @@
 
   function doAction(act) {
     if (act === "add") return openAdd();
+    if (act === "add-in") return openAdd(null, { kind: "in" });
     if (act === "import") { if (S.demo) return toast("Start your own budget first, then bring yours in."); return openImport(); }
     if (act === "export") return openExport();
     if (act === "statement") return openStatement();
@@ -3635,14 +4060,15 @@
     ["✅", "You can't break anything", "Everything can be changed later. Each page has a <b>How does this page work?</b> link, and you can take this tour again from Home. Keep a backup in Settings now and then."],
   ];
   function openTour(step = 0) {
-    const [ic, t, body] = TOUR[step];
-    const last = step === TOUR.length - 1;
+    const T = splitOf() ? TOUR.map((x, i) => (i === 2 ? ["📝", "2. Your plan is done for you", "Your income is already split into needs, wants, savings and your goals. New income is split the same way. Want a different split? Open <b>Plan</b> and tap <b>Change my split</b>."] : x)) : TOUR;
+    const [ic, t, body] = T[step];
+    const last = step === T.length - 1;
     sheet.innerHTML = `<div class="sheet__in btour">
-      <div class="sheet__top"><span class="btour__n">Step ${step + 1} of ${TOUR.length}</span><button class="sheet__x" type="button" data-close aria-label="Close the tour">×</button></div>
+      <div class="sheet__top"><span class="btour__n">Step ${step + 1} of ${T.length}</span><button class="sheet__x" type="button" data-close aria-label="Close the tour">×</button></div>
       <div class="btour__ic" aria-hidden="true">${ic}</div>
       <h2 id="sheetTitle">${esc(t)}</h2>
       <p>${body.replace("₦aira", word())}</p>
-      <div class="btour__dots" aria-hidden="true">${TOUR.map((_, i) => `<i class="${i === step ? "is-on" : ""}"></i>`).join("")}</div>
+      <div class="btour__dots" aria-hidden="true">${T.map((_, i) => `<i class="${i === step ? "is-on" : ""}"></i>`).join("")}</div>
       <div class="bbtns btour__btns">
         ${step ? `<button type="button" class="bbtn" data-tstep="${step - 1}">← Back</button>` : `<button type="button" class="bbtn" data-tskip>Skip</button>`}
         <button type="button" class="bbtn bbtn--neon" ${last ? "data-tdone" : `data-tstep="${step + 1}"`}>${last ? "Start using it →" : "Next →"}</button>
@@ -3663,6 +4089,9 @@
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.model) { goModel(b.dataset.model); return; }
     if (b.dataset.acct) { openAccount(b.dataset.acct); return; }
+    if (b.dataset.mode) { if ((b.dataset.mode === "simple") !== !!splitOf()) setMode(b.dataset.mode); return; }
+    if (b.hasAttribute("data-split-edit")) { openSplitEditor(false); return; }
+    if (b.hasAttribute("data-steps-x")) { S.stepsHidden = 1; save(); render(); return; }
     if (b.hasAttribute("data-demo-end")) {
       if (!confirm("Clear the example figures and set up your own budget?")) return;
       try { localStorage.removeItem(KEY); } catch (e2) { /* blocked */ }
@@ -3718,6 +4147,17 @@
     navigator.serviceWorker.register("/budget/sw.js", { scope: "/budget/" }).catch(() => { /* not critical */ });
   }
   let installPrompt = null;
+  // "Start my free budget": bring the sign-up card into view, Google first.
+  const heroCtaBtn = document.getElementById("heroCta");
+  if (heroCtaBtn) heroCtaBtn.addEventListener("click", (e) => {
+    const card = app.querySelector(".bgate__card");
+    if (!card) return;
+    e.preventDefault();
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.remove("is-flash"); void card.offsetWidth; card.classList.add("is-flash");
+    const first = card.querySelector(".bsso__btn");
+    if (first) setTimeout(() => first.focus({ preventScroll: true }), 450);
+  });
   const getApp = document.getElementById("getApp");
   function paintGetApp() {
     if (!getApp || IS_DESKTOP || APP === "pwa") return;
@@ -3725,11 +4165,11 @@
     const mac = /Macintosh/.test(navigator.userAgent) && !ios;
     const win = /Windows/.test(navigator.userAgent);
     const parts = [];
-    if (installPrompt) parts.push(`<button class="bbtn bbtn--neon bbtn--sm" type="button" id="installBtn">Install the app</button>`);
+    if (installPrompt) parts.push(`<button class="bh__dl" type="button" id="installBtn">Install the app</button>`);
     else if (ios) parts.push(`<span class="bh__hint">On iPhone: tap <b>Share</b>, then <b>Add to Home Screen</b>.</span>`);
     const dl = getApp.dataset;
-    if (dl.win) parts.push(`<a class="bbtn bbtn--sm ${win ? "bbtn--neon" : "bbtn--ghost"}" href="${dl.win}">Download for Windows</a>`);
-    if (dl.mac) parts.push(`<a class="bbtn bbtn--sm ${mac ? "bbtn--neon" : "bbtn--ghost"}" href="${dl.mac}">Download for Mac</a>`);
+    if (dl.win) parts.push(`<a class="bh__dl" href="${dl.win}">Windows</a>`);
+    if (dl.mac) parts.push(`<a class="bh__dl" href="${dl.mac}">Mac</a>`);
     getApp.innerHTML = parts.length ? `<span class="bh__get-l">Get the app:</span>${parts.join("")}` : "";
     getApp.hidden = !parts.length;
     const ib = document.getElementById("installBtn");
