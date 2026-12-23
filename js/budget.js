@@ -378,7 +378,9 @@
   }
 
   function monthlyNeeds(m) {
-    const cats = bookCats().filter((c) => /need|running|cost of sales/i.test(c.group) || c.type === "bill");
+    const sp = splitOf(), biz = book().kind === "business";
+    const core = sp && sp.v === 2 ? new Set(sp.lines.filter((l) => (biz ? ["run"] : ["needs", "home", "debt"]).includes(secOf(l))).flatMap((l) => Object.keys(l.cats || {}))) : null;
+    const cats = bookCats().filter((c) => (core ? core.has(c.id) : /need|running|cost of sales/i.test(c.group) || c.type === "bill"));
     const plan = (S.plans[S.book] || {})[m] || (S.plans[S.book] || {})[addMonths(m, -1)] || {};
     const planned = sum(cats, (c) => num(plan[c.id]));
     if (planned) return planned;
@@ -511,79 +513,413 @@
   }
 
   // ---------- Simple mode: tell us what you earn, we split it for you ----------
-  // Each book can have a split: a few lines (Needs, Wants, savings goals...) with a % each.
+  // Each book can have a split: one line per category (food, transport, rent, each goal...), each with its own %.
   // Every month the planner fills the plan from the income by those %, so nobody has to plan line by line.
-  // The first line ("Everyday needs" / "Stock and running costs") takes whatever the others leave.
-  const SPLIT_COLORS = { needs: "#2F3A45", wants: "#F5A524", emergency: "#00C46A", save: "#14B8A6", invest: "#7C5CFF", debt: "#F04438", rent: "#3B82F6", school: "#38BDF8", savings: "#00C46A", running: "#2F3A45", owner: "#00C46A", tax: "#C08A1E", profit: "#7C5CFF", loan: "#F04438", equip: "#14B8A6", buffer: "#38BDF8", other: "#9AA3AD" };
+  // Starting shares follow published spending data and common money guides, then adjust to the person:
+  // Nigeria: NBS consumption survey 2019 and the 2024 CPI weights. Elsewhere: US BLS spending survey and
+  // take-home budget guides. Businesses: Profit First style shares of what's left after cost of sales.
+  // They are starting points people can change, not rules.
+  const SECS = {
+    personal: [["needs", "Daily needs", "#2F3A45"], ["home", "Home and family", "#3B82F6"], ["debt", "Debt", "#F04438"], ["save", "Savings and goals", "#00C46A"], ["wants", "Fun, wants and giving", "#F5A524"]],
+    business: [["cos", "Making and selling", "#2F3A45"], ["run", "Running costs", "#3B82F6"], ["owner", "You, tax and loans", "#F5A524"], ["save", "Profit and savings", "#00C46A"]],
+  };
+  const OLD_SEC = { needs: "needs", wants: "wants", debt: "debt", rent: "home", school: "home", running: "run", owner: "owner", tax: "owner", loan: "owner" };
+  const secOf = (l) => l.sec || OLD_SEC[l.key] || "save";
+  const secColor = (kind, k) => (SECS[kind].find((s) => s[0] === k) || [0, 0, "#9AA3AD"])[2];
+  const pctText = (p) => +Number(p).toFixed(1) + "%";
+  const half = (p) => Math.round(p * 2) / 2;
   const splitOf = (bk) => { const b = bk || (S && S.book); const sp = S && S.split && S.split[b]; return sp && sp.on ? sp : null; };
+  const spanText = (n) => { if (!(n > 0) || !Number.isFinite(n)) return ""; if (n <= 23) return `${n} month${n === 1 ? "" : "s"}`; const y = Math.round((n / 12) * 2) / 2; return `${y} years`; };
 
-  // The goals people can pick. f: the extra questions a goal asks (what / amount / by / monthly).
+  const coverText = (n) => (n === 0.5 ? "Two weeks" : `${n} month${n === 1 ? "" : "s"}`);
+
+  // The goals people can pick, and the extra questions each one asks.
   const SPLIT_GOALS = {
     personal: [
-      ["emergency", "🛟", "Build an emergency fund", "Money for surprises, about 3 months of costs", []],
+      ["emergency", "🛟", "Build an emergency fund", "Money for surprises, so you don't have to borrow", []],
+      ["debt", "💳", "Pay off debt", "A loan, a credit card, money you owe", ["owe", "monthly", "rate", "order"]],
+      ["rent", "🏠", "Have my rent ready", "A little each month, so it never catches you out", ["amount", "per", "by"]],
+      ["school", "🎓", "Have school fees ready", "Ready before the term starts", ["amount", "per", "by"]],
       ["save", "🎯", "Save for something", "A car, a wedding, a new phone, travel…", ["what", "amount", "by"]],
-      ["invest", "📈", "Invest and grow my money", "Put some aside every month to grow", []],
-      ["debt", "💳", "Pay off a debt", "A loan, a credit card, money you owe", ["monthly"]],
-      ["rent", "🏠", "Rent is coming up", "Put a little aside each month so it's ready", ["amount", "by"]],
-      ["school", "🎓", "School fees are coming up", "Ready before the term starts", ["amount", "by"]],
+      ["home", "🏡", "Buy land or a home", "The deposit, or the whole thing", ["amount", "by"]],
+      ["invest", "📈", "Invest and grow my money", "For money you won't need for 5 years or more", []],
+      ["retire", "🌅", "Retire well", "On top of any pension already taken from your pay", []],
       ["track", "👀", "Just keep track for now", "A simple split; add goals any time", []],
     ],
     business: [
       ["owner", "💼", "Pay myself a steady amount", "A salary from the business, every month", ["monthly"]],
+      ["profit", "📈", "Keep a profit", "Taken out first, not whatever is left", []],
       ["tax", "🧾", "Put tax aside", "So the tax bill never catches you out", []],
-      ["loan", "🏦", "Pay off a loan", "A bank, cooperative or family loan", ["monthly"]],
+      ["buffer", "🛟", "Keep a cash buffer", "For slow months and late payers", []],
+      ["loan", "🏦", "Pay off a loan", "A bank, cooperative or family loan", ["owe", "monthly", "rate", "order"]],
       ["equip", "🛠️", "Save for equipment or a new shop", "A machine, a vehicle, a bigger space…", ["what", "amount", "by"]],
-      ["buffer", "🛟", "Keep a cash buffer", "About 2 months of costs, for slow months", []],
-      ["profit", "📈", "Grow profit and savings", "Keep some profit every month", []],
     ],
   };
+  const WAYS = [["c", "🐢", "Conservative"], ["s", "🚶", "Steady"], ["a", "🏃", "Ambitious"], ["x", "🚀", "Aggressive"]];
+  const PER = { year: 12, half: 6, term: 4, month: 1 };
 
-  // Suggest a split from the goals. Returns lines with a whole-number pct each, adding up to 100.
-  function suggestSplit(kind, goals, income) {
-    const monthsTo = (by) => (by ? Math.max(1, monthDiff(thisMonth(), by) + 1) : 12);
-    const pctOf = (monthly, dflt, cap = 30) => (monthly > 0 && income > 0 ? Math.min(cap, Math.max(1, Math.round((monthly / income) * 100))) : dflt);
-    const g = (k) => goals[k];
-    const lines = [];
-    const add = (o) => lines.push({ id: uid(), ...o });
+  const isNg = (c) => c === "NGN";
+  // Five income levels. Food takes a much bigger share of a small income than of a large one.
+  const TIERS = { NGN: [150000, 400000, 1000000, 3000000], USD: [2500, 4500, 8000, 15000], GBP: [1800, 3200, 5500, 10000], EUR: [1700, 3000, 5200, 10000] };
+  const tierOf = (income, c) => { if (!(income > 0)) return 2; const t = TIERS[c] || TIERS.USD; const i = t.findIndex((x) => income < x); return i < 0 ? 4 : i; };
+
+  const aboutDefault = (kind, c) => kind === "business"
+    ? { type: "goods", place: "shop", staff: "0", extras: ["delivery", "marketing"] }
+    : { home: "rent", people: "1", move: "public", give: "little", extras: isNg(c) ? ["support", "subs"] : ["subs", "cover"] };
+  const withAbout = (kind, a, c) => ({ ...aboutDefault(kind, c), ...(a || {}) });
+
+  // The everyday lines for this person or business, with the share each usually takes (w),
+  // the least it can sensibly go down to (min) and the usual range (lo to hi).
+  function everydayLines(kind, about, income, c) {
+    const ng = isNg(c), t = tierOf(income, c), A = withAbout(kind, about, c);
+    const has = (k) => (A.extras || []).includes(k);
+    const out = [];
+    const add = (key, ic, name, hint, sec, w, o = {}) => {
+      if (!(w > 0)) return;
+      const group = { needs: "Needs", home: "Home and family", wants: "Wants", save: "Pots", debt: "Debt", cos: "Cost of sales", run: "Running costs", owner: "Owner, tax and loans" }[sec];
+      out.push({ key, ic, name, hint, sec, group, type: "spend", cls: sec === "wants" ? "want" : "need", w, min: Math.max(0.5, w * (sec === "wants" ? 0.4 : 0.7)), lo: Math.max(0.5, half(w * 0.7)), hi: Math.max(1, half(w * 1.35)), ...o });
+    };
     if (kind === "business") {
-      add({ key: "running", name: "Stock and running costs", hint: "Stock, staff, rent, power, transport", type: "spend", group: "Running costs", anchor: true, pct: 0 });
-      if (g("owner")) add({ key: "owner", name: "Owner's pay", hint: "Your salary from the business", type: "bill", group: "Owner, tax and loans", ownerPay: true, pct: pctOf(num(g("owner").monthly), 20, 35) });
-      if (g("tax")) add({ key: "tax", name: "Tax set-aside", hint: "Ready when the tax bill comes", type: "pot", group: "Owner, tax and loans", every: 12, due: addMonths(thisMonth(), 6), pct: 10 });
-      if (g("loan")) add({ key: "loan", name: "Loan repayment", hint: "Every month until it's paid", type: "bill", group: "Owner, tax and loans", pct: pctOf(num(g("loan").monthly), 10, 35) });
-      if (g("equip")) { const t = num(g("equip").amount); add({ key: "equip", name: (g("equip").what || "Equipment fund").trim(), hint: "Saving towards it", type: "pot", group: "Savings and goals", target: t || undefined, due: g("equip").by || undefined, pct: pctOf(t / monthsTo(g("equip").by), 10) }); }
-      if (g("buffer")) add({ key: "buffer", name: "Cash buffer", hint: "For slow months", type: "pot", group: "Savings and goals", coverMonths: 2, pct: 5 });
-      if (g("profit") || lines.length === 1) add({ key: "profit", name: "Profit and savings", hint: "Profit you keep", type: "pot", group: "Savings and goals", pct: lines.length === 1 ? 10 : 5 });
-    } else {
-      add({ key: "needs", name: "Everyday needs", hint: "Food, transport, power, data, family", type: "spend", group: "Needs", anchor: true, pct: 0 });
-      add({ key: "wants", name: "Wants and fun", hint: "Eating out, clothes, outings, treats", type: "spend", group: "Wants", pct: 15 });
-      if (g("emergency")) add({ key: "emergency", name: "Emergency fund", hint: "For surprises", type: "pot", group: "Savings and goals", coverMonths: 3, pct: 10 });
-      if (g("save")) { const t = num(g("save").amount); add({ key: "save", name: (g("save").what || "My savings goal").trim(), hint: t ? "Saving towards it" : "Saving every month", type: "pot", group: "Savings and goals", target: t || undefined, due: g("save").by || undefined, pct: pctOf(t / monthsTo(g("save").by), 10) }); }
-      if (g("invest")) add({ key: "invest", name: "Investments", hint: "Money set aside to grow", type: "pot", group: "Investments", pct: 10 });
-      if (g("debt")) add({ key: "debt", name: "Debt repayment", hint: "Every month until it's cleared", type: "bill", group: "Debt", pct: pctOf(num(g("debt").monthly), 10, 35) });
-      if (g("rent")) { const t = num(g("rent").amount); add({ key: "rent", name: "Rent", hint: "Ready on time", type: "pot", group: "Savings and goals", every: 12, target: t || undefined, due: g("rent").by || undefined, pct: pctOf(t / monthsTo(g("rent").by), 10, 35) }); }
-      if (g("school")) { const t = num(g("school").amount); add({ key: "school", name: "School fees", hint: "Ready before term starts", type: "pot", group: "Savings and goals", every: 4, target: t || undefined, due: g("school").by || undefined, pct: pctOf(t / monthsTo(g("school").by), 10, 35) }); }
-      if (lines.length === 2) add({ key: "savings", name: "Savings", hint: "A little kept every month", type: "pot", group: "Savings and goals", pct: 10 });
-      const goalsPct = sum(lines.filter((l) => !l.anchor && l.key !== "wants"), (l) => l.pct);
-      lines.find((l) => l.key === "wants").pct = goalsPct > 25 ? 10 : 15;
+      const cos = { goods: 55, online: 45, food: 38, make: 42, service: 8 }[A.type] || 45;
+      const del = has("delivery") ? { goods: 2, online: 8, food: 5, make: 3, service: 1 }[A.type] || 2 : 0;
+      const real = (100 - cos - del) / 100; // what's left after cost of sales
+      const R = (p) => p * real;
+      add("stock", "📦", A.type === "service" ? "Materials and tools for jobs" : A.type === "food" ? "Ingredients and supplies" : "Stock and materials", "What you buy to sell", "cos", cos, { variable: true, min: cos * 0.85, lo: half(cos * 0.8), hi: half(cos * 1.2) });
+      add("delivery", "🛵", "Packaging and delivery", "Getting it to customers", "cos", del, { variable: true });
+      add("wages", "👥", "Staff wages", "Everyone you pay, except you", "run", R({ 0: 0, 1: 17, 2: 28 }[A.staff] || 0), { type: "bill" });
+      if (A.place === "shop") add("shoprent", "🏪", "Shop rent", "A little each month, ready when it's due", "run", R(A.type === "service" ? 9 : 12), ng ? { type: "pot", group: "Pots", every: 12 } : { type: "bill" });
+      add("power", "💡", ng ? "Power, fuel and generator" : "Electricity, gas and water", "Light, fuel, servicing", "run", R(ng ? 7 : 4));
+      add("transport", "🚚", "Transport", "Market runs, trips, fuel", "run", R(3.5));
+      add("data", "📶", "Data, phone and software", "Internet, calls, apps", "run", R(3), { type: "bill" });
+      add("bank", "🏧", ng ? "Bank, transfer and POS charges" : "Bank and card fees", "The small fees that add up", "run", R(2));
+      if (has("marketing")) add("marketing", "📣", "Marketing", "Ads, flyers, content, promos", "run", R(A.type === "online" ? 12 : 5));
+      if (has("cover")) add("cover", "🛡️", "Business insurance", "Fire, theft, stock, vehicle", "run", R(3), { type: "bill" });
+      add("repairs", "🔧", "Repairs, permits and small costs", "Fixes, licences, levies, cleaning", "run", R(3));
+      if (has("learn")) add("learn", "📚", "Training and advice", "Courses, accountant, lawyer", "run", R(2));
+      return { lines: out, real };
     }
-    // The first line keeps at least 40%; if the goals want more, shrink them fairly.
-    const floor = 40;
-    const others = lines.filter((l) => !l.anchor);
-    const room = 100 - floor;
-    const asked = sum(others, (l) => l.pct);
-    if (asked > room) others.forEach((l) => { l.pct = Math.max(1, Math.floor((l.pct * room) / asked)); });
-    lines[0].pct = 100 - sum(others, (l) => l.pct);
-    return lines;
+    const kids = has("kids"), many = A.people === "3" ? 1.2 : A.people === "0" ? 0.85 : 1;
+    const g = (n, i) => (ng ? n : i)[t];
+    add("food", "🍲", "Food and groceries", "Market, supermarket, cooking at home", "needs", g([38, 31, 22, 17, 13], [16, 13, 11, 9, 7]) * many);
+    const car = A.move === "car", near = A.move === "near";
+    add("transport", car ? "🚗" : "🚌", car ? "Fuel and transport" : "Transport", car ? "Fuel, tolls, parking" : "Bus, taxi, ride apps", "needs", g([12, 10, 8, 6.5, 5], [11, 10, 9, 8, 6]) * (near ? 0.4 : car ? 1.1 : 1));
+    if (car) add("carcare", "🔧", ng ? "Car repairs and papers" : "Car repairs and insurance", "Servicing, tyres, papers: saved up monthly", "needs", 3, { type: "pot", group: "Pots", every: 12 });
+    add("power", "💡", ng ? "Power, fuel and generator" : "Electricity, gas and water", ng ? "Light bill, fuel, servicing" : "Your utility bills", "needs", g([6, 5.5, 4.5, 4, 3], [7, 6, 5, 4, 3]));
+    if (ng) add("gas", "🔥", "Cooking gas and water", "Gas refills, drinking water", "needs", [3, 3, 2, 1.5, 1][t]);
+    add("data", "📶", ng ? "Data and airtime" : "Phone and internet", "Calls, data, Wi-Fi", "needs", g([5, 4, 3.5, 2.5, 1.5], [4, 4, 3, 2.5, 2]), { type: "bill" });
+    add("toilet", "🧴", "Toiletries and household items", "Soap, cleaning, small things for the house", "needs", g([3, 3, 2.5, 2, 1.5], [2.5, 2.5, 2, 2, 1.5]) * many);
+    add("health", "💊", "Health and medicine", "Hospital, pharmacy, glasses, dentist", "needs", g([5, 5, 4.5, 3.5, 3], [5, 4, 4, 3, 3]) * many);
+    if (ng) add("bank", "🏧", "Bank, transfer and POS charges", "The small fees that add up", "needs", 1);
+    if (A.home === "rent") add("rent", "🏠", ng ? "Rent" : "Rent", ng ? "A little each month, ready when it's due" : "Your monthly rent", "home", g([12, 14, 14, 13, 12], [32, 30, 28, 25, 22]), ng ? { type: "pot", group: "Pots", every: 12, hi: 30 } : { type: "bill", hi: 30 + (t < 2 ? 5 : 0) });
+    if (A.home === "own") add("rent", "🏠", ng ? "House repairs and service charge" : "Mortgage, property tax and upkeep", ng ? "Repairs, security, estate dues" : "The home itself, and keeping it in shape", "home", g([4, 4, 4, 4, 4], [30, 28, 26, 23, 20]), ng ? { type: "pot", group: "Pots", every: 12 } : { type: "bill", hi: 33 });
+    if (A.home === "family") add("rent", "🏠", "Helping out at home", "Your part of the bills where you live", "home", g([5, 5, 5, 4, 3], [8, 8, 7, 6, 5]));
+    if (kids) add("kids", "🧒", "Children's costs", "Lunch, transport, uniforms, childcare", "home", g([5, 6, 7, 7, 6], [7, 8, 8, 7, 6]) * (A.people === "3" ? 1.2 : 1));
+    if (has("support")) add("support", "🤝", "Family support", "Parents, siblings, relatives: a set amount you can keep up", "home", ng ? [4, 5, 6, 7, 7][t] : 4, { hi: 15 });
+    if (has("cover")) add("cover", "🛡️", ng ? "Health cover and insurance" : "Insurance", ng ? "HMO, life cover: one bill can't undo you" : "Health, life, home cover", "home", g([2, 2, 3, 3, 3], [5, 6, 6, 5, 4]), { type: "bill" });
+    if (A.give !== "none") add("give", "🙏", "Giving and offerings", A.give === "tenth" ? "A tenth of what you earn" : "Church, mosque, charity, people in need", "wants", A.give === "tenth" ? 10 : g([2, 2, 3, 4, 5], [2, 2, 3, 4, 5]), A.give === "tenth" ? { cls: "need", min: 10, lo: 0.5, hi: 10 } : { lo: 0.5, hi: 10 });
+    add("fest", "🎁", ng ? "December, festivals and gifts" : "Holidays, birthdays and gifts", "Saved up monthly, so December isn't a shock", "wants", g([1.5, 2, 2.5, 3, 3], [2, 2, 2.5, 3, 3]), { type: "pot", group: "Pots", every: 12, due: thisMonth().slice(0, 4) + "-12" });
+    add("eatout", "🍽️", "Eating out and takeaways", "Restaurants, small chops, lunch out", "wants", g([2.5, 3, 4, 5, 5], [4, 5, 5, 5, 5]));
+    add("fun", "🎉", "Fun and outings", "Hangouts, cinema, trips. Spend it without guilt", "wants", g([1.5, 2, 3, 4, 5], [3, 3.5, 4, 5, 5]));
+    add("clothes", "👕", "Clothes and shoes", "For you and the family", "wants", g([2.5, 3, 3, 3, 3], [2, 2.5, 3, 3, 3]));
+    add("beauty", "💇", "Hair, beauty and self-care", "Barber, salon, skincare, gym", "wants", g([1.5, 2, 2, 2, 2], [1.5, 2, 2, 2, 2]));
+    if (has("subs")) add("subs", "📺", "Subscriptions and TV", ng ? "DStv, Netflix, music, apps" : "Streaming, music, apps", "wants", 1, { type: "bill" });
+    if (has("learn")) add("learn", "📚", "Courses and learning", "Skills that raise what you earn", "wants", 2);
+    if (has("ajo")) add("ajo", "👥", "Ajo / esusu contribution", "Your turn comes round: treat it as savings", "save", 5, { type: "bill", cls: "goal", min: 2 });
+    add("odds", "🧩", "Little surprises", "The things no plan remembers", "needs", g([1.5, 2, 2, 2, 2], [1.5, 2, 2, 2, 2]));
+    return { lines: out, real: 1 };
   }
 
-  // Split an amount over a line's categories by their weights (whole hundreds; the remainder goes to the biggest).
+  // How long a debt takes at a monthly payment, and the interest paid along the way.
+  function debtTime(owe, pay, rate) {
+    if (!(owe > 0) || !(pay > 0)) return null;
+    const r = Math.max(0, rate || 0) / 1200;
+    if (r && owe * r >= pay) return { never: true };
+    const n = r ? Math.ceil(-Math.log(1 - (owe * r) / pay) / Math.log(1 + r)) : Math.ceil(owe / pay);
+    let left = owe, paid = 0;
+    for (let i = 0; i < n && left > 0; i++) { left += left * r; const p = Math.min(pay, left); left -= p; paid += p; }
+    return { n, interest: Math.max(0, Math.round(paid - owe)) };
+  }
+
+  // Everything the goal cards need to know about this person's month.
+  function goalCtx(kind, o) {
+    const e = everydayLines(kind, o.about, o.income, o.c);
+    const A = withAbout(kind, o.about, o.c);
+    const need = sum(e.lines.filter((l) => l.cls === "need" && l.sec !== "cos"), (l) => l.w);
+    const cos = sum(e.lines.filter((l) => l.sec === "cos"), (l) => l.w);
+    // Room for goals: easily; with fun money trimmed; with the basics eased too. The same order the split itself uses.
+    const part = (cls) => sum(e.lines.filter((l) => l.cls === cls), (l) => l.w);
+    const N = part("need"), W = part("want"), fixed = part("goal");
+    return { kind, income: num(o.income), c: o.c, ng: isNg(o.c), real: e.real, needPct: Math.min(kind === "business" ? 60 : 80, need), tier: tierOf(num(o.income), o.c), shaky: !o.regular || A.people === "3",
+      easy: 100 - fixed - N - W, fun: 100 - fixed - N - W * 0.4, most: 100 - fixed - N * 0.8 - W * 0.4, rentIn: kind === "personal" && e.lines.some((l) => l.key === "rent"), rentW: (e.lines.find((l) => l.key === "rent") || {}).w || 12, cos };
+  }
+
+  // The four approaches for one goal: { id, pct, why, eta, note, and what the savings pot should aim for }.
+  function goalWays(k, g, x) {
+    g = g || {};
+    const inc = x.income, R = (p) => p * x.real, now = thisMonth();
+    const needAmt = (inc * x.needPct) / 100;
+    const pctFor = (amt) => (inc > 0 ? (amt / inc) * 100 : 0);
+    const until = (by, dflt) => (by ? Math.max(1, monthDiff(now, by) + 1) : dflt);
+    const T = num(g.amount);
+    const mk = (list) => list.map((w, i) => ({ id: WAYS[i][0], ic: WAYS[i][1], label: WAYS[i][2], ...w }));
+    if (k === "emergency" || k === "buffer") {
+      const biz = k === "buffer";
+      const M = biz ? [1, 2, 3, 6] : x.shaky ? [0.5, 6, 6, 9] : [0.5, 3, 6, 6];
+      const P = biz ? [3, 6, 10, 16].map(R) : [3, 6, 10, 18];
+      const why = biz
+        ? ["One month of running costs. Enough for a late payer, not for a bad season.", "Two months of running costs: a slow month without borrowing.", "Three months of running costs: the level most guides aim for.", "Half a year of cover. The business gives up growth money for a while."]
+        : ["A starter cushion: two weeks of basics, enough for a typical surprise. Losing your income would still hurt.", `${M[1]} months of basics, built up gently.`, `${M[2]} months of basics${M[2] === M[1] ? ", sooner" : ""}. Good if people depend on you or your income moves.`, `${M[3]} months of basics as fast as you can. Fun money is tight until it's full.`];
+      return mk(P.map((pct, i) => { const target = needAmt * M[i]; const n = inc > 0 ? Math.ceil(target / ((inc * pct) / 100)) : 0; return { pct, why: why[i], n, tgt: target, coverMonths: M[i] }; }));
+    }
+    if (k === "save" || k === "home" || k === "equip") {
+      if (T && g.by && inc > 0) {
+        const N = until(g.by, 12);
+        const months = [Math.ceil(N * 1.5), N, Math.max(1, Math.ceil(N * 0.75)), Math.max(1, Math.ceil(N / 2))];
+        const why = ["Takes longer than your date, but your month stays comfortable.", "Ready right on your date.", "Ready early, with room if something goes wrong.", "Twice as fast. Expect to cut fun money until it's done."];
+        return mk(months.map((n, i) => ({ pct: pctFor(T / n), why: why[i], n, tgt: T, target: T, due: addMonths(now, n - 1), exact: true })));
+      }
+      const P = k === "home" ? [5, 10, 20, 30] : k === "equip" ? [4, 8, 14, 22].map(R) : [4, 8, 15, 25];
+      const why = ["A small, painless amount. Slow, but it moves every month.", "A solid habit that still leaves room for living.", "Real progress. You'll notice it in your fun money.", "Everything spare goes here for a while. Best kept short."];
+      return mk(P.map((pct, i) => ({ pct, why: why[i], n: T && inc > 0 ? Math.ceil(T / ((inc * pct) / 100)) : 0, tgt: T || undefined, target: T || undefined, due: g.by || undefined })));
+    }
+    if (k === "rent" || k === "school") {
+      const per = PER[g.per] || (k === "rent" ? (x.ng ? 12 : 1) : 4);
+      if (T && inc > 0) {
+        const N = until(g.by, per);
+        const F = [1, 1.1, 1.15, 1.25], E = per === 1 ? [0, 0, 0, 0] : [0, 0, 1, 2];
+        const what = k === "rent" ? "rent" : "the fees";
+        const why = [`Exactly what you told us, ready on time. If ${what} went up, you'd be short.`, `10% extra, because ${what} usually ${k === "rent" ? "goes" : "go"} up.`, per === 1 ? "15% extra each month, building a cushion." : "15% extra, and ready a month early.", per === 1 ? "25% extra: you'd soon be a month or more ahead." : "25% extra and two months early. Room to ask for a discount for paying early."];
+        return mk(F.map((f, i) => { const n = Math.max(1, N - E[i]); return { pct: pctFor((T * f) / n), why: why[i], n, tgt: T * f, target: per === 1 ? undefined : Math.round(T * f), due: g.by || addMonths(now, n - 1), every: per === 1 ? undefined : per, monthly: per === 1, exact: true }; }));
+      }
+      const b = k === "rent" ? x.rentW : 7;
+      const why = ["Below what most people need. Fine if yours is cheap.", "What people on a similar income usually need.", "A little extra, in case it goes up.", "Get well ahead, so it's never a worry."];
+      return mk([0.8, 1, 1.15, 1.3].map((f, i) => ({ pct: b * f, why: why[i], n: 0, every: per === 1 ? undefined : per, due: g.by || undefined, monthly: per === 1 })));
+    }
+    if (k === "debt" || k === "loan") {
+      const min = num(g.monthly), owe = num(g.owe), rate = num(g.rate);
+      const pays = min && inc > 0 ? [1, 1.25, 1.75, 2.5].map((f) => min * f) : null;
+      const P = pays ? pays.map(pctFor) : (k === "loan" ? [6, 10, 16, 25].map(R) : [5, 10, 15, 25]);
+      const why = pays
+        ? ["Just what you must pay each month. The easiest month, and the most interest.", "A quarter more than you must. You'll finish noticeably sooner.", "Three quarters more. A strong push.", "Two and a half times the minimum. Clear it, then live lighter."]
+        : ["Small and steady. The most interest over time.", "A fair push that most months can carry.", "A strong push. Fun money shrinks for a while.", "Attack it. Everything spare goes here until it's gone."];
+      const base = debtTime(owe, (inc * P[0]) / 100, rate);
+      return mk(P.map((pct, i) => { const d = inc > 0 ? debtTime(owe, (inc * pct) / 100, rate) : null; return { pct, why: why[i], n: d && d.n ? d.n : 0, never: !!(d && d.never), interest: d && rate ? d.interest : undefined, saves: d && base && !base.never && !d.never && rate ? base.interest - d.interest : 0, tgt: owe || undefined, rate, exact: !!pays }; }));
+    }
+    if (k === "invest" || k === "retire") {
+      const P = k === "invest" ? [4, 8, 15, 25] : [4, 8, 15, 20];
+      const why = k === "invest"
+        ? ["Start small and learn. Usually kept mostly in safer places: money market funds, treasury bills, bonds.", "A steady habit. Often split about half in safer places and half in shares or funds.", "Around the 15% many retirement guides suggest. Usually more in shares, so expect ups and downs.", "Growing fast matters most. Mostly shares: it can fall by a third or more in a bad year, so keep it for 7 years or longer."]
+        : ["A small top-up. Better than nothing, and easy to raise later.", "A good habit, especially if you start young.", "Around the 15% many guides suggest, counting what your employer adds.", "Catching up, or hoping to stop work early."];
+      return mk(P.map((pct, i) => ({ pct, why: why[i], n: 0 })));
+    }
+    if (k === "owner") {
+      const M = num(g.monthly);
+      if (M && inc > 0) return mk([[0.5, "Start at half and raise it every 3 months. The business keeps more cash."], [0.75, "Three quarters now, the rest when sales allow."], [1, "The full amount from this month."], [1.15, "The full amount and a bit more. Only if sales are strong and steady."]].map(([f, why]) => ({ pct: pctFor(M * f), why, n: 0, exact: true })));
+      return mk([[20, "Take little and let the business grow."], [32, "A fair wage while the business builds up."], [42, "The business mostly pays you."], [50, "Half of what's left after stock. Common for one-person businesses."]].map(([p, why]) => ({ pct: R(p), why, n: 0 })));
+    }
+    if (k === "tax") return mk([[4, "For very small businesses that may owe little or no tax. Check what applies to you."], [8, "A sensible set-aside while you find out your real bill."], [12, "Comfortable for most small businesses."], [15, "The full set-aside many small-business guides use. Anything left over is a bonus."]].map(([p, why]) => ({ pct: R(p), why, n: 0 })));
+    return mk([[2, "Prove it can be done. Raise it by 1 or 2 points every 3 months."], [5, "The usual starting target for a small business."], [10, "A healthy profit. You'll need good prices and lean costs."], [15, "Strong. Costs have to be tight, and growth may slow."]].map(([p, why]) => ({ pct: R(p), why, n: 0 })));
+  }
+  // The approach that suits best when nothing is picked yet: steady if it fits the month, otherwise conservative.
+  const defaultWay = (ways, x, count) => (ways[1].pct <= (x.kind === "business" ? 50 * x.real : [6, 10, 16, 26, 40][x.tier] / Math.max(1, count) + 1) ? "s" : "c");
+
+  // Which existing categories belong to which line.
+  const SPLIT_RX = {
+    emergency: /emergency|rainy day/i, retire: /pension|retire/i, invest: /invest/i, debt: /debt|loan|credit card/i, school: /school fees|tuition/i, home: /\bland\b|house fund|home fund|deposit/i,
+    rent: /\brent\b|housing|mortgage|service charge/i, power: /power|electric|generator|nepa|phcn|utilit|light bill/i, gas: /cooking gas|gas cylinder|\bwater\b/i, carcare: /car (repair|service|paper|insur|maint)|mechanic/i,
+    transport: /transport|commut|\bbus\b|taxi|petrol|\bfuel\b/i, data: /\bdata\b|airtime|internet|phone|software/i, bank: /pos charge|bank.*(charge|fee)|transfer charge/i, cover: /insur|\bhmo\b|health cover/i, health: /health|medic|hospital|pharmac/i,
+    toilet: /toiletr|household items|cleaning|laundry/i, kids: /child|kids|baby|creche/i, support: /family support|parents|siblings|relatives/i, fest: /december|festiv|christmas|sallah|\beid\b|gifts|holiday/i, ajo: /\bajo\b|esusu/i,
+    give: /giving|offering|tithe|charit|donat|zakat/i, eatout: /eating out|restaurant|takeaway|takeout|dining/i, fun: /\bfun\b|outing|entertain|cinema/i, clothes: /cloth|shoe|fashion/i, beauty: /beauty|\bhair|barb|self-care|salon/i,
+    subs: /subscri|dstv|netflix|\btv\b/i, learn: /course|learning|training/i, food: /food|grocer|provision|feeding|foodstuff|^everyday needs$/i, savings: /^(extra )?savings$/i, odds: /little surprises|odds and ends|miscell/i,
+  };
+  const SPLIT_RX_BIZ = {
+    owner: /owner|my salary|drawings/i, tax: /\btax/i, loan: /loan|debt/i, equip: /equipment/i, buffer: /buffer|emergency/i, profit: /profit/i, stock: /stock|material|ingredient|^stock and running costs$/i, delivery: /packag|deliver|logistic/i, wages: /wage|salar|staff/i,
+    shoprent: /\brent\b/i, power: /power|electric|generator|nepa|utilit/i, transport: /transport|\bfuel\b/i, data: /\bdata\b|phone|internet|software/i, bank: /pos charge|bank.*(charge|fee)|transfer charge|card fee/i, marketing: /market|advert|\bads\b|promo/i, cover: /insur/i, repairs: /repair|permit|licen/i, learn: /training|accountant|lawyer/i,
+  };
+  const OLD_LINES = /^(everyday needs|wants and fun|stock and running costs)$/i;
+  const TWINS = [["fun", "eatout"], ["eatout", "fun"], ["beauty", "clothes"]]; // one old category that covers two lines
+
+  // Give each line the categories people already have, so their history stays with it.
+  function adoptCats(kind, lines, cats, prev, amtOf, income) {
+    const rx = kind === "business" ? SPLIT_RX_BIZ : SPLIT_RX;
+    const taken = new Set();
+    const give = (l, cs) => cs.forEach((c) => { if (!taken.has(c.id)) { taken.add(c.id); (l.catIds = l.catIds || []).push(c.id); } });
+    if (prev && prev.v === 2) lines.forEach((l) => { const old = prev.lines.find((p) => p.key === l.key); if (old) give(l, cats.filter((c) => c.id in (old.cats || {}))); });
+    lines.forEach((l) => { if (l.key === "save" || l.key === "equip" || l.key === "home") give(l, cats.filter((c) => c.name.toLowerCase() === l.name.toLowerCase())); });
+    Object.keys(rx).forEach((k) => { const l = lines.find((x) => x.key === k); if (l) give(l, cats.filter((c) => (k === "owner" && c.ownerPay) || rx[k].test(c.name))); });
+    TWINS.forEach(([a, b]) => {
+      const la = lines.find((l) => l.key === a), lb = lines.find((l) => l.key === b);
+      if (!la || !lb || (la.catIds || []).length || !(lb.catIds || []).length) return;
+      if (!cats.some((c) => lb.catIds.includes(c.id) && rx[a].test(c.name))) return;
+      ["w", "min", "lo", "hi"].forEach((f) => { lb[f] += la[f]; });
+      lines.splice(lines.indexOf(la), 1);
+    });
+    lines.forEach((l) => {
+      const mine = cats.filter((c) => (l.catIds || []).includes(c.id));
+      if (mine.length === 1 && !OLD_LINES.test(mine[0].name) && !l.goal) l.name = mine[0].name;
+      if (l.auto && mine[0] && mine[0].coverMonths) l.coverMonths = mine[0].coverMonths; // keep the target they already chose
+      // Lean towards what they really spend, when we know it.
+      const real = sum(mine, (c) => amtOf(c.id));
+      if (real > 0 && income > 0 && l.cls !== "goal" && !l.exact) l.w = Math.max(l.min, Math.min(l.hi * 1.2, (l.w + (real / income) * 100) / 2));
+    });
+    // Anything else they plan or spend on keeps its own line.
+    cats.filter((c) => !taken.has(c.id) && !OLD_LINES.test(c.name)).forEach((c) => {
+      const a = amtOf(c.id, true);
+      if (!(a > 0)) return;
+      const gr = c.group || "";
+      const sec = kind === "business" ? (/cost of sales/i.test(gr) ? "cos" : /owner|loan/i.test(gr) ? "owner" : /pot|saving/i.test(gr) ? "save" : "run") : /want/i.test(gr) ? "wants" : /home|family/i.test(gr) ? "home" : /pot|saving|invest/i.test(gr) ? "save" : /debt|loan/i.test(gr) ? "debt" : "needs";
+      const w = Math.min(15, income > 0 ? (a / income) * 100 : 2);
+      lines.push({ key: "c:" + c.id, ic: "•", name: c.name, hint: "From your budget", sec, group: gr, type: c.type, cls: sec === "wants" ? "want" : "need", w, min: Math.min(w, Math.max(0.5, w / 2)), catIds: [c.id] });
+    });
+  }
+
+  // Build the split. Every line gets a pct; together they make 100.
+  function suggestSplit(kind, goals = {}, income = 0, o = {}) {
+    const c = o.c || (S ? cur() : START.currency || "NGN");
+    const about = withAbout(kind, o.about, c);
+    const { lines } = everydayLines(kind, about, income, c);
+    const x = goalCtx(kind, { about, income, c, regular: o.regular !== false });
+    const picked = SPLIT_GOALS[kind].map((g) => g[0]).filter((k) => goals[k] && k !== "track");
+    const pick = (k) => { const ws = goalWays(k, goals[k], x); return ws.find((w) => w.id === (goals[k].way || defaultWay(ws, x, picked.length))) || ws[1]; };
+    const goalLine = (key, ic, name, hint, sec, group, type, w, extra = {}) => ({ key, ic, name, hint, sec, group, type, cls: "goal", goal: true, way: w.id, w: w.pct, asked: w.pct, min: Math.min(w.pct, 3), exact: w.exact, tgt: w.tgt, rate: w.rate, target: w.target, due: w.due, every: w.every, coverMonths: w.coverMonths, ...extra });
+    const put = (l) => { const i = lines.findIndex((y) => y.key === l.key); if (i >= 0) lines[i] = { ...lines[i], ...l }; else lines.push(l); };
+    const least = (k) => goalWays(k, goals[k], x)[0].pct;
+    picked.forEach((k) => {
+      const g = goals[k], w = pick(k);
+      const what = String(g.what || "").trim();
+      if (k === "emergency") put(goalLine(k, "🛟", "Emergency fund", "", "save", "Pots", "pot", w));
+      if (k === "save") put(goalLine(k, "🎯", what || "My savings goal", "", "save", "Pots", "pot", w));
+      if (k === "home") put(goalLine(k, "🏡", "Land or a home", "", "save", "Pots", "pot", w));
+      if (k === "invest") put(goalLine(k, "📈", "Investments", "For money you won't need for 5 years or more", "save", "Pots", "pot", w));
+      if (k === "retire") put(goalLine(k, "🌅", "Retirement", "On top of any pension from your pay", "save", "Pots", "pot", w));
+      if (k === "debt") put(goalLine(k, "💳", "Debt repayment", "", "debt", "Debt", "bill", w, { min: least(k), order: g.order }));
+      if (k === "rent") put(goalLine(k, "🏠", "Rent", "", "home", w.monthly ? "Home and family" : "Pots", w.monthly ? "bill" : "pot", w, { min: least(k), hi: 30 }));
+      if (k === "school") put(goalLine(k, "🎓", "School fees", "", "home", "Pots", w.monthly ? "bill" : "pot", w, { min: least(k) }));
+      if (k === "owner") put(goalLine(k, "💼", "Owner's pay", "Your salary from the business", "owner", "Owner, tax and loans", "bill", w, { ownerPay: true, min: w.pct * 0.6 }));
+      if (k === "profit") put(goalLine(k, "📈", "Profit", "Taken out first, and kept", "save", "Pots", "pot", w));
+      if (k === "tax") put(goalLine(k, "🧾", "Tax set-aside", "Ready when the bill comes", "owner", "Pots", "pot", w, { every: 12, due: addMonths(thisMonth(), 6) }));
+      if (k === "buffer") put(goalLine(k, "🛟", "Cash buffer", "", "save", "Pots", "pot", w));
+      if (k === "loan") put(goalLine(k, "🏦", "Loan repayment", "", "owner", "Owner, tax and loans", "bill", w, { min: least(k), order: g.order }));
+      if (k === "equip") put(goalLine(k, "🛠️", what || "Equipment fund", "", "save", "Pots", "pot", w));
+    });
+    // The habits every plan gets, even when nobody asked: a starter cushion, and for a business: pay, profit and tax.
+    const starter = (key, way, ...a) => { if (!goals[key]) { const w = goalWays(key, {}, x).find((y) => y.id === way); const l = goalLine(key, ...a, w); l.auto = true; if (key === "owner") l.ownerPay = true; if (key === "tax") { l.every = 12; l.due = addMonths(thisMonth(), 6); } put(l); } };
+    if (kind === "business") {
+      starter("owner", "s", "💼", "Owner's pay", "Your salary from the business", "owner", "Owner, tax and loans", "bill");
+      starter("profit", "c", "📈", "Profit", "Taken out first, and kept", "save", "Pots", "pot");
+      starter("tax", "c", "🧾", "Tax set-aside", "Ready when the bill comes", "owner", "Pots", "pot");
+      starter("buffer", "c", "🛟", "Cash buffer", "", "save", "Pots", "pot");
+    } else starter("emergency", "c", "🛟", "Emergency fund", "", "save", "Pots", "pot");
+    if (o.cats && o.cats.length) adoptCats(kind, lines, o.cats, o.prev, o.amtOf || (() => 0), income);
+
+    // Make it fit 100%: trim fun first, then ease the basics, then slow the goals, and only then cut the basics to the bone.
+    const total = () => sum(lines, (l) => l.w);
+    const squeeze = (cls, floor) => {
+      const over = total() - 100; if (over <= 0) return;
+      const ls = lines.filter((l) => l.cls === cls);
+      const spare = sum(ls, (l) => Math.max(0, l.w - floor(l)));
+      if (spare <= 0) return;
+      const r = Math.min(1, over / spare);
+      ls.forEach((l) => { l.w -= Math.max(0, l.w - floor(l)) * r; });
+    };
+    squeeze("want", (l) => Math.max(l.min, l.w * 0.6));
+    squeeze("need", (l) => Math.max(l.min, l.w * 0.8));
+    squeeze("want", (l) => l.min);
+    squeeze("goal", (l) => l.min);
+    squeeze("need", (l) => l.min);
+    if (total() > 100) {
+      lines.tight = true;
+      const over = total() - 100, big = lines.filter((l) => l.goal), spare = sum(big, (l) => Math.max(0, l.w - 0.5)), k = spare > 0 ? Math.min(1, over / spare) : 0;
+      big.forEach((l) => { l.w -= Math.max(0, l.w - 0.5) * k; });
+      if (total() > 100) { const f = 100 / total(); lines.forEach((l) => { l.w *= f; }); }
+    }
+    const spare = 100 - total();
+    if (spare >= 2) {
+      const ex = lines.find((l) => l.key === "savings");
+      if (ex) ex.w += spare;
+      else if (kind === "business") {
+        let s1 = spare;
+        [["owner", 50], ["tax", 12], ["profit", 15], ["buffer", 100]].forEach(([k, cap]) => { const l = lines.find((y) => y.key === k); if (!l || l.exact || (goals[k] && goals[k].way && k !== "buffer")) return; const a = Math.min(s1, Math.max(0, cap * x.real - l.w)); l.w += a; l.asked = l.w; s1 -= a; });
+      }
+      else lines.push({ key: "savings", ic: "💰", name: "Extra savings", hint: "What's left after everything else. Good for your next goal", sec: "save", group: "Pots", type: "pot", cls: "goal", w: spare, min: 0.5 });
+    }
+    // Neat halves of a percent, except amounts people gave us exactly. The biggest everyday line takes the rounding.
+    lines.forEach((l) => { l.pct = l.exact ? +l.w.toFixed(4) : Math.max(0.5, Math.floor(l.w * 2) / 2); });
+    const loose = lines.filter((l) => !l.exact).sort((a, b) => (b.w - b.pct) - (a.w - a.pct));
+    let left = 100 - sum(lines, (l) => l.pct);
+    for (let i = 0; i < loose.length && left >= 0.5; i++) { loose[i].pct += 0.5; left -= 0.5; }
+    const anchor = lines.find((l) => l.key === (kind === "business" ? "stock" : "food")) || loose[loose.length - 1] || lines[0];
+    anchor.anchor = true;
+    anchor.pct = +(anchor.pct + (100 - sum(lines, (l) => l.pct))).toFixed(4);
+    if (anchor.pct < 1) { const big = lines.reduce((a, b) => (b.pct > a.pct ? b : a), lines[0]); const d = 1 - anchor.pct; if (big !== anchor) { big.pct = +(big.pct - d).toFixed(4); anchor.pct = 1; } }
+    const order = SECS[kind].map((s) => s[0]);
+    const tight = lines.tight;
+    const out = lines.map((l, i) => ({ l, i })).sort((a, b) => order.indexOf(a.l.sec) - order.indexOf(b.l.sec) || a.i - b.i).map(({ l }) => ({ id: uid(), ...l, trimmed: !!(l.goal && !l.auto && l.asked - l.pct > 0.6) }));
+    out.forEach((l) => { delete l.w; delete l.cls; });
+    out.tight = tight; out.needPct = sum(out.filter((l) => (kind === "business" ? l.sec === "run" : l.sec === "needs" || l.sec === "home" || l.sec === "debt")), (l) => l.pct);
+    return out;
+  }
+
+  // Well-known ways to shape a whole budget. Each group is stretched or shrunk to fit; the lines inside keep their balance.
+  const SHAPES = {
+    personal: [["", "Made for you"], ["503020", "50/30/20", [50, 30, 20]], ["603010", "60/30/10", [60, 30, 10]], ["701020", "70/10/20", [70, 10, 20]], ["8020", "80/20: save first", null]],
+    business: [["", "Made for you"], ["small", "Small: 5 profit / 50 you", [5, 50, 15, 30]], ["grow", "Growing: 10 / 35", [10, 35, 15, 40]], ["big", "Bigger: 15 / 20", [15, 20, 15, 50]]],
+  };
+  function reshape(kind, lines, key) {
+    const shape = SHAPES[kind].find((s) => s[0] === key);
+    if (!shape || !key) return;
+    const scale = (ls, to) => { const t = sum(ls, (l) => l.pct); if (t > 0) ls.forEach((l) => { l.pct = (l.pct * to) / t; }); return t > 0 ? to : 0; };
+    if (kind === "business") {
+      const real = 100 - sum(lines.filter((l) => l.sec === "cos"), (l) => l.pct);
+      const [p, own, tax, run] = shape[2].map((v) => (v * real) / 100);
+      scale(lines.filter((l) => l.key === "profit"), p); scale(lines.filter((l) => l.key === "owner"), own); scale(lines.filter((l) => l.key === "tax"), tax);
+      scale(lines.filter((l) => l.sec !== "cos" && !["profit", "owner", "tax"].includes(l.key)), run);
+    } else {
+      const sec = (...k) => lines.filter((l) => k.includes(secOf(l)));
+      if (key === "8020") { scale(sec("save"), 20); scale(sec("needs", "home", "debt", "wants"), 80); }
+      else { const [n, w, s] = shape[2]; scale(sec("needs", "home", "debt"), n); scale(sec("wants"), w); scale(sec("save"), s); }
+    }
+    lines.forEach((l) => { l.pct = Math.max(0.5, half(l.pct)); });
+    settle(lines, 100);
+  }
+  const totalPct = (lines) => sum(lines, (l) => l.pct);
+  // Put a small rounding difference on the biggest line.
+  function settle(lines) {
+    const d = 100 - totalPct(lines);
+    if (Math.abs(d) < 0.0001 || !lines.length) return;
+    const big = lines.reduce((a, b) => (b.pct > a.pct ? b : a), lines[0]);
+    big.pct = +Math.max(0, big.pct + d).toFixed(4);
+  }
+  // Bring the lines back to 100% without touching the ones the person has just set.
+  function balanceSplit(lines, touched = new Set()) {
+    let d = 100 - totalPct(lines);
+    if (Math.abs(d) > 0.05) {
+      const free = lines.filter((l) => !touched.has(l.id) && l.pct > 0);
+      const take = (ls, floor) => { const spare = sum(ls, (l) => Math.max(0, l.pct - floor(l))); if (spare <= 0 || d >= 0) return; const r = Math.min(1, -d / spare); ls.forEach((l) => { l.pct -= Math.max(0, l.pct - floor(l)) * r; }); d = 100 - totalPct(lines); };
+      if (d < 0) {
+        take(free.filter((l) => secOf(l) === "wants"), (l) => l.pct / 2);
+        take(free, (l) => Math.min(l.pct, Math.max(0.5, l.lo || 0)));
+        take(free, () => 0.5);
+        take(lines, () => 0);
+      } else {
+        const ls = free.length ? free : lines; const t = sum(ls, (l) => l.pct) || ls.length;
+        ls.forEach((l) => { l.pct += (d * (l.pct || 1)) / t; });
+      }
+      lines.forEach((l) => { if (!touched.has(l.id) && !l.exact) l.pct = half(l.pct); });
+    }
+    settle(lines);
+  }
+
+  // Round to sensible amounts for the size of the income (₦100s for big figures, single dollars for small ones).
+  const stepFor = (n) => (n >= 100000 ? 100 : n >= 20000 ? 10 : 1);
+  // Split an amount over a line's categories by their weights; the remainder goes to the biggest.
   function shareLine(line, amt, into) {
     const ids = Object.keys(line.cats || {});
     if (!ids.length) return;
-    const tw = sum(ids, (id) => line.cats[id]) || ids.length;
+    const tw = sum(ids, (id) => line.cats[id]) || ids.length, u = stepFor(amt);
     let given = 0;
     const big = ids.reduce((a, b) => (line.cats[b] > line.cats[a] ? b : a), ids[0]);
-    ids.forEach((id) => { if (id === big) return; const v = Math.round((amt * (line.cats[id] || 1)) / tw / 100) * 100; into[id] = (into[id] || 0) + v; given += v; });
+    ids.forEach((id) => { if (id === big) return; const v = Math.round((amt * (line.cats[id] || 1)) / tw / u) * u; into[id] = (into[id] || 0) + v; given += v; });
     into[big] = (into[big] || 0) + Math.max(0, amt - given);
   }
   // The money a month's split works from: expected pay for steady income (or more, if more came in), otherwise what has arrived.
@@ -592,10 +928,10 @@
     return S.regular[bk] ? Math.max(num(S.expected[bk]), got) : got;
   }
   function splitAmounts(sp, base) {
-    const out = {};
+    const out = {}, u = stepFor(base);
     let used = 0;
-    sp.lines.forEach((l) => { if (l.anchor) return; const a = Math.round((base * l.pct) / 100 / 100) * 100; out[l.id] = a; used += a; });
-    const anchor = sp.lines.find((l) => l.anchor) || sp.lines[0];
+    const anchor = sp.lines.find((l) => l.anchor) || sp.lines.reduce((a, b) => (b.pct > a.pct ? b : a), sp.lines[0]);
+    sp.lines.forEach((l) => { if (l === anchor) return; const v = (base * l.pct) / 100 / u; const a = (l.exact ? Math.ceil(v - 0.01) : Math.round(v)) * u; out[l.id] = a; used += a; });
     out[anchor.id] = Math.max(0, Math.round(base) - used);
     return out;
   }
@@ -620,199 +956,470 @@
   }
   const managedBySplit = (catId) => { const sp = splitOf(); return !!sp && sp.lines.some((l) => l.cats && catId in l.cats); };
 
-  // Switch the split on for a budget. Existing categories are kept (so their history stays):
-  // each goal line takes the categories that match it, everyday needs take the rest,
-  // and a line with nothing to take gets a new category.
-  const SPLIT_MATCH = {
-    wants: (c) => /want/i.test(c.group), emergency: (c) => /emergency/i.test(c.name), rent: (c) => /\brent\b/i.test(c.name),
-    school: (c) => /school fees/i.test(c.name), debt: (c) => /debt|loan/i.test(c.name), invest: (c) => /invest/i.test(c.name + " " + c.group),
-    owner: (c) => !!c.ownerPay, tax: (c) => /tax/i.test(c.name), loan: (c) => /loan/i.test(c.name), equip: (c) => /equipment/i.test(c.name),
-    buffer: (c) => /buffer|emergency/i.test(c.name), profit: (c) => /profit/i.test(c.name),
-  };
-  function startSplit(bk, lines, goals = {}) {
+  // What a line keeps when the split is saved.
+  const keepLine = ({ id, key, ic, name, hint, sec, pct, lo, hi, goal, way, order, tgt, rate, coverMonths, exact, trimmed, anchor: a, cats }) => ({ id, key, ic, name, hint, sec, pct, lo, hi, goal, way, order, tgt, rate, coverMonths, exact, trimmed, anchor: !!a, cats });
+  // Make sure a line has a category to put its money in.
+  function ensureCat(bk, l) {
+    const mine = S.cats.filter((c) => l.cats && c.id in l.cats);
+    if (mine.length) {
+      const c = mine[0];
+      if (mine.length === 1 && OLD_LINES.test(c.name)) { c.name = l.name; c.group = l.group || c.group; }
+      if (l.group === "Pots") mine.forEach((x) => { if (/^(savings and goals|investments)$/i.test(x.group)) x.group = "Pots"; }); // the money guide counts pots together
+      if (l.goal && l.asked && !l.auto && mine.length === 1) ["target", "due", "every", "coverMonths"].forEach((f) => { if (l[f]) c[f] = l[f]; });
+      return;
+    }
+    const c = { id: uid(), book: bk, group: l.group || "Other", name: l.name, type: l.type || "spend" };
+    if (l.ownerPay) c.ownerPay = true;
+    if (l.variable) c.variable = true;
+    if (l.target) c.target = l.target;
+    if (l.due) c.due = l.due;
+    if (l.every) { c.every = l.every; if (!c.due) c.due = addMonths(thisMonth(), l.every); }
+    if (l.coverMonths) c.coverMonths = l.coverMonths;
+    S.cats.push(c);
+    l.cats = { [c.id]: 1 };
+  }
+  // Plan money left on a category no line uses any more would be counted twice.
+  function clearUnmanaged(bk, sp) {
+    const managed = new Set(sp.lines.flatMap((l) => Object.keys(l.cats || {})));
+    Object.keys(S.plans[bk] || {}).filter((m) => m >= thisMonth()).forEach((m) => Object.keys(S.plans[bk][m]).forEach((id) => { if (!managed.has(id)) delete S.plans[bk][m][id]; }));
+  }
+  // Switch the split on for a budget. Existing categories and their history stay.
+  function startSplit(bk, lines, goals = {}, about = {}) {
     S.split = S.split || {};
-    const prev = S.split[bk];
-    const cats = bookCats(bk);
     const plans = S.plans[bk] || {};
     const plan = plans[thisMonth()] || plans[addMonths(thisMonth(), -1)] || {};
-    const claimed = new Set();
-    const take = (l, list) => list.forEach((c) => { if (claimed.has(c.id)) return; claimed.add(c.id); l.cats[c.id] = Math.max(1, num(plan[c.id])); });
-    lines.forEach((l) => { l.cats = {}; });
-    // 1. what the same goal had before; 2. categories that match the goal; 3. a savings goal by its name
-    if (prev) lines.forEach((l) => { const old = prev.lines.find((o) => o.key === l.key && !!o.anchor === !!l.anchor); if (old) take(l, cats.filter((c) => c.id in (old.cats || {}))); });
-    lines.forEach((l) => { if (!Object.keys(l.cats).length && !l.anchor && SPLIT_MATCH[l.key]) take(l, cats.filter(SPLIT_MATCH[l.key])); });
-    lines.forEach((l) => { if (!Object.keys(l.cats).length && !l.anchor) take(l, cats.filter((c) => c.name.toLowerCase() === l.name.toLowerCase())); });
-    const anchor = lines.find((l) => l.anchor) || lines[0];
-    take(anchor, cats);
-    lines.forEach((l) => {
-      if (Object.keys(l.cats).length) return;
-      const c = { id: uid(), book: bk, group: l.group, name: l.name, type: l.type };
-      if (l.ownerPay) c.ownerPay = true;
-      if (l.target) c.target = l.target;
-      if (l.due) c.due = l.due;
-      if (l.every) { c.every = l.every; if (!c.due) c.due = addMonths(thisMonth(), l.every); }
-      if (l.coverMonths) c.coverMonths = l.coverMonths;
-      S.cats.push(c);
-      l.cats = { [c.id]: 1 };
-    });
-    S.split[bk] = { on: true, since: thisMonth(), goals, lines: lines.map(({ id, key, name, hint, pct, anchor: a, cats: cs }) => ({ id, key, name, hint, pct, anchor: !!a, cats: cs })), extra: {} };
+    lines.forEach((l) => { l.cats = Object.fromEntries((l.catIds || []).map((id) => [id, Math.max(1, num(plan[id]))])); ensureCat(bk, l); });
+    const sp = S.split[bk] = { v: 2, on: true, since: thisMonth(), stepAt: thisMonth(), goals, about, lines: lines.map(keepLine), extra: {} };
+    clearUnmanaged(bk, sp);
+  }
+  // Suggest for a budget that already exists, using its categories and what's really spent.
+  function suggestFor(goals, about) {
+    const kind = book().kind === "business" ? "business" : "personal", bk = S.book;
+    const income = splitBase(thisMonth()) || num(S.expected[bk]) || Math.round(avgIncome(thisMonth(), 3));
+    const avg = Object.fromEntries(avgSpend(thisMonth(), 3).map((x) => [x.cat, x.avg]));
+    const plans = S.plans[bk] || {}, plan = plans[thisMonth()] || plans[addMonths(thisMonth(), -1)] || {};
+    return { income, lines: suggestSplit(kind, goals, income, { about, c: cur(), regular: S.regular[bk], cats: bookCats(), prev: S.split && S.split[bk], amtOf: (id, planned) => avg[id] || (planned ? num(plan[id]) : 0) }) };
   }
 
-  // ----- The split editor: a coloured bar and a slider for each line -----
-  function splitEditorHtml(lines, base, c = cur()) {
-    const amounts = splitAmounts({ lines }, base);
-    return `<div class="bsplit">
-      <div class="bsplit__bar" aria-hidden="true">${lines.map((l) => `<i data-seg="${l.id}" style="width:${l.pct}%;background:${SPLIT_COLORS[l.key] || SPLIT_COLORS.other}"></i>`).join("")}</div>
-      <ul class="bsplit__rows">${lines.map((l) => `<li data-line="${l.id}">
-        <span class="bsplit__dot" style="background:${SPLIT_COLORS[l.key] || SPLIT_COLORS.other}" aria-hidden="true"></span>
-        <span class="bsplit__name"><b>${esc(l.name)}</b><small>${l.anchor ? "Gets whatever is left" : esc(l.hint || "")}</small></span>
-        <span class="bsplit__pct" data-pct="${l.id}">${l.pct}%</span>
-        <b class="bsplit__amt" data-amt="${l.id}">${base > 0 ? money(amounts[l.id], c) : "–"}</b>
-        ${l.anchor ? `<span class="bsplit__fixed"></span>` : `<input type="range" class="bsplit__slide" min="0" max="80" step="1" value="${l.pct}" data-slide="${l.id}" aria-label="${esc(l.name)}: share of your income" style="--c:${SPLIT_COLORS[l.key] || SPLIT_COLORS.other}">`}
-      </li>`).join("")}</ul>
-    </div>`;
+  // What a line says under its name: how it's doing against the usual range, or when the goal is reached.
+  function lineNote(l, amt, c, needAmt) {
+    if (l.goal || l.tgt) {
+      const target = l.coverMonths ? needAmt * l.coverMonths : l.tgt;
+      if (l.key === "debt" || l.key === "loan") {
+        const d = debtTime(l.tgt, amt, l.rate);
+        const how = l.order === "small" ? "smallest debt first" : l.order === "rate" ? "highest interest first" : "";
+        if (d && d.never) return ["high", "This doesn't cover the interest yet"];
+        return ["", [d ? `Cleared in about ${spanText(d.n)}` : "Every month until it's cleared", how].filter(Boolean).join(" · ")];
+      }
+      if (target > 0 && amt > 0) {
+        const n = Math.max(1, Math.ceil((target - 1) / amt));
+        const t = l.coverMonths ? `${coverText(l.coverMonths)} of ${l.key === "buffer" ? "running costs" : "basics"}` : money(target, c);
+        if (n > 72) return ["", `Working towards ${t.charAt(0).toLowerCase() + t.slice(1)}. Raise it when you can`];
+        return [l.trimmed ? "high" : "", `${t} in about ${spanText(n)}${l.trimmed ? " (slowed to fit your income)" : ""}`];
+      }
+      return ["", l.hint || "Every month"];
+    }
+    if (l.lo && l.hi) {
+      const st = l.pct < l.lo - 0.01 && secOf(l) !== "wants" ? "low" : l.pct > l.hi + 0.01 ? "high" : "";
+      return [st, `Usual ${l.lo}–${pctText(l.hi)}${st === "low" ? " · on the low side" : st === "high" ? " · above usual" : ""}`];
+    }
+    return ["", l.hint || ""];
   }
-  // Moving a slider takes from (or gives back to) the first line, which can't go below zero.
-  function wireSplitEditor(root, lines, base, onChange, c = cur()) {
-    const anchor = lines.find((l) => l.anchor) || lines[0];
-    const paint = () => {
-      const a = splitAmounts({ lines }, base);
+
+  // The health check: the budgeting rules most guides agree on, tested against this split.
+  function splitChecks(kind, lines, o) {
+    const by = (...k) => sum(lines.filter((l) => k.includes(secOf(l))), (l) => l.pct);
+    const p = (k) => sum(lines.filter((l) => l.key === k), (l) => l.pct);
+    const out = [];
+    const add = (ok, t, d) => out.push([ok, t, d]);
+    const total = totalPct(lines);
+    add(Math.abs(total - 100) < 0.1, "Every bit of your money has a job", Math.abs(total - 100) < 0.1 ? "Nothing is left floating, so nothing disappears." : total < 100 ? `${pctText(100 - total)} still has no job.` : `You've shared out ${pctText(total - 100)} more than you have.`);
+    if (kind === "business") {
+      const real = Math.max(1, 100 - by("cos")), R = (v) => (v / real) * 100;
+      add(real >= 25, "Enough left after stock", `${pctText(real)} of sales is left after making and selling.${real < 25 ? " That's thin: check your prices and suppliers." : ""}`);
+      add(p("profit") > 0, "Profit comes out first", p("profit") > 0 ? `${pctText(R(p("profit")))} of what's left after stock. ${R(p("profit")) < 5 ? "Raise it a point or two every 3 months, towards 5–10%." : "5–10% is a healthy target."}` : "Take even 1% first, then raise it every 3 months.");
+      add(p("owner") > 0, "You get paid", p("owner") > 0 ? "A set amount, so you don't dip into the till." : "Give yourself a set amount, however small.");
+      add(p("tax") > 0, "Tax is set aside", p("tax") > 0 ? "Keep it apart: it was never yours to spend. A tax adviser can confirm what applies to you." : "Put a little aside from every sale.");
+      add(R(by("run")) <= 55, "Running costs are under control", `${pctText(R(by("run")))} of what's left after stock. 30–55% is usual.`);
+      if (p("wages")) add(R(p("wages")) <= 40, "Wages you can carry", `${pctText(p("wages"))} of sales.`);
+      add(p("buffer") > 0, "A cash buffer", p("buffer") > 0 ? "Many small businesses hold less than a month of cash. Aim for 3 months of running costs." : "Slow months come. Keep something aside.");
+      if (p("shoprent")) add(p("shoprent") <= 12, "Rent the shop can pay for", `${pctText(p("shoprent"))} of sales. About 5–12% is common for shops.`);
+      return out;
+    }
+    const save = by("save"), needs = by("needs", "home"), debt = by("debt"), wants = by("wants"), rent = p("rent"), ng = isNg(o.c);
+    add(save + debt >= 10, "Pay yourself first", save >= 20 ? `${pctText(save)} is saved before you spend. Excellent.` : save + debt >= 10 ? `${pctText(save)} saved${debt ? ` and ${pctText(debt)} on debt` : ""}. 20% is the classic target; add 1% every few months.` : `${pctText(save)} saved. Start here, and add 1% every few months until you reach 10%, then 20%.`);
+    add(p("emergency") > 0, "An emergency fund", p("emergency") > 0 ? "First two weeks of basics, then 3 to 6 months. Go for 6 or more if your income moves or people depend on you." : "Even a small cushion stops one surprise becoming a debt.");
+    add(needs <= 70, "Basics leave you room", needs <= 60 ? `${pctText(needs)} on basics, home and family. Comfortable.` : needs <= 70 ? `${pctText(needs)} on basics, home and family. Normal when costs are high; 50% is the textbook figure.` : `${pctText(needs)} on basics, home and family. Tight: a cheaper big cost, or more income, will help more than small cuts.`);
+    if (rent) add(rent <= 30.5 || (!ng && rent <= 35.5), "Housing you can afford", `${pctText(rent)}. Try to keep it to about 30% or less.`);
+    if (debt) {
+      add(debt + (ng ? 0 : rent) <= 36.5, "Debt you can carry", `${pctText(debt)} of your income. ${debt > 10 ? "Above 10% is heavy, unless you've chosen to clear it fast." : "10% or less is a common limit, not counting a mortgage."}`);
+      const rate = Math.max(0, ...lines.filter((l) => l.key === "debt").map((l) => num(l.rate)));
+      if (p("invest")) add(!(rate >= 15 && p("invest") > debt), "Costly debt before investing", rate >= 15 && p("invest") > debt ? `Your debt costs ${rate}% a year. Clearing it is a sure win; investing isn't. Move some of the investing here first.` : "Clear anything expensive first, then put that money into growing.");
+    }
+    if (p("invest") || p("retire")) add(p("emergency") > 0, "A cushion before investing", "So you never have to sell at a bad time. Money you need within 3 years is better in savings.");
+    add(lines.some((l) => ["fest", "carcare", "school"].includes(l.key) || (l.key === "rent" && ng)), "Big yearly costs, saved monthly", "Rent, fees, repairs and December are never surprises. A little each month beats borrowing at the deadline.");
+    add(wants >= 3 && wants <= 30, "Some fun, kept in check", wants < 3 ? "Leave yourself a little, or the plan won't last." : `${pctText(wants)} for fun, wants and giving. ${wants <= 30 ? "Up to 30% is the usual limit." : "30% is the usual limit."}`);
+    add(p("cover") > 0 || p("health") >= 3, "Protected if something goes wrong", p("cover") > 0 ? "Cover stops one bill wiping out your savings." : p("health") >= 3 ? "You have health money. If people depend on you, look at health and life cover too." : "Put something towards health, or health cover.");
+    if (p("support") > 0) add(p("support") <= 15, "Helping family without sinking", `${pctText(p("support"))}. A set amount you can keep up helps longer than giving whatever is left.`);
+    if (!o.regular) add(true, "Your income moves, so plan on a low month", "Use a month you can count on, not your best one. In good months, send the extra to your cushion and goals first.");
+    return out;
+  }
+  const RULES = {
+    personal: [
+      ["Basics first", "Food, transport, home, health. We start from what people with a similar income really spend."],
+      ["Then a small cushion", "Two weeks to a month of basics, before anything fancy."],
+      ["Then costly debt", "Highest interest first saves the most. Smallest first gives quick wins. Pick the one you'll stick to."],
+      ["Then a full emergency fund", "3 to 6 months of basics; more if your income moves."],
+      ["Then grow it", "Invest and save for the future, once the steps above are in place."],
+      ["Fun gives way first", "If your goals don't fit, we trim fun first, then ease the basics, then slow the goals."],
+      ["Raise it slowly", "Every 3 months we'll ask if you can save 1% more. Small steps last."],
+    ],
+    business: [
+      ["Cost of sales first", "Stock and delivery come straight out of sales. Everything else shares what's left."],
+      ["Profit before spending", "Take a slice for profit first, then run the business on the rest."],
+      ["Pay yourself properly", "A set wage, in your own account."],
+      ["Tax is never yours", "Set it aside the day you're paid."],
+      ["Keep a buffer", "One month of running costs, then three."],
+      ["Move slowly", "Change your shares by 1 or 2 points every 3 months, not all at once."],
+    ],
+  };
+  const rulesHtml = (kind) => `<details class="bchecks"><summary>How we worked this out</summary><ol class="brules">${RULES[kind].map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join("")}</ol><p class="bsmall bmuted">${kind === "business" ? "Shares start from common small-business guides and adjust to your answers." : "Shares start from national household spending surveys and common money guides, then adjust to your income and answers."} They're a starting point, so change anything. General guidance to help you budget, not regulated financial advice.</p></details>`;
+  function checksHtml(kind, lines, o, open) {
+    const list = splitChecks(kind, lines, o), good = list.filter((x) => x[0]).length;
+    return `<details class="bchecks" ${open ? "open" : ""}><summary>Budget health check: <b>${good} of ${list.length}</b> ${good === list.length ? "✓" : "good"}</summary><ul>${list.sort((a, b) => a[0] - b[0]).map(([ok, t, d]) => `<li class="${ok ? "is-ok" : "is-look"}"><span aria-hidden="true">${ok ? "✓" : "!"}</span><div><b>${t}</b><small>${d}</small></div></li>`).join("")}</ul></details>`;
+  }
+
+  // ----- The split editor: every category with its own share, grouped, always adding up to 100% -----
+  // o: { kind, base, c, regular }. Only the line you touch moves; what's left over (or too much) is shown until it's shared.
+  function splitEditorHtml() { return `<div class="bsplit2" data-splitter></div>`; }
+  function wireSplitEditor(root, lines, o) {
+    const box = root.querySelector("[data-splitter]");
+    const { kind, base, c } = o;
+    const touched = new Set();
+    const start = lines.map((l) => ({ ...l }));
+    let shape = "";
+    const amtOf = (l) => { const u = stepFor(base); return Math.round((base * l.pct) / 100 / u) * u; };
+    const needAmt = () => (base * sum(lines.filter((l) => (kind === "business" ? secOf(l) === "run" : ["needs", "home", "debt"].includes(secOf(l)))), (l) => l.pct)) / 100;
+    const cap = (l) => Math.min(100, Math.max(10, Math.ceil((l.hi || 0) * 1.8), Math.ceil(l.pct * 1.6)));
+    const statusHtml = () => {
+      const d = 100 - totalPct(lines);
+      if (Math.abs(d) < 0.05) return `<p class="bsum bsum--ok"><b>100% shared out ✓</b><span>Every ${c === "NGN" ? "₦aira" : "bit"} has a job.</span></p>`;
+      return `<p class="bsum ${d < 0 ? "bsum--over" : "bsum--left"}"><b>${d > 0 ? `${pctText(d)}${base > 0 ? ` (${money((base * d) / 100, c)})` : ""} still to share` : `${pctText(-d)}${base > 0 ? ` (${money((base * -d) / 100, c)})` : ""} too much`}</b><button type="button" class="bbtn bbtn--sm bbtn--neon" data-balance>${d > 0 ? "Share it for me" : "Fix it for me"}</button></p>`;
+    };
+    const rowHtml = (l) => {
+      const [st, note] = lineNote(l, amtOf(l), c, needAmt());
+      return `<li data-line="${l.id}">
+        <span class="bcat__ic" aria-hidden="true">${l.ic || "•"}</span>
+        <span class="bcat__name"><b>${esc(l.name)}</b><small data-note class="${st ? "is-" + st : ""}">${esc(note)}</small></span>
+        <span class="bcat__pct" data-pct>${pctText(l.pct)}</span>
+        ${base > 0 ? `<input class="bcat__amt" data-amt inputmode="decimal" value="${money(amtOf(l), c)}" aria-label="${esc(l.name)}: amount a month">` : `<span class="bcat__amt"></span>`}
+        <input type="range" class="bcat__slide" min="0" max="${cap(l)}" step="0.5" value="${l.pct}" data-slide aria-label="${esc(l.name)}: share of your income" style="--c:${{ save: "#008F4C", wants: "#B86E00", owner: "#B86E00" }[secOf(l)] || secColor(kind, secOf(l))}">
+        <button type="button" class="bcat__x" data-drop aria-label="Remove ${esc(l.name)}">×</button>
+      </li>`;
+    };
+    const secs = () => SECS[kind].map(([k, name, color]) => ({ k, name, color, ls: lines.filter((l) => secOf(l) === k) }));
+    const spare = () => everydayLines(kind, { ...withAbout(kind, o.about, c), ...(kind === "business" ? { place: "shop", staff: (o.about || {}).staff === "2" ? "2" : "1", extras: ["delivery", "marketing", "cover", "learn"] } : { move: "car", give: "little", extras: ["kids", "support", "cover", "subs", "ajo", "learn"] }) }, base, c).lines.filter((e) => !lines.some((l) => l.key === e.key));
+    const barHtml = () => secs().map((s) => `<i style="width:${Math.min(100, sum(s.ls, (l) => l.pct))}%;background:${s.color}"></i>`).join("");
+    const checks = () => { const open = box.querySelector("[data-checks] details"); return checksHtml(kind, lines, { c, regular: o.regular !== false }, open ? open.open : false); };
+    // Numbers only, so a slider keeps moving smoothly under your finger.
+    const paint = (skip) => {
+      box.querySelector("[data-bar]").innerHTML = barHtml();
+      box.querySelector("[data-status]").innerHTML = statusHtml();
+      box.querySelector("[data-checks]").innerHTML = checks();
+      secs().forEach((s) => { const h = box.querySelector(`[data-sec="${s.k}"]`); if (h) h.innerHTML = secTotal(s); });
       lines.forEach((l) => {
-        root.querySelector(`[data-pct="${l.id}"]`).textContent = l.pct + "%";
-        root.querySelector(`[data-amt="${l.id}"]`).textContent = base > 0 ? money(a[l.id], c) : "–";
-        root.querySelector(`[data-seg="${l.id}"]`).style.width = l.pct + "%";
+        const li = box.querySelector(`[data-line="${l.id}"]`); if (!li) return;
+        const [st, note] = lineNote(l, amtOf(l), c, needAmt());
+        li.querySelector("[data-pct]").textContent = pctText(l.pct);
+        const n = li.querySelector("[data-note]"); n.textContent = note; n.className = st ? "is-" + st : "";
+        const a = li.querySelector("[data-amt]"); if (a && a !== skip) a.value = money(amtOf(l), c);
+        const r = li.querySelector("[data-slide]"); if (r !== skip) { r.max = Math.max(Number(r.max), Math.ceil(l.pct)); r.value = l.pct; }
       });
     };
-    root.querySelectorAll("[data-slide]").forEach((s) => {
-      s.addEventListener("input", () => {
-        const l = lines.find((x) => x.id === s.dataset.slide);
-        const others = sum(lines.filter((x) => !x.anchor && x !== l), (x) => x.pct);
-        const v = Math.min(Number(s.value), 100 - others);
-        s.value = v; l.pct = v; anchor.pct = 100 - others - v;
-        paint();
-      });
-      s.addEventListener("change", () => { if (onChange) onChange(); });
+    const secTotal = (s) => { const p = sum(s.ls, (l) => l.pct); return `<b>${pctText(p)}</b>${base > 0 ? ` <span>${money(Math.round((base * p) / 100 / stepFor(base)) * stepFor(base), c)}</span>` : ""}`; };
+    const draw = () => {
+      const more = spare();
+      box.innerHTML = `
+        <div class="bshape" role="group" aria-label="Shape of the whole plan">${SHAPES[kind].map(([k, t]) => `<button type="button" class="bchip ${shape === k ? "is-on" : ""}" data-shape="${k}" aria-pressed="${shape === k}">${t}</button>`).join("")}</div>
+        <div class="bsplit__bar" data-bar aria-hidden="true">${barHtml()}</div>
+        <div class="bgrps">${secs().filter((s) => s.ls.length).map((s) => `<section class="bgrp"><header><span class="bsplit__dot" style="background:${s.color}" aria-hidden="true"></span><h4>${s.name}</h4><p data-sec="${s.k}">${secTotal(s)}</p></header><ul>${s.ls.map(rowHtml).join("")}</ul></section>`).join("")}</div>
+        <div class="baddcat"><label>Something missing? <select data-addcat><option value="">+ Add a category…</option>${more.map((e) => `<option value="${e.key}">${e.ic} ${esc(e.name)}</option>`).join("")}<option value="own">✏️ My own…</option></select></label><span data-own hidden><input data-ownname placeholder="Name it, e.g. Gym" maxlength="60" aria-label="Name of your category"><button type="button" class="bbtn bbtn--sm" data-ownadd>Add</button></span></div>
+        <div data-status class="bstatus" aria-live="polite">${statusHtml()}</div>
+        <div data-checks>${checks()}</div>
+        ${rulesHtml(kind)}`;
+    };
+    const lineOf = (el) => lines.find((l) => l.id === el.closest("[data-line]").dataset.line);
+    const addLine = (e) => {
+      const l = { id: uid(), ...e, pct: Math.max(1, half(e.w || 2)) };
+      delete l.w; delete l.cls;
+      if (kind === "personal" && l.sec === "save") l.goal = false;
+      const rx = kind === "business" ? SPLIT_RX_BIZ : SPLIT_RX;
+      const used = new Set(lines.flatMap((x) => [...(x.catIds || []), ...Object.keys(x.cats || {})]));
+      if (S && o.cats) { const c0 = o.cats.find((x) => !used.has(x.id) && (x.name.toLowerCase() === l.name.toLowerCase() || (rx[l.key] && rx[l.key].test(x.name)))); if (c0) l.catIds = [c0.id]; }
+      let at = -1; lines.forEach((x, i) => { if (secOf(x) === l.sec) at = i; });
+      lines.splice(at < 0 ? lines.length : at + 1, 0, l);
+      touched.add(l.id); balanceSplit(lines, touched); draw();
+      const li = box.querySelector(`[data-line="${l.id}"]`); if (li) { li.classList.add("is-new"); li.scrollIntoView({ block: "center" }); }
+    };
+    box.addEventListener("input", (e) => {
+      if (!e.target.matches("[data-slide]")) return;
+      const l = lineOf(e.target); l.pct = Number(e.target.value); l.exact = false; l.trimmed = false; touched.add(l.id); paint(e.target);
     });
+    box.addEventListener("focusin", (e) => { if (e.target.matches("[data-amt]")) { e.target.value = String(amtOf(lineOf(e.target)) || ""); e.target.select(); } });
+    box.addEventListener("focusout", (e) => { if (e.target.matches("[data-amt]")) e.target.value = money(amtOf(lineOf(e.target)), c); });
+    box.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("[data-amt],[data-ownname]")) { e.preventDefault(); if (e.target.matches("[data-ownname]")) box.querySelector("[data-ownadd]").click(); else e.target.blur(); } });
+    box.addEventListener("change", (e) => {
+      if (e.target.matches("[data-amt]")) {
+        const l = lineOf(e.target), v = Math.max(0, num(e.target.value));
+        if (v === amtOf(l)) return;
+        l.pct = +Math.min(100, (v / base) * 100).toFixed(4); l.exact = true; l.trimmed = false; touched.add(l.id); paint();
+      }
+      if (e.target.matches("[data-addcat]")) {
+        const v = e.target.value; if (!v) return;
+        if (v === "own") { const s = box.querySelector("[data-own]"); s.hidden = false; s.querySelector("input").focus(); return; }
+        addLine(spare().find((x) => x.key === v));
+      }
+    });
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-balance")) { balanceSplit(lines, touched); paint(); }
+      else if (b.hasAttribute("data-drop")) { const l = lineOf(b); if (lines.length < 3) return; lines.splice(lines.indexOf(l), 1); draw(); }
+      else if (b.dataset.shape !== undefined) { shape = b.dataset.shape; touched.clear(); lines.forEach((l) => { const s = start.find((x) => x.id === l.id); if (s) { l.pct = s.pct; l.exact = s.exact; l.trimmed = s.trimmed; } }); if (shape) reshape(kind, lines, shape); else balanceSplit(lines); draw(); }
+      else if (b.hasAttribute("data-ownadd")) {
+        const n = box.querySelector("[data-ownname]").value.trim(); if (!n) return;
+        addLine({ key: "own:" + uid(), ic: "•", name: n, hint: "", sec: kind === "business" ? "run" : "wants", group: kind === "business" ? "Running costs" : "Wants", type: "spend", w: 2 });
+      }
+    });
+    draw();
+    // Called before saving: whatever is left over or too much gets evened out.
+    return { finish: () => { const off = Math.abs(100 - totalPct(lines)) > 0.05; balanceSplit(lines, touched); if (!lines.some((l) => l.anchor) && lines.length) lines.reduce((a, b) => (b.pct > a.pct ? b : a), lines[0]).anchor = true; return off; } };
   }
 
-  // The goals step, shared by setup and "Change my goals".
-  function goalsHtml(kind, goals = {}) {
-    const sym = SYM[S ? cur() : START.currency || "NGN"] || "";
-    const f =(k, key, label, type, ph) => `<label class="bf bgoal__f">${label}<input name="${k}-${key}" ${type === "month" ? 'type="month"' : 'inputmode="decimal"'} placeholder="${ph}" value="${esc(goals[k] && goals[k][key] ? goals[k][key] : "")}"></label>`;
-    const fields = (k, list) => list.map((x) => x === "what" ? `<label class="bf bgoal__f">What is it?<input name="${k}-what" placeholder="${kind === "business" ? "A generator, a delivery bike…" : "A car, a wedding, a new phone…"}" value="${esc(goals[k] && goals[k].what ? goals[k].what : "")}"></label>`
-      : x === "amount" ? f(k, "amount", "How much? (optional)", "num", sym + "0")
-      : x === "by" ? f(k, "by", "By when? (optional)", "month", "")
-      : f(k, "monthly", "How much each month? (optional)", "num", sym + "0")).join("");
+  // ----- About you: a few taps that decide which categories you get -----
+  function aboutHtml(kind, about, c) {
+    const A = withAbout(kind, about, c), ng = isNg(c);
+    const pick = (name, q, list) => `<div class="bf">${q}<div class="bpick">${list.map(([v, ic, t]) => `<label class="bpick__o"><input type="radio" name="ab-${name}" value="${v}" ${A[name] === v ? "checked" : ""}><span>${ic} ${t}</span></label>`).join("")}</div></div>`;
+    const many = (q, list) => `<div class="bf">${q}<div class="bpick">${list.map(([v, ic, t]) => `<label class="bpick__o"><input type="checkbox" name="ab-extras" value="${v}" ${(A.extras || []).includes(v) ? "checked" : ""}><span>${ic} ${t}</span></label>`).join("")}</div></div>`;
+    if (kind === "business") return pick("type", "What does the business do?", [["goods", "🛍️", "Sells goods in person"], ["online", "📱", "Sells online"], ["food", "🍲", "Food and drinks"], ["make", "🧵", "Makes things"], ["service", "🛠️", "Services"]])
+      + pick("place", "Where does it run from?", [["shop", "🏪", "A rented place"], ["home", "🏠", "Home, or my own place"]])
+      + pick("staff", "Who works in it?", [["0", "🙋", "Just me"], ["1", "👥", "Me and 1 to 5 people"], ["2", "🏢", "6 people or more"]])
+      + many("Does it pay for any of these?", [["delivery", "🛵", "Packaging or delivery"], ["marketing", "📣", "Marketing"], ["cover", "🛡️", "Insurance"], ["learn", "📚", "Training or advice"]]);
+    return pick("home", "Where do you live?", [["rent", "🔑", "I pay rent"], ["own", "🏡", ng ? "My own home" : "My own home or a mortgage"], ["family", "👪", "With family, no rent"]])
+      + pick("people", "How many people depend on your money?", [["0", "🙋", "Just me"], ["1", "👫", "1 or 2"], ["3", "👨‍👩‍👧‍👦", "3 or more"]])
+      + pick("move", "How do you get around?", [["public", "🚌", "Bus, taxi, rides"], ["car", "🚗", "My own car"], ["near", "🚶", "I don't go far"]])
+      + many("Do you pay for any of these?", [["kids", "🧒", "Children"], ["support", "🤝", "Helping family"], ["cover", "🛡️", ng ? "HMO or insurance" : "Insurance"], ["subs", "📺", "TV and subscriptions"], ...(ng ? [["ajo", "👥", "Ajo / esusu"]] : []), ["learn", "📚", "Courses"]])
+      + pick("give", "Do you give to church, mosque or charity?", [["none", "–", "Not now"], ["little", "🙏", "A little"], ["tenth", "🔟", "A tenth"]]);
+  }
+  function readAbout(root) {
+    const a = { extras: [...root.querySelectorAll("[name=ab-extras]:checked")].map((i) => i.value) };
+    root.querySelectorAll("input[type=radio][name^=ab-]:checked").forEach((i) => { a[i.name.slice(3)] = i.value; });
+    return a;
+  }
+
+  // ----- Goals, each with four approaches from conservative to aggressive -----
+  function goalsHtml(kind, goals = {}, c = "NGN") {
+    const sym = SYM[c] || "", ng = isNg(c);
+    const v = (k, f) => esc(goals[k] && goals[k][f] ? goals[k][f] : "");
+    const inp = (k, f, label, ph) => `<label class="bf bgoal__f">${label}<input name="${k}-${f}" ${f === "by" ? 'type="month"' : f === "what" ? "" : 'inputmode="decimal"'} placeholder="${ph}" value="${v(k, f)}"></label>`;
+    const sel = (k, f, label, list, d) => `<label class="bf bgoal__f">${label}<select name="${k}-${f}">${list.map(([x, t]) => `<option value="${x}" ${(goals[k] && goals[k][f] ? goals[k][f] : d) === x ? "selected" : ""}>${t}</option>`).join("")}</select></label>`;
+    const field = (k, f) => ({
+      what: () => inp(k, f, "What is it?", kind === "business" ? "A generator, a delivery bike…" : "A car, a wedding, a phone…"),
+      amount: () => inp(k, f, "How much?", sym + "0"),
+      by: () => inp(k, f, "By when?", ""),
+      per: () => sel(k, f, "That's for", k === "rent" ? [["year", "A year"], ["half", "6 months"], ["month", "A month"]] : [["term", "A term"], ["year", "A year"], ["month", "A month"]], k === "rent" ? (ng ? "year" : "month") : "term"),
+      owe: () => inp(k, f, "How much is left to pay?", sym + "0"),
+      monthly: () => inp(k, f, k === "owner" ? "How much each month?" : "What must you pay monthly?", sym + "0"),
+      rate: () => inp(k, f, "Interest a year (%)", "e.g. 30"),
+      order: () => sel(k, f, "More than one debt?", [["", "Just one"], ["rate", "Highest interest first (saves most)"], ["small", "Smallest first (quick wins)"]], ""),
+    }[f])();
     return `<div class="bgoals">${SPLIT_GOALS[kind].map(([k, ic, t, s, list]) => `<div class="bgoal ${goals[k] ? "is-on" : ""}" data-goal="${k}">
       <label class="bgoal__pick"><input type="checkbox" name="goal" value="${k}" ${goals[k] ? "checked" : ""}><span class="bgoal__ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></label>
-      ${list.length ? `<div class="bgoal__more">${fields(k, list)}</div>` : ""}
+      ${list.length ? `<div class="bgoal__more">${list.map((f) => field(k, f)).join("")}</div>` : ""}
+      ${k === "track" ? "" : `<div class="bways" data-ways="${k}"></div>`}
     </div>`).join("")}</div>`;
   }
-  function wireGoals(root) {
-    root.querySelectorAll(".bgoal input[name=goal]").forEach((cb) => cb.addEventListener("change", () => {
-      const card = cb.closest(".bgoal");
-      if (cb.value === "track" && cb.checked) root.querySelectorAll(".bgoal input[name=goal]").forEach((o) => { if (o !== cb) { o.checked = false; o.closest(".bgoal").classList.remove("is-on"); } });
-      if (cb.value !== "track" && cb.checked) { const t = root.querySelector('.bgoal input[value="track"]'); if (t) { t.checked = false; t.closest(".bgoal").classList.remove("is-on"); } }
-      card.classList.toggle("is-on", cb.checked);
-      if (cb.checked) { const first = card.querySelector(".bgoal__more input"); if (first) setTimeout(() => first.focus(), 50); }
-    }));
+  // o: { kind, income, c, about, regular }
+  function wireGoals(root, o) {
+    const x = goalCtx(o.kind, o);
+    const chosen = {};
+    (Object.entries(o.goals || {})).forEach(([k, g]) => { if (g && g.way) chosen[k] = g.way; });
+    root._ways = chosen;
+    const paint = () => {
+      const goals = readGoals(root), keys = Object.keys(goals).filter((k) => k !== "track");
+      const wayOf = (k) => { const ws = goalWays(k, goals[k], x); return ws.find((w) => w.id === (chosen[k] || defaultWay(ws, x, keys.length))) || ws[1]; };
+      keys.forEach((k) => {
+        const box = root.querySelector(`[data-ways="${k}"]`), ws = goalWays(k, goals[k], x), on = wayOf(k);
+        // The rest of the plan: other goals, the habits every plan gets, less the usual rent if the rent goal replaces it.
+        const auto = o.kind === "business" ? { owner: 32, profit: 2, tax: 4, buffer: 3 } : { emergency: 3 };
+        const others = sum(keys.filter((y) => y !== k), (y) => wayOf(y).pct) + sum(Object.keys(auto).filter((y) => !goals[y]), (y) => auto[y] * x.real) - (goals.rent && x.rentIn ? x.rentW : 0);
+        const fit = (p) => (p + others <= x.easy + 1 ? ["ok", "Fits easily"] : p + others <= x.fun + 0.5 ? ["ok", o.kind === "business" ? "Fits" : "Fits, with less fun money"] : p + others <= x.most + 0.6 ? ["mid", "Tight"] : ["no", "Too much for now"]);
+        box.innerHTML = `<p class="bways__t">How hard do you want to go?</p><div class="bways__g" role="radiogroup" aria-label="Approach">${ws.map((w) => {
+          const [fc, ft] = fit(w.pct), amt = (x.income * w.pct) / 100, u = stepFor(x.income);
+          const facts = [
+            w.coverMonths ? `${coverText(w.coverMonths)}${w.n ? ` · full in about ${spanText(w.n)}` : ""}` : w.never ? "Doesn't cover the interest" : w.n && w.tgt ? `${k === "debt" || k === "loan" ? "Cleared in about" : "Ready in"} ${spanText(w.n)}` : "",
+            w.saves > 0 ? `Saves ${money(w.saves, o.c)} in interest` : w.interest > 0 && w.id === "c" ? `Costs ${money(w.interest, o.c)} in interest` : "",
+          ].filter(Boolean);
+          return `<label class="bway ${w === on || w.id === on.id ? "is-on" : ""}"><input type="radio" name="way-${k}" value="${w.id}" ${w.id === on.id ? "checked" : ""}>
+            <span class="bway__h"><span aria-hidden="true">${w.ic}</span> ${w.label}</span>
+            <b class="bway__n">${x.income > 0 ? `${money(Math.ceil(amt / u) * u, o.c)}<small> a month</small>` : pctText(w.pct)}</b>
+            <span class="bway__p">${pctText(w.pct)} of ${o.kind === "business" ? "sales" : "your income"}</span>
+            ${facts.map((f) => `<span class="bway__f">${f}</span>`).join("")}
+            <span class="bway__w">${w.why}</span>
+            ${x.income > 0 ? `<span class="bway__fit is-${fc}">${ft}</span>` : ""}</label>`;
+        }).join("")}</div>${k === "invest" || k === "retire" ? `<p class="bsmall bmuted">General examples, not investment advice. Use providers licensed where you live, and don't invest money you'll need within about 3 years.</p>` : k === "save" || k === "home" ? `<p class="bsmall bmuted">Needed within about 3 years? Keep it in savings or a money market fund. Shares can be down right when you need the money.</p>` : ""}`;
+      });
+    };
+    root.addEventListener("change", (e) => {
+      const t = e.target;
+      if (t.name === "goal") {
+        const off = (cb) => { cb.checked = false; cb.closest(".bgoal").classList.remove("is-on"); };
+        if (t.checked) root.querySelectorAll("input[name=goal]:checked").forEach((q) => { if (q !== t && (t.value === "track" || q.value === "track")) off(q); });
+        const card = t.closest(".bgoal");
+        card.classList.toggle("is-on", t.checked);
+        paint();
+      } else if (/^way-/.test(t.name || "")) { chosen[t.name.slice(4)] = t.value; paint(); const again = root.querySelector(`input[name="${t.name}"][value="${t.value}"]`); if (again) again.focus({ preventScroll: true }); }
+      else if (t.closest(".bgoal__more")) paint();
+    });
+    root.addEventListener("input", (e) => { if (e.target.closest(".bgoal__more")) paint(); });
+    paint();
   }
   function readGoals(root) {
     const goals = {};
     root.querySelectorAll(".bgoal input[name=goal]:checked").forEach((cb) => {
       const k = cb.value, o = {};
-      root.querySelectorAll(`.bgoal[data-goal="${k}"] .bgoal__more input`).forEach((i) => { o[i.name.split("-")[1]] = i.value.trim(); });
+      root.querySelectorAll(`.bgoal[data-goal="${k}"] .bgoal__more input, .bgoal[data-goal="${k}"] .bgoal__more select`).forEach((i) => { o[i.name.split("-")[1]] = i.value.trim(); });
+      if (root._ways && root._ways[k]) o.way = root._ways[k];
       goals[k] = o;
     });
     return goals;
   }
-
-  const wireClose = () => sheet.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => sheet.close()));
-
-  // Change the % of the split in place (Plan page, Settings).
-  function openSplitEditor() {
-    const sp = splitOf();
-    if (!sp) return openSplitSetup();
-    const lines = sp.lines.map((l) => ({ ...l }));
-    const base = splitBase(month) || num(S.expected[S.book]);
-    sheet.innerHTML = `<div class="sheet__in bsplitx">
-      <div class="sheet__top"><h2 id="sheetTitle">Change your split</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
-      <p class="bmuted">Slide to change how much of your income each part gets. It applies from this month. ${base > 0 ? `Based on <b>${money(base)}</b>.` : ""}</p>
-      ${splitEditorHtml(lines, base)}
-      <p class="bsmall bmuted">Saving for something new, or a goal is done? <button type="button" class="blink" id="splitGoals">Change my goals</button></p>
-      <div class="bbtns"><button class="bbtn bbtn--neon" type="button" id="splitSave">Save my split</button><button class="bbtn" type="button" data-close>Cancel</button></div>
-    </div>`;
-    wireSplitEditor(sheet, lines, base);
-    wireClose();
-    sheet.querySelector("#splitSave").addEventListener("click", () => {
-      sp.lines = lines;
-      applySplit(month); save(); sheet.close(); render();
-      toast("Saved. Your plan has been updated.");
-    });
-    sheet.querySelector("#splitGoals").addEventListener("click", () => openSplitSetup(sp.goals));
-    if (!sheet.open) sheet.showModal();
+  // What to say when the goals and the income don't match.
+  function fitNote(lines, kind) {
+    const slow = lines.filter((l) => l.trimmed);
+    if (lines.tight) return `<p class="bnote bnote--warn"><b>This is more than your income can carry.</b> We kept food and other basics at the least we'd suggest, and cut back ${slow.length ? slow.map((l) => esc(l.name.toLowerCase())).join(", ") : "the rest"}. If a payment can't wait, look at a later date, a smaller amount, asking to pay in parts, or extra income.</p>`;
+    if (slow.length) return `<p class="bnote">To fit your income, we slowed ${slow.map((l) => `<b>${esc(l.name)}</b>`).join(", ")} a little. ${kind === "business" ? "" : "Fun money is already trimmed. "}Change anything below.</p>`;
+    return "";
   }
 
-  // Set up (or redo) the split for the budget in front of you: goals first, then the suggested %.
-  function openSplitSetup(goals) {
-    const kind = book().kind;
-    const sp0 = S.split && S.split[S.book];
-    goals = goals || (sp0 && sp0.goals) || {};
-    sheet.innerHTML = `<form class="sheet__in bsplitx" id="ssGoals" novalidate>
-      <div class="sheet__top"><h2 id="sheetTitle">${kind === "business" ? "What do you want the business's money to do?" : "What do you want your money to do?"}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
-      <p class="bmuted">Pick everything that fits. Next, we'll suggest how to split ${S.books.length > 1 ? `your <b>${esc(book().name)}</b> budget` : "your money"}.</p>
-      ${goalsHtml(kind, goals)}
-      <div class="bbtns"><button class="bbtn bbtn--neon" type="submit">Show me the split →</button><button class="bbtn" type="button" data-close>Cancel</button></div>
-    </form>`;
-    wireGoals(sheet);
+  const wireClose = () => sheet.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => sheet.close()));
+  const bookKind = () => (book().kind === "business" ? "business" : "personal");
+
+  // Change the split in place (Plan page, Settings).
+  function openSplitEditor() {
+    const sp = splitOf();
+    if (!sp || sp.v !== 2) return openSplitSetup(sp && sp.goals);
+    const kind = bookKind();
+    const lines = sp.lines.map((l) => ({ ...l }));
+    const base = splitBase(month) || num(S.expected[S.book]);
+    sheet.innerHTML = `<div class="sheet__in bsplitx bsplitx--wide">
+      <div class="sheet__top"><h2 id="sheetTitle">Change your split</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="bmuted">Slide, or type an amount. Only the line you change moves. It applies from this month. ${base > 0 ? `Based on <b>${money(base)}</b>.` : ""}</p>
+      <p class="bsmall bmuted">Something new to save for, or life has changed? <button type="button" class="blink" id="splitGoals">Change my goals</button> · <button type="button" class="blink" id="splitAbout">Change my answers</button></p>
+      ${splitEditorHtml()}
+      <div class="bbtns bsplitx__save"><button class="bbtn bbtn--neon" type="button" id="splitSave">Save my split</button><button class="bbtn" type="button" data-close>Cancel</button></div>
+    </div>`;
+    const ed = wireSplitEditor(sheet, lines, { kind, base, c: cur(), about: sp.about, regular: S.regular[S.book], cats: bookCats() });
     wireClose();
-    sheet.querySelector("#ssGoals").addEventListener("submit", (e) => { e.preventDefault(); showSplit(readGoals(sheet)); });
+    sheet.querySelector("#splitSave").addEventListener("click", () => {
+      const evened = ed.finish();
+      lines.forEach((l) => { if (l.catIds && !l.cats) l.cats = Object.fromEntries(l.catIds.map((id) => [id, 1])); ensureCat(S.book, l); });
+      sp.lines = lines.map(keepLine);
+      clearUnmanaged(S.book, sp);
+      applySplit(month); save(); sheet.close(); render();
+      toast(evened ? "Saved. We evened it out to 100%." : "Saved. Your plan has been updated.");
+    });
+    sheet.querySelector("#splitGoals").addEventListener("click", () => openSplitSetup(sp.goals, sp.about, 2));
+    sheet.querySelector("#splitAbout").addEventListener("click", () => openSplitSetup(sp.goals, sp.about));
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
+  }
 
-    function showSplit(g) {
-      const base = splitBase(thisMonth()) || num(S.expected[S.book]);
-      const lines = suggestSplit(kind, g, base);
-      const had = bookCats().length > 0;
-      sheet.innerHTML = `<div class="sheet__in bsplitx">
-        <div class="sheet__top"><h2 id="sheetTitle">Here's how we'll split it</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
-        <p class="bmuted">${base > 0 ? `Every month, your <b>${money(base)}</b> is split like this.` : "Every time money comes in, it's split like this."} Slide to change any part; ${kind === "business" ? "running costs get" : "everyday needs get"} whatever is left.</p>
-        ${splitEditorHtml(lines, base)}
-        ${had ? `<p class="bsmall bmuted">Your categories and records stay. This month's plan amounts are replaced by the split.</p>` : ""}
-        <div class="bbtns"><button class="bbtn" type="button" id="ssBack">← Back</button><button class="bbtn bbtn--neon" type="button" id="ssUse">Use this plan ✓</button></div>
-      </div>`;
-      wireSplitEditor(sheet, lines, base);
-      wireClose();
-      sheet.querySelector("#ssBack").addEventListener("click", () => openSplitSetup(g));
-      sheet.querySelector("#ssUse").addEventListener("click", () => {
-        startSplit(S.book, lines, g);
-        applySplit(thisMonth());
-        const rr = compute(thisMonth());
-        if (rr.ready > 0) { splitExtra(rr.ready, thisMonth()); applySplit(thisMonth()); }
-        S.justSet = "split";
-        save(); sheet.close(); month = thisMonth(); view = "plan"; render();
-        toast("Done. Your money is split, and new income will be split the same way.");
-      });
-      sheet.scrollTop = 0;
+  // Set up (or redo) the split for the budget in front of you: about you, your goals, then the split.
+  function openSplitSetup(goals, about, step = 1) {
+    const kind = bookKind(), c = cur();
+    const sp0 = S.split && S.split[S.book];
+    goals = goals || (sp0 && sp0.goals) || {};
+    about = withAbout(kind, about || (sp0 && sp0.about), c);
+    const income = splitBase(thisMonth()) || num(S.expected[S.book]) || Math.round(avgIncome(thisMonth(), 3));
+    const head = (n, t) => `<div class="sheet__top"><div><span class="btour__n">Step ${n} of 3</span><h2 id="sheetTitle">${t}</h2></div><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>`;
+    const show = () => { wireClose(); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; };
+    if (step === 1) {
+      sheet.innerHTML = `<form class="sheet__in bsplitx bsplitx--wide" id="ssAbout" novalidate>${head(1, kind === "business" ? "Tell us about the business" : "Tell us a little about you")}
+        <p class="bmuted">A few taps, so ${S.books.length > 1 ? `your <b>${esc(book().name)}</b> budget` : "your budget"} only has what you really pay for.</p>
+        ${aboutHtml(kind, about, c)}
+        <div class="bbtns"><button class="bbtn bbtn--neon" type="submit">Next: ${kind === "business" ? "goals" : "my goals"} →</button><button class="bbtn" type="button" data-close>Cancel</button></div></form>`;
+      sheet.querySelector("#ssAbout").addEventListener("submit", (e) => { e.preventDefault(); openSplitSetup(goals, readAbout(sheet), 2); });
+      return show();
     }
+    if (step === 2) {
+      sheet.innerHTML = `<form class="sheet__in bsplitx bsplitx--wide" id="ssGoals" novalidate>${head(2, kind === "business" ? "What should the business's money do?" : "What do you want your money to do?")}
+        <p class="bmuted">Pick everything that fits, then choose how hard to go for each one.</p>
+        ${goalsHtml(kind, goals, c)}
+        <div class="bbtns"><button class="bbtn" type="button" id="ssBack">← Back</button><button class="bbtn bbtn--neon" type="submit">Show me the split →</button></div></form>`;
+      const f = sheet.querySelector("#ssGoals");
+      wireGoals(f, { kind, income, c, about, goals, regular: S.regular[S.book] });
+      f.querySelector("#ssBack").addEventListener("click", () => openSplitSetup(readGoals(f), about, 1));
+      f.addEventListener("submit", (e) => { e.preventDefault(); openSplitSetup(readGoals(f), about, 3); });
+      return show();
+    }
+    const { lines, income: base } = suggestFor(goals, about);
+    const had = bookCats().length > 0;
+    sheet.innerHTML = `<div class="sheet__in bsplitx bsplitx--wide">${head(3, "Here's how we'll split it")}
+      <p class="bmuted">${base > 0 ? `Every month, your <b>${money(base)}</b> is split like this.` : "Every time money comes in, it's split like this."} Slide any part, or type an amount.</p>
+      ${fitNote(lines, kind)}
+      ${splitEditorHtml()}
+      ${had ? `<p class="bsmall bmuted">Your categories and records stay${monthsTracked() ? ", and we've leaned towards what you really spend" : ""}. This month's plan amounts are replaced by the split.</p>` : ""}
+      <div class="bbtns bsplitx__save"><button class="bbtn" type="button" id="ssBack">← Back</button><button class="bbtn bbtn--neon" type="button" id="ssUse">Use this plan ✓</button></div>
+    </div>`;
+    const ed = wireSplitEditor(sheet, lines, { kind, base, c, about, regular: S.regular[S.book], cats: bookCats() });
+    sheet.querySelector("#ssBack").addEventListener("click", () => openSplitSetup(goals, about, 2));
+    sheet.querySelector("#ssUse").addEventListener("click", () => {
+      ed.finish();
+      startSplit(S.book, lines, goals, about);
+      applySplit(thisMonth());
+      const rr = compute(thisMonth());
+      if (rr.ready > 0) { splitExtra(rr.ready, thisMonth()); applySplit(thisMonth()); }
+      S.justSet = "split";
+      save(); sheet.close(); month = thisMonth(); view = "plan"; render();
+      toast("Done. Your money is split, and new income will be split the same way.");
+    });
+    show();
+  }
+
+  // Every 3 months: save 1% more, taken from the biggest fun line (or business: from the biggest running cost).
+  function stepUpPair() {
+    const sp = splitOf(); if (!sp || sp.v !== 2) return null;
+    const biz = bookKind() === "business";
+    const to = sp.lines.find((l) => l.key === (biz ? "profit" : "emergency") ) || sp.lines.find((l) => secOf(l) === "save");
+    const from = sp.lines.filter((l) => secOf(l) === (biz ? "run" : "wants") && l.pct >= 2 && !["wages", "shoprent"].includes(l.key)).sort((a, b) => b.pct - a.pct)[0];
+    return to && from ? [from, to] : null;
+  }
+  function stepUp() {
+    const sp = splitOf(), pair = stepUpPair(); if (!pair) return;
+    pair[0].pct = +(pair[0].pct - 1).toFixed(4); pair[1].pct = +(pair[1].pct + 1).toFixed(4);
+    sp.stepAt = thisMonth(); applySplit(thisMonth()); save(); render();
+    toast(`Nice. ${pair[1].name} now gets 1% more.`);
   }
 
   // Start a brand-new budget on this device (after a clear warning).
   function startFresh() {
     if (!confirm("Start a fresh budget?\n\nThis erases the budget saved in this browser" + (S.books.length > 1 ? " (" + S.books.map((b) => b.name).join(" and ") + ")" : "") + ". Download a backup from Settings first if you want to keep it.")) return;
     try { localStorage.removeItem(KEY); } catch (e) { /* blocked */ }
-    S = null; START.step = 1; START.goals = {}; START.lines = null; START.income = ""; START.start = "";
+    S = null; START.step = 1; START.goals = {}; START.about = null; START.lines = null; START.income = ""; START.start = "";
     view = "home"; render(); window.scrollTo({ top: app.offsetTop - 80 });
   }
 
-  // Share an extra amount (money nobody split yet) over the lines by their %, for month m.
+  // Money nobody split yet (what they had before, a windfall) goes to savings, goals and debt, not everyday spending.
   function splitExtra(amt, m = month) {
     const sp = splitOf();
     if (!sp || !(amt > 0)) return;
     sp.extra = sp.extra || {};
     const x = sp.extra[m] = sp.extra[m] || {};
-    const a = splitAmounts(sp, amt);
-    sp.lines.forEach((l) => { const id = Object.keys(l.cats || {})[0]; if (id && a[l.id]) x[id] = (num(x[id]) || 0) + a[l.id]; });
+    let ls = sp.v === 2 ? sp.lines.filter((l) => l.pct > 0 && (["save", "debt"].includes(secOf(l)) || (l.goal && secOf(l) === "home") || l.key === "loan")) : [];
+    if (!ls.length) ls = sp.lines;
+    const t = sum(ls, (l) => l.pct) || 1;
+    const a = splitAmounts({ lines: ls.map((l) => ({ ...l, exact: false, pct: (l.pct / t) * 100 })) }, amt);
+    ls.forEach((l) => { const id = Object.keys(l.cats || {})[0]; if (id && a[l.id]) x[id] = (num(x[id]) || 0) + a[l.id]; });
   }
   // Simple or Detailed planning for this budget.
   function setMode(m) {
@@ -832,34 +1439,37 @@
     }
     openSplitSetup();
   }
-  // The Plan page in Simple mode: the split, with how much is left in each part.
+  // The Plan page in Simple mode: every category in the split, with how much is left in each.
   function simplePlanCard(r) {
-    const sp = splitOf();
+    const sp = splitOf(), kind = bookKind();
     const base = splitBase(month);
-    const color = (l) => SPLIT_COLORS[l.key] || SPLIT_COLORS.other;
-    const rows = sp.lines.map((l) => {
+    const row = (l) => {
       const ids = Object.keys(l.cats || {}).filter((id) => r.rows[id]);
       const plan = sum(ids, (id) => r.rows[id].plan), carry = sum(ids, (id) => r.rows[id].carry);
       const spent = sum(ids, (id) => r.rows[id].spent), left = sum(ids, (id) => r.rows[id].avail);
       const have = plan + carry;
       const pct = have > 0 ? Math.min(100, (spent / have) * 100) : spent > 0 ? 100 : 0;
-      return `<li class="bsimple__row">
-        <span class="bsplit__dot" style="background:${color(l)}" aria-hidden="true"></span>
-        <span class="bsplit__name"><b>${esc(l.name)}</b><small>${l.pct}% · ${money(plan)} this month${carry > 0 ? ` · ${money(carry)} rolled in` : ""}</small></span>
-        <span class="bsimple__left ${left < 0 ? "is-neg" : ""}">${money(left)}<small>${left < 0 ? "over" : "left"}</small></span>
+      const pot = ids.some((id) => (S.cats.find((c) => c.id === id) || {}).type === "pot");
+      return { plan, left, html: `<li class="bsimple__row">
+        <span class="bcat__ic" aria-hidden="true">${l.ic || `<i class="bsplit__dot" style="background:${secColor(kind, secOf(l))}"></i>`}</span>
+        <span class="bcat__name"><b>${esc(l.name)}</b><small>${pctText(l.pct)} · ${money(plan)}${carry > 0 ? ` · ${money(carry)} rolled in` : ""}</small></span>
+        <span class="bsimple__left ${left < 0 ? "is-neg" : ""}">${money(left)}<small>${left < 0 ? "over" : pot ? "saved" : "left"}</small></span>
         <span class="bsimple__bar" aria-hidden="true"><i class="${left < 0 ? "is-over" : pct > 85 ? "is-near" : ""}" style="width:${pct.toFixed(1)}%"></i></span>
-      </li>`;
-    }).join("");
+      </li>` };
+    };
+    const secs = SECS[kind].map(([k, name, color]) => { const ls = sp.lines.filter((l) => secOf(l) === k); return { k, name, color, pct: sum(ls, (l) => l.pct), rows: ls.map(row) }; }).filter((s) => s.rows.length);
     const waiting = !base ? (S.regular[S.book] ? `Put your monthly income in <button type="button" class="blink" data-view="settings">Settings</button> and we'll split it for you.` : "Record money as it comes in, and we'll split it for you straight away.") : `${money(base)} ${S.regular[S.book] ? "a month" : "came in"}, split for you automatically.`;
-    return `<section class="bcard2 bsimple">
+    return `${sp.v !== 2 ? `<section class="bsplitlead bnoprint"><div><p class="kicker">New</p><h3>Give every category its own share</h3><p>Food, transport, power, health, giving and more, instead of one big “everyday needs”. Plus four approaches for each goal, from conservative to aggressive. Your records stay.</p></div><button class="bbtn bbtn--neon bbtn--lg" type="button" data-split-setup>Make my split detailed →</button></section>` : ""}
+    <section class="bcard2 bsimple">
       <div class="bsimple__h">
         <div><p class="kicker">Simple mode</p><h3>How your money is split</h3><p class="bmuted">${waiting}</p></div>
         <button class="bbtn bbtn--sm" type="button" id="splitEdit">Change my split</button>
       </div>
-      <div class="bsplit__bar" aria-hidden="true">${sp.lines.map((l) => `<i style="width:${l.pct}%;background:${color(l)}"></i>`).join("")}</div>
-      <ul class="bsimple__rows">${rows}</ul>
-      ${r.ready > 0 && month >= thisMonth() ? `<div class="bsimple__extra"><p><b>${money(r.ready)} isn't split yet.</b> Money you had before, or extra that came in.</p><button class="bbtn bbtn--sm bbtn--neon" type="button" id="splitExtra">Split it for me</button></div>` : ""}
-      <p class="bsimple__how">Each time you spend, tap <b>+ Add money</b> and pick a part. ${S.regular[S.book] ? "" : "New income is split the moment you record it."}</p>
+      <div class="bsplit__bar" aria-hidden="true">${secs.map((s) => `<i style="width:${s.pct}%;background:${s.color}"></i>`).join("")}</div>
+      <div class="bgrps">${secs.map((s) => `<section class="bgrp"><header><span class="bsplit__dot" style="background:${s.color}" aria-hidden="true"></span><h4>${s.name}</h4><p><b>${pctText(s.pct)}</b> <span>${money(sum(s.rows, (x) => x.plan))}</span></p></header><ul class="bsimple__rows">${s.rows.map((x) => x.html).join("")}</ul></section>`).join("")}</div>
+      ${r.ready > 0 && month >= thisMonth() ? `<div class="bsimple__extra"><p><b>${money(r.ready)} isn't split yet.</b> Money you had before, or extra that came in. Best used on your savings and goals.</p><button class="bbtn bbtn--sm bbtn--neon" type="button" id="splitExtra">Put it there for me</button></div>` : ""}
+      ${sp.v === 2 ? checksHtml(kind, sp.lines, { c: cur(), regular: S.regular[S.book] }) + rulesHtml(kind) : ""}
+      <p class="bsimple__how">Each time you spend, tap <b>+ Add money</b> and pick what it was for. ${S.regular[S.book] ? "" : "New income is split the moment you record it."}</p>
       <p class="bsmall bmuted">Want to plan every line yourself? <button type="button" class="blink" data-mode="detailed">Switch to Detailed planning</button></p>
     </section>`;
   }
@@ -887,14 +1497,14 @@
     </section>`;
   }
 
-  // ----- Start / onboarding: 1 income, 2 goals, 3 your split -----
-  const START = { step: 1, who: "personal", currency: "", income: "", regular: "1", start: "", goals: {}, lines: null };
+  // ----- Start / onboarding: 1 income, 2 about you, 3 goals and how hard to go, 4 your split -----
+  const START = { step: 1, who: "personal", currency: "", income: "", regular: "1", start: "", about: null, goals: {}, lines: null };
   function renderStart() {
     const c = START.currency || (window.XolvePricing && window.XolvePricing.currency) || "NGN";
     START.currency = c;
     const sym = SYM[c] || "";
     const kind = START.who === "business" ? "business" : "personal";
-    const steps = `<ol class="bsteps" aria-label="Setting up">${["Your income", "Your goals", "Your plan"].map((t, i) => `<li class="${i + 1 === START.step ? "is-on" : i + 1 < START.step ? "is-done" : ""}"><span>${i + 1 < START.step ? "✓" : i + 1}</span>${t}</li>`).join("")}</ol>`;
+    const steps = `<ol class="bsteps" aria-label="Setting up">${["Income", kind === "business" ? "The business" : "About you", "Goals", "Your split"].map((t, i) => `<li class="${i + 1 === START.step ? "is-on" : i + 1 < START.step ? "is-done" : ""}"><span>${i + 1 < START.step ? "✓" : i + 1}</span>${t}</li>`).join("")}</ol>`;
     let body = "";
     if (START.step === 1) {
       body = `
@@ -914,35 +1524,44 @@
           <div class="bf">Is it about the same each month?
             <div class="bcards3 bcards3--2">
               <label class="bopt"><input type="radio" name="regular" value="1" ${START.regular === "1" ? "checked" : ""}><span><b>Yes, about the same</b><small>e.g. a salary. We'll plan the month before payday</small></span></label>
-              <label class="bopt"><input type="radio" name="regular" value="0" ${START.regular === "0" ? "checked" : ""}><span><b>No, it changes</b><small>Sales, contracts, side hustles. We split money as it arrives</small></span></label>
+              <label class="bopt"><input type="radio" name="regular" value="0" ${START.regular === "0" ? "checked" : ""}><span><b>No, it changes</b><small>Put in a low month above, not your best one. We split money as it arrives</small></span></label>
             </div>
           </div>
           <label class="bf">Money you have right now <small class="bopt__opt">(optional)</small>
             <input name="start" inputmode="decimal" placeholder="${sym}0" value="${esc(START.start)}">
             <small>All your cash and bank accounts together.</small>
           </label>
-          <div class="bbtns"><button class="bbtn bbtn--neon bbtn--lg" type="submit">Next: my goals →</button></div>
+          <div class="bbtns"><button class="bbtn bbtn--neon bbtn--lg" type="submit">Next →</button></div>
           <p class="bimp__start"><button class="blink" type="button" id="demo">Look at an example budget first</button> · Already have a budget in Excel, Word, a PDF or on paper? <button type="button" class="blink" id="startImport">Bring it in →</button></p>
           <p class="bmuted bsmall">Your budget is saved on this device only: no bank login, and your figures are never sent to us. <a href="/budget/privacy/">Privacy notice</a></p>
         </form>`;
     } else if (START.step === 2) {
       body = `
-        <h2>${kind === "business" ? "What do you want the business's money to do?" : "What do you want your money to do?"}</h2>
-        <p class="bmuted">Pick everything that fits. This is how we work out your split.</p>
+        <h2>${kind === "business" ? "Tell us about the business" : "Tell us a little about you"}</h2>
+        <p class="bmuted">A few taps, so your budget only has what you really pay for.</p>
+        <form class="bform" id="aboutForm" novalidate>
+          ${aboutHtml(kind, START.about, c)}
+          <div class="bbtns"><button class="bbtn" type="button" id="back">← Back</button><button class="bbtn bbtn--neon bbtn--lg" type="submit">Next: goals →</button></div>
+        </form>`;
+    } else if (START.step === 3) {
+      body = `
+        <h2>${kind === "business" ? "What should the business's money do?" : "What do you want your money to do?"}</h2>
+        <p class="bmuted">Pick everything that fits, then choose how hard to go for each one.</p>
         <form class="bform" id="goalForm" novalidate>
-          ${goalsHtml(kind, START.goals)}
-          <div class="bbtns"><button class="bbtn" type="button" id="back">← Back</button><button class="bbtn bbtn--neon bbtn--lg" type="submit">Show me my plan →</button></div>
+          ${goalsHtml(kind, START.goals, c)}
+          <div class="bbtns"><button class="bbtn" type="button" id="back">← Back</button><button class="bbtn bbtn--neon bbtn--lg" type="submit">Show me my split →</button></div>
         </form>`;
     } else {
       const inc = num(START.income);
       body = `
         <h2>Here's how we'll split it</h2>
-        <p class="bmuted">Every month, your ${money(inc, c)} is split like this, so you don't have to plan every ${c === "NGN" ? "₦aira" : "line"} yourself. Slide to change any part; ${kind === "business" ? "running costs get" : "everyday needs get"} whatever is left.</p>
-        <div class="bcard2">${splitEditorHtml(START.lines, inc, c)}</div>
+        <p class="bmuted">Every month, your ${money(inc, c)} is split like this, so you don't have to work it out again. Slide any part, or type an amount.</p>
+        ${fitNote(START.lines, kind)}
+        ${splitEditorHtml()}
         <div class="bbtns bstart__go"><button class="bbtn" type="button" id="back">← Back</button><button class="bbtn bbtn--neon bbtn--lg" type="button" id="useSplit">Use this plan ✓</button></div>
         <p class="bsmall bmuted">Prefer to plan every line yourself? <button type="button" class="blink" id="detailed">Set it up line by line instead</button></p>`;
     }
-    app.innerHTML = `<section class="bstart">${steps}${body}</section>`;
+    app.innerHTML = `<section class="bstart ${START.step > 2 ? "bstart--wide" : ""}">${steps}${body}</section>`;
 
     const finish = (s, why) => { S = s; save(); hello("open", why ? { kind: why } : undefined); try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e2) { /* storage blocked */ } view = "home"; month = thisMonth(); };
     const base = () => ({ who: START.who, start: START.start, income: START.income, regular: START.regular === "1", currency: START.currency });
@@ -965,27 +1584,34 @@
         view = "home"; month = thisMonth(); render(); window.scrollTo({ top: app.offsetTop - 80 });
       });
     } else if (START.step === 2) {
+      const f = document.getElementById("aboutForm");
+      const to = (n) => { START.about = readAbout(f); START.step = n; renderStart(); window.scrollTo({ top: app.offsetTop - 80 }); };
+      document.getElementById("back").addEventListener("click", () => to(1));
+      f.addEventListener("submit", (e) => { e.preventDefault(); to(3); });
+    } else if (START.step === 3) {
       const f = document.getElementById("goalForm");
-      wireGoals(f);
-      document.getElementById("back").addEventListener("click", () => { START.goals = readGoals(f); START.step = 1; renderStart(); });
+      const o = { kind, income: num(START.income), c, about: START.about, goals: START.goals, regular: START.regular === "1" };
+      wireGoals(f, o);
+      document.getElementById("back").addEventListener("click", () => { START.goals = readGoals(f); START.step = 2; renderStart(); });
       f.addEventListener("submit", (e) => {
         e.preventDefault();
         START.goals = readGoals(f);
-        START.lines = suggestSplit(kind, START.goals, num(START.income));
-        START.step = 3; renderStart(); window.scrollTo({ top: app.offsetTop - 80 });
+        START.lines = suggestSplit(kind, START.goals, o.income, o);
+        START.step = 4; renderStart(); window.scrollTo({ top: app.offsetTop - 80 });
       });
     } else {
-      wireSplitEditor(app, START.lines, num(START.income), null, START.currency);
-      document.getElementById("back").addEventListener("click", () => { START.step = 2; renderStart(); });
+      const ed = wireSplitEditor(app, START.lines, { kind, base: num(START.income), c, about: START.about, regular: START.regular === "1" });
+      document.getElementById("back").addEventListener("click", () => { START.step = 3; renderStart(); });
       document.getElementById("detailed").addEventListener("click", () => { finish(newState(base())); S.justSet = "detailed"; save(); render(); openTour(); });
       document.getElementById("useSplit").addEventListener("click", () => {
+        ed.finish();
         const s = newState({ ...base(), noStarter: START.who !== "both" ? [START.who === "business" ? "b" : "p"] : ["p", "b"] });
         S = s;
         const first = S.books[0].id;
-        startSplit(first, START.lines, START.goals);
-        if (S.books.length > 1) startSplit("b", suggestSplit("business", { owner: {}, tax: {} }, 0));
+        startSplit(first, START.lines, START.goals, withAbout(kind, START.about, c));
+        if (S.books.length > 1) startSplit("b", suggestSplit("business", {}, 0, { c, regular: false }), {}, aboutDefault("business", c));
         // Money they already have goes to their first savings line, once.
-        const keep = START.lines.find((l) => !l.anchor && l.key !== "wants" && l.key !== "debt");
+        const keep = START.lines.find((l) => l.key === "emergency" || l.key === "buffer") || START.lines.find((l) => secOf(l) === "save");
         if (keep && num(START.start) > 0) { const id = Object.keys(keep.cats)[0]; S.split[first].extra = { [thisMonth()]: { [id]: num(START.start) } }; }
         applySplit(thisMonth(), first);
         S.justSet = "split";
@@ -1023,7 +1649,7 @@
       ${r.uncategorised > 0 ? `<p class="bnote bnote--warn">${money(r.uncategorised)} of spending has no category yet. <button type="button" class="blink" data-view="track">Sort it in Money in &amp; out →</button></p>` : ""}
       ${isNow && monthsTracked() >= 3 && book().kind === "business" ? upsell("plan-milestone", `${monthsTracked()} months of real records`, "That's what banks and investors ask for. Turn them into a Financial Model you can take to a lender.") : ""}
       ${!simple && r.ready > 0 && r.planned ? `<p class="bnote">Tip: fill your <b>Needs</b> and <b>bills</b> first, then your <b>pots</b>, then wants. Leftover money in a category rolls into next month.</p>` : ""}
-      ${simple ? simplePlanCard(r) : `${!S.demo && (!(S.split && S.split[S.book]) || (!r.planned && r.ready > 0)) ? `<section class="bsplitlead bnoprint"><div><p class="kicker">The quick way</p><h3>Tell us what you earn. We'll split it for you.</h3><p>Pick your goals and we'll share ${r.ready > 0 ? money(r.ready) : "your income"} between needs, wants, savings and investments by percentage, and do it again every month. No more typing every line.</p></div><button class="bbtn bbtn--neon bbtn--lg" type="button" id="splitLead">⚡ Split it for me</button></section>` : ""}<p class="bplan__tag">Give every ${word()} a job.</p>`}
+      ${simple ? simplePlanCard(r) : `${!S.demo && (!(S.split && S.split[S.book]) || (!r.planned && r.ready > 0)) ? `<section class="bsplitlead bnoprint"><div><p class="kicker">The quick way</p><h3>Tell us what you earn. We'll split it for you.</h3><p>Pick your goals and we'll share ${r.ready > 0 ? money(r.ready) : "your income"} between food, transport, home, savings, fun and your goals by percentage, and do it again every month. No more typing every line.</p></div><button class="bbtn bbtn--neon bbtn--lg" type="button" id="splitLead">⚡ Split it for me</button></section>` : ""}<p class="bplan__tag">Give every ${word()} a job.</p>`}
       <details class="btools bnoprint" ${simple ? "hidden" : S.toolsOpen === 0 ? "" : "open"}>
         <summary><span aria-hidden="true">⚡</span> Fill my plan for me <small>Quick ways to fill in the amounts below</small></summary>
         <div class="btools__grid">
@@ -1044,7 +1670,7 @@
       ${simple ? `<details class="bsimple__all"><summary>See every line, or type what you spent</summary><div id="planGroups"></div></details>` : `<div id="planGroups"></div>`}`;
     const pq = (s) => el.querySelector(s);
     pq("#splitEdit")?.addEventListener("click", () => openSplitEditor());
-    pq("#splitExtra")?.addEventListener("click", () => { splitExtra(r.ready); applySplit(month); save(); render(); toast("Split ✓ Every part got its share."); });
+    pq("#splitExtra")?.addEventListener("click", () => { splitExtra(r.ready); applySplit(month); save(); render(); toast("Done ✓ It went to your savings and goals."); });
     pq("#splitLead")?.addEventListener("click", () => openSplitSetup());
     pq("#splitTool")?.addEventListener("click", () => openSplitSetup());
     const groups = groupsOf(cats);
@@ -1977,13 +2603,18 @@
         ["Needs", 35, 50, "Food, transport, power and data: what you need to live and work. Above half your money, look for cheaper options or more income."],
         ["Home and family", 5, 15, "Family support, children and health. Towards the top of the range if people depend on you."],
         ["Pots", 20, 30, "Rent, school fees, emergency fund and ajo: money for later. At least a tenth of your money should be real savings."],
+        ["Debt", 0, 10, "Loans and cards, not counting a mortgage. Going higher for a while to clear it faster is fine."],
         ["Wants", 10, 20, "Eating out, clothes, fun and giving. Enjoy it, once the groups above are covered."],
       ],
       tips: [
         ["Pay yourself first", "The day money comes in, fund your pots before you spend. What's left is yours to spend without guilt."],
         ["Emergency fund", "Build up 3 months of needs. Make it 6 if your income goes up and down or people depend on you. Keep it where you can get it within a day."],
         ["Beat price rises", `Prices are rising about ${INFLATION.rate}% a year (${INFLATION.label}), so money sitting idle loses value. Savings you won't touch for a year can go into a money market fund or treasury bills from a provider licensed by the SEC or CBN.`],
-        ["Costly debt first", "Loan apps, overdrafts and card debt cost far more than savings earn. Clear the most expensive one first, and don't borrow to cover everyday spending."],
+        ["Costly debt first", "Loan apps, overdrafts and card debt cost far more than savings earn. Highest interest first saves the most; smallest first gives quick wins. Pick the one you'll stick to, and don't borrow to cover everyday spending."],
+        ["Keep debt small", "Try to keep loan and card payments to about a tenth of your take-home pay, not counting a mortgage."],
+        ["Plan on a low month", "If your income moves, budget on a month you can count on, not your best one. In good months, send the extra to your cushion and goals first."],
+        ["Step up slowly", "Save 1% more every few months, or each time your pay goes up. You'll hardly feel it."],
+        ["Look back monthly", "Take ten minutes at the end of each month: what went over, what you didn't need, what to change."],
         ["Save for lump sums", "Rent, school fees and December come every year. Saving a little each month in a pot beats borrowing at the deadline."],
         ["Protect what you build", "Health insurance (an HMO) stops one hospital bill from wiping out your savings. If people depend on your income, look at life cover too."],
         ["Grow it slowly", "Once your emergency fund is full, invest for the long term: your pension (RSA), voluntary contributions, and spread-out investments. If a return sounds too good to be true, it is."],
@@ -2009,7 +2640,8 @@
 
   function guideBase(r, kind, cats) {
     const plan = sum(cats, (c) => r.rows[c.id].plan);
-    const inc = Math.max(r.received, S.expected[S.book] || 0) || plan;
+    let inc = Math.max(r.received, S.expected[S.book] || 0) || plan;
+    if (r.ready >= 0) inc = Math.max(inc, plan); // money from earlier months is part of what's being shared
     if (kind !== "business") return { base: inc, cos: 0, inc };
     const cos = sum(cats.filter((c) => /cost of sales/i.test(c.group)), (c) => r.rows[c.id].plan);
     return { base: Math.max(0, inc - cos), cos, inc };
@@ -2021,13 +2653,13 @@
     const r = compute(month);
     const cats = bookCats();
     const B = guideBase(r, kind, cats);
-    const rows = G.groups.map(([g, lo, hi, text]) => {
+    const rows = G.groups.filter(([g]) => g !== "Debt" || cats.some((c) => c.group === "Debt")).map(([g, lo, hi, text]) => {
       const amt = sum(cats.filter((c) => c.group === g), (c) => r.rows[c.id].plan);
       const pct = B.base > 0 ? (amt / B.base) * 100 : 0;
       let state = !B.base || !amt ? "none" : pct < lo ? "low" : pct > hi ? "high" : "ok";
       // Saving more than usual, or spending less on wants or running costs, is fine.
-      const fine = (state === "high" && g === "Pots") || (state === "low" && (g === "Wants" || g === "Running costs"));
-      const verdict = fine ? (state === "high" ? "Above the usual range: good, if your needs are covered ✓" : "Below the usual range: fine if that's your choice ✓")
+      const fine = (state === "high" && (g === "Pots" || g === "Debt")) || (state === "low" && (g === "Wants" || g === "Running costs"));
+      const verdict = fine ? (state === "high" ? "Above the usual range: fine, if your needs are covered ✓" : "Below the usual range: fine if that's your choice ✓")
         : { none: "Nothing planned yet", low: "Below the usual range", high: "Above the usual range", ok: "In the usual range ✓" }[state];
       if (fine) state = "ok";
       return `<div class="bguide__row bguide--${state}">
@@ -2045,6 +2677,7 @@
           <p class="bmuted">How ${mLabel(month, true)}'s plan compares with the ranges most money guides recommend. ${esc(G.base)}: <b>${money(B.base)}</b>.${B.base ? "" : " Add your expected money in (Settings) or plan some amounts to see your split."}</p>
           ${margin !== null ? `<p class="bnote">Cost of sales is ${money(B.cos)} of ${money(B.inc)} coming in, so your margin is about <b>${margin}%</b>. ${margin < 20 ? "That's thin: check your prices and what you pay suppliers." : "Keep an eye on it as prices rise."}</p>` : ""}
           <div class="bguide">${rows}</div>
+          ${splitOf() && splitOf().v === 2 ? checksHtml(kind, splitOf().lines, { c: cur(), regular: S.regular[S.book] }, true) + `<p><button type="button" class="bbtn bbtn--sm" data-split-edit>Change my split</button></p>` : ""}
           <p class="bsmall bmuted">General guidance to help you budget, not regulated financial advice.</p>
         </div>
         <div class="bcard2">
@@ -3913,7 +4546,7 @@
     if (id === "plan" && S && splitOf()) {
       title = "Your split";
       about = "Your income is shared out for you by percentage. Just record what you spend.";
-      help = ["Your income is split between a few parts, like needs, wants, savings and your goals. Each part gets its % every month, by itself.", "Each time you spend, tap + Add money and pick the part it came from. “Left” shows what's still there.", "Want different percentages? Tap Change my split and slide. Needs get whatever the others leave.", "Money you don't use in a part rolls into next month.", "Prefer to type an amount for every line? Switch to Detailed planning at the bottom of the split, or in Settings."];
+      help = ["Your income is split between your categories: food, transport, rent, savings, fun and your goals. Each one gets its % every month, by itself.", "Each time you spend, tap + Add money and pick what it was for. “Left” shows what's still there.", "Want something different? Tap Change my split, then slide or type an amount. Tap Change my goals there to go gentler or harder on any goal.", "Money you don't use in a category rolls into next month. The health check shows how your split compares with common money rules.", "Prefer to type an amount for every line? Switch to Detailed planning at the bottom of the split, or in Settings."];
     }
     return `<header class="bpage">
       ${id !== "home" ? `<button type="button" class="bpage__back" data-view="home">← Home</button>` : ""}
@@ -3934,6 +4567,8 @@
     if (r.uncategorised > 0) out.push(["🏷️", `${money(r.uncategorised)} of spending has no category`, "Say what it was for, so your plan stays right.", "go:track", "Sort it"]);
     const behind = cats.filter((c) => c.type === "pot").map((c) => [c, potNeed(c, r.rows[c.id], month)]).filter(([c, p]) => p && p.monthly && r.rows[c.id].plan + 100 < p.monthly);
     if (behind.length && !splitOf()) out.push(["🏺", `${behind.length} savings pot${behind.length === 1 ? " needs" : "s need"} more this month`, `${esc(behind[0][0].name)} needs ${money(behind[0][1].monthly)} a month to be ready on time.`, "go:plan", "Plan it"]);
+    const sp2 = splitOf();
+    if (isNow && sp2 && sp2.v === 2 && monthDiff(sp2.stepAt || sp2.since, thisMonth()) >= 3 && stepUpPair()) { const [f, t] = stepUpPair(); out.push(["🪜", "Ready to save 1% more?", `It's been 3 months. We'd move 1% from ${esc(f.name)} to ${esc(t.name)}. Small steps are the ones that last.`, "stepup", "Yes, 1% more"]); }
     const left = ACCOUNT && planOf() !== "free" && ACCOUNT.planUntil ? Math.round((new Date(ACCOUNT.planUntil + "T23:59") - Date.now()) / 864e5) : 99;
     if (left <= 7) out.unshift(["✨", `Your ${esc(PLAN_NAMES[planOf()])} ends ${left <= 0 ? "today" : left === 1 ? "tomorrow" : "in " + left + " days"}`, "Renew in a minute with your card, a transfer or USSD, and keep everything unlocked.", "renew", "Renew"]);
     if (syncOn()) { /* backed up automatically */ }
@@ -3953,7 +4588,7 @@
     const sp = splitOf();
     const fresh = isNow && sp && S.justSet === "split" && !bookTx().some((t) => t.kind === "out");
     const big = fresh
-      ? `<p class="bbig__k">You're set ✓</p><p class="bbig__v">Just record money as you spend it</p><p class="bbig__s">Your ${money(splitBase(month))} is already split: ${sp.lines.slice(0, 4).map((l) => `${esc(l.name)} ${l.pct}%`).join(" · ")}${sp.lines.length > 4 ? " and more" : ""}.</p><button type="button" class="bbtn bbtn--neon bbig__btn" data-do="add">+ Record spending</button> <button type="button" class="blink bbig__more" data-view="plan">See my plan</button>`
+      ? `<p class="bbig__k">You're set ✓</p><p class="bbig__v">Just record money as you spend it</p><p class="bbig__s">Your ${money(splitBase(month))} is already split: ${SECS[bookKind()].map(([k, n]) => [n, sum(sp.lines.filter((l) => secOf(l) === k), (l) => l.pct)]).filter((x) => x[1] > 0).map(([n, p]) => `${n} ${pctText(p)}`).join(" · ")}.</p><button type="button" class="bbtn bbtn--neon bbig__btn" data-do="add">+ Record spending</button> <button type="button" class="blink bbig__more" data-view="plan">See my plan</button>`
       : !isNow
       ? `<p class="bbig__k">${mLabel(month, true)}</p><p class="bbig__v">${money(r.spent)} went out</p><p class="bbig__s">and ${money(r.received)} came in. <button type="button" class="blink" data-month-now>Back to this month</button></p>`
       : !sum(cats, (c) => r.rows[c.id].plan) && r.ready >= 0
@@ -4005,6 +4640,7 @@
 
   function doAction(act) {
     if (act === "add") return openAdd();
+    if (act === "stepup") return stepUp();
     if (act === "add-in") return openAdd(null, { kind: "in" });
     if (act === "import") { if (S.demo) return toast("Start your own budget first, then bring yours in."); return openImport(); }
     if (act === "export") return openExport();
@@ -4094,7 +4730,7 @@
     ["✅", "You can't break anything", "Everything can be changed later. Each page has a <b>How does this page work?</b> link, and you can take this tour again from Home. Keep a backup in Settings now and then."],
   ];
   function openTour(step = 0) {
-    const T = splitOf() ? TOUR.map((x, i) => (i === 2 ? ["📝", "2. Your plan is done for you", "Your income is already split into needs, wants, savings and your goals. New income is split the same way. Want a different split? Open <b>Plan</b> and tap <b>Change my split</b>."] : x)) : TOUR;
+    const T = splitOf() ? TOUR.map((x, i) => (i === 2 ? ["📝", "2. Your plan is done for you", "Your income is already split between food, transport, home, savings, fun and your goals, each with its own share. New income is split the same way. Want a different split? Open <b>Plan</b> and tap <b>Change my split</b>."] : x)) : TOUR;
     const [ic, t, body] = T[step];
     const last = step === T.length - 1;
     sheet.innerHTML = `<div class="sheet__in btour">
