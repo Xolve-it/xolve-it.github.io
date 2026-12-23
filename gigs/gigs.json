@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23T11:27:17Z",
- "next": "2026-12-23T19:27:17Z",
+ "updated": "2026-12-23T15:00:40Z",
+ "next": "2026-12-23T23:00:40Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,23 @@
   }
  ],
  "gigs": [
+  {
+   "countries": [
+    "GB",
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABoqLxX8GZrDM_g49LGYLN",
+   "platform": "mercor",
+   "title": "Economics Research Consultant, Empirical Economics",
+   "team": "",
+   "location": "Remote (US East Coast / London, UK)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-23",
+   "pay": "$80–$95/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABoqLxX8GZrDM_g49LGYLN&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
   {
    "id": "micro1-7c7f7361-b824-4201-82b6-db147f9d140e",
    "platform": "micro1",
