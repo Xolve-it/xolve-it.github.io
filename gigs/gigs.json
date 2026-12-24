@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23T21:19:47Z",
- "next": "2026-12-24T05:19:47Z",
+ "updated": "2026-12-24T06:03:22Z",
+ "next": "2026-12-24T14:03:22Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -16441,6 +16441,21 @@
    "exclude": []
   },
   {
+   "id": "handshake-46ad3399-2dce-4bce-926c-583a5aa7536e",
+   "platform": "handshake",
+   "title": "Senior Technical Recruiter",
+   "team": "Handshake AI",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-24",
+   "url": "https://jobs.ashbyhq.com/handshake/46ad3399-2dce-4bce-926c-583a5aa7536e",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "mercor-55fc9bb6-414b-49fc-b8df-595514bd67f1",
    "platform": "mercor",
    "title": "Member of Technical Staff, Mercor Intelligence Index",
@@ -21216,21 +21231,6 @@
    "type": "job",
    "posted": "2026-06-10",
    "url": "https://jobs.ashbyhq.com/mercor/e106399e-d85e-4af2-9bc8-6a0e144f318f",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "scale-4704551005",
-   "platform": "scale",
-   "title": "IT Systems Engineer",
-   "team": "",
-   "location": "Washington, DC",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-06-10",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4704551005",
    "countries": [
     "US"
    ],
