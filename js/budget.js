@@ -62,6 +62,9 @@
   const sum = (arr, f = (x) => x) => arr.reduce((a, x) => a + f(x), 0);
 
   let S = null;            // saved state
+  // The four set-up steps, before a budget exists.
+  const START_NEW = () => ({ step: 1, who: "personal", currency: "", income: "", regular: "1", start: "", about: null, goals: {}, lines: null });
+  const START = START_NEW();
   let lastView = null, lastMonth = null, viewInTimer = 0; // for page-change animation
   let view = "home";       // current section
   let month = thisMonth(); // month on screen
@@ -142,6 +145,52 @@
     try { const a = JSON.parse(localStorage.getItem(ACCOUNT_KEY) || "null"); return a && a.username ? a : null; } catch (e) { return null; }
   }
   let ACCOUNT = loadAccount();
+
+  // ---------- pick up where you left off ----------
+  // Everything here stays on this device. The budget on screen lives under KEY; OWNER_KEY says whose it is.
+  // If someone else signs in, the first person's budget is put aside under their name and comes back with them.
+  const OWNER_KEY = "xolve-budget-owner", SETUP_KEY = "xolve-budget-setup", PLACE_KEY = "xolve-budget-place";
+  const readKey = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const asideKey = (who, k = KEY) => k + ":" + who;
+  function claimBudget() {
+    if (!ACCOUNT) return;
+    const me = ACCOUNT.username, was = readKey(OWNER_KEY);
+    try {
+      if (was && was !== me) {
+        [KEY, SETUP_KEY].forEach((k) => {
+          const theirs = localStorage.getItem(k), mine = localStorage.getItem(asideKey(me, k));
+          if (theirs) localStorage.setItem(asideKey(was, k), theirs); else localStorage.removeItem(asideKey(was, k));
+          if (mine) localStorage.setItem(k, mine); else localStorage.removeItem(k);
+          localStorage.removeItem(asideKey(me, k));
+        });
+        S = load(); month = thisMonth(); view = "home"; lastView = null;
+      }
+      localStorage.setItem(OWNER_KEY, me);
+    } catch (e) { toast("Couldn't open your saved budget. Your browser storage may be full or switched off."); }
+    loadSetup();
+  }
+  // Set-up answers, kept as they're typed so nobody has to start the four steps again.
+  function saveSetup() {
+    if (!ACCOUNT || S) return;
+    try { localStorage.setItem(SETUP_KEY, JSON.stringify({ ...START, tight: START.lines ? START.lines.tight : undefined })); } catch (e) { /* storage blocked */ }
+  }
+  function loadSetup() {
+    Object.assign(START, START_NEW());
+    if (S) return;
+    try {
+      const d = JSON.parse(readKey(SETUP_KEY) || "null"); if (!d) return;
+      Object.keys(START_NEW()).forEach((k) => { if (d[k] !== undefined) START[k] = d[k]; });
+      if (START.lines && d.tight) START.lines.tight = d.tight;
+      if (!(START.step >= 1 && START.step <= 4) || (START.step === 4 && !Array.isArray(START.lines))) START.step = 1;
+    } catch (e) { Object.assign(START, START_NEW()); }
+  }
+  function clearSetup() { try { localStorage.removeItem(SETUP_KEY); } catch (e) { /* storage blocked */ } }
+  const setupBegun = () => { try { const d = JSON.parse(readKey(SETUP_KEY) || "null"); return !!(d && (d.step > 1 || d.income)); } catch (e) { return false; } };
+  // The page they were on, so signing back in returns them to it.
+  function savePlace() { if (ACCOUNT && S) try { localStorage.setItem(PLACE_KEY, JSON.stringify({ u: ACCOUNT.username, view })); } catch (e) { /* storage blocked */ } }
+  function goBackToPlace() {
+    try { const d = JSON.parse(readKey(PLACE_KEY) || "null"); if (d && S && ACCOUNT && d.u === ACCOUNT.username && PAGES.some((x) => x[0] === d.view)) view = d.view; } catch (e) { /* storage blocked */ }
+  }
   let SY = null;   // Backup and sync settings for this account on this device (see loadSync)
   const firstName = () => esc(String((ACCOUNT && (ACCOUNT.name || ACCOUNT.username)) || "").split(" ")[0]);
   // Profile picture: shrunk to a small square and kept on this device, per account.
@@ -181,11 +230,14 @@
       plan: a.plan || "free", planUntil: a.planUntil || "",
     };
     try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* storage blocked */ }
+    claimBudget();
     SY = loadSync();
     if (S && S.profile) { delete S.profile; save(); }   // the old sign-up form's details, replaced by the account
     clearInterval(desktopWatch);
+    if (!had) goBackToPlace();
     render();
-    if (!had) toast(isNew === false ? `Welcome back, ${firstName()}.` : `Welcome to Xolve, ${firstName()}.`);
+    if (!had) toast(isNew === false || S || setupBegun() ? `Welcome back, ${firstName()}.${S ? " Everything is just as you left it." : setupBegun() ? " Carry on where you stopped." : ""}` : `Welcome to Xolve, ${firstName()}.`);
+    if (syncOn()) pullSync(true); else findBackup();
   }
   // how: google | microsoft | email | phone | signin
   function openAccount(how) {
@@ -622,6 +674,7 @@
     const monthChanged = !viewChanged && lastMonth !== null && lastMonth !== month;
     const dir = viewChanged ? (order(view) >= order(lastView) ? "next" : "prev") : monthChanged ? (month > lastMonth ? "next" : "prev") : "";
     const firstPaint = lastView === null;
+    if (lastView !== view) savePlace();
     lastView = view; lastMonth = month;
     if (dir && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) {
       const vh = document.getElementById("viewHead");
@@ -637,20 +690,21 @@
 
   // ----- Account first -----
   function renderGate() {
+    const back = !!readKey(OWNER_KEY);   // someone has used their account here before
+    const waiting = !!S || setupBegun();
     const btn = (k, label, icon) => `<button class="bsso__btn" type="button" data-acct="${k}">${icon}<span>${label}</span></button>`;
     app.innerHTML = `
       <section class="bgate">
         <div class="bgate__card">
-          <p class="kicker">Free Xolve account</p>
-          <h2>${S ? "Create your free account to keep using your budget" : "Create your free account to start budgeting"}</h2>
-          <p class="bmuted">${S ? "Your budget is safe on this device. It takes a minute, then you carry on where you left off." : "It takes a minute. Then set up your own budget, or look around an example budget first."}</p>
+          <p class="kicker">${back ? "Your Xolve account" : "Free Xolve account"}</p>
+          <h2>${back ? "Welcome back. Sign in to carry on" : S ? "Create your free account to keep using your budget" : "Create your free account to start budgeting"}</h2>
+          <p class="bmuted">${back ? (waiting ? "Everything you put in is still here, just as you left it." : "Sign in and pick up from where you were.") : S ? "Your budget is safe on this device. It takes a minute, then you carry on where you left off." : "It takes a minute. Then set up your own budget, or look around an example budget first."}</p>
           <div class="bsso bsso--stack">
             ${SSO.map(([k, label, icon]) => btn(k, "Continue with " + label, icon)).join("")}
-            ${btn("email", "Continue with email", ICON_MAIL)}
-            ${btn("phone", "Sign up with phone number", ICON_PHONE)}
+            ${back ? btn("signin", "Sign in with email or phone", ICON_MAIL) : btn("email", "Continue with email", ICON_MAIL) + btn("phone", "Sign up with phone number", ICON_PHONE)}
           </div>
-          ${S ? "" : `<ol class="bnext3" aria-label="What happens next"><li>Create your account</li><li>Answer a few easy questions</li><li>We split your money for you</li></ol>`}
-          <p class="acct__switch">Already have a Xolve account? <button type="button" class="acct__link" data-acct="signin">Sign in</button></p>
+          ${S || back ? "" : `<ol class="bnext3" aria-label="What happens next"><li>Create your account</li><li>Answer a few easy questions</li><li>We split your money for you</li></ol>`}
+          <p class="acct__switch">${back ? `New here? <button type="button" class="acct__link" data-acct="email">Create a free account</button>` : `Already have a Xolve account? <button type="button" class="acct__link" data-acct="signin">Sign in</button>`}</p>
         </div>
         <ul class="bgate__why">
           <li><b>Your figures stay yours.</b> Your budget is saved on your device. No bank login, and your figures are never sent to us.</li>
@@ -1575,7 +1629,7 @@
   function startFresh() {
     if (!confirm("Start a fresh budget?\n\nThis erases the budget saved in this browser" + (S.books.length > 1 ? " (" + S.books.map((b) => b.name).join(" and ") + ")" : "") + ". Download a backup from Settings first if you want to keep it.")) return;
     try { localStorage.removeItem(KEY); } catch (e) { /* blocked */ }
-    S = null; START.step = 1; START.goals = {}; START.about = null; START.lines = null; START.income = ""; START.start = "";
+    S = null; clearSetup(); Object.assign(START, START_NEW());
     view = "home"; render(); window.scrollTo({ top: app.offsetTop - 80 });
   }
 
@@ -1676,7 +1730,6 @@
     ? ["Write down what customers paid you in each of the last 3 months.", "Add the three together and divide by 3.", "If sales go up and down a lot, use the lowest month. Planning low is safer."]
     : ["Use what lands in your account, after tax and other deductions.", "Add anything else you can count on: a side job, rent you collect, money from family.", "If it changes, think of the last 3 months and use the lowest one.", "Paid weekly? Multiply one week by 4."]).map((x) => `<li>${x}</li>`).join("")}</ol></details>`;
   const splitHelp = () => `<details class="bhelp bhelp--in"><summary>What am I looking at?</summary><ol><li>Each line is something you pay for, or save for. The <b>%</b> is its share of your money.</li><li>If a number looks wrong for you, slide it or type the amount you really spend.</li><li>The bar at the bottom tells you if you've shared out too much or too little. <b>Fix it for me</b> sorts it out.</li><li>Happy with it? Tap <b>Use this plan</b>. You can change it any time.</li></ol></details>`;
-  const START = { step: 1, who: "personal", currency: "", income: "", regular: "1", start: "", about: null, goals: {}, lines: null };
   function renderStart() {
     const c = START.currency || (window.XolvePricing && window.XolvePricing.currency) || "NGN";
     START.currency = c;
@@ -1688,7 +1741,7 @@
     let body = "";
     if (START.step === 1) {
       body = `
-        <h2>Welcome, ${esc(firstName())}. Let's set up your budget</h2>
+        <h2>Welcome, ${firstName().replace(/\.$/, "")}. Let's set up your budget</h2>
         <p class="bmuted">Tell us what comes in, and we'll split it for you. A rough figure is fine; you can change everything later. Four short steps, about two minutes.</p>
         <details class="bhelp bhelp--in"><summary>Never made a budget before? Read this first (20 seconds)</summary><p>A budget is a plan for your money, made <b>before</b> you spend it. You decide what's for food, what's for rent and what you're keeping. Then you check it before you buy things. That's all it is. You don't need to be good at maths; we do the sums.</p></details>
         <form class="bform" id="startForm" novalidate>
@@ -1744,13 +1797,18 @@
         <div class="bbtns bstart__go"><button class="bbtn" type="button" id="back">← Back</button><button class="bbtn bbtn--neon bbtn--lg" type="button" id="useSplit">Use this plan ✓</button></div>
         <p class="bsmall bmuted">Prefer to plan every line yourself? <button type="button" class="blink" id="detailed">Set it up line by line instead</button></p>`;
     }
-    app.innerHTML = `<section class="bstart ${START.step > 2 ? "bstart--wide" : ""}">${steps}<div class="bstart__b ${dir}">${body}</div></section>`;
+    app.innerHTML = `<div class="bbar bbar--setup"><span class="bbar__k">Setting up your budget</span><div class="bwho"><button type="button" class="bme" data-profile aria-label="Your profile and sign out">${avatar(34)}<span class="bme__n">${firstName()}</span><span class="bme__c" aria-hidden="true">▾</span></button></div></div>
+      <div id="foundBackup">${foundBackupHtml()}</div>
+      <section class="bstart ${START.step > 2 ? "bstart--wide" : ""}">${steps}<div class="bstart__b ${dir}">${body}</div></section>`;
 
-    const finish = (s, why) => { S = s; save(); hello("open", why ? { kind: why } : undefined); try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e2) { /* storage blocked */ } view = "home"; month = thisMonth(); };
+    saveSetup();
+    const finish = (s, why) => { S = s; save(); clearSetup(); hello("open", why ? { kind: why } : undefined); try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e2) { /* storage blocked */ } view = "home"; month = thisMonth(); };
     const base = () => ({ who: START.who, start: START.start, income: START.income, regular: START.regular === "1", currency: START.currency });
 
     if (START.step === 1) {
       const f = document.getElementById("startForm");
+      const keep = () => { START.income = f.income.value; START.start = f.start.value; START.regular = f.regular.value; START.currency = f.currency.value; saveSetup(); };
+      f.addEventListener("input", keep); f.addEventListener("change", keep);
       f.querySelectorAll("input[name=who]").forEach((r) => r.addEventListener("change", () => { START.who = r.value; START.income = f.income.value; START.start = f.start.value; START.currency = f.currency.value; renderStart(); }));
       f.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1768,6 +1826,7 @@
       });
     } else if (START.step === 2) {
       const f = document.getElementById("aboutForm");
+      f.addEventListener("change", () => { START.about = readAbout(f); saveSetup(); });
       const to = (n) => { START.about = readAbout(f); START.step = n; renderStart(); window.scrollTo({ top: app.offsetTop - 80 }); };
       document.getElementById("back").addEventListener("click", () => to(1));
       f.addEventListener("submit", (e) => { e.preventDefault(); to(3); });
@@ -1775,6 +1834,8 @@
       const f = document.getElementById("goalForm");
       const o = { kind, income: num(START.income), c, about: START.about, goals: START.goals, regular: START.regular === "1" };
       wireGoals(f, o);
+      const keep = () => setTimeout(() => { if (f.isConnected) { START.goals = readGoals(f); saveSetup(); } }, 0);
+      ["input", "change", "click"].forEach((t) => f.addEventListener(t, keep));
       document.getElementById("back").addEventListener("click", () => { START.goals = readGoals(f); START.step = 2; renderStart(); });
       f.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1784,6 +1845,8 @@
       });
     } else {
       const ed = wireSplitEditor(app, START.lines, { kind, base: num(START.income), c, about: START.about, regular: START.regular === "1" });
+      const split = app.querySelector("[data-splitter]");
+      ["input", "change", "click"].forEach((t) => split.addEventListener(t, () => setTimeout(saveSetup, 0)));
       document.getElementById("back").addEventListener("click", () => { START.step = 3; renderStart(); });
       document.getElementById("detailed").addEventListener("click", () => { finish(newState(base())); S.justSet = "detailed"; save(); render(); openTour(); });
       document.getElementById("useSplit").addEventListener("click", () => {
@@ -3108,7 +3171,7 @@
 
   function plusCards(highlight) {
     const P = window.XolvePricing;
-    const c = S.currency;
+    const c = S ? S.currency : START.currency || "NGN";
     const price = (key, y) => (P && P.amount ? P.amount(key, c, y) : 0);
     const cards = [
       ["personal-plus", "Personal Plus", "budgetPersonal", "Your own money plan, a step-by-step order, a monthly check-in from a Xolve person, help within a working day."],
@@ -3216,11 +3279,12 @@
   };
   const FOCUS = { cashflow: "forecast", forecast: "forecast", sync: "sync", backup: "sync", statement: "sync", scan: "scan", plan: "plan" };
 
+  const isBizNow = () => (S ? book().kind === "business" : START.who === "business");
   function openPlus(where = "header") {
     hello("upsell", { where: "plus-sheet-" + where });
-    const biz = book().kind === "business";
+    const biz = isBizNow();
     const want = biz ? "business-plus" : "personal-plus";
-    const P = window.XolvePricing, c = S.currency;
+    const P = window.XolvePricing, c = S ? S.currency : START.currency || "NGN";
     const m = P && P.amount ? P.amount(biz ? "budgetBusiness" : "budgetPersonal", c) : 0;
     const y = P && P.amount ? P.amount(biz ? "budgetBusiness" : "budgetPersonal", c, true) : 0;
     const perDay = m ? money(Math.round(m / 30), c) : "";
@@ -3456,6 +3520,18 @@
       if (!quiet) toast(`✓ Updated with changes from ${APP_NAME[v.app] || "your other device"}.`);
     } catch (e) { askPassword(v, "Enter your backup password to bring in the latest changes."); }
   }
+  // Signed in with no budget here, but a locked backup on the account: offer to bring it in.
+  let FOUND = null;
+  function foundBackupHtml() {
+    return FOUND && !S ? `<div class="bnudge"><span class="bnudge__i" aria-hidden="true">☁️</span><div><b>We found your budget</b><small>Backed up from ${esc(APP_NAME[FOUND.app] || "another device")} ${esc(ago(FOUND.updatedAt))}. Bring it here and carry on.</small></div><button type="button" class="bbtn bbtn--sm bbtn--neon" data-do="sync">Bring my budget here</button></div>` : "";
+  }
+  async function findBackup() {
+    FOUND = null;
+    if (!ACCOUNT || S || syncOn()) return;
+    const who = ACCOUNT.username;
+    try { const m = await apiGet("vault?meta=1&id=" + installId()); if (m.ok && m.has && ACCOUNT && ACCOUNT.username === who) FOUND = m; } catch (e) { return; }
+    const el = document.getElementById("foundBackup"); if (el) el.innerHTML = foundBackupHtml();
+  }
   function syncConflict(m) {
     sheet.innerHTML = `<div class="sheet__in">
       <div class="sheet__top"><h2 id="sheetTitle">Your budget changed in two places</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
@@ -3577,9 +3653,10 @@
       return;
     }
     if (!canSyncSave()) {
-      inner.innerHTML = `${top}${how}<p><b>Backup and sync is part of Budget Plus.</b> Never lose your budget, and use it on all your devices.</p>${plusCards(book().kind === "business" ? "business-plus" : "personal-plus")}`;
+      inner.innerHTML = `${top}${how}<p><b>Backup and sync is part of Budget Plus.</b> Never lose your budget, and use it on all your devices.</p>${plusCards(isBizNow() ? "business-plus" : "personal-plus")}`;
       return;
     }
+    if (!S) { inner.innerHTML = `${top}${how}<p>There's no backup on your account yet. Finish setting up your budget first, then turn this on.</p>`; return; }
     setupSync();
   }
 
@@ -4900,9 +4977,11 @@
   }
 
   function signOut() {
-    if (!confirm("Sign out on this device? Your budget stays here, and you can sign in again any time.")) return false;
+    if (!confirm(`Sign out on this device? ${S ? "Your budget is" : "Your answers so far are"} kept here for you. Sign back in any time and carry on where you left off.`)) return false;
+    if (S) savePlace(); else saveSetup();
+    if (syncOn() && SY.dirty) { clearTimeout(syncTimer); pushSync(); }   // send the last changes to their backup
     try { localStorage.removeItem(ACCOUNT_KEY); } catch (e2) { /* blocked */ }
-    ACCOUNT = null; if (sheet.open) sheet.close(); render(); window.scrollTo({ top: 0 }); toast("You're signed out. See you soon 👋");
+    ACCOUNT = null; FOUND = null; if (sheet.open) sheet.close(); render(); window.scrollTo({ top: 0 }); toast("You're signed out. See you soon 👋");
     return true;
   }
   // ----- Your profile: photo, details, and everything account-related in one place -----
@@ -4925,12 +5004,12 @@
         <small>Your photo stays on this device. It's never uploaded.</small>
       </div>
       <ul class="bprof__menu">
-        ${row('data-p="settings"', "⚙️", "Settings and backup", "Starting money, income, categories, backups")}
-        ${row('data-p="plan"', free ? "✨" : "✦", free ? "Upgrade to Budget Plus" : "My membership", free ? "A plan built from your figures, scanning, monthly check-ins" : "Your Plus tools, renew or add time")}
-        ${row('data-p="guide"', "🎓", "Beginner's guide", "Show me around, and money words made simple")}
+        ${S ? row('data-p="settings"', "⚙️", "Settings and backup", "Starting money, income, categories, backups") : row('data-p="sync"', "☁️", "Bring back a budget", "If you backed one up on another phone or computer")}
+        ${!S && !free ? "" : row('data-p="plan"', free ? "✨" : "✦", free ? "Upgrade to Budget Plus" : "My membership", free ? "A plan built from your figures, scanning, monthly check-ins" : "Your Plus tools, renew or add time")}
+        ${!S ? "" : row('data-p="guide"', "🎓", "Beginner's guide", "Show me around, and money words made simple")}
         ${row('data-p="privacy"', "🔒", "Privacy", "How your data is looked after")}
         ${row('data-p="account"', "✉️", "Change or delete my account", "Email the Xolve team and we'll sort it")}
-        ${row('data-p="signout"', "🚪", "Sign out", "Your budget stays on this device", "is-bad")}
+        ${row('data-p="signout"', "🚪", "Sign out", S ? "Your budget is kept for when you're back" : "Your answers are kept for when you're back", "is-bad")}
       </ul>
     </div>`;
     sheet.showModal();
@@ -4942,7 +5021,8 @@
       const k = b.dataset.p;
       if (k === "signout") return signOut();
       sheet.close();
-      if (k === "settings") { view = "settings"; render(); window.scrollTo({ top: app.offsetTop - 80 }); }
+      if (k === "sync") openSync();
+      else if (k === "settings") { view = "settings"; render(); window.scrollTo({ top: app.offsetTop - 80 }); }
       else if (k === "plan") { if (free) openPlus("header"); else openMember(); }
       else if (k === "guide") openGuide();
       else if (k === "privacy") openSite("/budget/privacy/");
@@ -5205,7 +5285,7 @@
     if (b.hasAttribute("data-demo-end")) {
       if (!confirm("Clear the example figures and set up your own budget?")) return;
       try { localStorage.removeItem(KEY); } catch (e2) { /* blocked */ }
-      S = null; render(); window.scrollTo({ top: app.offsetTop - 80 }); return;
+      S = null; loadSetup(); render(); window.scrollTo({ top: app.offsetTop - 80 }); return;
     }
     if (b.hasAttribute("data-signout")) { signOut(); return; }
     if (b.dataset.site) { openSite(b.dataset.site); return; }
@@ -5240,7 +5320,11 @@
     const up = e.target.closest("[data-upgrade]");
     if (up) upgrade(up.dataset.upgrade);
   });
-  window.addEventListener("storage", (e) => { if (e.key === KEY) { S = load(); render(); } });
+  window.addEventListener("storage", (e) => {
+    if (e.key === KEY) { S = load(); render(); }
+    // Signed out, or someone else signed in, in another tab: start this one again as that person.
+    if (e.key === ACCOUNT_KEY && ((loadAccount() || {}).username || "") !== ((ACCOUNT || {}).username || "")) location.reload();
+  });
 
   // In the Windows / Mac app, links to the rest of the Xolve site open in the person's browser.
   if (IS_DESKTOP) {
@@ -5312,6 +5396,7 @@
   });
 
   S = load();
+  claimBudget();
   SY = loadSync();
   const ready = window.XolvePricing ? window.XolvePricing.ready.catch(() => null) : Promise.resolve();
   if (ACCOUNT) refreshPlan();
@@ -5326,7 +5411,7 @@
   ready.then(() => takePaymentReturn());
   ready.then(() => setTimeout(takeGo, 50));
   // Backup and sync: pick up changes from other devices on opening and when coming back to the planner; save before leaving.
-  if (syncOn()) ready.then(() => pullSync(true));
+  if (syncOn()) ready.then(() => pullSync(true)); else ready.then(() => findBackup());
   window.addEventListener("focus", () => { if (syncOn() && Date.now() - pulledAt > 60000) pullSync(); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && syncOn() && SY.dirty) { clearTimeout(syncTimer); pushSync(); } });
 })();

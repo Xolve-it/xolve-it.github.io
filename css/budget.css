@@ -175,6 +175,8 @@
 
 /* onboarding */
 .bstart { max-width: 760px; }
+.bbar--setup { margin-bottom: 18px; min-height: 44px; }
+#foundBackup:not(:empty) { margin-bottom: 18px; max-width: 760px; }
 .bstart h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.03em; margin: 0 0 6px; }
 .bcards3 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 .bopt { position: relative; cursor: pointer; }

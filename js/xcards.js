@@ -1,5 +1,7 @@
 /* Xolve — cards that slide in as you scroll.
    Scrolling down, cards glide in from left to right; scrolling back up, from right to left.
+   A card moves once as it comes into view. It only gets ready to move again after it has been left
+   well behind (more than half a screen away), so scrolling a little up and down never replays it.
    Cards in a sideways row (the Work showcase) come from whichever side they enter.
    Forms slide in once and then stay put, so nothing moves while someone is typing.
    Respects "reduce motion": then every card is simply there.
@@ -24,7 +26,7 @@
   }
 
   const css = document.createElement("style");
-  css.textContent = "html,body{overflow-x:clip}.xc-wait{opacity:0!important}@media print{.xc-wait{opacity:1!important}}";
+  css.textContent = "html,body{overflow-x:clip}.xc-wait{opacity:0!important;transition:none!important}@media print{.xc-wait{opacity:1!important}}";
   document.head.appendChild(css);
 
   // Which way is the page moving?
@@ -49,22 +51,19 @@
       const r = el.getBoundingClientRect();
       fromLeft = r.left + r.width / 2 < window.innerWidth / 2;
     }
-    const far = window.innerWidth < 640 ? 42 : 76;
-    el.animate([{ opacity: 0, transform: `translateX(${fromLeft ? -far : far}px)` }],
-      { duration: 620, delay: Math.min(order, 5) * 80, easing: "cubic-bezier(.22,.8,.3,1)", fill: "backwards" });
-    if (s.once) io.unobserve(el);
+    const far = window.innerWidth < 640 ? 28 : 44;
+    // offset 0 matters: a lone keyframe without it is read as the END, and the card fades out instead of in.
+    // "translate" (not "transform") leaves the cards' own hover and step movements alone.
+    el.animate([{ offset: 0, opacity: 0, translate: `${fromLeft ? -far : far}px 0` }, { offset: 1, translate: "0 0" }],
+      { duration: 700, delay: Math.min(order, 4) * 70, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
+    if (s.once) { io.unobserve(el); away.unobserve(el); }
   }
 
   const io = new IntersectionObserver((entries) => {
     const ready = [];
     entries.forEach((en) => {
       const el = en.target, s = state.get(el);
-      if (!en.isIntersecting) {
-        // Out of sight: get ready to slide in again, from the other side if they come back up.
-        if (s.shown && !s.once && !el.contains(document.activeElement)) { s.shown = false; el.classList.add("xc-wait"); }
-        return;
-      }
-      if (!s.shown && en.intersectionRect.height >= Math.min(80, en.boundingClientRect.height * 0.18)) ready.push([el, en.boundingClientRect]);
+      if (en.isIntersecting && !s.shown && en.intersectionRect.height >= Math.min(40, en.boundingClientRect.height * 0.1)) ready.push([el, en.boundingClientRect]);
     });
     // Left to right going down, right to left going up, one after another.
     ready.sort((a, b) => (Math.abs(a[1].top - b[1].top) > 8 ? a[1].top - b[1].top : a[1].left - b[1].left));
@@ -72,11 +71,21 @@
     ready.forEach(([el], i) => slideIn(el, i));
   }, { threshold: [0, 0.02, 0.05, 0.1, 0.2] });
 
+  // Left well behind: get ready to slide in again, from the other side if they come back.
+  const away = new IntersectionObserver((entries) => entries.forEach((en) => {
+    const el = en.target, s = state.get(el);
+    if (en.isIntersecting || !s.shown || s.once || el.contains(document.activeElement)) return;
+    // A showcase card that only slid out sideways stays ready, so the row never blinks as it moves along.
+    const r = en.boundingClientRect, h = window.innerHeight;
+    if (r.bottom > -0.6 * h && r.top < 1.6 * h) return;
+    s.shown = false; el.classList.add("xc-wait");
+  }), { rootMargin: "60% 100% 60% 100%" });
+
   function watch(el, once) {
     if (state.has(el)) return;
     state.set(el, { shown: false, once: once || !!el.querySelector("input, textarea, select") });
     el.classList.add("xc-wait");
-    io.observe(el);
+    io.observe(el); away.observe(el);
   }
 
   // Tabbing into a card shows it at once.
@@ -96,7 +105,7 @@
     show(el) {
       const card = el.closest(APP_CARDS), all = [el, ...(card ? [card] : []), ...el.querySelectorAll(".xc-wait")];
       for (let p = el.parentElement; p; p = p.parentElement) if (state.has(p)) all.push(p);
-      all.forEach((x) => { if (state.has(x)) { io.unobserve(x); state.get(x).shown = true; x.classList.remove("xc-wait"); } });
+      all.forEach((x) => { if (state.has(x)) { io.unobserve(x); away.unobserve(x); state.get(x).shown = true; x.classList.remove("xc-wait"); } });
     },
   };
   if (document.body.classList.contains("budget-page")) return;
