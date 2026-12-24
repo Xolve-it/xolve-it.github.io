@@ -86,6 +86,31 @@
     toastEl.textContent = msg; toastEl.hidden = false;
     clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, 2600);
   }
+  // ---------- going back inside pop-ups ----------
+  // Some pop-ups open others (profile → plan → pay). Each of those screens calls at(name, how to open it again) before
+  // drawing and uses sheetTop() for its heading, which adds "← Back" when there is somewhere to go back to.
+  let trail = [], here = null;
+  function at(name, again) {
+    const shown = sheet.open && sheet.querySelector(".sheet__top[data-at]");
+    if (!shown) { trail = []; here = null; }                     // opened from the page, or from a pop-up with no way back
+    const i = trail.findIndex((x) => x.name === name);
+    if (i >= 0) trail.length = i;
+    else if (here && here.name !== name) trail.push(here);
+    here = { name, again };
+  }
+  // always: show Back even when it only closes the pop-up (the payment screen, opened straight from a page).
+  const sheetTop = (title, always) => {
+    const back = trail.length || always;
+    return `<div class="sheet__top ${back ? "has-back" : ""}" data-at="${here.name}">${back ? '<button class="sheet__back" type="button" data-sheet-back><span aria-hidden="true">←</span> Back</button>' : ""}<h2 id="sheetTitle">${title}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>`;
+  };
+  function showSheet() { if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; }
+  function sheetBack() {
+    const p = trail.pop();
+    if (!p) return sheet.close();
+    here = null;
+    p.again();
+    if (sheet.firstElementChild) sheet.firstElementChild.classList.add("bgo-prev");
+  }
   function save(fromSync) {
     try { localStorage.setItem(KEY, JSON.stringify(S)); }
     catch (e) { toast("Couldn't save. Your browser storage may be full or switched off."); }
@@ -117,7 +142,7 @@
     const cc = P && /^[A-Z]{2}/.test(P.country || "") ? P.country.slice(0, 2) : "";
     const body = JSON.stringify(Object.assign({
       id: installId(), event, app: APP, version: VERSION,
-      kind: S ? (S.books.length > 1 ? "both" : S.books[0].kind) : undefined,
+      kind: S ? (new Set(S.books.map((b) => b.kind)).size > 1 ? "both" : S.books[0].kind) : undefined,
       currency: S ? S.currency : undefined, country: cc || undefined, months: monthsTracked(),
     }, extra));
     try {
@@ -227,7 +252,7 @@
     ACCOUNT = {
       username: a.username, name: a.name || "", email: a.email || "", emailVerified: !!a.emailVerified, phone: a.phone || "",
       country: a.country || "", role: a.role || "", tips: !!a.tips, provider: a.provider || "", at: todayStr(),
-      plan: a.plan || "free", planUntil: a.planUntil || "",
+      plan: a.plan || "free", planUntil: a.planUntil || "", planCancelled: !!a.planCancelled,
     };
     try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* storage blocked */ }
     claimBudget();
@@ -435,11 +460,14 @@
   const GO_KEY = "xolve-budget-go";
   function takeGo() {
     let go = "";
-    try { if (new URLSearchParams(location.search).get("go") === "tax") { sessionStorage.setItem(GO_KEY, "tax"); history.replaceState(null, "", location.pathname + location.hash); } go = sessionStorage.getItem(GO_KEY) || ""; } catch (e) { /* storage blocked */ }
-    if (go !== "tax" || !ACCOUNT) return;
+    try { const q = new URLSearchParams(location.search).get("go"); if (["tax", "plan", "budgets"].includes(q)) { sessionStorage.setItem(GO_KEY, q); history.replaceState(null, "", location.pathname + location.hash); } go = sessionStorage.getItem(GO_KEY) || ""; } catch (e) { /* storage blocked */ }
+    if (!go || !ACCOUNT) return;
     try { sessionStorage.removeItem(GO_KEY); } catch (e) { /* storage blocked */ }
+    if (go === "plan") return openPlan();
+    if (go === "budgets") { if (S) openBudgets(); return; }
+    if (go !== "tax") return;
     if (!S) { START.who = "business"; START.goals = { tax: { way: "c" } }; render(); toast("We've picked tax as a goal for you. Start with your sales."); return; }
-    const biz = S.books.find((b) => b.kind === "business");
+    const biz = book().kind === "business" ? book() : S.books.find((b) => b.kind === "business");
     if (!biz) { view = "settings"; render(); toast("Tax is kept with your business money. Add a business budget here first."); return; }
     if (S.book !== biz.id) { S.book = biz.id; save(); render(); }
     openTaxPot();
@@ -651,7 +679,7 @@
       ${S.demo ? `<div class="bdemo" role="note"><div><b>Example budget</b><p>These figures are made up, to show you how the planner works. Look around, try the tabs, then start your own.</p></div>
         <button class="bbtn bbtn--neon" type="button" data-demo-end>Start my own budget →</button></div>` : ""}
       <div class="bbar">
-        <div class="bbooks">${S.books.length > 1 ? `<span class="bbar__k">Budget:</span>` + S.books.map((b) => `<button class="bchip ${b.id === S.book ? "is-on" : ""}" data-book="${b.id}" ${b.id === S.book ? 'aria-pressed="true"' : 'aria-pressed="false"'}>${esc(b.name)}</button>`).join("") : `<span class="bbar__k">${esc(bk.name)} budget</span>`}</div>
+        <div class="bbooks ${S.books.length > 3 ? "is-many" : S.books.length > 2 ? "is-three" : ""}">${S.books.length > 1 ? `<span class="bbar__k">Budget:</span>` + S.books.map((b) => `<button class="bchip ${b.id === S.book ? "is-on" : ""}" data-book="${b.id}" ${b.id === S.book ? 'aria-pressed="true"' : 'aria-pressed="false"'}>${esc(b.name)}</button>`).join("") : `<span class="bbar__k">${esc(bk.name)}${/budget$/i.test(bk.name) ? "" : " budget"}</span>`}${S.demo ? "" : `<button type="button" class="bchip bchip--add" data-budgets aria-label="Your budgets: add, rename or delete">${S.books.length > 1 ? `<span class="bbooks__plus">＋</span><span class="bbooks__all">All ${S.books.length} budgets ▾</span>` : "＋ Add a budget"}</button>`}</div>
         <div class="bmonth"><span class="bbar__k">Month:</span><button data-month="-1" aria-label="Previous month">‹</button><span class="bmonth__m">${mLabel(month, true)}</span><button data-month="1" aria-label="Next month">›</button>${isNowM ? "" : `<button type="button" class="bmonth__now" data-month-now>Back to this month</button>`}</div>
         <div class="bwho">${isFree() ? `<button type="button" class="bupg" data-plus="header"><span aria-hidden="true">✨</span> Upgrade</button>` : isMember() ? `<button type="button" class="bmem" data-member title="Your membership"><span class="bmem__s" aria-hidden="true">✦</span><span class="bmem__l">${esc(PLAN_NAMES[planOf()])}</span><span class="bmem__m">${planShort()}</span></button>` : ""}<button type="button" class="bme" data-profile aria-label="Your profile, settings and sign out">${avatar(34)}<span class="bme__n">${firstName()}</span><span class="bme__c" aria-hidden="true">▾</span></button></div>
       </div>
@@ -1710,7 +1738,7 @@
       [outs.length > 0, "Record one thing you bought", "Think of the last thing you paid for: a meal, transport, data. Put it in now, so you know how it feels.", "show-add", "Show me how"],
       [!!S.sawLeft, "See what you have left", "Before you spend, check how much is left for that thing. It takes a second.", "show-left", "Show me where"],
       [days >= 3, "Record on 3 different days", `You've done ${days} of 3. Do it as it happens, and by day three it's a habit.`, "add", "Add money"],
-      [!!S.backupAt || syncOn(), "Keep a copy safe", "Download a backup, so a lost phone or a cleared browser doesn't take your budget with it.", "show-backup", "Show me where"],
+      [!!S.backupAt || syncOn(), "Keep a copy safe", "Turn on Backup and sync, so a lost phone or a cleared browser doesn't take your budget with it. It's free.", "sync", "Turn it on"],
     ];
     const doneN = steps.filter((x) => x[0]).length;
     if (doneN === steps.length) return `<section class="bpath bpath--done" aria-label="Your first steps"><p><b>🎉 You've got the hang of it.</b> Keep recording, and look at your plan once a week.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-steps-x>Hide this</button></section>`;
@@ -2457,20 +2485,19 @@
     return `<div class="bcard2"><h3>👤 Your Xolve account</h3>
       <div class="bacct__me">${avatar(56)}<p><b>@${esc(a.username)}</b> · ${esc(a.name)}<br><span class="bmuted">${contact}${a.provider ? ` · signed up with ${esc(PROVIDER[a.provider] || a.provider)}` : ""}</span></p></div>
       <p class="bmuted bsmall">${a.tips ? "You'll get a monthly money tip and Xolve offers." : "We'll only contact you about your account."} To change or delete your account, email get.xolutions@gmail.com.</p>
-      <p><span class="bmuted">Plan:</span> <b>${esc(PLAN_NAMES[planOf()])}</b>${planOf() !== "free" && a.planUntil ? ` <span class="bmuted">· paid up to ${esc(niceDate(a.planUntil))}</span>` : ""}</p>
-      <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="button" data-profile>Open my profile and photo</button><button class="bbtn bbtn--sm" type="button" data-signout>Sign out on this device</button>${planOf() === "free" ? `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-plus="header">✨ See Budget Plus</button>` : `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-upgrade="${planOf()}">Renew or add time</button><button class="bbtn bbtn--sm" type="button" data-plan-refresh>Check my plan</button>`}</div></div>`;
+      <p><span class="bmuted">Plan:</span> <b>${esc(PLAN_NAMES[planOf()])}</b>${planOf() !== "free" && a.planUntil ? ` <span class="bmuted">· ${a.planCancelled ? "ends" : "paid up to"} ${esc(niceDate(a.planUntil))}</span>` : ""}</p>
+      <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="button" data-profile>Open my profile and photo</button><button class="bbtn bbtn--sm" type="button" data-signout>Sign out on this device</button>${planOf() === "free" ? `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-plus="header">✨ See Budget Plus</button>` : `<button class="bbtn bbtn--sm bbtn--neon" type="button" data-upgrade="${planOf()}">Add more time</button>`}<button class="bbtn bbtn--sm" type="button" data-myplan>My plan and payments</button></div></div>`;
   }
   // ----- Settings -----
   function viewSettings(el) {
     const cats = bookCats(S.book, true);
     const bk = book();
     const startTx = S.tx.find((t) => t.start && t.book === S.book);
-    const other = bk.kind === "business" ? "personal" : "business";
     const lastBackup = S.backupAt ? new Date(S.backupAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
     const KIND = { spend: "Everyday spending", bill: "Fixed bill", pot: "Savings pot" };
     el.innerHTML = `
       <nav class="bjump" aria-label="On this page"><span>Jump to:</span>
-        <a href="#s-mode">🧭 Simple or Detailed</a><a href="#s-basics">💼 Budget basics</a><a href="#s-cats">🏷️ Categories</a><a href="#s-move">📦 Bring in &amp; download</a><a href="#s-safe">💾 Backup</a>${ACCOUNT ? '<a href="#s-sync">☁️ Sync</a>' : ""}<a href="#s-acct">👤 Account</a>
+        <a href="#s-mode">🧭 Simple or Detailed</a><a href="#s-basics">💼 Budget basics</a>${S.demo ? "" : '<a href="#s-books">🗂️ Your budgets</a>'}<a href="#s-cats">🏷️ Categories</a><a href="#s-move">📦 Bring in &amp; download</a><a href="#s-safe">💾 Backup</a>${ACCOUNT ? '<a href="#s-sync">☁️ Sync</a>' : ""}<a href="#s-acct">👤 Account</a>
       </nav>
       <div class="bset">
         <div class="bcard2 bset__card bmode">
@@ -2514,9 +2541,10 @@
           <div class="bsave"><button class="bbtn bbtn--neon bsave__btn" type="submit">Save changes</button><span class="bsave__msg" id="setStatus" role="status" aria-live="polite"></span></div>
         </form>
 
-        ${S.books.length < 2 ? `<div class="bcard2 bset__card bset__add"><h3>➕ Keep a ${other} budget too</h3>
-          <p class="bmuted">${other === "business" ? "Run a business? Keep its money apart from your own, and pay yourself properly from it." : "Keep your own money apart from the business, so you always know what's really yours."} You switch between them at the top.</p>
-          <button class="bbtn bbtn--ink" type="button" id="addBook">Add a ${other} budget</button></div>` : ""}
+        ${S.demo ? "" : `<div class="bcard2 bset__card bset__add"><h3 id="s-books">🗂️ Your budgets</h3>
+          <p class="bmuted">Keep different money apart: home, a shop, a side hustle, a wedding. Each has its own name, plan and records, and you switch between them at the top.</p>
+          <p>${S.books.map((b) => `<b>${esc(b.name)}</b>`).join(" · ")}</p>
+          <div class="bbtns"><button class="bbtn bbtn--ink" type="button" data-budgets>Add, rename or delete</button></div></div>`}
 
         <div class="bcard2 bset__card">
           <h3 id="s-cats">🏷️ Categories</h3>
@@ -2556,7 +2584,7 @@
             <label class="bbtn">Restore from a backup<input type="file" id="restore" accept="application/json,.json" hidden></label>
             <button class="bbtn" id="csvAll">All entries as a spreadsheet (CSV)</button>
           </div>
-          ${isFree() ? plusNudge("backup", "Never think about backups again", "Budget Plus backs up by itself after every change, and keeps the same budget on your phone, laptop and computer.") : ""}
+          ${syncOn() ? "" : `<div class="bnudge"><span class="bnudge__i" aria-hidden="true">☁️</span><div><b>Never think about backups again</b><small>Backup and sync saves by itself after every change, and keeps the same budget on your phone, laptop and computer. Free with your account.</small></div><button type="button" class="bbtn bbtn--sm bbtn--neon" data-do="sync">Turn it on</button></div>`}
           <div class="bdanger"><div><b>Start again from scratch</b><small>Erases this whole budget from this device. Download a backup first.</small></div><button class="bbtn bbtn--bad" id="wipe">Erase everything</button></div>
           <p class="bsmall bmuted"><a href="${IS_DESKTOP ? SITE : ""}/budget/privacy/" data-site="/budget/privacy/">How we look after your data</a></p>
         </div>
@@ -2602,14 +2630,6 @@
       if (s2) { s2.className = "bsave__msg is-ok"; s2.textContent = "✓ " + msg; s2.closest(".bsave").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
       toast("✓ " + msg);
     });
-    const ab = document.getElementById("addBook");
-    if (ab) ab.addEventListener("click", () => {
-      const kind = other;
-      const id = kind === "business" ? "b" : "p";
-      S.books.push({ id, name: kind === "business" ? "Business" : "Personal", kind });
-      S.cats.push(...makeCats(id, kind)); S.expected[id] = 0; S.regular[id] = false; S.book = id;
-      save(); view = "home"; render(); toast(`${kind === "business" ? "Business" : "Personal"} budget added. Switch between them at the top.`);
-    });
     el.querySelectorAll("[data-ren]").forEach((b) => b.addEventListener("click", () => {
       const c = S.cats.find((k) => k.id === b.dataset.ren); const n = prompt("What should this category be called?", c.name);
       if (n && n.trim()) { c.name = n.trim().slice(0, 60); save(); render(); toast(`✓ Renamed to “${c.name}”.`); }
@@ -2647,7 +2667,7 @@
     });
     document.getElementById("csvAll").addEventListener("click", () => downloadCsv(bookTx(), `xolve-budget-${bk.name.toLowerCase()}-all.csv`));
     document.getElementById("wipe").addEventListener("click", () => {
-      if (!confirm("Erase your whole budget from this browser? This can't be undone unless you have a backup.")) return;
+      if (!confirm(`Erase ${S.books.length > 1 ? "all your budgets (" + S.books.map((b) => b.name).join(", ") + ")" : "your whole budget"} from this browser? This can't be undone unless you have a backup.`)) return;
       localStorage.removeItem(KEY); S = null; render();
     });
   }
@@ -2712,7 +2732,7 @@
     const n = usage();
     const cats = bookCats().filter((c) => c.id === t.cat || !c.archived).sort((a, b) => (n[b.id] || 0) - (n[a.id] || 0));
     const isBiz = book().kind === "business";
-    const other = S.books.find((b) => b.id !== S.book);
+    const others = S.books.filter((b) => b.id !== S.book).sort((a, b) => (a.kind === "personal" ? 0 : 1) - (b.kind === "personal" ? 0 : 1));
     sheet.innerHTML = `<form class="sheet__in" id="addForm" method="dialog" novalidate>
       <div class="sheet__top"><h2 id="sheetTitle">${edit ? "Change entry" : "Add money in or out"}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
       ${edit ? "" : `<div id="addAi" hidden></div>`}
@@ -2728,7 +2748,7 @@
         <label class="bf">Date<input name="date" type="date" value="${t.date}"></label>
       </div>
       <label class="bf" id="noteF" ${t.kind === "in" ? "hidden" : ""}>Note (optional)<input name="note" maxlength="120" value="${t.kind === "out" ? esc(t.note || "") : ""}"></label>
-      ${other && !edit ? `<label class="bf" id="ownerLink" hidden><span><input type="checkbox" name="link" checked> Also record it as money in to my ${esc(other.name)} budget</span></label>` : ""}
+      ${others.length && !edit ? `<div class="bf" id="ownerLink" hidden><label class="bcheck"><input type="checkbox" name="link" checked> <span>Also record it as money in to ${others.length > 1 ? "another of my budgets:" : `my ${esc(others[0].name)} budget`}</span></label>${others.length > 1 ? `<select name="linkTo" aria-label="Which budget">${others.map((b) => `<option value="${b.id}">${esc(b.name)}</option>`).join("")}</select>` : ""}</div>` : ""}
       <p class="oerr" id="addErr" hidden style="color:#B42318;margin:0"></p>
       <div class="bbtns" style="margin-top:0"><button class="bbtn bbtn--ink" type="submit">${edit ? "Save changes" : "Save"}</button>${edit ? "" : `<button class="bbtn" type="button" id="saveMore">Save and add another</button>`}</div>
     </form>`;
@@ -2767,8 +2787,9 @@
       if (!edit) S.tx.push(rec);
       if (rec.link) { const l = S.tx.find((x) => x.id === rec.link.id); if (l) Object.assign(l, { amt, date: rec.date }); }
       if (!edit && ownerLink && !ownerLink.hidden && f.link.checked) {
-        const twin = { id: uid(), book: other.id, kind: "in", amt, date: rec.date, acct: rec.acct, note: `Pay from ${book().name}`, link: { book: S.book, id: rec.id } };
-        rec.link = { book: other.id, id: twin.id }; S.tx.push(twin);
+        const to = f.linkTo ? f.linkTo.value : others[0].id;
+        const twin = { id: uid(), book: to, kind: "in", amt, date: rec.date, acct: rec.acct, note: `Pay from ${book().name}`, link: { book: S.book, id: rec.id } };
+        rec.link = { book: to, id: twin.id }; S.tx.push(twin);
       }
       S.lastAcct = rec.acct;
       save();
@@ -3194,8 +3215,7 @@
     return fetch(API_BASE + "me?id=" + installId(), { cache: "no-store" }).then((r) => r.json()).then((d) => {
       if (!d || !d.signedUp || !d.account || !ACCOUNT) return;
       const was = planOf();
-      ACCOUNT.plan = d.account.plan || "free"; ACCOUNT.planUntil = d.account.planUntil || ""; ACCOUNT.payOnline = !!d.payOnline;
-      try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* storage blocked */ }
+      ACCOUNT.payOnline = !!d.payOnline; takePlan(d.account);
       if (planOf() !== was) { render(); if (planOf() !== "free") toast(`${PLAN_NAMES[planOf()]} is on. Thank you!`); }
       else if (force) toast(planOf() === "free" ? "Not switched on yet. It will be as soon as your payment is confirmed." : `You're on ${PLAN_NAMES[planOf()]}.`);
     }).catch(() => { if (force) toast("Can't reach Xolve right now. Try again when you're online."); });
@@ -3205,7 +3225,7 @@
   // ---------- Members: the premium side of the planner ----------
   const isMember = () => !!ACCOUNT && planOf() !== "free" && !(S && S.demo);
   const planShort = () => /^business-pro/.test(planOf()) ? "Pro" : "Plus";
-  const planDaysLeft = () => { const u = ACCOUNT && ACCOUNT.planUntil; if (!u) return null; const d = Math.ceil((new Date(u + "T23:59:59") - Date.now()) / 864e5); return isNaN(d) ? null : d; };
+  const planDaysLeft = () => { const u = ACCOUNT && ACCOUNT.planUntil; if (!u) return null; const d = Math.floor((new Date(u + "T23:59:59") - Date.now()) / 864e5); return isNaN(d) ? null : d; };
   const syncLine = () => syncOn() ? (SY.dirty ? "⏳ Backing up your latest changes" : `☁️ Backed up ${esc(ago(SY.at)) || "and safe"}`) : "☁️ Backup and sync is ready to turn on";
   function memberTools() {
     const biz = /^business-/.test(planOf());
@@ -3226,8 +3246,8 @@
   function wireMemberTools(root, after) {
     root.querySelectorAll("button.bperk").forEach((b) => b.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (b.dataset.do) return doAction(b.dataset.do);   // opens over this pop-up, with a way back
       if (after) after();
-      if (b.dataset.do) return doAction(b.dataset.do);
       view = b.dataset.view; render(); window.scrollTo({ top: app.offsetTop - 80 });
     }));
   }
@@ -3235,29 +3255,30 @@
     const a = ACCOUNT; if (!a) return;
     const d = planDaysLeft();
     const plan = planOf();
+    at("member", openMember);
     sheet.innerHTML = `<div class="sheet__in bmemx">
-      <div class="sheet__top"><h2 id="sheetTitle">Your membership</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      ${sheetTop("Your membership")}
       <div class="bmcard" role="img" aria-label="${esc(PLAN_NAMES[plan])} membership card">
         <div class="bmcard__top"><span class="bmcard__brand">Xolve</span><span class="bmcard__tier">✦ ${esc(PLAN_NAMES[plan])}</span></div>
         <div class="bmcard__chip" aria-hidden="true"></div>
         <div class="bmcard__name">${esc(a.name || a.username)}</div>
-        <div class="bmcard__row"><span>@${esc(a.username)}</span><span>${a.planUntil ? `Paid up to <b>${esc(niceDate(a.planUntil))}</b>` : "Active"}</span></div>
+        <div class="bmcard__row"><span>@${esc(a.username)}</span><span>${a.planUntil ? `${a.planCancelled ? "Ends" : "Paid up to"} <b>${esc(niceDate(a.planUntil))}</b>` : "Active"}</span></div>
       </div>
-      ${d !== null && d <= 14 ? `<p class="bnote">${d <= 0 ? "Your plan has ended. Renew to keep your Plus tools." : `Your plan ends in <b>${d} day${d === 1 ? "" : "s"}</b>. Add time now and nothing stops.`}</p>` : ""}
+      ${d !== null && d <= 14 && !a.planCancelled ? `<p class="bnote">${d <= 0 ? "Your plan ends <b>today</b>. Add time now and nothing stops." : `Your plan ends in <b>${d} day${d === 1 ? "" : "s"}</b>. Add time now and nothing stops.`}</p>` : ""}
       <h3 class="bmemx__h">Your ${planShort()} tools</h3>
       ${memberToolsHtml()}
-      <div class="bbtns bmemx__go"><button class="bbtn bbtn--neon" type="button" data-upgrade="${esc(plan)}">Renew or add time</button>${plan === "personal-plus" ? `<button class="bbtn" type="button" data-upgrade="business-plus">Add a business budget</button>` : ""}</div>
+      <div class="bbtns bmemx__go"><button class="bbtn bbtn--neon" type="button" data-upgrade="${esc(plan)}">Add more time</button><button class="bbtn" type="button" data-myplan>Manage my plan</button></div>
       <p class="bsmall bmuted">Thank you for backing Xolve. Your membership keeps the planner growing, and you'll always hear first about what's new.</p>
     </div>`;
     wireMemberTools(sheet, () => sheet.close());
-    if (!sheet.open) sheet.showModal();
+    showSheet();
   }
 
   // ---------- "What you get with Budget Plus": one page, opened from every upgrade moment ----------
   // Leads with the thing the person was just trying to do, then the rest, a price per day, and why it pays for itself.
   const PLUS_PERKS = {
     forecast: ["🔭", "See up to 3 years ahead", "Your cash month by month for 12, 24 or 36 months, with a good year and a tough year, and a warning before cash runs short."],
-    sync: ["☁️", "Backup and sync", "Never lose your budget. It backs up by itself and stays the same on your phone, laptop and the Windows or Mac app."],
+    budgets: ["🗂️", "As many budgets as you like", "Home, shop, side hustle, a wedding: each with its own name, plan and records. Free accounts have 3."],
     plan: ["🧭", "My money plan", "Your own split of every ₦aira, built from your pay, rent, family and debts, with a step-by-step order to follow."],
     scan: ["📸", "Scan a paper budget", "Take a photo of a written budget and we break it down into your plan."],
     person: ["💬", "A real person on your side", "A monthly check-in from Xolve on WhatsApp or email, and answers within 1 working day."],
@@ -3269,15 +3290,13 @@
   const PLUS_HOOK = {
     cashflow: "You've seen the next 3 months. See the next 36.",
     forecast: "Know where your money is heading, not just where it's been.",
-    sync: "Your budget is only on this device. One lost phone and it's gone.",
-    backup: "Stop remembering to download backups. Let it happen by itself.",
-    statement: "You've brought your bank in. Now keep it safe, everywhere you go.",
+    budgets: "You've filled your 3 free budgets. With Plus, there's no limit.",
     scan: "Got a budget on paper? Snap it and you're done.",
     plan: "Advice built from your own figures, not a one-size-fits-all rule.",
     header: "Everything you have now, plus the tools that make money stick.",
     home: "Everything you have now, plus the tools that make money stick.",
   };
-  const FOCUS = { cashflow: "forecast", forecast: "forecast", sync: "sync", backup: "sync", statement: "sync", scan: "scan", plan: "plan" };
+  const FOCUS = { cashflow: "forecast", forecast: "forecast", budgets: "budgets", scan: "scan", plan: "plan" };
 
   const isBizNow = () => (S ? book().kind === "business" : START.who === "business");
   function openPlus(where = "header") {
@@ -3288,25 +3307,25 @@
     const m = P && P.amount ? P.amount(biz ? "budgetBusiness" : "budgetPersonal", c) : 0;
     const y = P && P.amount ? P.amount(biz ? "budgetBusiness" : "budgetPersonal", c, true) : 0;
     const perDay = m ? money(Math.round(m / 30), c) : "";
-    const keys = biz ? ["forecast", "tax", "report", "advice", "sync", "plan", "model", "person"] : ["forecast", "sync", "plan", "scan", "person"];
+    const keys = biz ? ["forecast", "tax", "report", "advice", "budgets", "plan", "model", "person"] : ["forecast", "plan", "budgets", "scan", "person"];
     const first = FOCUS[where];
     const order = first ? [first, ...keys.filter((k) => k !== first)] : keys;
     const own = planOf() !== "free";
+    at("plus", () => openPlus(where));
     sheet.classList.add("sheet--wide");
     sheet.innerHTML = `<div class="sheet__in bplusx">
-      <div class="sheet__top"><h2 id="sheetTitle">✨ ${biz ? "Do more with Business Plus" : "Do more with Budget Plus"}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      ${sheetTop(biz ? "✨ Do more with Business Plus" : "✨ Do more with Budget Plus")}
       <p class="bplusx__hook">${esc(PLUS_HOOK[where] || PLUS_HOOK.header)}</p>
       ${own && biz ? `<p class="bnote">You're on Personal Plus, which covers your personal budget. Business budgets need Business Plus.</p>` : ""}
       <ul class="bplusx__list">${order.map((k, i) => { const [ic, t, d] = PLUS_PERKS[k]; return `<li class="${i === 0 && first ? "is-focus" : ""}"><span aria-hidden="true">${ic}</span><div><b>${t}</b><small>${d}</small></div></li>`; }).join("")}</ul>
       ${perDay ? `<div class="bplusx__price"><div><b>About ${perDay} a day</b><span>${money(m, c)} a month${y ? `, or ${money(y, c)} a year (${12 * m > y ? "save " + money(12 * m - y, c) : "best value"})` : ""}</span></div>
         <p>If it helps you hold on to just ${money(m, c)} a month that would otherwise slip away, it has paid for itself.</p></div>` : ""}
       <div class="bbtns bplusx__go"><button class="bbtn bbtn--neon" type="button" data-upgrade="${want}">Get ${biz ? "Business Plus" : "Personal Plus"}</button>${biz ? `<button class="bbtn" type="button" data-upgrade="">See Business Pro (with a Financial Model)</button>` : `<button class="bbtn" type="button" data-plus-biz>I run a business</button>`}</div>
-      <p class="bplusx__trust">🔒 Pay by card, bank transfer or USSD · No automatic charges: it simply stops when your time ends · Everything you've already recorded stays free, forever</p>
+      <p class="bplusx__trust">🔒 Pay by card, bank transfer or USSD · No automatic charges: it simply stops when your time ends · Everything you've recorded, and your backup, stay free</p>
     </div>`;
     const bz = sheet.querySelector("[data-plus-biz]");
-    if (bz) bz.addEventListener("click", () => { sheet.close(); sheet.classList.remove("sheet--wide"); upgrade("business-plus"); });
-    sheet.addEventListener("close", () => sheet.classList.remove("sheet--wide"), { once: true });
-    if (!sheet.open) sheet.showModal();
+    if (bz) bz.addEventListener("click", () => upgrade("business-plus"));
+    showSheet();
   }
   // A small "you've reached a Plus feature" card for the places where people want to go further.
   const plusNudge = (where, title, text, cta = "See what you get") =>
@@ -3325,12 +3344,14 @@
   const canPayOnline = (plan) => !!(ACCOUNT && PRICE_KEY[plan] && (!S || S.currency === "NGN"));
 
   function upgradeByInvoice(plan) {
+    if (sheet.open) sheet.close();
     let path = "/start/budget/" + (plan ? "?plan=" + plan + "#order" : "");
     // The Windows / Mac apps can't share the browser's storage: pass who is upgrading after "#" (never sent to a server).
     if (IS_DESKTOP && ACCOUNT && plan) path = "/start/budget/?plan=" + plan + "#acct=" + b64url(JSON.stringify({ username: ACCOUNT.username, name: ACCOUNT.name }));
     openSite(path);
   }
   function upgrade(plan) {
+    if (plan && PLAN_ORDER.indexOf(plan) < PLAN_ORDER.indexOf(planOf())) return toast(`${PLAN_NAMES[planOf()]} already includes that. You can choose a smaller plan when this one ends.`);
     hello("upsell", { where: "plus-" + (plan || "compare") });
     if (!canPayOnline(plan)) return upgradeByInvoice(plan);
     if (ACCOUNT.payOnline === false) return upgradeByInvoice(plan);
@@ -3343,21 +3364,24 @@
     const m = P && P.amount ? P.amount(key, "NGN") : 0, y = P && P.amount ? P.amount(key, "NGN", true) : 0;
     const renewing = planOf() === plan;
     const needMail = !(ACCOUNT.email);
+    const up = !renewing && planOf() !== "free", extra = up && MYPLAN && MYPLAN.carry ? MYPLAN.carry[plan] : 0;
+    at("pay", () => openPay(plan));
     sheet.classList.remove("sheet--wide");
     sheet.innerHTML = `<div class="sheet__in">
-      <div class="sheet__top"><h2 id="sheetTitle">${renewing ? "Renew" : "Switch on"} ${esc(PLAN_NAMES[plan])}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      ${sheetTop(`${renewing ? "Add time to" : up ? "Move up to" : "Switch on"} ${esc(PLAN_NAMES[plan])}`, true)}
       <p class="bmuted">${renewing && ACCOUNT.planUntil ? `You're paid up to <b>${esc(niceDate(ACCOUNT.planUntil))}</b>. Paying again adds time on top of that.` : "Pay with your card, a bank transfer or USSD. It switches on the moment your payment goes through."}</p>
+      ${up && ACCOUNT.planUntil ? `<p class="bnote">You won't pay twice. ${extra ? `The time left on ${esc(PLAN_NAMES[planOf()])} becomes <b>${extra} extra day${extra === 1 ? "" : "s"}</b> on ${esc(PLAN_NAMES[plan])}.` : `The time left on ${esc(PLAN_NAMES[planOf()])} is turned into extra days on ${esc(PLAN_NAMES[plan])}.`}</p>` : ""}
       <div class="bpay">
         <button type="button" class="bpay__opt" data-cycle="month"><b>Monthly</b><span class="bpay__amt">${m ? money(m, "NGN") : ""}</span><small>for 1 month</small></button>
         <button type="button" class="bpay__opt is-star" data-cycle="year"><span class="bpay__tag">Best value</span><b>Yearly</b><span class="bpay__amt">${y ? money(y, "NGN") : ""}</span><small>${m && y && 12 * m > y ? `for 12 months · you save ${money(12 * m - y, "NGN")}` : "for 12 months"}</small></button>
       </div>
       ${needMail ? `<label class="bf">Email for your receipt<input type="email" id="payMail" autocomplete="email" placeholder="you@example.com"></label>` : ""}
-      <p class="bpay__safe">🔒 You pay on Paystack's secure page. Xolve never sees your card or bank details.<br>No automatic charges: each payment covers the time you choose, and we'll remind you before it ends.</p>
+      <p class="bpay__safe">🔒 You pay on Paystack's secure page. Xolve never sees your card or bank details.<br>No automatic charges: each payment covers the time you choose, and we'll remind you here before it ends.</p>
       <p id="payMsg" class="bsmall" role="status"></p>
       <p class="bsmall bmuted">Prefer to pay by invoice? <button type="button" class="blink" data-pay-invoice>Ask Xolve for one</button></p>
     </div>`;
     const msg = (t, bad) => { const el = document.getElementById("payMsg"); el.textContent = t; el.className = "bsmall" + (bad ? " bbad" : ""); };
-    sheet.querySelector("[data-pay-invoice]").addEventListener("click", () => { sheet.close(); upgradeByInvoice(plan); });
+    sheet.querySelector("[data-pay-invoice]").addEventListener("click", () => upgradeByInvoice(plan));
     sheet.querySelectorAll("[data-cycle]").forEach((b) => b.addEventListener("click", async () => {
       const mail = document.getElementById("payMail");
       if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) { msg("Add your email so Paystack can send your receipt.", true); mail.focus(); return; }
@@ -3380,7 +3404,80 @@
         sheet.querySelectorAll("[data-cycle]").forEach((x) => { x.disabled = false; });
       }
     }));
-    if (!sheet.open) sheet.showModal();
+    showSheet();
+  }
+
+  // ---------- My plan: what you're on, moving up, cancelling, and what you've paid ----------
+  // Nothing renews by itself, so cancelling means: keep everything until the paid-up date, then move to Free, with no reminders.
+  const PLAN_ORDER = Object.keys(PLAN_NAMES);
+  let MYPLAN = null;
+  function takePlan(a) {
+    ACCOUNT.plan = a.plan || "free"; ACCOUNT.planUntil = a.planUntil || ""; ACCOUNT.planCancelled = !!a.planCancelled;
+    try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* storage blocked */ }
+  }
+  const payName = (p) => (p === "invoice-plus" ? "Invoice Plus" : PLAN_NAMES[p] || p);
+  function planHtml(asking, failed) {
+    const plan = planOf(), free = plan === "free", a = ACCOUNT, d = planDaysLeft(), M = MYPLAN;
+    const P = window.XolvePricing, c = S ? S.currency : START.currency || "NGN", rank = PLAN_ORDER.indexOf(plan);
+    const price = (k) => { const m = P && P.amount ? P.amount(PRICE_KEY[k], c) : 0; return m ? `${k === "business-pro" ? "from " : ""}${money(m, c)}<small>/month</small>` : ""; };
+    const about = {
+      "personal-plus": "Your own money plan, 3 years ahead, scanning, and no limit on budgets.",
+      "business-plus": "All of that for a business: tax set aside, a monthly report for your bank, Accounting Advisory and Invoice Plus.",
+      "business-pro": "Business Plus, with a Xolve Financial Model built from your budget and kept up to date.",
+    };
+    const until = esc(niceDate(a.planUntil)), left = d === null ? "" : d <= 0 ? "ends today" : `${d} day${d === 1 ? "" : "s"} left`;
+    const now = free ? `<p>The full planner, up to ${FREE_BOOKS} budgets, and Backup and sync on all your devices. Yours for as long as you like.</p>
+        <div class="bbtns"><button class="bbtn bbtn--neon" type="button" data-plus="header">✨ See what Plus adds</button></div>`
+      : asking ? `<p><b>Cancel ${esc(PLAN_NAMES[plan])}?</b></p>
+        <p>${a.planUntil ? `You keep everything until <b>${until}</b>. After that you move to Free.` : "You'll move to Free when your plan ends."} Your budgets, records and backup all stay, and we won't remind you to renew.</p>
+        <div class="bbtns"><button class="bbtn bbtn--bad" type="button" data-plan-do="cancel">Yes, cancel it</button><button class="bbtn bbtn--ink" type="button" data-plan-ask="">Keep my plan</button></div>`
+      : a.planCancelled ? `<p><b>Cancelled.</b> You keep everything until <b>${until}</b> (${left}), then you move to Free. Nothing more to pay.</p>
+        <div class="bbtns"><button class="bbtn bbtn--neon" type="button" data-plan-do="keep">Keep my plan after all</button></div>`
+      : `<p>${a.planUntil ? `Paid up to <b>${until}</b> · ${left}.` : "Active."} Nothing is ever charged by itself: you add time when you want it.</p>
+        <div class="bbtns"><button class="bbtn bbtn--neon" type="button" data-upgrade="${plan}">Add more time</button><button class="bbtn" type="button" data-plan-ask="1">Cancel my plan</button></div>`;
+    const ups = ["personal-plus", "business-plus", "business-pro"].filter((k) => PLAN_ORDER.indexOf(k) > rank);
+    const inv = M && M.account, pays = M && M.payments;
+    return `<section class="bplan__now ${free ? "" : "is-plus"}"><div class="bplan__h"><h3>${esc(PLAN_NAMES[plan])}</h3><span class="bplan__tag">${free ? "Your plan" : a.planCancelled ? "Ending" : "On ✓"}</span></div>${now}</section>
+      ${ups.length ? `<h3 class="bmemx__h">${free ? "Choose a plan" : "Move up"}</h3><ul class="bplan__list">${ups.map((k) => { const x = M && M.carry && M.carry[k]; return `<li><div><b>${k === "business-pro" ? "Business Pro" : PLAN_NAMES[k]}</b> <span class="bplan__p">${price(k)}</span><small>${about[k]}${x ? ` <b>Your time left becomes ${x} extra day${x === 1 ? "" : "s"}.</b>` : ""}</small></div><button class="bbtn bbtn--sm bbtn--ink" type="button" data-upgrade="${k === "business-pro" ? "" : k}">${k === "business-pro" ? "See the 3 levels" : free ? "Choose" : "Move up"}</button></li>`; }).join("")}</ul>` : ""}
+      ${rank > 1 ? `<p class="bsmall bmuted">Want a smaller plan? Cancel this one. When it ends, choose the one you'd like.</p>` : ""}
+      ${inv && inv.invoicePlus ? `<p class="bsmall"><b>Invoice Plus:</b> ${/^business-/.test(plan) ? "included in your plan." : `paid up to ${esc(niceDate(inv.invoicesUntil))}.`} <button type="button" class="blink" data-plan-inv>Open Invoice Maker</button></p>` : ""}
+      <h3 class="bmemx__h">Your payments</h3>
+      ${failed ? `<p class="bmuted">We can't reach Xolve right now, so your payments can't be shown. Try again when you're online.</p>` : !pays ? `<p class="bmuted">Getting your payments…</p>` : pays.length ? `<ul class="bplan__pays">${pays.map((p) => `<li><div><b>${esc(payName(p.plan))}</b><small>${esc(niceDate(String(p.paidAt || "").slice(0, 10)))} · ${p.cycle === "year" ? "12 months" : "1 month"}${p.until ? ` · paid up to ${esc(niceDate(p.until))}` : ""}</small><small class="bplan__ref">Ref ${esc(p.reference)}</small></div><span class="bamt">${money(p.amount, p.currency)}</span></li>`).join("")}</ul>` : `<p class="bmuted">Nothing paid online yet.</p>`}
+      <p class="bsmall bmuted">Something not right with a payment? <a href="mailto:get.xolutions@gmail.com?subject=${encodeURIComponent("My plan (@" + a.username + ")")}">Email the Xolve team</a>.</p>`;
+  }
+  function openPlan() {
+    if (!ACCOUNT) return openAccount("signin");
+    at("plan", openPlan);
+    sheet.classList.remove("sheet--wide");
+    const who = ACCOUNT.username;
+    if (MYPLAN && MYPLAN.account.username !== who) MYPLAN = null;
+    sheet.innerHTML = `<div class="sheet__in bplan">${sheetTop("My plan")}<div class="bplan__body" id="planBody">${planHtml()}</div></div>`;
+    const body = document.getElementById("planBody");
+    let failed = false;
+    const paint = (asking) => { if (body.isConnected && ACCOUNT) body.innerHTML = planHtml(asking, failed); };
+    const focusFirst = () => { const b = body.querySelector(".bplan__now button"); if (b) b.focus({ preventScroll: true }); };
+    body.addEventListener("click", async (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-plan-inv")) { sheet.close(); return goInvoices(); }
+      if (b.dataset.planAsk !== undefined) { paint(!!b.dataset.planAsk); return focusFirst(); }
+      if (!b.dataset.planDo) return;
+      const act = b.dataset.planDo; b.disabled = true;
+      try {
+        const d = await apiPost("myplan", { id: installId(), action: act });
+        if (!d.ok) throw new Error(d.error);
+        takePlan(d.account); if (MYPLAN) MYPLAN.account = d.account;
+        render(); paint(); focusFirst();
+        toast(act === "cancel" ? `Cancelled. You keep everything until ${niceDate(ACCOUNT.planUntil)}.` : "✓ Your plan stays on.");
+      } catch (x) { b.disabled = false; toast(x.message || "Can't reach Xolve right now. Try again when you're online."); }
+    });
+    showSheet();
+    apiGet("myplan?id=" + installId()).then((d) => {
+      if (!ACCOUNT || ACCOUNT.username !== who) return;
+      if (!d.ok) { failed = true; return paint(); }
+      const was = planOf() + ACCOUNT.planUntil; MYPLAN = d; takePlan(d.account);
+      if (planOf() + ACCOUNT.planUntil !== was) render();
+      paint();
+    }).catch(() => { failed = true; paint(); });
   }
 
   // Windows / Mac app: the person pays in their browser; keep asking until the plan is on.
@@ -3422,7 +3519,7 @@
       try {
         const d = await apiGet("pay/verify?ref=" + encodeURIComponent(ref));
         if (d.status === "paid") {
-          if (ACCOUNT) { ACCOUNT.plan = d.plan; ACCOUNT.planUntil = d.planUntil || ""; try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* blocked */ } render(); }
+          if (ACCOUNT) { ACCOUNT.plan = d.plan; ACCOUNT.planUntil = d.planUntil || ""; ACCOUNT.planCancelled = false; MYPLAN = null; try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(ACCOUNT)); } catch (e) { /* blocked */ } render(); }
           return paidCelebration(d.plan, d.planUntil);
         }
         if (d.status === "failed") return toast("That payment didn't go through, so nothing was charged. You can try again any time.");
@@ -3433,7 +3530,7 @@
     toast("Your payment is still being confirmed. Your plan switches on as soon as it is: check back in a few minutes.");
   }
 
-  // ---------- Backup and sync (Budget Plus) ----------
+  // ---------- Backup and sync (free with every account) ----------
   // The budget is compressed and locked on this device with a key made from the person's backup password
   // (PBKDF2, 310,000 rounds, then AES-GCM). Xolve stores only the locked copy, so it can't read it or reset the password.
   const SYNC_KEY = "xolve-budget-sync";
@@ -3442,7 +3539,6 @@
   }
   function saveSync() { try { if (SY) localStorage.setItem(SYNC_KEY, JSON.stringify(SY)); else localStorage.removeItem(SYNC_KEY); } catch (e) { /* storage blocked */ } }
   const syncOn = () => !!(SY && SY.on && ACCOUNT && SY.u === ACCOUNT.username);
-  const canSyncSave = () => planOf() !== "free";
   const toB64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
   const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   async function passKey(pass, salt) {
@@ -3475,13 +3571,13 @@
   const fingerprint = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + "." + str.length; };
   let syncTimer = 0, syncBusy = false;
   function markDirty() {
-    if (!syncOn() || !canSyncSave() || !S) return;
+    if (!syncOn() || !S) return;
     if (SY.h && fingerprint(JSON.stringify(S)) === SY.h) { if (SY.dirty) { SY.dirty = false; saveSync(); } return; }
     SY.dirty = true; saveSync();
     clearTimeout(syncTimer); syncTimer = setTimeout(() => pushSync(), 4000);
   }
   async function pushSync(force) {
-    if (!syncOn() || syncBusy || !S || S.demo || !canSyncSave()) return false;
+    if (!syncOn() || syncBusy || !S || S.demo) return false;
     syncBusy = true;
     try {
       const h = fingerprint(JSON.stringify(S));
@@ -3581,11 +3677,11 @@
     const on = syncOn();
     const status = on
       ? (SY.dirty ? "⏳ Changes waiting to back up" : `✅ Backed up ${esc(ago(SY.at)) || "and ready"}`) + (SY.err ? ` · <span class="bbad">${esc(SY.err)}</span>` : "")
-      : planOf() === "free" ? "Part of Budget Plus" : "Off";
+      : "Off · free to turn on";
     return `<div class="bcard2 bset__card bsync" id="s-sync">
       <h3>☁️ Backup and sync <span class="bsync__state ${on ? "is-on" : ""}" id="syncState">${status}</span></h3>
       <p class="bmuted">Your budget, safely backed up and the same on your phone, laptop and the Windows or Mac app. It's locked with a password only you know before it leaves this device, so not even Xolve can read it.</p>
-      <div class="bbtns"><button class="bbtn ${on ? "" : "bbtn--neon"}" type="button" id="syncOpen">${on ? "Manage backup and sync" : planOf() === "free" ? "See how it works" : "Turn on Backup and sync"}</button>${on ? `<button class="bbtn" type="button" id="syncNow">Back up now</button>` : ""}</div>
+      <div class="bbtns"><button class="bbtn ${on ? "" : "bbtn--neon"}" type="button" id="syncOpen">${on ? "Manage backup and sync" : "Turn on Backup and sync"}</button>${on ? `<button class="bbtn" type="button" id="syncNow">Back up now</button>` : ""}</div>
     </div>`;
   }
   function paintSync() {
@@ -3601,11 +3697,14 @@
 
   async function openSync() {
     if (!ACCOUNT) return openAccount("signin");
-    sheet.innerHTML = `<div class="sheet__in"><div class="sheet__top"><h2 id="sheetTitle">☁️ Backup and sync</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div><p class="bmuted">Checking your backup…</p></div>`;
-    if (!sheet.open) sheet.showModal();
+    at("sync", openSync);
+    const top = sheetTop("☁️ Backup and sync");
+    sheet.classList.remove("sheet--wide");
+    sheet.innerHTML = `<div class="sheet__in" id="syWait">${top}<p class="bmuted">Checking your backup…</p></div>`;
+    showSheet();
     let m = null;
     try { m = await apiGet("vault?meta=1&id=" + installId()); } catch (e) { /* offline */ }
-    const top = `<div class="sheet__top"><h2 id="sheetTitle">☁️ Backup and sync</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>`;
+    if (!sheet.open || !document.getElementById("syWait")) return;   // they closed it or went back while we were checking
     const how = `<ul class="bsync__how"><li>🔒 <b>Locked on your device</b> with a backup password only you know. Xolve stores the locked copy and can't open it.</li><li>📱 <b>Same budget everywhere</b>: sign in on another phone or computer, enter your password, and carry on.</li><li>🔄 <b>Saves by itself</b> a few seconds after each change.</li></ul>`;
     if (!m || !m.ok) {
       sheet.querySelector(".sheet__in").innerHTML = `${top}${how}<p class="bbad">Can't reach Xolve right now. Check your internet and try again.</p>`;
@@ -3652,17 +3751,14 @@
       });
       return;
     }
-    if (!canSyncSave()) {
-      inner.innerHTML = `${top}${how}<p><b>Backup and sync is part of Budget Plus.</b> Never lose your budget, and use it on all your devices.</p>${plusCards(isBizNow() ? "business-plus" : "personal-plus")}`;
-      return;
-    }
     if (!S) { inner.innerHTML = `${top}${how}<p>There's no backup on your account yet. Finish setting up your budget first, then turn this on.</p>`; return; }
     setupSync();
   }
 
   function setupSync(changing) {
+    if (changing) at("syncpw", () => setupSync(true)); else at("sync", openSync);
     sheet.innerHTML = `<form class="sheet__in" id="sySet" novalidate>
-      <div class="sheet__top"><h2 id="sheetTitle">${changing ? "Change your backup password" : "☁️ Turn on Backup and sync"}</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      ${sheetTop(changing ? "Change your backup password" : "☁️ Turn on Backup and sync")}
       <p>${changing ? "Choose a new password. Your other devices will ask for it next time they open." : "Choose a <b>backup password</b>. It locks your budget before it leaves this device, and you'll type it once on each new device."}</p>
       <label class="bf">Backup password <small>At least 8 characters. A short sentence is easy to remember and hard to guess.</small>${pwField("pw", "new-password")}</label>
       <label class="bf">Type it again${pwField("pw2", "new-password")}</label>
@@ -4388,7 +4484,6 @@
           <td><select name="c${r.i}" aria-label="What it was for">${r.kind === "in" ? inOpts(r.pick) : outOpts(r.pick)}</select></td></tr>`).join("")}
       </tbody></table></div>
       <p id="stAi" class="baisort" hidden><button type="button" class="bbtn bbtn--sm bbtn--ink">✨ Sort the rest with AI</button> <span class="bsmall bmuted"></span></p>
-      ${isFree() ? plusNudge("statement", "Keep all of this safe", "With Budget Plus, everything you bring in backs up by itself and shows up on all your devices.", "How it works") : ""}
       <div class="bbtns bst__go"><button class="bbtn bbtn--neon" type="submit" id="stGo">Bring them in</button><button class="bbtn" type="button" data-close>Cancel</button></div>
     </form>`;
     const form = document.getElementById("stForm");
@@ -4436,8 +4531,9 @@
 
   // ---------- the "Bring in a budget" sheet ----------
   function openImport() {
+    at("import", openImport);
     sheet.innerHTML = `<div class="sheet__in">
-      <div class="sheet__top"><h2 id="sheetTitle">Bring in an existing budget</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      ${sheetTop("Bring in an existing budget")}
       <p class="bmuted">We read it on this device and match each line to your categories. You check everything before it goes into ${mLabel(month, true)}'s plan.</p>
       <div class="bimp">
         <label class="bimp__opt"><input type="file" id="impFile" accept=".xlsx,.xls,.xlsm,.ods,.csv,.tsv,.txt,.docx,.pdf,application/pdf,text/csv" hidden>
@@ -4884,11 +4980,10 @@
     if (behind.length && !splitOf()) out.push(["🏺", `${behind.length} savings pot${behind.length === 1 ? " needs" : "s need"} more this month`, `${esc(behind[0][0].name)} needs ${money(behind[0][1].monthly)} a month to be ready on time.`, "go:plan", "Plan it"]);
     const sp2 = splitOf();
     if (isNow && sp2 && sp2.v === 2 && monthDiff(sp2.stepAt || sp2.since, thisMonth()) >= 3 && stepUpPair()) { const [f, t] = stepUpPair(); out.push(["🪜", "Ready to save 1% more?", `It's been 3 months. We'd move 1% from ${esc(f.name)} to ${esc(t.name)}. Small steps are the ones that last.`, "stepup", "Yes, 1% more"]); }
-    const left = ACCOUNT && planOf() !== "free" && ACCOUNT.planUntil ? Math.round((new Date(ACCOUNT.planUntil + "T23:59") - Date.now()) / 864e5) : 99;
+    const left = ACCOUNT && planOf() !== "free" && ACCOUNT.planUntil && !ACCOUNT.planCancelled ? Math.round((new Date(ACCOUNT.planUntil + "T23:59") - Date.now()) / 864e5) : 99;
     if (left <= 7) out.unshift(["✨", `Your ${esc(PLAN_NAMES[planOf()])} ends ${left <= 0 ? "today" : left === 1 ? "tomorrow" : "in " + left + " days"}`, "Renew in a minute with your card, a transfer or USSD, and keep everything unlocked.", "renew", "Renew"]);
     if (syncOn()) { /* backed up automatically */ }
-    else if (planOf() !== "free" && ACCOUNT) out.push(["☁️", "Turn on Backup and sync", "It's in your plan: your budget backed up by itself, and the same on all your devices.", "sync", "Turn it on"]);
-    else if (!S.backupAt || Date.now() - S.backupAt > 30 * 864e5) out.push(["💾", "Keep a backup of your budget", isFree() ? "Your budget lives on this device. Download a backup, or let Budget Plus back it up by itself." : "Your budget lives on this device. A backup file means you never lose it.", "go:settings", "Back up"]);
+    else if (!S.backupAt || Date.now() - S.backupAt > 30 * 864e5) out.push(["☁️", "Open your budget on any device", "Turn on Backup and sync. It's free, and a lost phone never costs you your records.", "sync", "Turn it on"]);
     return out.slice(0, 4);
   }
 
@@ -4929,7 +5024,7 @@
       ["guide", "🎓", "Beginner's guide", "New to this? Start here. Money words made simple"],
     ];
     el.innerHTML = `
-      <div class="bhome__hi"><h2>${greet()}, ${esc(firstName())} 👋</h2><p>Here's your ${esc(book().name.toLowerCase())} money for <b>${mLabel(month, true)}</b>.</p>${isMember() ? `<button type="button" class="bmemline" data-member><span class="bmemline__t">✦ ${esc(PLAN_NAMES[planOf()])}</span><span>${syncLine()}</span></button>` : ""}</div>
+      <div class="bhome__hi"><h2>${greet()}, ${esc(firstName())} 👋</h2><p>Here's your ${esc(/^(personal|business)$/i.test(book().name) ? book().name.toLowerCase() : book().name)} money for <b>${mLabel(month, true)}</b>.</p>${isMember() ? `<button type="button" class="bmemline" data-member><span class="bmemline__t">✦ ${esc(PLAN_NAMES[planOf()])}</span><span>${syncLine()}</span></button>` : ""}</div>
       ${S.uxSeen ? "" : `<div class="bnew" role="note"><span aria-hidden="true">✨</span><p><b>New: we'll show you how.</b> Every page can now point at the buttons and tell you what to do.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-tour>Show me around (1 min)</button><button type="button" class="bnew__x" data-ux-ok aria-label="Hide this">×</button></div>`}
       ${isNow && !sp && !S.demo && !(S.splitNo || {})[S.book] ? `<section class="bsplitlead bsplitlead--home">
         <div><p class="kicker">New</p><h3>Let us split your money for you</h3><p>Tell us your goals and we'll share your income between needs, wants, savings and investments, every month. Then just record what you spend.</p></div>
@@ -4949,7 +5044,7 @@
       </section>
       ${isNow && !fresh ? invoiceCard() + taxCard("home") : ""}
       ${isMember() ? `<section class="bsec"><h3>Your ${planShort()} tools</h3>${memberToolsHtml()}</section>` : ""}
-      ${isFree() ? plusNudge("home", "Get more from your budget", `See up to 3 years ahead, back up automatically and get your own money plan${plusPerDay() ? `, for about ${plusPerDay()} a day` : ""}.`, "See Budget Plus") : ""}
+      ${isFree() ? plusNudge("home", "Get more from your budget", `See up to 3 years ahead, keep as many budgets as you like and get your own money plan${plusPerDay() ? `, for about ${plusPerDay()} a day` : ""}.`, "See Budget Plus") : ""}
       <section class="bsec"><h3>What would you like to do?</h3>
         <div class="btasks">${TASKS.filter((x) => !(isMember() && x[0] === "go:forecast")).map(([act, ic, t, s, main]) => `<button type="button" class="btask ${main ? "btask--main" : ""}" data-do="${act}"><span class="btask__i" aria-hidden="true">${ic}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>
       </section>
@@ -4977,22 +5072,100 @@
   }
 
   function signOut() {
-    if (!confirm(`Sign out on this device? ${S ? "Your budget is" : "Your answers so far are"} kept here for you. Sign back in any time and carry on where you left off.`)) return false;
     if (S) savePlace(); else saveSetup();
     if (syncOn() && SY.dirty) { clearTimeout(syncTimer); pushSync(); }   // send the last changes to their backup
     try { localStorage.removeItem(ACCOUNT_KEY); } catch (e2) { /* blocked */ }
-    ACCOUNT = null; FOUND = null; if (sheet.open) sheet.close(); render(); window.scrollTo({ top: 0 }); toast("You're signed out. See you soon 👋");
-    return true;
+    ACCOUNT = null; FOUND = null; if (sheet.open) sheet.close(); render(); window.scrollTo({ top: 0 }); toast("You're signed out. Everything is kept for when you're back 👋");
   }
+  // ----- Your budgets: open, add, rename, delete -----
+  // Free accounts keep up to 3; any paid plan has no limit. If a plan ends, every budget stays: only adding more stops.
+  const FREE_BOOKS = 3;
+  const canAddBook = () => planOf() !== "free" || S.books.length < FREE_BOOKS;
+  const BOOK_ICON = { personal: "🏠", business: "🏪" };
+  function openBudgets(state = {}) {
+    if (!S || S.demo) return toast("Start your own budget first, then add more.");
+    at("budgets", () => openBudgets());
+    sheet.classList.remove("sheet--wide");
+    const count = (b) => bookTx(b.id).filter((t) => !t.start).length;
+    const li = (b) => {
+      if (state.ren === b.id) return `<li class="is-edit"><form data-bk-form="${b.id}"><label class="bf">New name<input name="n" value="${esc(b.name)}" maxlength="40" required autocomplete="off"></label><div class="bbtns"><button class="bbtn bbtn--sm bbtn--neon" type="submit">Save</button><button class="bbtn bbtn--sm" type="button" data-bk="back">Cancel</button></div></form></li>`;
+      if (state.del === b.id) return `<li class="is-edit"><p><b>Delete “${esc(b.name)}”?</b> ${count(b) ? `Its plan and ${count(b)} ${count(b) === 1 ? "entry" : "entries"} go for good` : "Its plan goes for good"}${syncOn() ? ", here and in your backup" : ""}. Your other budgets aren't touched.</p><div class="bbtns"><button class="bbtn bbtn--sm bbtn--bad" type="button" data-bk="gone" data-id="${b.id}">Yes, delete it</button><button class="bbtn bbtn--sm bbtn--ink" type="button" data-bk="back">Keep it</button></div></li>`;
+      return `<li><button type="button" class="bbk__open" data-bk="open" data-id="${b.id}"><span aria-hidden="true">${BOOK_ICON[b.kind]}</span><span><b>${esc(b.name)}</b><small>${b.kind === "business" ? "Business" : "Personal"} · ${b.id === S.book ? "open now" : count(b) + (count(b) === 1 ? " entry" : " entries")}</small></span></button>
+        <span class="bbk__a"><button type="button" class="blink" data-bk="ren" data-id="${b.id}" aria-label="Rename ${esc(b.name)}">Rename</button>${S.books.length > 1 ? `<button type="button" class="blink" data-bk="del" data-id="${b.id}" aria-label="Delete ${esc(b.name)}">Delete</button>` : ""}</span></li>`;
+    };
+    sheet.innerHTML = `<div class="sheet__in bbk">${sheetTop("🗂️ Your budgets")}
+      <p class="bmuted">Each one has its own name, plan and records. Tap one to open it.</p>
+      <ul class="bbk__list">${S.books.map(li).join("")}</ul>
+      ${canAddBook() ? `<div class="bbtns"><button class="bbtn bbtn--neon" type="button" data-bk="new">＋ Add a budget</button></div>` : ""}
+      ${planOf() !== "free" ? "" : canAddBook() ? `<p class="bsmall bmuted">${S.books.length} of your ${FREE_BOOKS} free budgets used.</p>` : `<div class="bnudge"><span class="bnudge__i" aria-hidden="true">✨</span><div><b>${S.books.length > FREE_BOOKS ? `Free accounts can add up to ${FREE_BOOKS} budgets` : `That's all ${FREE_BOOKS} of your free budgets`}</b><small>With Budget Plus you can keep as many as you like.${S.books.length > FREE_BOOKS ? " The ones you have stay yours." : ""}</small></div><button type="button" class="bbtn bbtn--sm bbtn--neon" data-plus="budgets">See Budget Plus</button></div>`}
+    </div>`;
+    const root = sheet.firstElementChild;
+    root.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-bk]"); if (!b) return;
+      const id = b.dataset.id, k = b.dataset.bk;
+      if (k === "new") return openNewBudget();
+      if (k === "back") return openBudgets();
+      if (k === "ren") return openBudgets({ ren: id });
+      if (k === "del") return openBudgets({ del: id });
+      if (k === "open") { S.book = id; save(); sheet.close(); render(); return toast(`${book().name} is open.`); }
+      if (k === "gone") { const n = (S.books.find((x) => x.id === id) || {}).name; removeBook(id); save(); render(); openBudgets(); toast(`“${n}” was deleted.`); }
+    });
+    const f = root.querySelector("[data-bk-form]");
+    if (f) f.addEventListener("submit", (e) => {
+      e.preventDefault(); const n = f.n.value.trim(); if (!n) return f.n.focus();
+      const b = S.books.find((x) => x.id === f.dataset.bkForm); b.name = n.slice(0, 40); save(); render(); openBudgets(); toast(`✓ Now called “${b.name}”.`);
+    });
+    showSheet();
+    if (f) { f.n.focus(); f.n.select(); }
+  }
+  function removeBook(id) {
+    if (S.books.length < 2) return;
+    S.books = S.books.filter((b) => b.id !== id);
+    S.cats = S.cats.filter((c) => c.book !== id);
+    S.tx = S.tx.filter((t) => t.book !== id);
+    S.tx.forEach((t) => { if (t.link && t.link.book === id) delete t.link; });
+    ["plans", "expected", "regular", "forecast", "split", "splitNo", "advice"].forEach((k) => { if (S[k]) delete S[k][id]; });
+    if (S.book === id) S.book = S.books[0].id;
+  }
+  function openNewBudget() {
+    if (!canAddBook()) return openBudgets();
+    at("newbudget", openNewBudget);
+    const sym = SYM[cur()] || "";
+    sheet.innerHTML = `<form class="sheet__in" id="bkNew" novalidate>${sheetTop("Add a budget")}
+      <label class="bf">What's it called?<input name="n" maxlength="40" autocomplete="off" placeholder="e.g. My shop, Wedding, Side hustle"></label>
+      <div class="bf">What's it for?<div class="bcards3 bcards3--2">
+        <label class="bopt"><input type="radio" name="kind" value="personal" checked><span><b>🏠 Personal</b><small>Home, family, a trip or an event</small></span></label>
+        <label class="bopt"><input type="radio" name="kind" value="business"><span><b>🏪 Business</b><small>A shop, a side hustle or a project that earns</small></span></label></div></div>
+      <label class="bf">How much comes in each month? <small>A rough figure is fine. You can leave it for later.</small><input name="inc" inputmode="decimal" placeholder="${sym}0"></label>
+      <label class="bcheck"><input type="checkbox" name="same"> <span>It's about the same every month, like a salary</span></label>
+      <p id="bkMsg" class="bsmall bbad" role="alert"></p>
+      <div class="bbtns"><button class="bbtn bbtn--neon" type="submit">Create this budget</button></div>
+    </form>`;
+    const f = document.getElementById("bkNew");
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const n = f.n.value.trim(), msg = document.getElementById("bkMsg");
+      if (!n) { msg.textContent = "Give it a name first."; f.n.focus(); return; }
+      if (S.books.some((b) => b.name.toLowerCase() === n.toLowerCase())) { msg.textContent = "You already have a budget with that name."; f.n.focus(); return; }
+      const id = uid(), kind = f.kind.value;
+      S.books.push({ id, name: n, kind }); S.cats.push(...makeCats(id, kind));
+      S.expected[id] = num(f.inc.value); S.regular[id] = f.same.checked; S.book = id;
+      save(); sheet.close(); month = thisMonth(); view = "home"; render(); window.scrollTo({ top: app.offsetTop - 80 });
+      toast(`✓ “${n}” is ready. Switch between your budgets at the top.`);
+    });
+    showSheet(); f.n.focus();
+  }
+
   // ----- Your profile: photo, details, and everything account-related in one place -----
   function openProfile() {
     const a = ACCOUNT; if (!a) return;
     const ph = photo();
     const contact = [a.email ? esc(a.email) + (a.emailVerified ? ' <span class="bok" title="Confirmed">✓</span>' : "") : "", esc(a.phone)].filter(Boolean).join(" · ");
     const free = planOf() === "free";
+    at("profile", openProfile);
     const row = (attr, ic, t, sub, extra = "") => `<li><button type="button" ${attr} class="${extra}"><span class="bprof__i" aria-hidden="true">${ic}</span><span class="bprof__t"><b>${t}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="bprof__go" aria-hidden="true">›</span></button></li>`;
     sheet.innerHTML = `<div class="sheet__in bprof">
-      <div class="sheet__top"><h2 id="sheetTitle">Your profile</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
+      ${sheetTop("Your profile")}
       <div class="bprof__me">
         <label class="bprof__pic" title="Change your photo">${avatar(96, "bav--lg")}<span class="bprof__cam" aria-hidden="true">📷</span><input type="file" accept="image/*" id="photoIn" hidden><span class="sr-only">Change your photo</span></label>
         <div class="bprof__who"><b>${esc(a.name || a.username)}</b><span>@${esc(a.username)}</span><small>${contact}</small>
@@ -5004,15 +5177,18 @@
         <small>Your photo stays on this device. It's never uploaded.</small>
       </div>
       <ul class="bprof__menu">
-        ${S ? row('data-p="settings"', "⚙️", "Settings and backup", "Starting money, income, categories, backups") : row('data-p="sync"', "☁️", "Bring back a budget", "If you backed one up on another phone or computer")}
-        ${!S && !free ? "" : row('data-p="plan"', free ? "✨" : "✦", free ? "Upgrade to Budget Plus" : "My membership", free ? "A plan built from your figures, scanning, monthly check-ins" : "Your Plus tools, renew or add time")}
+        ${row('data-p="plan"', "💳", "My plan and payments", free ? "You're on Free. See plans, or what you've paid for" : a.planCancelled ? `Cancelled. Ends ${esc(niceDate(a.planUntil))}` : "Add time, move up, cancel, see your payments")}
+        ${free ? row('data-p="plus"', "✨", "See Budget Plus", "Look 3 years ahead, your own money plan, no limit on budgets") : !S ? "" : row('data-p="member"', "✦", `My ${planShort()} tools`, "Everything your plan switches on")}
+        ${!S || S.demo ? "" : row('data-p="budgets"', "🗂️", "My budgets", S.books.map((b) => esc(b.name)).join(", ") + (canAddBook() ? " · add another" : ""))}
+        ${row('data-p="sync"', "☁️", S || syncOn() ? "Backup and sync" : "Bring back a budget", syncOn() ? "On. The same budget on all your devices" : S ? "Free. The same budget on all your devices" : "If you backed one up on another phone or computer")}
+        ${S ? row('data-p="settings"', "⚙️", "Settings", "Starting money, income, categories, downloads") : ""}
         ${!S ? "" : row('data-p="guide"', "🎓", "Beginner's guide", "Show me around, and money words made simple")}
         ${row('data-p="privacy"', "🔒", "Privacy", "How your data is looked after")}
         ${row('data-p="account"', "✉️", "Change or delete my account", "Email the Xolve team and we'll sort it")}
         ${row('data-p="signout"', "🚪", "Sign out", S ? "Your budget is kept for when you're back" : "Your answers are kept for when you're back", "is-bad")}
       </ul>
     </div>`;
-    sheet.showModal();
+    showSheet();
     const onPick = async (e) => { await setPhoto(e.target.files[0]); render(); openProfile(); };
     sheet.querySelector("#photoIn").addEventListener("change", onPick);
     sheet.querySelector("#photoIn2").addEventListener("change", onPick);
@@ -5020,10 +5196,13 @@
     sheet.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.p;
       if (k === "signout") return signOut();
+      if (k === "sync") return openSync();
+      if (k === "plan") return openPlan();
+      if (k === "plus") return openPlus("header");
+      if (k === "member") return openMember();
+      if (k === "budgets") return openBudgets();
       sheet.close();
-      if (k === "sync") openSync();
-      else if (k === "settings") { view = "settings"; render(); window.scrollTo({ top: app.offsetTop - 80 }); }
-      else if (k === "plan") { if (free) openPlus("header"); else openMember(); }
+      if (k === "settings") { view = "settings"; render(); window.scrollTo({ top: app.offsetTop - 80 }); }
       else if (k === "guide") openGuide();
       else if (k === "privacy") openSite("/budget/privacy/");
       else if (k === "account") location.href = "mailto:get.xolutions@gmail.com?subject=" + encodeURIComponent("My Xolve Budget account (@" + a.username + ")");
@@ -5263,7 +5442,7 @@
       <div class="sheet__top"><h2 id="sheetTitle">Your download has started</h2><button class="sheet__x" type="button" data-close aria-label="Close">×</button></div>
       <p class="bmuted">Five small steps and you're in.</p>
       <ol class="bhabits">${steps.map(([t, d]) => `<li><b>${t}</b><small>${d}</small></li>`).join("")}</ol>
-      <p class="bmuted">Your budget stays on each device. To see the budget you made here in the app, download a backup in <b>Settings</b> here and restore it in the app, or use Backup and sync on Budget Plus.</p>
+      <p class="bmuted">Your budget stays on each device. To see the budget you made here in the app, turn on <b>Backup and sync</b> in Settings (it's free), then sign in to the app with the same account.</p>
       <button type="button" class="bbtn bbtn--ink" data-close style="justify-content:center;text-align:center">Got it</button></div>`;
     if (!sheet.open) sheet.showModal();
   }
@@ -5304,6 +5483,8 @@
     if (b.hasAttribute("data-nav-add")) { openAdd(); return; }
     if (b.hasAttribute("data-came-in")) { openCameIn(); return; }
     if (b.hasAttribute("data-profile")) { openProfile(); return; }
+    if (b.hasAttribute("data-myplan")) { openPlan(); return; }
+    if (b.hasAttribute("data-budgets")) { openBudgets(); return; }
     if (b.hasAttribute("data-nav-more")) { openMore(); return; }
     if (b.dataset.view) { view = b.dataset.view; render(); if (app.getBoundingClientRect().top < 0) window.scrollTo({ top: app.offsetTop - 80 }); }
     else if (b.dataset.book) { S.book = b.dataset.book; save(); render(); }
@@ -5316,6 +5497,9 @@
     if (e.target === sheet) { sheet.close(); return; }
     // Every pop-up's × (and any "Close" / "Cancel" marked data-close) closes it, wherever the pop-up came from.
     if (e.target.closest("[data-close]")) { if (sheet.open) sheet.close(); return; }
+    if (e.target.closest("[data-sheet-back]")) { sheetBack(); return; }
+    if (e.target.closest("[data-myplan]")) { openPlan(); return; }
+    if (e.target.closest("[data-budgets]")) { openBudgets(); return; }
     const pl = e.target.closest("[data-plus]"); if (pl) { openPlus(pl.dataset.plus); return; }
     const up = e.target.closest("[data-upgrade]");
     if (up) upgrade(up.dataset.upgrade);

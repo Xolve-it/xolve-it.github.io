@@ -76,7 +76,7 @@
   function fromBudget() {
     const s = read("xolve-budget-v1");
     if (!s || s.demo || s.currency !== "NGN" || !Array.isArray(s.books)) return 0;
-    const bk = s.books.find((b) => b.kind === "business");
+    const bk = s.books.find((b) => b.kind === "business" && b.id === s.book) || s.books.find((b) => b.kind === "business");
     if (!bk) return 0;
     const ym = [1, 2, 3].map((i) => { const d = new Date(today.getFullYear(), today.getMonth() - i, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; });
     const by = {};

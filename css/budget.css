@@ -1271,3 +1271,59 @@ input.bcat__amt:hover, input.bcat__amt:focus { border-color: var(--ink); backgro
   #viewBody:is(.bview-next, .bview-prev) :is(.btask, .bthree > button, .bstat, .bcard2, .bgrp, .btool, .bperk), #viewHead:is(.bview-next, .bview-prev), #viewBody:is(.bview-next, .bview-prev) > * { animation: none; }
   .bcoach__hole, .bpath__bar i { transition: none; }
 }
+
+/* ---------- "← Back" in pop-ups that were opened from another one ---------- */
+.sheet__top.has-back { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.sheet__top.has-back h2 { grid-column: 1 / -1; grid-row: 2; }
+.sheet__back { justify-self: start; font: inherit; font-weight: 700; font-size: 15px; height: 38px; padding: 0 14px 0 11px; border-radius: 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }
+.sheet__back:hover { border-color: var(--ink); }
+.sheet__back:focus-visible { outline: 3px solid var(--neon); outline-offset: 2px; }
+
+/* ---------- My plan ---------- */
+.bplan__body { display: grid; gap: 14px; }
+.bplan__body p { margin: 0; }
+.bplan__now { display: grid; gap: 12px; padding: 18px; border-radius: var(--radius); border: 1.5px solid var(--rule); background: var(--surface); }
+.bplan__now.is-plus { border-color: var(--ink); background: #F5FFF9; }
+.bplan__h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bplan__h h3 { margin: 0; font-size: 21px; letter-spacing: -.01em; }
+.bplan__tag { font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--rule); }
+.bplan__now .bbtns, .bbk .bbtns { margin: 0; }
+.bplan__list, .bplan__pays, .bbk__list { list-style: none; margin: 0; padding: 0; }
+.bplan__list li, .bplan__pays li, .bbk__list li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 2px; border-top: 1px solid var(--rule); }
+.bplan__list li:first-child, .bplan__pays li:first-child, .bbk__list li:first-child { border-top: 0; }
+.bplan__list li > div, .bplan__pays li > div { min-width: 0; }
+.bplan__list .bbtn { flex: none; }
+.bplan__list small, .bplan__pays small, .bbk__list small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.bplan__p { font-weight: 700; white-space: nowrap; }
+.bplan__p small { display: inline; }
+.bplan__pays .bamt { flex: none; font-weight: 800; }
+.bplan__ref { overflow-wrap: anywhere; }
+
+/* ---------- Your budgets ---------- */
+.bbk > p { margin: 0; }
+.bbk__list li.is-edit { display: block; }
+.bbk__list li.is-edit form, .bbk__list li.is-edit { display: grid; gap: 10px; }
+.bbk__list li.is-edit p { margin: 0; }
+.bbk__open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; font: inherit; color: var(--ink); text-align: left; border: 0; background: none; padding: 6px; border-radius: var(--radius-sm); cursor: pointer; }
+.bbk__open:hover { background: var(--surface); }
+.bbk__open > span:first-child { font-size: 22px; }
+.bbk__open b { overflow-wrap: anywhere; }
+.bbk__a { display: flex; gap: 12px; flex: none; }
+.bchip--add { border-style: dashed; color: var(--muted); }
+.bchip[data-book] { max-width: 15em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ownerLink select { margin-top: 8px; }
+#ownerLink input[type="checkbox"] { width: auto; min-height: 0; flex: none; }
+/* More budgets than fit in the bar: show the open one, and a button that lists them all. */
+.bbooks__all, .is-many .bbooks__plus { display: none; }
+.is-many .bbooks__all { display: inline; }
+.is-many .bchip[data-book]:not(.is-on) { display: none; }
+@media (max-width: 720px) {
+  .is-three .bbooks__plus { display: none; }
+  .is-three .bbooks__all { display: inline; }
+  .is-three .bchip[data-book]:not(.is-on) { display: none; }
+  .bbooks .bbar__k:has(+ .bchip) { display: none; }
+  .bmonth__m { white-space: nowrap; }
+}
+@media (max-width: 480px) {
+  .bplan__list li { align-items: flex-start; flex-direction: column; gap: 10px; }
+}

@@ -457,7 +457,7 @@
   function budgetBook(c) {
     const B = read(BUDGET_KEY);
     if (!B || B.demo || !Array.isArray(B.books) || !Array.isArray(B.tx) || (c && B.currency !== c)) return null;
-    const bk = B.books.find((x) => x.kind === "business") || (B.books.length === 1 ? B.books[0] : null);
+    const bk = B.books.find((x) => x.kind === "business" && x.id === B.book) || B.books.find((x) => x.kind === "business") || (B.books.length === 1 ? B.books[0] : null);
     return bk ? { B, bk } : null;
   }
   const saveBudget = (B) => { if (!write(BUDGET_KEY, B)) return false; const y = read(SYNC_KEY); if (y && y.on) write(SYNC_KEY, { ...y, dirty: true }); return true; };
