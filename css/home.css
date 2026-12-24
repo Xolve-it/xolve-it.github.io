@@ -476,5 +476,5 @@
 #aiGuide { margin-top: 22px; }
 @media (min-width: 861px) {
   #fin .xols > .xol:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  #fin .xols > .xol:last-child:nth-child(odd) .ticks { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  #fin .xols > .xol:last-child:nth-child(odd) .ticks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px 32px; }
 }
