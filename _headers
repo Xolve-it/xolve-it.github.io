@@ -8,3 +8,9 @@
 /budget/vendor/ocr/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=2592000
+
+# working files, not pages for people
+/README.md
+  X-Robots-Tag: noindex
+/scripts/*
+  X-Robots-Tag: noindex

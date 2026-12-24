@@ -35,6 +35,7 @@ PAGES = {  # page: (menu item it belongs to, title, words of the way back, where
     "start/ledger/index.html": ("fin", "Fin Xolution \u00b7 Ledger Terminal", ALL, "/#fin"),
     "start/tax/index.html": ("fin", "Fin Xolution \u00b7 E-Invoicing and Tax", ALL, "/#fin"),
     "start/website/index.html": ("tech", "Tech Xolution \u00b7 Website", ALL, "/#tech"),
+    "404.html": (None, None, None, None),  # shown when an address doesn't exist
     "start/cloud/index.html": ("tech", "Cloud Xolution", ALL, "/#xolutions"),
 }
 BACK_ID = {"invoices/index.html": "back", "budget/signin/index.html": "logoLink"}  # used by those pages' scripts

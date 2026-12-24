@@ -1,0 +1,5 @@
+# Xolve: every public page is open to search engines.
+User-agent: *
+Allow: /
+
+Sitemap: https://xolve-it.pages.dev/sitemap.xml
