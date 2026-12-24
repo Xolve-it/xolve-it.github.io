@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T11:06:40Z",
- "next": "2026-12-24T19:06:40Z",
+ "updated": "2026-12-24T15:42:59Z",
+ "next": "2026-12-24T23:42:59Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -82,6 +82,20 @@
   }
  ],
  "gigs": [
+  {
+   "id": "micro1-363c7c09-6789-45a5-b902-fa20fdad54ad",
+   "platform": "micro1",
+   "title": "Software Engineer, Mobile App",
+   "team": "Software Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-24",
+   "pay": "$7–$8/hr",
+   "url": "https://jobs.micro1.ai/post/363c7c09-6789-45a5-b902-fa20fdad54ad?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
   {
    "countries": [
     "GB",
@@ -562,20 +576,6 @@
    "exclude": []
   },
   {
-   "id": "micro1-d1684a63-4792-49bc-a956-dbf5245fe644",
-   "platform": "micro1",
-   "title": "Enfermero/a  (México)",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-17",
-   "pay": "$70–$83/hr",
-   "url": "https://jobs.micro1.ai/post/d1684a63-4792-49bc-a956-dbf5245fe644?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-e376dad8-dfdd-4bea-8c32-f51d1c3219cd",
    "platform": "micro1",
    "title": "FP&A Analyst",
@@ -787,38 +787,6 @@
    "pay": "$120–$250/hr",
    "url": "https://jobs.micro1.ai/post/1bb4feaf-73ac-488a-b0ce-df0886a3eb8a?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-b40de294-3c26-4b29-bb85-29d98e9c0e85",
-   "platform": "micro1",
-   "title": "Registered Nurse (Mexico)",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-15",
-   "pay": "$70–$83/hr",
-   "url": "https://jobs.micro1.ai/post/b40de294-3c26-4b29-bb85-29d98e9c0e85?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "MX"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "micro1-49260d03-8588-4864-b045-2b24b49487e9",
-   "platform": "micro1",
-   "title": "Registered Nurse (US)",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-15",
-   "pay": "$100–$128/hr",
-   "url": "https://jobs.micro1.ai/post/49260d03-8588-4864-b045-2b24b49487e9?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "US"
-   ],
    "exclude": []
   },
   {
@@ -5683,20 +5651,6 @@
    "exclude": []
   },
   {
-   "id": "micro1-02be2f29-8914-413c-ac06-201f1b5b8909",
-   "platform": "micro1",
-   "title": "Mechanical Design Engineer — Semiconductor & Vacuum Hardware",
-   "team": "Applied Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-25",
-   "pay": "$90–$155/hr",
-   "url": "https://jobs.micro1.ai/post/02be2f29-8914-413c-ac06-201f1b5b8909?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "micro1-9edded39-4798-484c-9973-1b1a5628cd19",
    "platform": "micro1",
    "title": "Radiation Oncologist",
@@ -5707,20 +5661,6 @@
    "posted": "2026-11-25",
    "pay": "$100–$150/hr",
    "url": "https://jobs.micro1.ai/post/9edded39-4798-484c-9973-1b1a5628cd19?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-b7a0623b-f333-4183-a744-9879576aa933",
-   "platform": "micro1",
-   "title": "Mechanical Design Engineer — Robotics CNC Parts (Remote)",
-   "team": "Applied Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-25",
-   "pay": "$90–$155/hr",
-   "url": "https://jobs.micro1.ai/post/b7a0623b-f333-4183-a744-9879576aa933?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -6494,22 +6434,6 @@
    "pay": "$50–$120/hr",
    "url": "https://jobs.micro1.ai/post/32f53086-51ef-4e17-8865-0b8f0bf8a6fa?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba",
-   "platform": "micro1",
-   "title": "Medical Doctor / Physician  (Mexico Only)",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-20",
-   "pay": "$140/hr",
-   "url": "https://jobs.micro1.ai/post/a8c0d211-1f48-46aa-b552-fd1e3fb6c8ba?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [
-    "MX"
-   ],
    "exclude": []
   },
   {
@@ -10350,6 +10274,20 @@
    "posted": "2026-10-09",
    "pay": "$40–$55/hr",
    "url": "https://jobs.micro1.ai/post/cf5d4a0d-4d70-4613-8123-c7d7919ea7a4?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-9461932b-7cfe-41c8-b7db-4d0b0d599187",
+   "platform": "micro1",
+   "title": "Medical Coder (CCS / CIC)",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-10-08",
+   "pay": "$50–$70/hr",
+   "url": "https://jobs.micro1.ai/post/9461932b-7cfe-41c8-b7db-4d0b0d599187?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
