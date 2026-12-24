@@ -63,7 +63,7 @@
 
   let S = null;            // saved state
   // The four set-up steps, before a budget exists.
-  const START_NEW = () => ({ step: 1, who: "personal", currency: "", income: "", regular: "1", start: "", about: null, goals: {}, lines: null });
+  const START_NEW = () => ({ step: 1, name: "", who: "personal", currency: "", income: "", regular: "1", start: "", about: null, goals: {}, lines: null });
   const START = START_NEW();
   let lastView = null, lastMonth = null, viewInTimer = 0; // for page-change animation
   let view = "home";       // current section
@@ -174,7 +174,9 @@
   // ---------- pick up where you left off ----------
   // Everything here stays on this device. The budget on screen lives under KEY; OWNER_KEY says whose it is.
   // If someone else signs in, the first person's budget is put aside under their name and comes back with them.
-  const OWNER_KEY = "xolve-budget-owner", SETUP_KEY = "xolve-budget-setup", PLACE_KEY = "xolve-budget-place";
+  const OWNER_KEY = "xolve-budget-owner", SETUP_KEY = "xolve-budget-setup", PLACE_KEY = "xolve-budget-place", NEWBOOK_KEY = "xolve-budget-newbook";
+  // Setting up another budget: the same steps as the first one, with the budgets they have left alone until the end.
+  let NB = null;   // { book } while those steps are on screen
   const readKey = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const asideKey = (who, k = KEY) => k + ":" + who;
   function claimBudget() {
@@ -196,14 +198,15 @@
   }
   // Set-up answers, kept as they're typed so nobody has to start the four steps again.
   function saveSetup() {
-    if (!ACCOUNT || S) return;
-    try { localStorage.setItem(SETUP_KEY, JSON.stringify({ ...START, tight: START.lines ? START.lines.tight : undefined })); } catch (e) { /* storage blocked */ }
+    if (!ACCOUNT || (S && !NB)) return;
+    const d = { ...START, tight: START.lines ? START.lines.tight : undefined };
+    try { if (NB) localStorage.setItem(NEWBOOK_KEY, JSON.stringify({ u: ACCOUNT.username, ...d })); else localStorage.setItem(SETUP_KEY, JSON.stringify(d)); } catch (e) { /* storage blocked */ }
   }
   function loadSetup() {
     Object.assign(START, START_NEW());
-    if (S) return;
+    if (S && !NB) return;
     try {
-      const d = JSON.parse(readKey(SETUP_KEY) || "null"); if (!d) return;
+      const d = JSON.parse(readKey(NB ? NEWBOOK_KEY : SETUP_KEY) || "null"); if (!d || (NB && d.u !== ACCOUNT.username)) return;
       Object.keys(START_NEW()).forEach((k) => { if (d[k] !== undefined) START[k] = d[k]; });
       if (START.lines && d.tight) START.lines.tight = d.tight;
       if (!(START.step >= 1 && START.step <= 4) || (START.step === 4 && !Array.isArray(START.lines))) START.step = 1;
@@ -214,7 +217,7 @@
   // The page they were on, so signing back in returns them to it.
   function savePlace() { if (ACCOUNT && S) try { localStorage.setItem(PLACE_KEY, JSON.stringify({ u: ACCOUNT.username, view })); } catch (e) { /* storage blocked */ } }
   function goBackToPlace() {
-    try { const d = JSON.parse(readKey(PLACE_KEY) || "null"); if (d && S && ACCOUNT && d.u === ACCOUNT.username && PAGES.some((x) => x[0] === d.view)) view = d.view; } catch (e) { /* storage blocked */ }
+    try { const d = JSON.parse(readKey(PLACE_KEY) || "null"); if (!d || !S || !ACCOUNT || d.u !== ACCOUNT.username) return; if (PAGES.some((x) => x[0] === d.view)) view = d.view; else if (d.view === "newbudget" && !S.demo && canAddBook()) beginNewBudget(); } catch (e) { /* storage blocked */ }
   }
   let SY = null;   // Backup and sync settings for this account on this device (see loadSync)
   const firstName = () => esc(String((ACCOUNT && (ACCOUNT.name || ACCOUNT.username)) || "").split(" ")[0]);
@@ -658,11 +661,11 @@
   }
 
   // How far along someone is: signed out, setting up, in their budget. Moving between these slides the page.
-  let stage = -1, lastBook = null;
+  let stage = -1, lastBook = null, lastAdded = null;
   const M = () => window.XMotion;
   function stageMove() {
-    const now = !ACCOUNT ? 0 : !S ? 1 : 2, was = stage; stage = now;
-    if (was >= 0 && was !== now && M()) { M().even(app); M().slide(app, now > was); }
+    const now = !ACCOUNT ? 0 : !S ? 1 : NB ? 3 : 2, was = stage; stage = now;
+    if (was >= 0 && was !== now && M()) { M().even(app); M().slide(app, now > was || (was === 3 && S && lastAdded === S.book)); }
   }
   function render() {
     paintModelBand();
@@ -671,10 +674,12 @@
     const hero = document.querySelector(".bh");
     const heroCta = document.getElementById("heroCta");
     if (heroCta) heroCta.hidden = !!ACCOUNT;
+    // Going anywhere else puts the new budget's steps aside; the answers are kept for next time.
+    if (NB && (!S || !ACCOUNT || view !== "newbudget" || S.book !== NB.book)) { NB = null; if (S && !PAGES.some((x) => x[0] === view)) view = "home"; }
     if (hero) hero.classList.toggle("bh--slim", !!(ACCOUNT && S));
-    document.documentElement.classList.toggle("has-bnav", !!(ACCOUNT && S));
+    document.documentElement.classList.toggle("has-bnav", !!(ACCOUNT && S && !NB));
     if (!ACCOUNT) { lastView = null; lastBook = null; renderGate(); return stageMove(); }
-    if (!S) { lastView = null; lastBook = null; renderStart(); return stageMove(); }
+    if (!S || NB) { lastView = null; lastBook = null; renderStart(); return stageMove(); }
     if (splitOf()) { const s1 = applySplit(thisMonth()); const s2 = month > thisMonth() && applySplit(month); if (s1 || s2) save(); }
     const bk = book();
     if (!PAGES.some((x) => x[0] === view)) view = "home";
@@ -1789,20 +1794,21 @@
     let body = "";
     if (START.step === 1) {
       body = `
-        <h2>Welcome, ${firstName().replace(/\.$/, "")}. Let's set up your budget</h2>
-        <p class="bmuted">Tell us what comes in, and we'll split it for you. A rough figure is fine; you can change everything later. Four short steps, about two minutes.</p>
-        <details class="bhelp bhelp--in"><summary>Never made a budget before? Read this first (20 seconds)</summary><p>A budget is a plan for your money, made <b>before</b> you spend it. You decide what's for food, what's for rent and what you're keeping. Then you check it before you buy things. That's all it is. You don't need to be good at maths; we do the sums.</p></details>
+        <h2>${NB ? "Let's set up your new budget" : `Welcome, ${firstName().replace(/\.$/, "")}. Let's set up your budget`}</h2>
+        <p class="bmuted">${NB ? "The same four short steps as your first one. Your other budgets stay exactly as they are." : "Tell us what comes in, and we'll split it for you. A rough figure is fine; you can change everything later. Four short steps, about two minutes."}</p>
+        ${NB ? "" : `<details class="bhelp bhelp--in"><summary>Never made a budget before? Read this first (20 seconds)</summary><p>A budget is a plan for your money, made <b>before</b> you spend it. You decide what's for food, what's for rent and what you're keeping. Then you check it before you buy things. That's all it is. You don't need to be good at maths; we do the sums.</p></details>`}
         <form class="bform" id="startForm" novalidate>
+          ${NB ? `<label class="bf">What's it called?<input name="n" maxlength="40" autocomplete="off" placeholder="e.g. My shop, Wedding, Side hustle" value="${esc(START.name)}"></label><p class="bbad" id="nameErr" role="alert" hidden></p>` : ""}
           <div class="bf">Who is this budget for?
-            <div class="bcards3">
-              ${[["personal", "Me and my household", "Salary, family, rent, school fees"], ["business", "My business", "Sales, stock, staff, shop rent"], ["both", "Both, kept apart", "Pay yourself from the business, properly"]].map(([v, t, s]) => `<label class="bopt"><input type="radio" name="who" value="${v}" ${START.who === v ? "checked" : ""}><span><b>${t}</b><small>${s}</small></span></label>`).join("")}
+            <div class="bcards3 ${NB ? "bcards3--2" : ""}">
+              ${[["personal", "Me and my household", NB ? "Home, family, a trip or an event" : "Salary, family, rent, school fees"], ["business", "My business", "Sales, stock, staff, shop rent"], ...(NB ? [] : [["both", "Both, kept apart", "Pay yourself from the business, properly"]])].map(([v, t, s]) => `<label class="bopt"><input type="radio" name="who" value="${v}" ${START.who === v ? "checked" : ""}><span><b>${t}</b><small>${s}</small></span></label>`).join("")}
             </div>
           </div>
-          <label class="bf bf--big">${START.who === "business" ? "Roughly how much comes into the business each month?" : "How much do you earn in a month?"}
-            <span class="bf__money"><select name="currency" aria-label="Currency">${Object.keys(SYM).map((k) => `<option value="${k}" ${k === c ? "selected" : ""}>${k} (${SYM[k]})</option>`).join("")}</select><input name="income" inputmode="decimal" placeholder="${sym}0" value="${esc(START.income)}" autocomplete="off"></span>
-            <small>${START.who === "both" ? "Your own pay. Set up the business's money after." : START.who === "business" ? "Everything customers pay you, before costs." : "All of it together: salary, business, side hustles."}</small>
+          <label class="bf bf--big">${START.who === "business" ? "Roughly how much comes into the business each month?" : NB ? "How much goes into this budget each month?" : "How much do you earn in a month?"}
+            <span class="bf__money"><select name="currency" aria-label="Currency" ${NB ? "disabled" : ""}>${(NB ? [c] : Object.keys(SYM)).map((k) => `<option value="${k}" ${k === c ? "selected" : ""}>${k} (${SYM[k]})</option>`).join("")}</select><input name="income" inputmode="decimal" placeholder="${sym}0" value="${esc(START.income)}" autocomplete="off"></span>
+            <small>${START.who === "both" ? "Your own pay. Set up the business's money after." : START.who === "business" ? "Everything customers pay you, before costs." : NB ? "Only the money for this one. What's in your other budgets stays there." : "All of it together: salary, business, side hustles."}</small>
           </label>
-          ${incomeHelp(START.who === "business")}
+          ${NB && START.who !== "business" ? "" : incomeHelp(START.who === "business")}
           <p class="bbad" id="incomeErr" hidden>Please put in roughly how much comes in each month, so we can split it for you.</p>
           <div class="bf">Is it about the same each month?
             <div class="bcards3 bcards3--2">
@@ -1810,12 +1816,12 @@
               <label class="bopt"><input type="radio" name="regular" value="0" ${START.regular === "0" ? "checked" : ""}><span><b>No, it changes</b><small>Put in a low month above, not your best one. We split money as it arrives</small></span></label>
             </div>
           </div>
-          <label class="bf">Money you have right now <small class="bopt__opt">(optional)</small>
+          <label class="bf">${NB ? "Money you already have for this" : "Money you have right now"} <small class="bopt__opt">(optional)</small>
             <input name="start" inputmode="decimal" placeholder="${sym}0" value="${esc(START.start)}">
-            <small>All your cash and bank accounts together.</small>
+            <small>${NB ? "Leave out anything your other budgets already count." : "All your cash and bank accounts together."}</small>
           </label>
-          <div class="bbtns"><button class="bbtn bbtn--neon bbtn--lg" type="submit">Next →</button></div>
-          <p class="bimp__start"><button class="blink" type="button" id="demo">Look at an example budget first</button> · Already have a budget in Excel, Word, a PDF or on paper? <button type="button" class="blink" id="startImport">Bring it in →</button></p>
+          <div class="bbtns">${NB ? '<button class="bbtn" type="button" data-nb-cancel>Cancel</button>' : ""}<button class="bbtn bbtn--neon bbtn--lg" type="submit">Next →</button></div>
+          <p class="bimp__start">${NB ? "" : `<button class="blink" type="button" id="demo">Look at an example budget first</button> · `}Already have a budget in Excel, Word, a PDF or on paper? <button type="button" class="blink" id="startImport">Bring it in →</button></p>
           <p class="bmuted bsmall">Your budget is saved on this device only: no bank login, and your figures are never sent to us. <a href="/budget/privacy/">Privacy notice</a></p>
         </form>`;
     } else if (START.step === 2) {
@@ -1845,30 +1851,53 @@
         <div class="bbtns bstart__go"><button class="bbtn" type="button" id="back">← Back</button><button class="bbtn bbtn--neon bbtn--lg" type="button" id="useSplit">Use this plan ✓</button></div>
         <p class="bsmall bmuted">Prefer to plan every line yourself? <button type="button" class="blink" id="detailed">Set it up line by line instead</button></p>`;
     }
-    app.innerHTML = `<div class="bbar bbar--setup"><span class="bbar__k">Setting up your budget</span><div class="bwho"><button type="button" class="bme" data-profile aria-label="Your profile and sign out">${avatar(34)}<span class="bme__n">${firstName()}</span><span class="bme__c" aria-hidden="true">▾</span></button></div></div>
+    app.innerHTML = `<div class="bbar bbar--setup"><span class="bbar__k">${NB ? "Setting up a new budget" : "Setting up your budget"}</span><div class="bwho">${NB ? '<button type="button" class="blink" data-nb-cancel>Back to my budgets</button>' : ""}<button type="button" class="bme" data-profile aria-label="Your profile and sign out">${avatar(34)}<span class="bme__n">${firstName()}</span><span class="bme__c" aria-hidden="true">▾</span></button></div></div>
       <div id="foundBackup">${foundBackupHtml()}</div>
       <section class="bstart ${START.step > 2 ? "bstart--wide" : ""}">${steps}<div class="bstart__b ${dir}">${body}</div></section>`;
 
     saveSetup();
     const finish = (s, why) => { S = s; save(); clearSetup(); hello("open", why ? { kind: why } : undefined); try { localStorage.setItem(HELLO_DAY_KEY, todayStr()); } catch (e2) { /* storage blocked */ } view = "home"; month = thisMonth(); };
     const base = () => ({ who: START.who, start: START.start, income: START.income, regular: START.regular === "1", currency: START.currency });
+    app.querySelectorAll("[data-nb-cancel]").forEach((x) => x.addEventListener("click", () => { dropNewBook(); view = "home"; render(); window.scrollTo({ top: app.offsetTop - 80 }); }));
+    // Another budget: add it beside the ones they have. `starter` puts in our usual categories.
+    const addBook = (starter) => {
+      const id = uid(), kd = START.who === "business" ? "business" : "personal";
+      S.books.push({ id, name: START.name, kind: kd });
+      if (starter) S.cats.push(...makeCats(id, kd));
+      S.expected[id] = num(START.income); S.regular[id] = START.regular === "1";
+      if (num(START.start) > 0) S.tx.push({ id: uid(), book: id, date: todayStr(), kind: "in", amt: num(START.start), acct: "Bank", note: "Starting balance", start: true });
+      S.book = lastAdded = id; dropNewBook(); view = "home"; month = thisMonth();
+      return id;
+    };
+    const added = () => toast(`✓ “${book().name}” is ready. Switch between your budgets at the top.`);
 
     if (START.step === 1) {
       const f = document.getElementById("startForm");
-      const keep = () => { START.income = f.income.value; START.start = f.start.value; START.regular = f.regular.value; START.currency = f.currency.value; saveSetup(); };
+      const keep = () => { START.income = f.income.value; START.start = f.start.value; START.regular = f.regular.value; START.currency = f.currency.value; if (f.n) START.name = f.n.value.trim(); saveSetup(); };
+      const nameOk = () => {
+        if (!NB) return true;
+        const msg = !START.name ? "Give it a name first." : S.books.some((b) => b.name.toLowerCase() === START.name.toLowerCase()) ? "You already have a budget with that name." : "";
+        const p = document.getElementById("nameErr"); p.textContent = msg; p.hidden = !msg; if (msg) f.n.focus();
+        return !msg;
+      };
       f.addEventListener("input", keep); f.addEventListener("change", keep);
-      f.querySelectorAll("input[name=who]").forEach((r) => r.addEventListener("change", () => { START.who = r.value; START.income = f.income.value; START.start = f.start.value; START.currency = f.currency.value; renderStart(); }));
+      f.querySelectorAll("input[name=who]").forEach((r) => r.addEventListener("change", () => { if ((START.who === "business") !== (r.value === "business")) { START.about = null; START.goals = {}; START.lines = null; } START.who = r.value; if (f.n) START.name = f.n.value.trim(); START.income = f.income.value; START.start = f.start.value; START.currency = f.currency.value; renderStart(); }));
       f.addEventListener("submit", (e) => {
         e.preventDefault();
         START.income = f.income.value; START.start = f.start.value; START.regular = f.regular.value; START.currency = f.currency.value;
+        if (f.n) START.name = f.n.value.trim();
+        if (!nameOk()) return;
         if (!(num(START.income) > 0)) { document.getElementById("incomeErr").hidden = false; f.income.focus(); return; }
+        // They've told us about themselves before: start from those answers.
+        if (NB && !START.about) { const old = S.books.find((b) => (b.kind === "business") === (START.who === "business") && S.split && S.split[b.id] && S.split[b.id].about); if (old) START.about = { ...S.split[old.id].about }; }
         START.step = 2; renderStart(); window.scrollTo({ top: app.offsetTop - 80 });
       });
       document.getElementById("startImport").addEventListener("click", () => {
         START.currency = f.currency.value; START.income = f.income.value; START.start = f.start.value; START.regular = f.regular.value;
+        if (NB) { START.name = f.n.value.trim(); if (!nameOk()) return; addBook(true); save(); view = "plan"; render(); openImport(); return; }
         finish(newState(base())); view = "plan"; render(); openImport();
       });
-      document.getElementById("demo").addEventListener("click", () => {
+      if (!NB) document.getElementById("demo").addEventListener("click", () => {
         S = demoState(f.currency.value); S.demo = true; save(); hello("open", { kind: "demo" });
         view = "home"; month = thisMonth(); render(); window.scrollTo({ top: app.offsetTop - 80 });
       });
@@ -1896,19 +1925,20 @@
       const split = app.querySelector("[data-splitter]");
       ["input", "change", "click"].forEach((t) => split.addEventListener(t, () => setTimeout(saveSetup, 0)));
       document.getElementById("back").addEventListener("click", () => { START.step = 3; renderStart(); });
-      document.getElementById("detailed").addEventListener("click", () => { finish(newState(base())); S.justSet = "detailed"; save(); render(); openTour(); });
+      document.getElementById("detailed").addEventListener("click", () => { if (NB) { addBook(true); S.justSet = "detailed"; save(); render(); window.scrollTo({ top: app.offsetTop - 80 }); return added(); } finish(newState(base())); S.justSet = "detailed"; save(); render(); openTour(); });
       document.getElementById("useSplit").addEventListener("click", () => {
         ed.finish();
-        const s = newState({ ...base(), noStarter: START.who !== "both" ? [START.who === "business" ? "b" : "p"] : ["p", "b"] });
-        S = s;
-        const first = S.books[0].id;
-        startSplit(first, START.lines, START.goals, withAbout(kind, START.about, c));
-        if (S.books.length > 1) startSplit("b", suggestSplit("business", {}, 0, { c, regular: false }), {}, aboutDefault("business", c));
+        const more = !!NB, A = { ...START };   // the answers, kept while the budget is made
+        if (!more) S = newState({ ...base(), noStarter: START.who !== "both" ? [START.who === "business" ? "b" : "p"] : ["p", "b"] });
+        const first = more ? addBook(false) : S.books[0].id;
+        startSplit(first, A.lines, A.goals, withAbout(kind, A.about, c));
+        if (!more && S.books.length > 1) startSplit("b", suggestSplit("business", {}, 0, { c, regular: false }), {}, aboutDefault("business", c));
         // Money they already have goes to their first savings line, once.
-        const keep = START.lines.find((l) => l.key === "emergency" || l.key === "buffer") || START.lines.find((l) => secOf(l) === "save");
-        if (keep && num(START.start) > 0) { const id = Object.keys(keep.cats)[0]; S.split[first].extra = { [thisMonth()]: { [id]: num(START.start) } }; }
+        const keep = A.lines.find((l) => l.key === "emergency" || l.key === "buffer") || A.lines.find((l) => secOf(l) === "save");
+        if (keep && num(A.start) > 0) { const id = Object.keys(keep.cats)[0]; S.split[first].extra = { [thisMonth()]: { [id]: num(A.start) } }; }
         applySplit(thisMonth(), first);
         S.justSet = "split";
+        if (more) { save(); render(); window.scrollTo({ top: app.offsetTop - 80 }); return added(); }
         finish(S);
         render(); openTour();
       });
@@ -5127,7 +5157,7 @@
       if (k === "back") return openBudgets();
       if (k === "ren") return openBudgets({ ren: id });
       if (k === "del") return openBudgets({ del: id });
-      if (k === "open") { S.book = id; save(); sheet.close(); render(); return toast(`${book().name} is open.`); }
+      if (k === "open") { S.book = id; if (NB) view = "home"; save(); sheet.close(); render(); return toast(`${book().name} is open.`); }
       if (k === "gone") { const n = (S.books.find((x) => x.id === id) || {}).name; removeBook(id); save(); render(); openBudgets(); toast(`“${n}” was deleted.`); }
     });
     const f = root.querySelector("[data-bk-form]");
@@ -5147,33 +5177,14 @@
     ["plans", "expected", "regular", "forecast", "split", "splitNo", "advice"].forEach((k) => { if (S[k]) delete S[k][id]; });
     if (S.book === id) S.book = S.books[0].id;
   }
+  // Another budget is set up the way the first one was: income, about you, goals, your split.
+  function beginNewBudget() { NB = { book: S.book }; view = "newbudget"; startShown = 0; loadSetup(); START.currency = cur(); if (START.who === "both") START.who = "personal"; }
+  function dropNewBook() { NB = null; try { localStorage.removeItem(NEWBOOK_KEY); } catch (e) { /* storage blocked */ } Object.assign(START, START_NEW()); }
   function openNewBudget() {
     if (!canAddBook()) return openBudgets();
-    at("newbudget", openNewBudget);
-    const sym = SYM[cur()] || "";
-    sheet.innerHTML = `<form class="sheet__in" id="bkNew" novalidate>${sheetTop("Add a budget")}
-      <label class="bf">What's it called?<input name="n" maxlength="40" autocomplete="off" placeholder="e.g. My shop, Wedding, Side hustle"></label>
-      <div class="bf">What's it for?<div class="bcards3 bcards3--2">
-        <label class="bopt"><input type="radio" name="kind" value="personal" checked><span><b>🏠 Personal</b><small>Home, family, a trip or an event</small></span></label>
-        <label class="bopt"><input type="radio" name="kind" value="business"><span><b>🏪 Business</b><small>A shop, a side hustle or a project that earns</small></span></label></div></div>
-      <label class="bf">How much comes in each month? <small>A rough figure is fine. You can leave it for later.</small><input name="inc" inputmode="decimal" placeholder="${sym}0"></label>
-      <label class="bcheck"><input type="checkbox" name="same"> <span>It's about the same every month, like a salary</span></label>
-      <p id="bkMsg" class="bsmall bbad" role="alert"></p>
-      <div class="bbtns"><button class="bbtn bbtn--neon" type="submit">Create this budget</button></div>
-    </form>`;
-    const f = document.getElementById("bkNew");
-    f.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const n = f.n.value.trim(), msg = document.getElementById("bkMsg");
-      if (!n) { msg.textContent = "Give it a name first."; f.n.focus(); return; }
-      if (S.books.some((b) => b.name.toLowerCase() === n.toLowerCase())) { msg.textContent = "You already have a budget with that name."; f.n.focus(); return; }
-      const id = uid(), kind = f.kind.value;
-      S.books.push({ id, name: n, kind }); S.cats.push(...makeCats(id, kind));
-      S.expected[id] = num(f.inc.value); S.regular[id] = f.same.checked; S.book = id;
-      save(); sheet.close(); month = thisMonth(); view = "home"; render(); window.scrollTo({ top: app.offsetTop - 80 });
-      toast(`✓ “${n}” is ready. Switch between your budgets at the top.`);
-    });
-    showSheet(); f.n.focus();
+    if (sheet.open) sheet.close();
+    beginNewBudget(); savePlace(); render(); window.scrollTo({ top: app.offsetTop - 80 });
+    const n = app.querySelector("#startForm [name=n]"); if (n && !n.value) n.focus({ preventScroll: true });
   }
 
   // ----- Your profile: photo, details, and everything account-related in one place -----
@@ -5550,7 +5561,34 @@
 
   // Installable app: offline support and an install button where the browser offers one.
   if ("serviceWorker" in navigator && !IS_DESKTOP && (location.protocol === "https:" || location.hostname === "localhost")) {
-    navigator.serviceWorker.register("/budget/sw.js", { scope: "/budget/" }).catch(() => { /* not critical */ });
+    navigator.serviceWorker.register("/budget/sw.js", { scope: "/budget/", updateViaCache: "none" }).then((reg) => {
+      const look = () => { if (!document.hidden) reg.update().catch(() => { /* offline */ }); };
+      document.addEventListener("visibilitychange", look); setInterval(look, 30 * 60e3);
+    }).catch(() => { /* not critical */ });
+    // A newer version has arrived while this page was open. Swap to it when nobody is in the middle of something;
+    // until then, offer it. Everything is saved as they go, so nothing is lost.
+    const had = !!navigator.serviceWorker.controller, AT = "xolve-budget-fresh";
+    let waiting = false;
+    const lately = () => { try { return Date.now() - Number(sessionStorage.getItem(AT) || 0) < 60e3; } catch (e) { return true; } };
+    const swap = () => { try { sessionStorage.setItem(AT, String(Date.now())); } catch (e) { /* storage blocked */ } if (S) savePlace(); location.reload(); };
+    const busy = () => !!document.querySelector("dialog[open], .bcoach") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") || !!(window.XolveCalc && XolveCalc.isOpen());
+    const fresh = () => {
+      if (waiting || lately()) return;
+      waiting = true;
+      const bar = document.createElement("div"); bar.className = "bfresh"; bar.setAttribute("role", "status");
+      bar.innerHTML = `<span>A fresher version of your planner is ready.</span><button type="button" class="bbtn bbtn--neon bbtn--sm">Refresh</button>`;
+      bar.querySelector("button").addEventListener("click", swap); document.body.appendChild(bar);
+      document.addEventListener("visibilitychange", () => { if (!busy()) swap(); });
+    };
+    // Only when this page's own files are behind the ones on the site.
+    const files = (html) => (html.match(/(?:js|css)\/[\w.-]+\?v=\d+/g) || []).sort().join();
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (had) fetch("/budget/", { cache: "no-store" }).then((x) => x.text()).then((t) => {
+        const mine = files([...document.querySelectorAll("script[src], link[href]")].map((el) => el.getAttribute("src") || el.getAttribute("href")).join(" "));
+        if (files(t) && files(t) !== mine) fresh();
+      }).catch(() => { /* offline */ });
+    });
+    navigator.serviceWorker.addEventListener("message", (e) => { if (e.data === "xolve-fresh") fresh(); });
   }
   let installPrompt = null;
   // "Start my free budget": bring the sign-up card into view, Google first.
@@ -5607,6 +5645,10 @@
 
   S = load();
   claimBudget();
+  // Refreshed for a newer version, or in the middle of a new budget's steps? Stay where they were.
+  if (S && ACCOUNT) try {
+    if (Date.now() - Number(sessionStorage.getItem("xolve-budget-fresh") || 0) < 15e3 || (JSON.parse(readKey(PLACE_KEY) || "null") || {}).view === "newbudget") goBackToPlace();
+  } catch (e) { /* storage blocked */ }
   SY = loadSync();
   const ready = window.XolvePricing ? window.XolvePricing.ready.catch(() => null) : Promise.resolve();
   if (ACCOUNT) refreshPlan();

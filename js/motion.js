@@ -49,7 +49,7 @@
         small.forEach((k, i) => { k.style.gridColumn = i === n - over ? `${c - over + 1} / span 2` : "span 2"; k._even = 1; });
       }
     }
-    if (fit > 1 && n > 1 && g.matches(SAME_HEIGHT)) {
+    if (n > 1 && g.matches(SAME_HEIGHT)) {
       const h = Math.max(...small.map((k) => k.getBoundingClientRect().height));
       small.forEach((k) => { k.style.minHeight = Math.ceil(h) + "px"; k._even = 1; });
     }

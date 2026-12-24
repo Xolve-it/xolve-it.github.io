@@ -1337,3 +1337,14 @@ input.bcat__amt:hover, input.bcat__amt:focus { border-color: var(--ink); backgro
 @media (max-width: 480px) {
   .bplan__list li { align-items: flex-start; flex-direction: column; gap: 10px; }
 }
+
+/* set-up steps: the buttons share the row equally, so both sides match */
+.bstart .bform > .bbtns, .bstart .bstart__go, .bsplitx > .bbtns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+.bstart .bform > .bbtns .bbtn, .bstart .bstart__go .bbtn, .bsplitx > .bbtns .bbtn { width: 100%; justify-content: center; text-align: center; min-height: 52px; }
+.bstart .bimp__start { text-align: center; }
+/* a newer version is waiting */
+.bfresh { position: fixed; z-index: 90; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 32px); padding: 10px 10px 10px 18px; border-radius: 14px; background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); animation: bfresh .35s cubic-bezier(.22, .8, .3, 1); }
+.has-bnav .bfresh { bottom: calc(92px + env(safe-area-inset-bottom)); }
+@keyframes bfresh { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .bfresh { animation: none; } }
+@media print { .bfresh { display: none; } }

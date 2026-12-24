@@ -3,18 +3,18 @@
    Styles, scripts, fonts and icons: saved copy first, refreshed in the background.
    The budget itself lives in localStorage and is never touched here.
    Bump VERSION whenever budget/index.html changes its ?v= numbers. */
-const VERSION = "xolve-budget-42";
+const VERSION = "xolve-budget-43";
 const PRECACHE = [
   "/budget/",
   "/budget/manifest.webmanifest",
   "/css/style.css",
   "/css/nav.css?v=2",
   "/js/nav.js?v=2",
-  "/js/motion.js?v=1",
-  "/css/budget.css?v=29",
+  "/js/motion.js?v=2",
+  "/css/budget.css?v=30",
   "/js/xcalc.js?v=1",
   "/js/xcards.js?v=3",
-  "/js/budget.js?v=38",
+  "/js/budget.js?v=39",
   "/js/pricing.js?v=8",
   "/js/xai.js?v=2",
   "/css/xai.css?v=1",
@@ -24,7 +24,7 @@ const PRECACHE = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -32,6 +32,11 @@ self.addEventListener("activate", (e) => {
     .then((keys) => Promise.all(keys.filter((k) => k.startsWith("xolve-budget-") && k !== VERSION).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+
+// The saved copy of a file turned out to be old: let open pages know, so they can offer the newer one.
+const tag = (r) => (r.headers.get("etag") || "").replace(/^W\//, "");
+const changed = (a, b) => !!tag(a) && !!tag(b) && tag(a) !== tag(b);
+const tell = () => self.clients.matchAll().then((all) => all.forEach((c) => c.postMessage("xolve-fresh")));
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
@@ -50,7 +55,7 @@ self.addEventListener("fetch", (e) => {
 
   e.respondWith(caches.open(VERSION).then(async (cache) => {
     const hit = await cache.match(req);
-    const fresh = fetch(req).then((res) => { if (res.ok || res.type === "opaque") cache.put(req, res.clone()); return res; }).catch(() => hit);
+    const fresh = fetch(req).then((res) => { if (res.ok || res.type === "opaque") { cache.put(req, res.clone()); if (hit && changed(hit, res)) tell(); } return res; }).catch(() => hit);
     return hit || fresh;
   }));
 });
