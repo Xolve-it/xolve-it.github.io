@@ -84,9 +84,10 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const wide = w > 860;
-    const markH = wide ? Math.min(h * 0.64, w * 0.4) : Math.min(h * 0.3, w * 0.55);
+    const xm = root.classList.contains("xm-on"); // at Christmas the garland hangs above the mark (js/xmas.js)
+    const markH = (wide ? Math.min(h * 0.64, w * 0.4) : Math.min(h * 0.3, w * 0.55)) * (xm ? (wide ? 0.82 : 0.56) : 1);
     const cx = wide ? w * 0.73 : w * 0.5;
-    const cy = wide ? h * 0.47 : h * 0.25;
+    const cy = wide ? h * (xm ? 0.58 : 0.47) : xm ? 301 : h * 0.25;
     const { pts, mw, mh, gap } = sampleMark(markH);
     const ox = cx - mw / 2, oy = cy - mh / 2;
     const size = Math.max(1.4, Math.min(2.4, gap * 0.38));
@@ -227,6 +228,7 @@
   document.addEventListener("pointerleave", () => (ptr.on = false));
 
   build();
+  window.addEventListener("xm:change", build);
   if ("ResizeObserver" in window) {
     let lastW = w, lastH = h;
     new ResizeObserver(() => {
