@@ -651,11 +651,19 @@
     const at = (r) => { ink.style.transform = `translate(${r.l}px, ${r.t + r.h - 3}px)`; ink.style.width = r.w + "px"; };
     const to = { l: on.offsetLeft, t: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight };
     nav.classList.add("has-ink"); nav.appendChild(ink);
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!ink.isConnected) return ro.disconnect(); if (on.offsetLeft !== to.l || on.offsetTop !== to.t || on.offsetWidth !== to.w) { ink.classList.remove("is-moving"); Object.assign(to, { l: on.offsetLeft, t: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight }); at(to); } }); ro.observe(nav); }
     if (moved && from && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       at(from); ink.getBoundingClientRect(); ink.classList.add("is-moving"); at(to);
     } else at(to);
   }
 
+  // How far along someone is: signed out, setting up, in their budget. Moving between these slides the page.
+  let stage = -1, lastBook = null;
+  const M = () => window.XMotion;
+  function stageMove() {
+    const now = !ACCOUNT ? 0 : !S ? 1 : 2, was = stage; stage = now;
+    if (was >= 0 && was !== now && M()) { M().even(app); M().slide(app, now > was); }
+  }
   function render() {
     paintModelBand();
     app.classList.toggle("is-plus", isMember());
@@ -665,13 +673,16 @@
     if (heroCta) heroCta.hidden = !!ACCOUNT;
     if (hero) hero.classList.toggle("bh--slim", !!(ACCOUNT && S));
     document.documentElement.classList.toggle("has-bnav", !!(ACCOUNT && S));
-    if (!ACCOUNT) return renderGate();
-    if (!S) return renderStart();
+    if (!ACCOUNT) { lastView = null; lastBook = null; renderGate(); return stageMove(); }
+    if (!S) { lastView = null; lastBook = null; renderStart(); return stageMove(); }
     if (splitOf()) { const s1 = applySplit(thisMonth()); const s2 = month > thisMonth() && applySplit(month); if (s1 || s2) save(); }
     const bk = book();
     if (!PAGES.some((x) => x[0] === view)) view = "home";
     const isNowM = month === thisMonth();
     const tab = ([k, ic, label]) => `<button class="btab ${view === k ? "is-on" : ""}" data-view="${k}" ${view === k ? 'aria-current="page"' : ""}><span class="btab__i" aria-hidden="true">${ic}</span>${esc(label)}</button>`;
+    // Same page, same month, same budget: whatever stays on it glides to its new place.
+    const oldBody = document.getElementById("viewBody");
+    const was = M() && oldBody && lastView === view && lastMonth === month && lastBook === S.book ? M().before(oldBody) : null;
     // Where the tab underline was before this render, so it can glide to the new tab
     const oldTab = (() => { const t = app.querySelector(".btabs .btab.is-on"); return t && t.offsetWidth ? { l: t.offsetLeft, t: t.offsetTop, w: t.offsetWidth, h: t.offsetHeight } : null; })();
     const nb = (attr, ic, label, on) => `<button type="button" ${attr} class="${on ? "is-on" : ""}" ${on ? 'aria-current="page"' : ""}><span aria-hidden="true">${ic}</span>${label}</button>`;
@@ -700,20 +711,24 @@
     const order = (k) => PAGES.findIndex((x) => x[0] === k);
     const viewChanged = lastView !== null && lastView !== view;
     const monthChanged = !viewChanged && lastMonth !== null && lastMonth !== month;
-    const dir = viewChanged ? (order(view) >= order(lastView) ? "next" : "prev") : monthChanged ? (month > lastMonth ? "next" : "prev") : "";
+    const bookAt = (id) => S.books.findIndex((b) => b.id === id);
+    const bookChanged = lastBook !== null && lastBook !== S.book;
+    const dir = viewChanged ? (order(view) >= order(lastView) ? "next" : "prev") : monthChanged ? (month > lastMonth ? "next" : "prev") : bookChanged ? (bookAt(S.book) >= bookAt(lastBook) ? "next" : "prev") : "";
     const firstPaint = lastView === null;
     if (lastView !== view) savePlace();
-    lastView = view; lastMonth = month;
+    lastView = view; lastMonth = month; lastBook = S.book;
     if (dir && !(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) {
       const vh = document.getElementById("viewHead");
-      const els = viewChanged ? [vh, body] : [body];
+      const els = viewChanged || bookChanged ? [vh, body] : [body];
       els.forEach((el) => { if (el) el.classList.add("bview-in", "bview-" + dir); });
       clearTimeout(viewInTimer);
       viewInTimer = setTimeout(() => { [vh, body].forEach((el) => { if (el) el.classList.remove("bview-in", "bview-next", "bview-prev"); }); }, 900);
     }
     glideTabInk(oldTab, viewChanged);
     ({ home: viewHome, plan: viewPlan, track: viewTrack, pots: viewPots, insights: viewInsights, advice: viewAdvice, calc: viewCalc, cashflow: viewCashflow, forecast: viewForecast, settings: viewSettings }[view] || viewPlan)(body);
+    if (M()) { if (was) M().after(was, body); else M().even(body); }
     if ((viewChanged || monthChanged || firstPaint) && window.XCards) XCards.scan(body);
+    stageMove();
   }
 
   // ----- Account first -----
@@ -1391,7 +1406,7 @@
       let at = -1; lines.forEach((x, i) => { if (secOf(x) === l.sec) at = i; });
       lines.splice(at < 0 ? lines.length : at + 1, 0, l);
       touched.add(l.id); balanceSplit(lines, touched); draw();
-      const li = box.querySelector(`[data-line="${l.id}"]`); if (li) { li.classList.add("is-new"); li.scrollIntoView({ block: "center" }); }
+      const li = box.querySelector(`[data-line="${l.id}"]`); if (li) { li.classList.add("is-new"); li.scrollIntoView({ behavior: "smooth", block: "center" }); }
     };
     box.addEventListener("input", (e) => {
       if (!e.target.matches("[data-slide]")) return;
@@ -1476,6 +1491,7 @@
     const chosen = {};
     (Object.entries(o.goals || {})).forEach(([k, g]) => { if (g && g.way) chosen[k] = g.way; });
     root._ways = chosen;
+    const flipGoals = (f) => { const g = root.querySelector(".bgoals"); if (M() && g) M().flip(g, f); else f(); };
     const paint = () => {
       const goals = readGoals(root), keys = Object.keys(goals).filter((k) => k !== "track");
       const wayOf = (k) => { const ws = goalWays(k, goals[k], x); return ws.find((w) => w.id === (chosen[k] || defaultWay(ws, x, keys.length))) || ws[1]; };
@@ -1505,10 +1521,11 @@
       const t = e.target;
       if (t.name === "goal") {
         const off = (cb) => { cb.checked = false; cb.closest(".bgoal").classList.remove("is-on"); };
-        if (t.checked) root.querySelectorAll("input[name=goal]:checked").forEach((q) => { if (q !== t && (t.value === "track" || q.value === "track")) off(q); });
         const card = t.closest(".bgoal");
-        card.classList.toggle("is-on", t.checked);
-        paint();
+        flipGoals(() => {
+          if (t.checked) root.querySelectorAll("input[name=goal]:checked").forEach((q) => { if (q !== t && (t.value === "track" || q.value === "track")) off(q); });
+          card.classList.toggle("is-on", t.checked); paint();
+        });
       } else if (/^way-/.test(t.name || "")) { chosen[t.name.slice(4)] = t.value; paint(); const again = root.querySelector(`input[name="${t.name}"][value="${t.value}"]`); if (again) again.focus({ preventScroll: true }); }
       else if (t.closest(".bgoal__more")) paint();
     });
@@ -1516,11 +1533,10 @@
     // A safe start: something for surprises (business: pay yourself, tax and a buffer), at the gentle pace.
     root.querySelector("[data-pickme]").addEventListener("click", () => {
       const want = o.kind === "business" ? ["owner", "tax", "buffer"] : ["emergency"];
-      root.querySelectorAll("input[name=goal]").forEach((q) => {
+      flipGoals(() => { root.querySelectorAll("input[name=goal]").forEach((q) => {
         if (q.value === "track") q.checked = false; else if (want.includes(q.value)) { q.checked = true; chosen[q.value] = "c"; }
         q.closest(".bgoal").classList.toggle("is-on", q.checked);
-      });
-      paint();
+      }); paint(); });
       const first = root.querySelector(`.bgoal[data-goal="${want[0]}"]`);
       first.scrollIntoView({ behavior: "smooth", block: "center" });
       toast(o.kind === "business" ? "Picked: your pay, tax and a cash buffer, at a gentle pace." : "Picked: an emergency fund, at a gentle pace. It comes before every other goal.");
@@ -1727,9 +1743,9 @@
   }
   // Home: "Your first steps" for new budgets. One thing at a time, ticked off as they go.
   function startSteps(r) {
-    if (S.demo || S.stepsHidden) return "";
+    if (S.demo) return "";
     const outs = bookTx().filter((t) => t.kind === "out");
-    if (new Set(outs.map((t) => t.date.slice(0, 7))).size > 1) return ""; // already in the habit
+    const settled = new Set(outs.map((t) => t.date.slice(0, 7))).size > 1; // recorded in more than one month: already in the habit
     const days = new Set(outs.map((t) => t.date)).size;
     const simple = !!splitOf();
     const steps = [
@@ -1741,13 +1757,17 @@
       [!!S.backupAt || syncOn(), "Keep a copy safe", "Turn on Backup and sync, so a lost phone or a cleared browser doesn't take your budget with it. It's free.", "sync", "Turn it on"],
     ];
     const doneN = steps.filter((x) => x[0]).length;
-    if (doneN === steps.length) return `<section class="bpath bpath--done" aria-label="Your first steps"><p><b>🎉 You've got the hang of it.</b> Keep recording, and look at your plan once a week.</p><button type="button" class="bbtn bbtn--sm bbtn--ink" data-steps-x>Hide this</button></section>`;
+    const all = doneN === steps.length;
+    if (all && settled) return "";
+    // Folding it leaves the heading in place, so it's always one tap away. Once settled in, it starts folded.
+    const shut = S.stepsHidden === undefined ? settled : !!S.stepsHidden;
     const next = steps.findIndex((x) => !x[0]);
-    return `<section class="bpath" aria-label="Your first steps">
-      <div class="bpath__h"><div><h3>Your first steps</h3><small>${doneN} of ${steps.length} done</small></div><button type="button" class="bnew__x" data-steps-x aria-label="Hide these steps">×</button></div>
+    return `<section class="bpath ${shut ? "is-shut" : ""} ${all ? "is-all" : ""}" aria-label="Your first steps">
+      <div class="bpath__h"><div><h3>Your first steps</h3><small>${doneN} of ${steps.length} done</small></div><button type="button" class="bpath__t" data-steps-x aria-expanded="${!shut}" aria-controls="stepsBody"><span>${shut ? "Show" : "Hide"}</span><i aria-hidden="true"></i></button></div>
       <div class="bpath__bar" aria-hidden="true"><i style="width:${(doneN / steps.length) * 100}%"></i></div>
+      <div class="bpath__body" id="stepsBody" ${shut ? "inert" : ""}><div>${all ? "<p class=\"bpath__ok\"><b>🎉 You've got the hang of it.</b> Keep recording, and look at your plan once a week.</p>" : ""}
       <ol>${steps.map(([done, t, s, act, btn], i) => `<li class="${done ? "is-done" : i === next ? "is-next" : ""}"><span class="bpath__n" aria-hidden="true">${done ? "✓" : i + 1}</span><div><b>${t}${done ? '<span class="sr-only"> (done)</span>' : ""}</b>${i === next ? `<p>${s}</p><button type="button" class="bbtn bbtn--neon" data-do="${act}">${btn} →</button>` : i === 1 && done && simple ? "<small>Done for you</small>" : ""}</div></li>`).join("")}</ol>
-      <p class="bpath__f">New to budgeting? <button type="button" class="blink" data-guidebook="top">Open the beginner's guide</button></p>
+      <p class="bpath__f">New to budgeting? <button type="button" class="blink" data-guidebook="top">Open the beginner's guide</button></p></div></div>
     </section>`;
   }
 
@@ -2716,7 +2736,7 @@
     sheet.querySelector("[data-ci-add]").addEventListener("click", () => { sheet.close(); openAdd(null, { kind: "in" }); });
     sheet.querySelector("[data-ci-settings]").addEventListener("click", () => {
       sheet.close(); view = "settings"; render();
-      const f = document.querySelector('#setMain [name="expected"]'); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); f.select(); }
+      const f = document.querySelector('#setMain [name="expected"]'); if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); f.focus({ preventScroll: true }); f.select(); }
     });
     sheet.querySelectorAll("[data-ci-edit]").forEach((b) => b.addEventListener("click", () => { sheet.close(); openAdd(S.tx.find((x) => x.id === b.dataset.ciEdit)); }));
     sheet.querySelectorAll("[data-ci-del]").forEach((b) => b.addEventListener("click", () => {
@@ -5269,6 +5289,7 @@
       if (!el.isConnected) return;
       timers.forEach(clearTimeout);
       window.removeEventListener("resize", place); window.removeEventListener("scroll", place, true); document.removeEventListener("keydown", onKey, true);
+      if (M()) M().away(el);
       el.remove(); coachStop = null;
       if (done && onDone) onDone();
       else if (from && from.isConnected) from.focus({ preventScroll: true });
@@ -5411,7 +5432,7 @@
     sheet.querySelector('[data-g="tour"]').addEventListener("click", () => { sheet.close(); openTour(); });
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
-    if (at === "words") sheet.querySelector("#gWords").scrollIntoView();
+    if (at === "words") sheet.querySelector("#gWords").scrollIntoView({ behavior: "smooth" });
   }
 
   function openTour() {
@@ -5460,7 +5481,12 @@
     if (b.hasAttribute("data-split-setup")) { openSplitSetup(); return; }
     if (b.hasAttribute("data-split-no")) { S.splitNo = { ...(S.splitNo || {}), [S.book]: 1 }; save(); render(); toast("No problem. You can switch on the split any time from Plan or Settings."); return; }
     if (b.hasAttribute("data-fresh")) { startFresh(); return; }
-    if (b.hasAttribute("data-steps-x")) { S.stepsHidden = 1; save(); render(); return; }
+    if (b.hasAttribute("data-steps-x")) {
+      const p = b.closest(".bpath"), shut = !p.classList.contains("is-shut");
+      p.classList.toggle("is-shut", shut); p.querySelector(".bpath__body").inert = shut;
+      b.setAttribute("aria-expanded", String(!shut)); b.firstElementChild.textContent = shut ? "Show" : "Hide";
+      S.stepsHidden = shut ? 1 : 0; save(); return;
+    }
     if (b.hasAttribute("data-demo-end")) {
       if (!confirm("Clear the example figures and set up your own budget?")) return;
       try { localStorage.removeItem(KEY); } catch (e2) { /* blocked */ }

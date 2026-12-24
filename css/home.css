@@ -62,7 +62,7 @@
   font-size: clamp(17px, 1.6vw, 20px); color: #C9CDD2; max-width: 33em; margin-top: 28px;
   opacity: 0; animation: hx-rise .9s .7s cubic-bezier(.2, .7, .1, 1) forwards;
 }
-.hx__ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; opacity: 0; animation: hx-rise .9s .85s cubic-bezier(.2, .7, .1, 1) forwards; }
+.hx__ctas { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; justify-content: start; width: max-content; max-width: 100%; gap: 14px; margin-top: 34px; opacity: 0; animation: hx-rise .9s .85s cubic-bezier(.2, .7, .1, 1) forwards; }
 .hx__scroll {
   position: absolute; z-index: 1; left: 50%; bottom: 26px; transform: translateX(-50%);
   display: grid; justify-items: center; gap: 10px;
@@ -395,7 +395,10 @@
 /* contact: briefs grouped Fin / Tech */
 .contact__briefs { margin-top: 34px; display: grid; gap: 12px; }
 .contact__group { display: flex; align-items: center; gap: 10px; color: var(--muted-dark); font-weight: 700; font-size: 14px; margin-top: 6px; }
-.contact__briefs .contact__ctas { margin-top: 0; }
+.contact__briefs .contact__ctas { margin-top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.contact__briefs .contact__ctas .btn { width: 100%; padding-inline: 8px; font-size: 15px; justify-content: center; text-align: center; white-space: nowrap; }
+.contact__briefs .contact__ctas .btn span { display: none; }
+@media (max-width: 600px), (min-width: 861px) and (max-width: 1100px) { .contact__briefs .contact__ctas { grid-template-columns: minmax(0, 1fr); } }
 
 /* footer columns */
 .foot__cols { display: grid; grid-template-columns: repeat(4, auto); gap: 24px 56px; }

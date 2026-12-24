@@ -3,17 +3,18 @@
    Styles, scripts, fonts and icons: saved copy first, refreshed in the background.
    The budget itself lives in localStorage and is never touched here.
    Bump VERSION whenever budget/index.html changes its ?v= numbers. */
-const VERSION = "xolve-budget-41";
+const VERSION = "xolve-budget-42";
 const PRECACHE = [
   "/budget/",
   "/budget/manifest.webmanifest",
   "/css/style.css",
-  "/css/nav.css?v=1",
-  "/js/nav.js?v=1",
-  "/css/budget.css?v=28",
+  "/css/nav.css?v=2",
+  "/js/nav.js?v=2",
+  "/js/motion.js?v=1",
+  "/css/budget.css?v=29",
   "/js/xcalc.js?v=1",
   "/js/xcards.js?v=3",
-  "/js/budget.js?v=37",
+  "/js/budget.js?v=38",
   "/js/pricing.js?v=8",
   "/js/xai.js?v=2",
   "/css/xai.css?v=1",

@@ -346,6 +346,7 @@
     document.getElementById("signOut").addEventListener("click", () => signOut("You have signed out."));
   }
 
+  let lastPage = "";
   function route() {
     if (!S.d) return;
     const [view, ...rest] = location.hash.slice(1).split("/");
@@ -358,6 +359,11 @@
     if (fn === home && view !== "home") history.replaceState(null, "", "#home");
     try { fn(id); } catch (e) { console.error(e); shell(view, `<p class="err">This page could not be shown: ${esc(e.message)}</p>`); }
     window.scrollTo(0, 0);
+    // The new page slides in the way you're going: further down the menu, or into a record, from the right.
+    const at = (h) => { const v = h.split("/")[0], i = NAV.findIndex((n) => n[0] === v || n[0] === v + "s"); return i * 10 + (h.includes("/") ? 1 : 0); };
+    const page = location.hash.slice(1), main = document.getElementById("main");
+    if (window.XMotion && main && lastPage && lastPage !== page) XMotion.slide(main, at(page) >= at(lastPage));
+    lastPage = page;
   }
   window.addEventListener("hashchange", route);
 

@@ -1,6 +1,15 @@
 /* Xolve toolbar (css/nav.css): the phone menu, on every page.
    Loaded in the <head>, so everything here listens on the document. */
 (() => {
+  // Which way are we going? Back, or up to the page this one belongs to, slides the other way (css/nav.css).
+  const back = (e) => {
+    const n = window.navigation, act = e.activation || (n && n.activation); if (!e.viewTransition || !act || !act.entry) return;
+    const a = act.from && act.from.url && new URL(act.from.url).pathname, b = new URL(act.entry.url || location.href).pathname;
+    const isBack = act.navigationType === "traverse" ? !!act.from && act.entry.index < act.from.index : !!a && a !== b && a.startsWith(b);
+    if (isBack && e.viewTransition.types) e.viewTransition.types.add("back");
+  };
+  window.addEventListener("pageswap", back); window.addEventListener("pagereveal", back);
+
   const inApp = !!window.__TAURI__ || location.protocol === "tauri:" || location.hostname === "tauri.localhost";
   if (inApp) {
     // The Windows and Mac apps carry the budget and invoice pages: keep the plain header there.

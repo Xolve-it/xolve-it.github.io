@@ -145,7 +145,11 @@
   }
 
   // ---------- pages ----------
-  function go(v, id) { view = v; openId = id || ""; render(); window.scrollTo({ top: hero.hidden ? 0 : app.offsetTop - 80 }); }
+  const DEPTH = { home: 0, one: 1, settings: 1, edit: 2 };
+  function go(v, id) {
+    const from = view; view = v; openId = id || ""; render();
+    if (window.XMotion) { XMotion.even(app); if (from !== view) XMotion.slide(app, (DEPTH[view] || 0) >= (DEPTH[from] || 0)); }
+    window.scrollTo({ top: hero.hidden ? 0 : app.offsetTop - 80 }); }
   const btn = (act, label, cls = "", more = "") => `<button type="button" class="bbtn ${cls}" data-do="${act}" ${more}>${label}</button>`;
 
   function render() {

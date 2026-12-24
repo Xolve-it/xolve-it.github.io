@@ -174,7 +174,7 @@
 .bmodel li { margin: 4px 0; }
 
 /* onboarding */
-.bstart { max-width: 760px; }
+.bstart { max-width: 760px; margin-inline: auto; }
 .bbar--setup { margin-bottom: 18px; min-height: 44px; }
 #foundBackup:not(:empty) { margin-bottom: 18px; max-width: 760px; }
 .bstart h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.03em; margin: 0 0 6px; }
@@ -375,7 +375,8 @@
 @media print { .bplus__cards, #applyAdvice { display: none; } }
 
 /* Calculators */
-.bcalcs { align-items: start; }
+.bcalc { display: flex; flex-direction: column; }
+.bcalc .bform--2 { flex: 1; align-content: start; }
 .bcalc .bform--2 { margin: 10px 0 4px; }
 .bcalc__out { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); display: grid; gap: 8px; }
 .bcalc__rows { margin: 0; display: grid; gap: 4px; }
@@ -554,7 +555,7 @@
 .bjump span { font-weight: 700; color: var(--muted); font-size: 14.5px; }
 .bjump a { padding: 6px 12px; border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14.5px; }
 .bjump a:hover { background: var(--rule); }
-.bset { display: grid; gap: 18px; max-width: 860px; }
+.bset { display: grid; gap: 18px; }
 .bset__card { padding: 22px 24px; }
 .bset__card h3 { font-size: 21px; scroll-margin-top: calc(var(--header-h) + 70px); }
 .bset__acct { scroll-margin-top: calc(var(--header-h) + 70px); }
@@ -1007,7 +1008,7 @@ body:has(#viewBody) { overflow-x: clip; }
 .bstart .bbtns { margin-top: 6px; }
 
 /* goals */
-.bgoals { display: grid; gap: 10px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin: 4px 0 16px; }
+.bgoals { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); grid-auto-flow: dense; margin: 4px 0 16px; }
 .bgoal { border: 2px solid var(--rule); border-radius: var(--radius); background: var(--paper); transition: border-color .15s, background .15s; }
 .bgoal.is-on { border-color: var(--ink); background: #F5FFF9; }
 .bgoal__pick { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; cursor: pointer; position: relative; }
@@ -1123,6 +1124,7 @@ body:has(#viewBody) { overflow-x: clip; }
 .bsplitx .bf { display: block; }
 .bsplitx .bgoal__f { display: grid; }
 
+/* A goal opens on a full row of its own, right under the row it was in; the rest close up around it. */
 .bgoal.is-on:has(.bways) { grid-column: 1 / -1; }
 .bways { display: none; padding: 0 16px 16px; }
 .bgoal.is-on .bways { display: block; }
@@ -1232,8 +1234,16 @@ input.bcat__amt:hover, input.bcat__amt:focus { border-color: var(--ink); backgro
 .bpath li:not(.is-next) b { color: var(--muted); }
 .bpath li.is-next .bpath__n { background: var(--ink); color: var(--paper); }
 .bpath__f { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
-.bpath--done { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
-.bpath--done p { margin: 0; }
+.bpath__h { align-items: center; gap: 12px; }
+.bpath__t { flex: none; display: inline-flex; align-items: center; gap: 9px; font: inherit; font-weight: 700; font-size: 14.5px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }
+.bpath__t:hover { border-color: var(--ink); }
+.bpath__t:focus-visible { outline: 3px solid var(--neon); outline-offset: 2px; }
+.bpath__t i { width: 9px; height: 9px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: translateY(3px) rotate(-135deg); transition: transform .3s cubic-bezier(.22, .8, .3, 1); }
+.bpath.is-shut .bpath__t i { transform: translateY(-2px) rotate(45deg); }
+.bpath__body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .34s cubic-bezier(.22, .8, .3, 1), opacity .26s ease; }
+.bpath__body > div { min-height: 0; overflow: hidden; }
+.bpath.is-shut .bpath__body { grid-template-rows: 0fr; opacity: 0; }
+.bpath__ok { margin: 10px 0 4px; }
 
 .bpage__show { margin: 4px 8px 8px 0; }
 .bhelp--in { margin: 4px 0 14px; }
@@ -1269,7 +1279,7 @@ input.bcat__amt:hover, input.bcat__amt:focus { border-color: var(--ink); backgro
 @media (prefers-reduced-motion: reduce) {
   .bgo-next, .bgo-prev, .bcoach__card.is-next, .bcoach__card.is-prev,
   #viewBody:is(.bview-next, .bview-prev) :is(.btask, .bthree > button, .bstat, .bcard2, .bgrp, .btool, .bperk), #viewHead:is(.bview-next, .bview-prev), #viewBody:is(.bview-next, .bview-prev) > * { animation: none; }
-  .bcoach__hole, .bpath__bar i { transition: none; }
+  .bcoach__hole, .bpath__bar i, .bpath__body, .bpath__t i { transition: none; }
 }
 
 /* ---------- "← Back" in pop-ups that were opened from another one ---------- */

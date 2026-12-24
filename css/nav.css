@@ -75,9 +75,11 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     flex-direction: column; gap: 0; margin: 0; padding: 8px 16px 16px;
     max-height: calc(100vh - var(--header-h)); max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain;
     background: #0A0A0A; border-bottom: 1px solid rgba(255, 255, 255, .1);
-    display: none;
+    display: none; opacity: 0; translate: 0 -12px;
+    transition: opacity .2s ease, translate .26s cubic-bezier(.22, .8, .3, 1), display .26s allow-discrete;
   }
-  .top__nav.is-open { display: flex; }
+  .top__nav.is-open { display: flex; opacity: 1; translate: 0 0; }
+  @starting-style { .top__nav.is-open { opacity: 0; translate: 0 -12px; } }
   .top__nav a { padding: 14px 8px; font-size: 17px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
   .top__sep { width: auto; height: 1px; margin: 10px 0 0; align-self: stretch; flex: none; }
   .top__nav a.top__vyx { font-size: 15px; padding-top: 16px; border-bottom: 0; }
@@ -94,3 +96,29 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .is-app .top .crumb__title { padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, .2); font-size: 15px; }
 
 @media print { .top, .crumb { display: none !important; } }
+
+/* ---------- moving between pages: the new page slides in from the right, and from the left when going back ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .top { view-transition-name: xolve-bar; }
+  ::view-transition-old(root) { animation: xv-out .2s ease-in both; }
+  ::view-transition-new(root) { animation: xv-in .34s cubic-bezier(.22, .8, .3, 1) both; }
+  html:active-view-transition-type(back)::view-transition-old(root) { animation-name: xv-out-back; }
+  html:active-view-transition-type(back)::view-transition-new(root) { animation-name: xv-in-back; }
+}
+@keyframes xv-in { from { opacity: 0; transform: translateX(48px); } }
+@keyframes xv-out { to { opacity: 0; transform: translateX(-32px); } }
+@keyframes xv-in-back { from { opacity: 0; transform: translateX(-48px); } }
+@keyframes xv-out-back { to { opacity: 0; transform: translateX(32px); } }
+
+/* ---------- questions and "more" boxes open and fold ---------- */
+@supports (selector(::details-content)) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .26s cubic-bezier(.22, .8, .3, 1), opacity .2s ease, content-visibility .26s allow-discrete; }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .top__nav { transition: none !important; } }
+
+/* a row of buttons that js/motion.js keeps even */
+.evenrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }

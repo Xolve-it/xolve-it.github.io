@@ -101,3 +101,5 @@
   .gf__title { gap: 10px; }
   .flag--lg { width: 32px; height: 24px; }
 }
+
+@media (max-width: 640px) { .tabs .tab { flex: 1 1 0; justify-content: center; text-align: center; } }
