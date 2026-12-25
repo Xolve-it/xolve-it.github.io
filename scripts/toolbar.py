@@ -49,7 +49,7 @@ def toolbar(page):
     links = "\n".join(
         f'      <a href="{here(href)}"{" aria-current=" + chr(34) + ("page" if key == "gigs" else "true") + chr(34) + " class=" + chr(34) + "is-active" + chr(34) if info and info[0] == key else ""}>{words}</a>'
         for key, href, words in LINKS)
-    out = f'''<header class="top" {'id="top"' if home else 'data-xfield="compact"'}>
+    out = f'''<header class="top" {'id="top" ' if home else ''}data-xfield="compact">
 {'  <span class="top__progress" aria-hidden="true"></span>' + chr(10) if home else ''}  <div class="wrap top__inner">
     <a class="top__logo" href="/" aria-label="Xolve home">
       <img src="/assets/brand/xolve-wordmark-reversed.svg" alt="Xolve" width="120" height="40">
