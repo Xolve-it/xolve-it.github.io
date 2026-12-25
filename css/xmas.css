@@ -68,6 +68,19 @@
 @media (max-height: 739px) and (min-width: 861px) { .xm-play { top: auto; bottom: 26px; } }
 @media (max-width: 860px) { .xm-play { top: calc(var(--header-h) + 136px); padding-left: 15px; gap: 10px; font-size: 13px; } }
 
+/* ---------- in the apps: a slim band under the toolbar, which opens a little when someone plays ---------- */
+.xm-band { --u: .5; position: relative; height: 0; overflow: hidden; background: #0A0A0A; color: #fff; transition: height .6s cubic-bezier(.22, .8, .3, 1); }
+.xm-on .xm-band { height: 120px; }
+.xm-on .xm-band.is-playing { height: 164px; }
+.xm-band .xm-top { top: 0; height: 120px; }
+.xm-band .xm-gar { top: calc(-14px - max(0px, (100vw - 780px) * .055)); }
+.xm-band .xm-bow { top: -4px; }
+.xm-on .xm-band .xm-play { top: 118px; bottom: auto; padding-block: 2px; opacity: 0; visibility: hidden; }
+.xm-on .xm-band.is-playing .xm-play { opacity: 1; visibility: visible; transition-delay: .2s, 0s; }
+.xm-tool .xm-o::after { width: calc(var(--d) * var(--u) * 1.7px); }
+.has-bnav .xm-switch { bottom: calc(82px + env(safe-area-inset-bottom)); }
+@media (min-width: 861px) { .has-bnav .xm-switch { bottom: max(16px, env(safe-area-inset-bottom)); } }
+
 /* ---------- fairy lights along the toolbar ---------- */
 .xm-bulbs { position: absolute; left: 0; right: 0; top: 100%; height: 20px; overflow: hidden; pointer-events: none; opacity: 0; translate: 0 -20px; transition: opacity .4s, translate .5s cubic-bezier(.22, .8, .3, 1); }
 .xm-on .xm-bulbs { opacity: 1; translate: 0 0; }
@@ -151,8 +164,8 @@ html:not(.xm-on) .xm-switch img { filter: grayscale(1) opacity(.55); }
 .intro-on .xm-switch { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
-  .xm-top, .xm-play, .xm-bulbs, .xm-snow, .xm-gift *, .xm-o *, .xm-switch *, .home .hx__inner, .crumb { transition: none !important; animation: none !important; }
+  .xm-top, .xm-band, .xm-play, .xm-bulbs, .xm-snow, .xm-gift *, .xm-o *, .xm-switch *, .home .hx__inner, .crumb { transition: none !important; animation: none !important; }
   .xm-gar i, .xm-bulbs i, .xm-o::after, .xm-card, .xm-card::backdrop { animation: none !important; }
 }
-@media print { .xm-top, .xm-play, .xm-bulbs, .xm-snow, .xm-switch, .xm-gifts { display: none !important; } }
+@media print { .xm-top, .xm-band, .xm-play, .xm-bulbs, .xm-snow, .xm-switch, .xm-gifts { display: none !important; } }
 @media (max-width: 600px) { .xm-switch { height: 40px; padding: 0 5px; } .xm-switch img { width: 22px; } }

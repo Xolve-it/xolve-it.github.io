@@ -8,12 +8,17 @@
      - Three gift boxes to open, each with one of Xolve's free tools inside.
      - Every page: fairy lights along the toolbar and a little snow that moves out of the cursor's way.
      - A switch at the bottom left turns it all off, and the browser remembers.
+     - The Budget Planner and Invoice Maker (data-apps on the script tag) join in only as apps: on Windows, on Mac, or
+       added to a phone's home screen. Smaller garland, less snow, so the figures stay easy to read.
    With "reduce motion" on, the decorations are simply there: no snow and no swinging. The notes still play. */
 (() => {
   "use strict";
   const now = new Date(), month = now.getMonth(), day = now.getDate();
   const asked = new URLSearchParams(location.search).get("xmas") === "1";
   if (!(asked || month === 11 || (month === 0 && day <= 6))) return;
+  const tool = !!(document.currentScript && document.currentScript.hasAttribute("data-apps"));
+  const desktop = !!window.__TAURI__ || location.protocol === "tauri:" || location.hostname === "tauri.localhost";
+  if (tool && !(asked || desktop || matchMedia("(display-mode: standalone)").matches || navigator.standalone)) return;
   const newYear = (month === 11 && day === 31) || month === 0;
 
   const root = document.documentElement;
@@ -22,6 +27,7 @@
   const read = () => { try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; } };
   let on = read();
   root.classList.toggle("xm-on", on);
+  root.classList.toggle("xm-tool", tool);
 
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; };
   const ART = "/assets/xmas/";
@@ -81,7 +87,7 @@
     const round = pic((k) => { const g = k.createRadialGradient(0, 0, 0, 0, 0, 20); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.55, "rgba(250,253,255,.95)"); g.addColorStop(0.78, "rgba(150,186,220,.5)"); g.addColorStop(1, "rgba(150,186,220,0)"); k.fillStyle = g; k.beginPath(); k.arc(0, 0, 20, 0, 7); k.fill(); });
     const star = pic((k) => { [["rgba(130,170,210,.6)", 6], ["#fff", 3]].forEach(([col, lw]) => { k.strokeStyle = col; k.lineWidth = lw; k.lineCap = "round"; for (let i = 0; i < 6; i++) { k.save(); k.rotate(i * Math.PI / 3); k.beginPath(); k.moveTo(0, 0); k.lineTo(0, -19); k.moveTo(0, -11); k.lineTo(5.5, -16); k.moveTo(0, -11); k.lineTo(-5.5, -16); k.stroke(); k.restore(); } }); });
     const home = () => document.body.classList.contains("home");
-    const wanted = () => (home() && scrollY < innerHeight * 0.8 ? full : Math.round(full * 0.35));
+    const wanted = () => (home() && scrollY < innerHeight * 0.8 ? full : Math.round(full * (tool ? 0.2 : 0.35)));
     const make = (y) => { const z = Math.random(); return { x: Math.random() * w, y, z, r: 1.8 + z * 3.8, pic: z > 0.86 ? star : round, vx: 0, vy: 0.35 + z * 0.75, ph: Math.random() * 7, a: Math.random() * 7, va: (Math.random() - 0.5) * 0.02 }; };
     function size() {
       const d = Math.min(devicePixelRatio || 1, 1.5); w = innerWidth; h = innerHeight;
@@ -158,7 +164,10 @@
   let garland = null;
 
   function hang() {
-    const hero = document.querySelector(".hx"); if (!hero) return null;
+    // in the apps it hangs in a slim band of its own, above whatever screen is open
+    const main = tool && document.querySelector("main"), band = main && el("div", "xm-band");
+    if (band) { band.inert = !on; main.prepend(band); }
+    const hero = band || document.querySelector(".hx"); if (!hero) return null;
     const top = el("div", "xm-top"), strip = el("div", "xm-gar", `<img src="${ART}garland.webp" alt="" width="2400" height="173">`);
     [...LIGHTS, ...LIGHTS.map(([x, y]) => [1920 - x, y])].forEach(([x, y], i) => {
       const l = el("i"); l.style.cssText = `left:${x / 19.2}%;top:${y / 1.384}%;--c:${i % 2 ? "#FFCB4A" : "#FFE9A8"};--t:${-(i % 8) * 0.55}s`; strip.append(l);
@@ -192,7 +201,7 @@
       return Math.hypot(e.clientX - box.left - n.el.offsetLeft - w / 2, e.clientY - box.top - n.el.offsetTop - n.el.offsetHeight + w / 2) < w * 0.6 ? n : b;
     }
     function tap(b, e) {
-      lettering(); b = meant(b, e);
+      lettering(); if (band) band.classList.add("is-playing"); b = meant(b, e);
       hit(b); if (busy) return;
       if (b.note !== TUNE[step]) return; // any ornament plays; only the glowing one moves the tune on
       step++;
@@ -206,10 +215,10 @@
       snow.puff(innerWidth * 0.5, innerHeight * 0.34, 110, true); snow.puff(innerWidth * 0.22, innerHeight * 0.4, 45, true); snow.puff(innerWidth * 0.78, innerHeight * 0.4, 45, true);
       setTimeout(() => greet(whole, again), calm ? 0 : 550);
     }
-    function again() { step = 0; busy = false; say.textContent = "Tap the glowing ornament"; mark(); }
+    function again() { if (band) band.classList.remove("is-playing"); step = 0; busy = false; say.textContent = "Tap the glowing ornament"; mark(); }
     let song = [];
     function whole() { // plays the chorus by itself, each ornament swinging on its note
-      busy = true; mark(); say.textContent = "Jingle Bells"; let t = 350; const beat = 270;
+      busy = true; mark(); if (band) band.classList.add("is-playing"); say.textContent = "Jingle Bells"; let t = 350; const beat = 270;
       song = WHOLE.map(([n, len]) => { const at = t; t += len * beat; return setTimeout(() => { const b = balls.find((x) => x.note === n); if (b && on) hit(b); }, at); });
       song.push(setTimeout(again, t + 600));
     }
@@ -250,7 +259,7 @@
 
     const show = () => setTimeout(() => { top.classList.add("is-in"); play.classList.add("is-in"); kick(); }, 120);
     if (root.classList.contains("intro-wait")) addEventListener("xolve:lit", () => setTimeout(show, 700), { once: true }); else show();
-    return { set() { if (on) kick(); else { song.forEach(clearTimeout); again(); } } };
+    return { set() { if (band) band.inert = !on; if (on) kick(); else { song.forEach(clearTimeout); again(); } } };
   }
 
   // ---------- the greeting ----------
