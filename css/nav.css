@@ -19,8 +19,16 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .top__logo { flex: none; }
 .top__logo img { display: block; height: 34px; width: auto; }
 .top__nav { display: flex; gap: 26px; margin-left: auto; }
-.top__nav a { text-decoration: none; font-size: 15px; font-weight: 600; color: #C6CAD0; white-space: nowrap; transition: color .15s; }
-.top__nav a:hover, .top__nav a:focus-visible, .top__nav a.is-active { color: #fff; -webkit-text-stroke: .35px currentColor; } /* bolder without nudging its neighbours */
+/* The x pattern plays freely behind the words. A tight black edge around each letter keeps the words in front,
+   and the one you point at comes forward: pure white, bolder and a touch bigger, without nudging its neighbours. */
+.top__nav a {
+  text-decoration: none; font-size: 15px; font-weight: 600; color: #D5D9DE; white-space: nowrap; transition: color .15s, scale .18s cubic-bezier(.22, .8, .3, 1);
+  text-shadow: 0 0 2px #0A0A0A, 0 0 2px #0A0A0A, 0 0 3px #0A0A0A, 0 0 4px #0A0A0A;
+}
+.top__nav a:hover, .top__nav a:focus-visible, .top__nav a.is-active { color: #fff; -webkit-text-stroke: .25px currentColor; }
+@media (min-width: 861px) {
+  .top__nav a:hover, .top__nav a:focus-visible { scale: 1.09; -webkit-text-stroke-width: .4px; text-shadow: 0 0 2px #0A0A0A, 0 0 2px #0A0A0A, 0 0 3px #0A0A0A, 0 0 3px #0A0A0A, 0 0 5px #0A0A0A, 0 0 5px #0A0A0A, 0 0 7px #0A0A0A; }
+}
 .top__nav a[aria-current] { text-decoration: underline; text-decoration-color: #00F07A; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .top__menu { display: none; }
 .top__nav a:focus-visible, .top__logo:focus-visible, .top__menu:focus-visible, .top__cta:focus-visible, .crumb a:focus-visible { outline: 3px solid #00F07A; outline-offset: 3px; border-radius: 4px; }
@@ -118,7 +126,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   details[open]::details-content { block-size: auto; opacity: 1; }
   @media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }
 }
-@media (prefers-reduced-motion: reduce) { .top__nav { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .top__nav, .top__nav a { transition: none !important; } }
 
 /* a row of buttons that js/motion.js keeps even */
 .evenrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
