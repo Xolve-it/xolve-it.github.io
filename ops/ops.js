@@ -90,7 +90,7 @@
   function setToken(t) { S.token = t; sessionStorage.setItem(TOKEN_KEY, t); }
 
   function signOut(msg) {
-    S.token = ""; S.me = null; S.d = null;
+    S.token = ""; S.me = null; S.d = null; S.show = null;
     sessionStorage.removeItem(TOKEN_KEY);
     history.replaceState(null, "", location.pathname + location.search);
     renderLogin(msg);
@@ -322,6 +322,7 @@
     ["planner", "Planner sign-ups", () => can("leads.view")],
     ["money", "Money", () => can("money.view")],
     ["reports", "Reports", () => can("money.view")],
+    ["showcase", "Website showcase", () => can("showcase.edit")],
     ["team", "Team", () => can("staff.manage") || can("settings.manage")],
     ["log", "Audit log", () => can("audit.view")],
     ["account", "My account", () => true],
@@ -351,7 +352,7 @@
     if (!S.d) return;
     const [view, ...rest] = location.hash.slice(1).split("/");
     const id = decodeURIComponent(rest.join("/"));
-    const views = { home, leads, lead, jobs, job, clients, client, money: money_, reports, team, log, account, planner };
+    const views = { home, leads, lead, jobs, job, clients, client, money: money_, reports, team, log, account, planner, showcase };
     const navItem = NAV.find((n) => n[0] === view);
     const detail = { lead: () => can("leads.view"), job: () => can("jobs.view"), client: () => can("jobs.view") || can("leads.view") };
     const allowed = navItem ? navItem[2]() : !!(detail[view] && detail[view]());
@@ -517,6 +518,9 @@
             <div class="form"><button class="btn btn--ink btn--small" type="button" id="draftGo">Write a draft</button><p class="err" id="draftErr" hidden></p>
             <label class="fld" id="draftBox" hidden>Your reply <textarea rows="9" id="draftText"></textarea></label>
             <div class="quick" id="draftSend" hidden><button class="btn btn--line btn--small" type="button" id="draftCopy">Copy</button>${wa ? `<a class="btn btn--neon btn--small" id="draftWa" target="_blank" rel="noopener">WhatsApp</a>` : ""}${l.email ? `<a class="btn btn--line btn--small" id="draftMail">Email</a>` : ""}</div></div></section>` : ""}
+          ${l.service === "Partnership" && l.status === "Won" && can("showcase.edit") ? `<section class="card"><h2>Welcome them to the family</h2>
+            <p class="muted small gapb">Once everything is agreed, put their brand in the strip on the Xolve home page.</p>
+            <a class="btn btn--neon btn--small" href="#showcase/lead:${esc(l.id)}">Add to the website</a></section>` : ""}
           ${editable ? `<section class="card"><h2>Progress</h2><form class="form" id="statusForm">
             <label class="fld">Status <select name="status">${options(S.d.lists.leadStatuses, l.status)}</select></label>
             <label class="fld">Handled by <select name="assignedTo">${staffOptions(l.assignedTo)}</select></label>
@@ -799,13 +803,16 @@
             ${showMoney ? `<td class="num">${money(j.invoiced, j.currency)}${j.owed > 0 ? `<br><span class="small" style="color:var(--red)">owes ${money(j.owed, j.currency)}</span>` : ""}</td>` : ""}</tr>`).join("") || `<tr><td class="empty">No jobs yet.</td></tr>`}
         </tbody></table></div></section>
         <section class="card"><h2>Details</h2>${can("clients.edit") ? `<form class="form" id="clientForm">${clientFields(c)}<div class="row"><button class="btn btn--ink" type="submit">Save</button>
-          ${can("records.delete") && !t.jobs.length ? `<button class="btn btn--danger btn--small" type="button" id="delClient">Delete client</button>` : ""}</div></form>`
+          ${can("records.delete") && !t.jobs.length ? `<button class="btn btn--danger btn--small" type="button" id="delClient">Delete client</button>` : ""}
+          ${can("showcase.edit") ? `<button class="btn btn--line btn--small" type="button" id="showClient">Show on the website</button>` : ""}</div></form>`
           : `<dl class="facts"><dt>Phone</dt><dd>${esc(c.phone)}</dd><dt>Email</dt><dd>${esc(c.email)}</dd><dt>Country</dt><dd>${esc(c.country)}</dd><dt>Notes</dt><dd class="pre">${esc(c.notes)}</dd></dl>`}</section>
       </div>`);
     const f = document.getElementById("clientForm");
     f && f.addEventListener("submit", (e) => { e.preventDefault(); act(f.querySelector("button"), () => api("POST", "client/save", { id: c.id, ...formData(f) }), "Client saved."); });
     const nj = document.getElementById("newJob");
     nj && nj.addEventListener("click", () => { S.filters.newJobClient = c.id; location.hash = "#jobs/new"; });
+    const sc = document.getElementById("showClient");
+    sc && sc.addEventListener("click", () => { location.hash = "#showcase/client:" + c.id; });
     const dc = document.getElementById("delClient");
     dc && dc.addEventListener("click", () => { if (confirm(`Delete ${c.name}? This can't be undone.`)) act(dc, async () => { await api("POST", "client/delete", { id: c.id }); location.hash = "#clients"; }, "Client deleted."); });
   }
@@ -866,6 +873,139 @@
     document.querySelectorAll("[data-delexp]").forEach((b) => b.addEventListener("click", () => {
       if (confirm("Delete this expense?")) act(b, () => api("POST", "expense/delete", { id: b.dataset.delexp }), "Expense deleted.");
     }));
+  }
+
+  // ---------------------------------------------------------------- website showcase
+  // The strip of partner brands, clients and certifications on the home page (js/showcase.js). Empty = hidden there.
+  const SHOW = {
+    Partner: { note: "e.g. Handmade leather", yes: "They've agreed to be shown on the Xolve website" },
+    Client: { note: "e.g. Website and Ledger Terminal", yes: "They've agreed to be shown on the Xolve website" },
+    Certification: { note: "e.g. who awarded it", yes: "Xolve holds this certification" },
+  };
+
+  /** Shrinks a chosen picture to a small logo, so the home page stays quick. */
+  function smallLogo(file) {
+    return new Promise((done, fail) => {
+      const bad = () => fail(new Error("That file isn't a picture we can use. Try a PNG, JPG or SVG."));
+      if (!/^image\//.test(file.type) || file.size > 15e6) return bad();
+      const rd = new FileReader();
+      rd.onerror = bad;
+      rd.onload = () => {
+        const img = new Image();
+        img.onerror = bad;
+        img.onload = () => {
+          const w = img.naturalWidth || 480, h = img.naturalHeight || 160;
+          for (let k = Math.min(540 / w, 150 / h, file.type.includes("svg") ? 99 : 1); k > 0.01; k *= 0.75) {
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            let out = c.toDataURL("image/webp", 0.92);
+            if (!out.startsWith("data:image/webp")) out = c.toDataURL("image/png");
+            if (out.length <= 100000) return done(out);
+          }
+          bad();
+        };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(file);
+    });
+  }
+
+  function showcase(from) {
+    if (!S.show) {
+      shell("showcase", `<div class="head"><div><h1>Website showcase</h1></div></div><p class="muted">Loading…</p>`);
+      api("GET", "showcase").then((r) => { S.show = r.items; if (location.hash.startsWith("#showcase")) showcase(from); }, (e) => { if (e.message !== "Signed out") toast(e.message, true); });
+      return;
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    const ended = (i) => i.until && i.until < today;
+    const live = S.show.filter((i) => i.visible && i.agreed && !ended(i)).length;
+    shell("showcase", `
+      <div class="head"><div><h1>Website showcase</h1><p>Partner brands, clients and certifications in the moving strip on the Xolve home page.</p></div>
+        <a class="btn btn--line" href="/" target="_blank" rel="noopener">See the website</a></div>
+      <p class="${live ? "ok" : "note"} gapb">${live ? `${live} showing on the home page now. Changes appear there within about 5 minutes.` : "Nothing is showing, so the whole section is hidden from visitors. It appears by itself when you add the first one."}</p>
+      <div class="cols2"><section class="card"><h2>Your list</h2>${S.show.length ? `<div class="shows">${S.show.map((i) => `<div class="show">
+          <span class="show__logo">${i.logo ? `<img src="${esc(i.logo)}" alt="">` : esc(i.name.slice(0, 1).toUpperCase())}</span>
+          <div class="show__t"><strong>${esc(i.name)}</strong><span class="muted small">${esc(i.kind)}${i.note ? ` · ${esc(i.note)}` : ""}${i.until ? ` · ${ended(i) ? "ended" : "until"} ${fmtDay(i.until)}` : ""}</span></div>
+          <span class="pill${i.visible && !ended(i) ? " pill--won" : ended(i) && i.visible ? " pill--late" : ""}">${ended(i) && i.visible ? "Ended" : i.visible ? "On the website" : "Hidden"}</span>
+          <div class="show__b"><button class="btn btn--line btn--small" data-flip="${esc(i.id)}">${i.visible ? "Hide" : "Show"}</button>
+            <button class="btn btn--line btn--small" data-editshow="${esc(i.id)}">Edit</button>
+            <button class="btn btn--danger btn--small" data-delshow="${esc(i.id)}">Remove</button></div></div>`).join("")}</div>` : `<p class="empty">No partners, clients or certifications yet.</p>`}</section>
+      <section class="card"><h2 id="showTitle">Add one</h2><form class="form" id="showForm" novalidate>
+        <input type="hidden" name="id">
+        <div class="f2"><label class="fld">What is it? <select name="kind">${options(S.d.lists.showcaseKinds || Object.keys(SHOW), "Partner")}</select></label>
+          <label class="fld">Name <input name="name" maxlength="60"></label></div>
+        <label class="fld">Logo <span class="hint">Optional. PNG, JPG or SVG; we shrink it for you. Without one, the name is shown.</span>
+          <input name="file" type="file" accept="image/*"></label>
+        <div class="showlogo" id="showLogo" hidden><span class="show__logo"><img alt="The logo you chose"></span>
+          <label class="check"><input type="checkbox" name="logoOnly"> The logo already has the name in it</label>
+          <button class="btn btn--line btn--small" type="button" id="showNoLogo">Remove logo</button></div>
+        <div class="f2"><label class="fld">Short line <span class="hint">Optional</span> <input name="note" maxlength="60"></label>
+          <label class="fld">Web address <span class="hint">Optional</span> <input name="link" maxlength="300" placeholder="brandname.com"></label></div>
+        <label class="fld" id="showUntil">Valid until <span class="hint">Optional. It leaves the website by itself after this day.</span> <input name="until" type="date"></label>
+        <label class="check"><input type="checkbox" name="agreed"> <span id="showYes"></span></label>
+        <label class="check"><input type="checkbox" name="visible" checked> Show it on the website</label>
+        <p class="err" id="formErr" hidden></p>
+        <div class="row"><button class="btn btn--neon" type="submit">Save</button><button class="btn btn--line" type="reset">Clear</button></div>
+      </form></section></div>`);
+
+    const f = document.getElementById("showForm"), E = f.elements, pic = document.getElementById("showLogo");
+    let logo = "";
+    const setLogo = (v) => { logo = v || ""; pic.hidden = !logo; if (logo) pic.querySelector("img").src = logo; else E.logoOnly.checked = false; };
+    const words = () => {
+      const k = SHOW[E.kind.value] || SHOW.Partner;
+      E.note.placeholder = k.note; document.getElementById("showYes").textContent = k.yes;
+      document.getElementById("showUntil").hidden = E.kind.value !== "Certification";
+    };
+    const fill = (i, title) => {
+      ["id", "kind", "name", "note", "link", "until"].forEach((k) => { E[k].value = i[k] || (k === "kind" ? "Partner" : ""); });
+      E.file.value = ""; E.agreed.checked = !!i.agreed; E.visible.checked = i.visible !== false;
+      setLogo(i.logo); E.logoOnly.checked = !!i.logoOnly;
+      document.getElementById("showTitle").textContent = title; document.getElementById("formErr").hidden = true; words();
+    };
+    words();
+    E.kind.addEventListener("change", () => { E.agreed.checked = false; words(); });
+    E.file.addEventListener("change", async () => {
+      if (!E.file.files[0]) return;
+      try { setLogo(await smallLogo(E.file.files[0])); document.getElementById("formErr").hidden = true; } catch (e) { E.file.value = ""; showErr(e.message); }
+    });
+    document.getElementById("showNoLogo").addEventListener("click", () => { E.file.value = ""; setLogo(""); });
+    f.addEventListener("reset", (e) => { e.preventDefault(); fill({}, "Add one"); });
+    const change = async (path, body) => { const r = await api("POST", path, body); S.show = r.items; return r; };
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!E.name.value.trim()) { showErr("Please enter the name."); E.name.focus(); return; }
+      if (E.visible.checked && !E.agreed.checked) { showErr(`Before it goes on the website, please tick "${SHOW[E.kind.value].yes}".`); E.agreed.focus(); return; }
+      const on = E.visible.checked;
+      act(f.querySelector("button[type=submit]"), async () => {
+        const r = await change("showcase/save", { id: E.id.value || null, kind: E.kind.value, name: E.name.value, note: E.note.value, link: E.link.value, until: E.kind.value === "Certification" ? E.until.value : "", logo, logoOnly: E.logoOnly.checked, agreed: E.agreed.checked, visible: on });
+        if (from) history.replaceState(null, "", "#showcase");
+        return r;
+      }, on && E.kind.value === "Certification" && ended({ until: E.until.value }) ? "Saved. Its last day has passed, so it stays off the website." : on ? "Saved. It will be on the home page within about 5 minutes." : "Saved, and hidden from the website.");
+    });
+    const by = (id) => S.show.find((i) => i.id === id);
+    const edit = (i) => { fill(i, "Edit " + i.name); f.scrollIntoView({ behavior: "smooth", block: "center" }); };
+    document.querySelectorAll("[data-editshow]").forEach((b) => b.addEventListener("click", () => edit(by(b.dataset.editshow))));
+    document.querySelectorAll("[data-flip]").forEach((b) => b.addEventListener("click", () => {
+      const i = by(b.dataset.flip);
+      if (!i.visible && !i.agreed) { edit(i); E.visible.checked = true; showErr(`Please tick "${SHOW[i.kind].yes}" first, then save.`); return; }
+      act(b, () => change("showcase/save", { id: i.id, visible: !i.visible }), i.visible ? "Hidden from the website." : "Showing on the website.");
+    }));
+    document.querySelectorAll("[data-delshow]").forEach((b) => b.addEventListener("click", () => {
+      const i = by(b.dataset.delshow);
+      if (confirm(`Remove ${i.name} from the list? To take it off the website for a while, use Hide instead.`)) act(b, () => change("showcase/delete", { id: i.id }), "Removed.");
+    }));
+
+    // arrived from a partner's application or a client's page: fill in what we already know
+    const [what, id] = (from || "").split(":");
+    if (what === "lead") {
+      const l = S.d.leads.find((x) => x.id === id), g = (re) => ((l && re.exec(l.details || "")) || [])[1] || "";
+      const at = g(/^Find them at: (.+)$/m).trim();
+      if (l) fill({ kind: "Partner", name: g(/^Brand: (.+)$/m).trim() || l.name, link: /^\S+\.\S+$/.test(at) && !at.startsWith("@") ? at : "" }, "Add a partner brand");
+    } else if (what === "client") {
+      const c = clientOf(id);
+      if (c) fill({ kind: "Client", name: c.company || c.name }, "Add a client");
+    }
   }
 
   // ---------------------------------------------------------------- reports
