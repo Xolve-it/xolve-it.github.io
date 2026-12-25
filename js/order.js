@@ -106,6 +106,16 @@
   // Invoice Plus is paid online in Nigeria; from elsewhere (or if online payment is off) it's asked for here.
   XOLUTIONS["budget-invoice-plus"] = { ...BUDGET("Invoice Plus", "invoicePlus", ["As many invoices as you like, every month", "Your own colour, and no “Made with Xolve” line", "A sales summary: what came in each month, and who buys the most", "Included free with Business Plus and Business Pro"], "e.g. I send about 20 invoices a month."), service: "Invoice Plus" };
 
+  // A brand applying to join Xolve (/partners/): same box, no price, and it asks for the brand's name.
+  XOLUTIONS.partner = {
+    service: "Partnership", title: "Partner application", partner: true, head: "Free to apply", delivery: "about 2 minutes", deliveryLabel: "Takes",
+    includes: ["Tell us about your brand in a few lines", "We talk, and see if we're a good fit", "We agree how it works in writing, before anything is announced"],
+    ask: "Tell us about your brand, and what you'd like us to build together",
+    example: "e.g. We make leather bags by hand and sell on Instagram. We'd like to grow online with Xolve behind us.",
+    tab: "Apply", button: "Send my application",
+    foot: "Applying doesn't commit you or Xolve to anything. We use what you send only to consider your application and reply to you. Please don't send passwords or bank details.",
+  };
+
   const box = document.getElementById("order");
   if (!box) return;
   const params = new URLSearchParams(location.search);
@@ -123,7 +133,7 @@
     <div class="obox__top">
       <div class="obox__price">
         <p class="obox__label">${esc(X.title)}</p>
-        <p class="obox__from"><span data-price="${X.price}"${X.plan ? " data-plain" : ""}>&nbsp;</span></p>
+        <p class="obox__from">${X.head ? esc(X.head) : `<span data-price="${X.price}"${X.plan ? " data-plain" : ""}>&nbsp;</span>`}</p>
         <p class="obox__meta">${esc(X.deliveryLabel || "Delivery")}: ${esc(X.delivery)}</p>
       </div>
       <ul class="obox__incl">${X.includes.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
@@ -140,7 +150,18 @@
         <span class="ohelp">Your own words are perfect. No technical terms needed.</span>
       </label>
       <div id="oAi" hidden></div>
+      ${X.partner ? `<div class="ofield">What do you have in mind?
+        <div class="ochips ochips--even" role="radiogroup" aria-label="What do you have in mind?">
+          ${["Join the Xolve family", "Work on projects together", "Send each other customers", "Not sure yet"].map((v, i) => `<label class="ochip"><input type="radio" name="fit" value="${v}"${i ? "" : " checked"}><span>${v}</span></label>`).join("")}
+        </div>
+      </div>` : ""}
       <div class="ogrid">
+        ${X.partner ? `<label class="ofield">Brand or business name
+          <input name="brand" autocomplete="organization" maxlength="100">
+        </label>
+        <label class="ofield">Website or social page
+          <input name="link" maxlength="200" placeholder="Optional, e.g. @yourbrand">
+        </label>` : ""}
         <label class="ofield">Your name
           <input name="name" autocomplete="name" maxlength="100">
         </label>
@@ -206,14 +227,14 @@
 
     <div class="odone" id="orderDone" hidden tabindex="-1">
       <p class="odone__tick" aria-hidden="true">✓</p>
-      <h2 class="odone__title">Request sent. Thank you!</h2>
+      <h2 class="odone__title">${X.partner ? "Application sent" : "Request sent"}. Thank you!</h2>
       <p class="odone__ref">Your reference: <b id="doneRef"></b></p>
       <p class="odone__next" id="doneNext"></p>
-      <button type="button" class="btn btn--outline" id="doneAgain">Send another request</button>
+      <button type="button" class="btn btn--outline" id="doneAgain">Send another ${X.partner ? "application" : "request"}</button>
     </div>
 
     <p class="ofoot">${X.foot ? esc(X.foot) : `*Starting price for a simple ${esc(X.title.toLowerCase())} project. Your exact quote depends on what you need, and you'll see and agree it before any work begins. Asking is free.`}
-      ${X.naira ? "" : `<span data-offer-note hidden>Launch offer prices are for a limited time. </span>Prices in <select class="ocur" data-currency-pick aria-label="Currency"></select>`}</p>
+      ${X.naira || X.partner ? "" : `<span data-offer-note hidden>Launch offer prices are for a limited time. </span>Prices in <select class="ocur" data-currency-pick aria-label="Currency"></select>`}</p>
   `;
 
   const quote = box.querySelector("#quoteForm");
@@ -364,8 +385,9 @@
   function check(f, isCall) {
     const bad = [];
     const mark = (n, on) => f.elements[n] && f.elements[n].setAttribute("aria-invalid", String(on));
-    ["name", "email", "phone", "summary"].forEach((n) => mark(n, false));
-    if (!isCall && val(f, "summary").length < 3) { bad.push("a few words about what you need"); mark("summary", true); }
+    ["name", "email", "phone", "summary", "brand"].forEach((n) => mark(n, false));
+    if (!isCall && val(f, "summary").length < 3) { bad.push(X.partner ? "a few words about your brand" : "a few words about what you need"); mark("summary", true); }
+    if (!isCall && X.partner && !val(f, "brand")) { bad.push("your brand's name"); mark("brand", true); }
     if (!val(f, "name")) { bad.push("your name"); mark("name", true); }
     const email = val(f, "email"), phone = val(f, "phone");
     if (isCall) {
@@ -384,6 +406,7 @@
   // the optional extra answers, as readable text
   function extras() {
     const parts = X.pack ? [`Package: ${X.pack}`] : [];
+    if (X.partner) parts.push([`Brand: ${val(quote, "brand")}`, val(quote, "link") && `Find them at: ${val(quote, "link")}`, `In mind: ${(quote.querySelector("input[name=fit]:checked") || {}).value || "Not sure yet"}`].filter(Boolean).join("\n"));
     const tick = document.getElementById("budgetFigs");
     if (budgetBrief && tick && tick.checked) parts.push(budgetBrief.text);
     if (more && window.XolveBrief) {
@@ -418,7 +441,7 @@
       details: isCall ? "" : extras(),
       country: (P && P.country) || "",
       currency: (P && P.currency) || "",
-      priceShown: P ? P.label(X.price) : "",
+      priceShown: P && X.price ? P.label(X.price) : "",
       website: val(f, "website"),
     };
     btn.disabled = true;

@@ -1,0 +1,54 @@
+/* The Xolve family: Vyxen, Xolve and an open place for your brand (home page and /partners/). */
+.fam { display: grid; grid-template-columns: minmax(0, 1fr) minmax(24px, .7fr) minmax(0, 1fr) minmax(24px, .7fr) minmax(0, 1fr); align-items: start; margin-top: 44px; padding: 44px 32px 38px; background: var(--ink); color: var(--paper); border-radius: 20px; }
+.fam__n { display: grid; justify-items: center; gap: 2px; text-align: center; text-decoration: none; color: inherit; border-radius: 14px; }
+.fam__n b { font-size: 19px; font-weight: 800; letter-spacing: -.01em; margin-top: 14px; }
+.fam__n > span:last-child { color: var(--muted-dark); font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.fam__disc { width: 116px; height: 116px; border-radius: 50%; display: grid; place-items: center; background: var(--ink-2); border: 2px solid rgba(255, 255, 255, .22); font-size: 46px; font-weight: 300; line-height: 1; transition: transform .3s cubic-bezier(.2, .7, .1, 1), border-color .3s, background-color .3s; }
+.fam__disc img { width: 54%; height: 54%; object-fit: contain; }
+.fam__n--vyx .fam__disc { background: linear-gradient(135deg, #2A0F57, #6D28D9); border-color: #CDB8FF; }
+.fam__n--x .fam__disc { border-color: var(--neon); }
+.fam__n--you .fam__disc { border: 2px dashed rgba(255, 255, 255, .6); background: transparent; }
+a.fam__n:hover .fam__disc { transform: translateY(-4px); }
+.fam__n--you:hover .fam__disc { background: var(--neon); color: var(--ink); border-color: var(--neon); border-style: solid; }
+.fam__line { position: relative; height: 4px; border-radius: 2px; margin-top: 56px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.fam__line::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: var(--neon); transform-origin: 100% 50%; }
+.fam__line--r::after { transform-origin: 0 50%; }
+
+/* it joins up when you reach it: the middle first, then both sides together */
+.fam.is-set .fam__disc { transform: scale(.6); opacity: 0; }
+.fam.is-set .fam__line::after { transform: scale(0, 1); }
+.fam.is-set.is-in .fam__disc { transform: none; opacity: 1; transition: transform .6s cubic-bezier(.2, .9, .25, 1.15), opacity .35s, border-color .3s, background-color .3s; }
+.fam.is-set.is-in .fam__n--vyx .fam__disc, .fam.is-set.is-in .fam__n--you .fam__disc { transition-delay: .75s, .75s, 0s, 0s; }
+.fam.is-set.is-in .fam__line::after { transform: none; transition: transform .5s ease-in-out .35s; }
+.fam.is-set.is-done .fam__disc { transition: transform .3s cubic-bezier(.2, .7, .1, 1), border-color .3s, background-color .3s !important; transition-delay: 0s !important; }
+.fam.is-set.is-done a.fam__n:hover .fam__disc { transform: translateY(-4px); }
+
+.fam__cta { display: flex; justify-content: center; margin-top: 32px; }
+
+/* /partners/ */
+.fambring { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.fambring h2 { font-size: 21px; font-weight: 800; letter-spacing: -.01em; margin-bottom: 14px; }
+.fambring ul { display: grid; gap: 10px; }
+.fambring li { position: relative; padding-left: 24px; font-weight: 600; font-size: 16px; line-height: 1.45; }
+.fambring li::before { content: ""; position: absolute; left: 0; top: .48em; width: 12px; height: 5px; border-radius: 2px; background: var(--neon); box-shadow: 0 0 0 1px rgba(10, 10, 10, .12); }
+.fambring + .obox { margin-top: 20px; }
+.famfaq { margin-top: 56px; display: grid; gap: 10px; }
+.famfaq h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 500; letter-spacing: -.035em; margin-bottom: 10px; }
+.famfaq details { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 20px; }
+.famfaq summary { cursor: pointer; font-weight: 700; }
+.famfaq p { margin-top: 10px; color: #2A2E33; }
+
+/* the four choices in the application, in even rows */
+.ochips--even { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ochips--even .ochip span { width: 100%; justify-content: center; text-align: center; }
+
+@media (max-width: 640px) {
+  .fam { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) 20px minmax(0, 1fr); padding: 30px 12px 26px; margin-top: 32px; }
+  .fam__disc { width: 72px; height: 72px; font-size: 32px; }
+  .fam__line { margin-top: 34px; }
+  .fam__n b { font-size: 16px; margin-top: 10px; }
+  .fam__n > span:last-child { font-size: 13px; }
+  .fambring, .ochips--even { grid-template-columns: minmax(0, 1fr); }
+  .fam__cta .btn { width: 100%; }
+}
+@media (max-width: 380px) { .fam__n b { font-size: 14px; white-space: nowrap; } .fam__disc { width: 62px; height: 62px; } .fam__line { margin-top: 29px; } .fam__cta .btn { padding-inline: 10px; font-size: 15px; } }
