@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-HEAD = '<link rel="stylesheet" href="/css/nav.css?v=1">\n<script src="/js/nav.js?v=1"></script>\n'
+HEAD = '<link rel="stylesheet" href="/css/nav.css?v=5">\n<script src="/js/nav.js?v=2"></script><script src="/js/motion.js?v=2"></script>\n'
 
 LINKS = [  # (key, address, words)
     ("fin", "/#fin", "Fin Xolutions"),
@@ -78,7 +78,10 @@ def toolbar(page):
 
 
 OLD = re.compile(r'<header class="(?:top|acct-top)"[^>]*>.*?</header>(?:\n<div class="crumb">.*?</div>\n</div>)?', re.S)
-OLD_HEAD = re.compile(r'<link rel="stylesheet" href="/css/nav\.css[^>]*>\n<script src="/js/nav\.js[^>]*></script>\n')
+OLD_HEAD = re.compile(r'<link rel="stylesheet" href="/css/nav\.css[^>]*>\n<script src="/js/nav\.js[^\n]*\n')
+
+if "--write" not in __import__("sys").argv:
+    raise SystemExit("This rewrites the toolbar on every page. Run it with --write to do that.")
 
 for page in PAGES:
     path = ROOT / page
