@@ -69,9 +69,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .link {
   font-weight: 700; text-decoration: none;
   background: linear-gradient(var(--neon), var(--neon)) 0 100% / 100% 3px no-repeat;
-  padding-bottom: 2px;
+  padding-bottom: 4px;
 }
-.link:hover { background-size: 100% 100%; }
+/* pointed at: the green bar draws itself again from left to right and the words firm up. Never a filled box. */
+.link:hover, .link:focus-visible { -webkit-text-stroke: .3px currentColor; animation: linkBar .4s cubic-bezier(.22, .8, .3, 1); }
+@keyframes linkBar { from { background-size: 0 3px; } to { background-size: 100% 3px; } }
+/* over the x pattern: the same soft shadow and lift as the toolbar's words */
+.founder .link { position: relative; z-index: 0; background: none; transition: scale .2s cubic-bezier(.22, .8, .3, 1); text-shadow: 0 0 2px #0A0A0A, 0 0 2px #0A0A0A, 0 0 3px #0A0A0A; }
+.founder .link::before { content: ""; position: absolute; z-index: -1; inset: 0 -5px -3px; border-radius: 10px; background: #0A0A0A; filter: blur(3px); opacity: .6; transition: opacity .15s; }
+.founder .link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--neon); transform-origin: 0 50%; }
+.founder .link:hover, .founder .link:focus-visible { animation: none; scale: 1.1; }
+.founder .link:hover::before, .founder .link:focus-visible::before { opacity: 1; }
+.founder .link:hover::after, .founder .link:focus-visible::after { animation: linkBarX .4s cubic-bezier(.22, .8, .3, 1); }
+@keyframes linkBarX { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .link:hover, .link:focus-visible, .founder .link::after { animation: none !important; } .founder .link { transition: none; } }
 
 /* ---------- kicker: label with the logo's green bar ---------- */
 .kicker {

@@ -201,7 +201,7 @@
 .scard__text { color: #A4A9B0; margin-top: auto; padding-top: 28px; font-size: 16px; }
 .scard__links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; font-size: 15px; }
 .link--dark { color: var(--paper); }
-.link--dark:hover { color: var(--ink); }
+.link--dark:hover { color: #fff; }
 .show__progress { height: 2px; background: rgba(255, 255, 255, .12); margin-top: 36px; border-radius: 2px; overflow: hidden; }
 .show__progress i { display: block; height: 100%; width: 100%; background: var(--neon); transform-origin: 0 50%; transform: scaleX(var(--p, .2)); transition: transform .2s; }
 
