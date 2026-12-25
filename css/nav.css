@@ -19,15 +19,20 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .top__logo { flex: none; }
 .top__logo img { display: block; height: 34px; width: auto; }
 .top__nav { display: flex; gap: 26px; margin-left: auto; }
-/* The x pattern plays freely behind the words. A tight black edge around each letter keeps the words in front,
-   and the one you point at comes forward: pure white, bolder and a touch bigger, without nudging its neighbours. */
+/* The x pattern plays in full behind the words. Each word sits on its own soft shadow, no box: the one you point at
+   grows, turns white and gets the logo's green bar, while every x around it keeps playing. */
 .top__nav a {
-  text-decoration: none; font-size: 15px; font-weight: 600; color: #D5D9DE; white-space: nowrap; transition: color .15s, scale .18s cubic-bezier(.22, .8, .3, 1);
+  position: relative; z-index: 0; text-decoration: none; font-size: 15px; font-weight: 600; color: #ECEEF1; white-space: nowrap; transition: color .15s, scale .2s cubic-bezier(.22, .8, .3, 1);
   text-shadow: 0 0 2px #0A0A0A, 0 0 2px #0A0A0A, 0 0 3px #0A0A0A, 0 0 4px #0A0A0A;
 }
 .top__nav a:hover, .top__nav a:focus-visible, .top__nav a.is-active { color: #fff; -webkit-text-stroke: .25px currentColor; }
 @media (min-width: 861px) {
-  .top__nav a:hover, .top__nav a:focus-visible { scale: 1.09; -webkit-text-stroke-width: .4px; text-shadow: 0 0 2px #0A0A0A, 0 0 2px #0A0A0A, 0 0 3px #0A0A0A, 0 0 3px #0A0A0A, 0 0 5px #0A0A0A, 0 0 5px #0A0A0A, 0 0 7px #0A0A0A; }
+  .top__nav a::before { content: ""; position: absolute; z-index: -1; inset: 1px -5px; border-radius: 10px; background: #0A0A0A; opacity: .6; filter: blur(4px); transition: inset .2s cubic-bezier(.22, .8, .3, 1), opacity .15s, filter .15s, box-shadow .2s; }
+  .top__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; border-radius: 2px; background: #00F07A; transform: scaleX(0); transition: transform .25s cubic-bezier(.22, .8, .3, 1); }
+  .top__nav a:hover, .top__nav a:focus-visible { z-index: 1; scale: 1.12; }
+  .top__nav a:hover::before, .top__nav a:focus-visible::before { inset: 0 -5px -5px; opacity: 1; filter: blur(3px); }
+  .top__nav a:hover::after, .top__nav a:focus-visible::after { transform: none; }
+  .top__nav a[aria-current]::after { display: none; } /* it already has its own bar */
 }
 .top__nav a[aria-current] { text-decoration: underline; text-decoration-color: #00F07A; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .top__menu { display: none; }
@@ -126,7 +131,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   details[open]::details-content { block-size: auto; opacity: 1; }
   @media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }
 }
-@media (prefers-reduced-motion: reduce) { .top__nav, .top__nav a { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .top__nav, .top__nav a, .top__nav a::before, .top__nav a::after { transition: none !important; } }
 
 /* a row of buttons that js/motion.js keeps even */
 .evenrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }

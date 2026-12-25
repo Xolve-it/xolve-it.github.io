@@ -10,13 +10,14 @@
 /* ---------- the hero makes room ---------- */
 .home .hx__inner { transition: padding-top .7s cubic-bezier(.22, .8, .3, 1); }
 .xm-on .home .hx__inner { padding-top: calc(var(--header-h) + var(--xm-room)); }
-.xm-on .home .top { background: #0A0A0A; }
+/* the toolbar melts away along its lower edge and the pine grows out of it: no line between the two */
+.xm-on .home .top { background-origin: border-box; background-repeat: no-repeat; background-image: linear-gradient(#0A0A0A 58%, rgba(10, 10, 10, .72) 76%, rgba(10, 10, 10, 0)); }
 .xm-on .home .hx__scroll { opacity: 0 !important; pointer-events: none; }
 @media (max-width: 860px) { .xm-on .home .hx__inner { padding-top: calc(var(--header-h) + 320px); } }
 
 /* ---------- garland and ornaments ---------- */
 .xm-top {
-  position: absolute; z-index: 2; left: 0; right: 0; top: var(--header-h); height: calc(230px * var(--u)); pointer-events: none;
+  position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--header-h) - 24px); height: calc(230px * var(--u)); pointer-events: none;
   transform: translateY(-115%); transition: transform .95s cubic-bezier(.3, 1.25, .5, 1), visibility 0s .95s; visibility: hidden;
 }
 .xm-on .xm-top.is-in { transform: none; visibility: visible; transition-delay: 0s; }
@@ -29,7 +30,7 @@
   animation: xm-twinkle 2.6s var(--t) ease-in-out infinite;
 }
 @keyframes xm-twinkle { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .35; scale: .8; } }
-.xm-bow { position: absolute; z-index: 3; left: 50%; top: calc(-10px * var(--u)); width: calc(156px * var(--u)); height: auto; transform: translateX(-50%); }
+.xm-bow { position: absolute; z-index: 3; left: 50%; top: 14px; width: calc(156px * var(--u)); height: auto; transform: translateX(-50%); }
 
 .xm-o {
   position: absolute; z-index: 1; left: calc(50% + var(--x) * min(100vw, 1560px)); top: 0; width: calc(var(--d) * var(--u) * 1px); margin-left: calc(var(--d) * var(--u) * -.5px);
@@ -73,8 +74,11 @@
 .xm-on .xm-band { height: 120px; }
 .xm-on .xm-band.is-playing { height: 164px; }
 .xm-band .xm-top { top: 0; height: 120px; }
-.xm-band .xm-gar { top: calc(-14px - max(0px, (100vw - 780px) * .055)); }
-.xm-band .xm-bow { top: -4px; }
+.xm-band .xm-gar { top: calc(-4px - max(0px, (100vw - 780px) * .05)); }
+.xm-band .xm-bow { top: 3px; }
+.xm-band .xm-top::after { content: ""; position: absolute; z-index: 2; inset: 0 0 auto; height: 26px; background: linear-gradient(#0A0A0A 4%, rgba(10, 10, 10, .5) 45%, rgba(10, 10, 10, 0)); }
+.xm-on.is-app .top, .xm-tool.xm-on .crumb { border-bottom-color: transparent; }
+.is-app .xm-bulbs { display: none; }
 .xm-on .xm-band .xm-play { top: 118px; bottom: auto; padding-block: 2px; opacity: 0; visibility: hidden; }
 .xm-on .xm-band.is-playing .xm-play { opacity: 1; visibility: visible; transition-delay: .2s, 0s; }
 .xm-tool .xm-o::after { width: calc(var(--d) * var(--u) * 1.7px); }
