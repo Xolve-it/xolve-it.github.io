@@ -19,8 +19,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .top__logo { flex: none; }
 .top__logo img { display: block; height: 34px; width: auto; }
 .top__nav { display: flex; gap: 26px; margin-left: auto; }
-.top__nav a { text-decoration: none; font-size: 15px; font-weight: 600; color: #A4A9B0; white-space: nowrap; transition: color .15s; }
-.top__nav a:hover, .top__nav a.is-active { color: #fff; }
+.top__nav a { text-decoration: none; font-size: 15px; font-weight: 600; color: #C6CAD0; white-space: nowrap; transition: color .15s; }
+.top__nav a:hover, .top__nav a:focus-visible, .top__nav a.is-active { color: #fff; -webkit-text-stroke: .35px currentColor; } /* bolder without nudging its neighbours */
 .top__nav a[aria-current] { text-decoration: underline; text-decoration-color: #00F07A; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .top__menu { display: none; }
 .top__nav a:focus-visible, .top__logo:focus-visible, .top__menu:focus-visible, .top__cta:focus-visible, .crumb a:focus-visible { outline: 3px solid #00F07A; outline-offset: 3px; border-radius: 4px; }

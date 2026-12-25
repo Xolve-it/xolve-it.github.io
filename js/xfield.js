@@ -8,6 +8,8 @@
      - the nearest marks are wired to the cursor with right-angled
        circuit traces;
      - the marks fade back slowly, leaving a short wake behind the cursor.
+   Words come first: every line of text and the logo keep a clear space around them, so the pattern
+   plays in the gaps and never behind what you are reading.
    Clicking or tapping sends out a square ripple that flips the marks it
    passes.
 
@@ -26,7 +28,7 @@
   const PRESETS = {
     hero:    { gap: 34, radius: 190, links: 5, idle: true,  base: 0.10 },
     default: { gap: 32, radius: 160, links: 4, idle: false, base: 0.08 },
-    compact: { gap: 22, radius: 120, links: 3, idle: false, base: 0.07 },
+    compact: { gap: 22, radius: 120, links: 3, idle: false, base: 0.07, clear: 1 },
   };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const noHover = window.matchMedia("(hover: none)").matches;
@@ -45,7 +47,7 @@
     host.prepend(canvas);
     return {
       host, canvas, opt, ctx: canvas.getContext("2d"),
-      w: 0, h: 0, marks: [], ripples: [], visible: false,
+      w: 0, h: 0, marks: [], words: [], read: 0, ripples: [], visible: false,
       ptr: { x: 0, y: 0, tx: 0, ty: 0, on: false, last: 0 },
     };
   });
@@ -70,6 +72,23 @@
       }
     }
     if (reduceMotion) draw(f, 0);
+  }
+
+  /* ---------- words: where the text is, so the pattern can keep off it ---------- */
+  function readWords(f, now) {
+    f.read = now; f.words = [];
+    const o = f.host.getBoundingClientRect();
+    const add = (r) => { if (r.width > 2 && r.height > 2) { const s = r.height * 0.14; f.words.push({ l: r.left - o.left, t: r.top - o.top + s, r: r.right - o.left, b: r.bottom - o.top - s }); } }; // the letters, not the space above and below them
+    const walk = document.createTreeWalker(f.host, NodeFilter.SHOW_TEXT), range = document.createRange();
+    while (walk.nextNode() && f.words.length < 160) if (walk.currentNode.data.trim()) { range.selectNodeContents(walk.currentNode); [...range.getClientRects()].forEach(add); }
+    f.host.querySelectorAll("img").forEach((i) => add(i.getBoundingClientRect()));
+    for (const m of f.marks) m.free = room(f, m.x, m.y);
+  }
+  // 0 on a word, 1 once clear of it
+  function room(f, x, y) {
+    let near = 99;
+    for (const q of f.words) near = Math.min(near, Math.hypot(Math.max(q.l - x, 0, x - q.r), Math.max(q.t - y, 0, y - q.b)));
+    return smooth(7, 13, near);
   }
 
   /* ---------- pointer ---------- */
@@ -109,6 +128,7 @@
     const { ctx, w, h, opt, ptr, marks } = f;
     // nothing moving and already drawn at rest: skip the frame
     if (f.quiet && !ptr.on && !f.ripples.length && !opt.idle) return;
+    if (!f.read || now - f.read > 400) readWords(f, now || 1); // text moves: menus, reveals, new sizes
     ctx.clearRect(0, 0, w, h);
 
     // where the "focus" is: the eased cursor, or a slow drift when idle (hero only)
@@ -154,12 +174,12 @@
       if (m.a < 0.004) m.a = 0;
 
       // pulled a little towards the focus
-      const pull = m.a * 7;
+      const pull = m.a * (opt.clear ? 2 : 7); // thin bars: no leaning into the words
       const px = fx !== null && m.a ? (fx - m.x) : 0, py = fx !== null && m.a ? (fy - m.y) : 0;
       const pl = Math.hypot(px, py) || 1;
       m.dx = (px / pl) * pull; m.dy = (py / pl) * pull;
 
-      if (m.a === 0) {
+      if (m.a === 0 && !(opt.clear && m.free < 0.5)) {
         ctx.moveTo(m.x - 2.5, m.y); ctx.lineTo(m.x + 2.5, m.y);
         ctx.moveTo(m.x, m.y - 2.5); ctx.lineTo(m.x, m.y + 2.5);
       }
@@ -171,11 +191,12 @@
     // active marks: twist from "+" to "x", grow and go green
     for (const m of marks) {
       if (!m.a) continue;
-      const a = Math.min(1, m.a);
+      const x = m.x + m.dx, y = m.y + m.dy, free = room(f, x, y);
+      const a = Math.min(1, m.a) * (opt.clear ? free : 0.2 + 0.8 * free);
+      if (a < 0.004) continue;
       const th = (Math.PI / 4) * smooth(0, 0.7, a);
       const L = 2.5 + a * 4.5;
       const c = Math.cos(th) * L, s = Math.sin(th) * L;
-      const x = m.x + m.dx, y = m.y + m.dy;
       ctx.beginPath();
       ctx.moveTo(x - c, y - s); ctx.lineTo(x + c, y + s);
       ctx.moveTo(x + s, y - c); ctx.lineTo(x - s, y + c);
@@ -193,7 +214,12 @@
         const k = Math.floor(((n.ang + Math.PI + sector / 2) % (Math.PI * 2)) / sector);
         if (!best[k] || Math.abs(n.d - ideal) < Math.abs(best[k].d - ideal)) best[k] = n;
       }
-      const picks = best.filter(Boolean);
+      const picks = best.filter((n) => n && n.m.free > 0.5);
+      const open = room(f, fx, fy); // pointing at a word: the marker steps aside for it
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, w, h);
+      for (const q of f.words) ctx.rect(q.r + 5, q.t - 2, q.l - q.r - 10, q.b - q.t + 4); // drawn the other way round = a hole
+      ctx.clip();
       picks.forEach(({ m, d }) => {
         const k = (1 - d / (R * 0.85)) * strength;
         const x = m.x + m.dx, y = m.y + m.dy;
@@ -202,18 +228,19 @@
         const ex = horizFirst ? x : fx, ey = horizFirst ? fy : y;
         ctx.beginPath();
         ctx.moveTo(fx, fy); ctx.lineTo(ex, ey); ctx.lineTo(x, y);
-        ctx.strokeStyle = `rgba(0,240,122,${0.12 + k * 0.55})`;
+        ctx.strokeStyle = `rgba(0,240,122,${(0.12 + k * 0.55) * (0.4 + 0.6 * open)})`;
         ctx.lineWidth = 1.1;
         ctx.stroke();
-        ctx.fillStyle = `rgba(0,240,122,${0.25 + k * 0.6})`;
+        ctx.fillStyle = `rgba(0,240,122,${(0.25 + k * 0.6) * (0.4 + 0.6 * open)})`;
         ctx.fillRect(ex - 1.5, ey - 1.5, 3, 3); // solder point at the elbow
       });
       // the cursor's own node: a small square with a short green bar under it, like the logo
-      ctx.strokeStyle = `rgba(255,255,255,${0.55 * strength})`;
+      ctx.strokeStyle = `rgba(255,255,255,${0.55 * strength * open})`;
       ctx.lineWidth = 1.2;
       ctx.strokeRect(fx - 4, fy - 4, 8, 8);
-      ctx.fillStyle = `rgba(0,240,122,${0.9 * strength})`;
+      ctx.fillStyle = `rgba(0,240,122,${0.9 * strength * open})`;
       ctx.fillRect(fx - 6, fy + 8, 12, 2.5);
+      ctx.restore();
     }
     f.quiet = fx === null && !f.ripples.length && marks.every((m) => !m.a);
   }
