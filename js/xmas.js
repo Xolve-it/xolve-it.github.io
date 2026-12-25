@@ -28,20 +28,47 @@
 
   // ---------- sound: small glass bells, made here (no files) ----------
   const NOTE = { B: 493.88, C: 523.25, D: 587.33, E: 659.26, F: 698.46, G: 783.99, A: 880 };
-  let audio = null, sound = true;
+  let audio = null, out = null, sound = true, hush = null, hushT = 0;
+  /* An iPhone on silent mutes sounds a page makes for itself, unless the page asks to be treated like music. The visitor
+     taps an ornament to hear it, and there is a mute button beside the tune, so ask. iPhones from before iOS 17 cannot be
+     asked; playing a silent clip alongside does the same there, and it stops a few seconds after the last note. */
+  function asMusic() {
+    if (navigator.audioSession) { try { navigator.audioSession.type = "playback"; } catch (e) {} return; }
+    if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return;
+    if (!hush) {
+      const n = 4000, b = new Uint8Array(44 + n).fill(128), v = new DataView(b.buffer), put = (at, t) => [...t].forEach((c, k) => { b[at + k] = c.charCodeAt(0); });
+      put(0, "RIFF"); v.setUint32(4, 36 + n, true); put(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); put(36, "data"); v.setUint32(40, n, true);
+      hush = new Audio(URL.createObjectURL(new Blob([b], { type: "audio/wav" }))); hush.loop = true;
+    }
+    if (hush.paused) { const p = hush.play(); if (p) p.catch(() => {}); }
+    clearTimeout(hushT); hushT = setTimeout(() => hush.pause(), 4000);
+  }
   function ring(note, at = 0, loud = 0.2) {
     if (!sound) return;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    if (!audio) { try { audio = new AC(); } catch (e) { return; } }
-    if (audio.state === "suspended") audio.resume();
+    asMusic();
+    if (!audio) {
+      try { audio = new AC(); } catch (e) { return; }
+      // loud enough for a phone's small speaker; the limiter keeps chords from crackling
+      out = audio.createGain(); out.gain.value = 2.4;
+      const lim = audio.createDynamicsCompressor(); lim.threshold.value = -8; lim.knee.value = 6; lim.ratio.value = 16; lim.attack.value = 0.002; lim.release.value = 0.12;
+      out.connect(lim).connect(audio.destination);
+    }
+    const play = () => strike(note, at, loud);
+    // "suspended" before the first tap, "interrupted" on an iPhone after a call or a switch of app
+    if (audio.state === "running") play(); else { const p = audio.resume(); if (p) p.then(play, () => {}); else play(); }
+  }
+  function strike(note, at, loud) {
     const t = audio.currentTime + at + 0.01;
-    [[1, 1, 1.5], [2.01, 0.42, 0.9], [3.9, 0.2, 0.45], [6.1, 0.09, 0.25]].forEach(([times, vol, len]) => {
+    [[1, 1, 1.5], [2.01, 0.55, 1], [3.9, 0.24, 0.5], [6.1, 0.09, 0.25]].forEach(([times, vol, len]) => {
       const o = audio.createOscillator(), g = audio.createGain();
       o.frequency.value = NOTE[note] * times;
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(loud * vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len + 0.05);
+      o.connect(g).connect(out); o.start(t); o.stop(t + len + 0.05);
     });
   }
+  document.addEventListener("visibilitychange", () => { if (document.hidden && hush) hush.pause(); });
 
   // ---------- snow ----------
   const snow = (() => {
@@ -169,7 +196,7 @@
       hit(b); if (busy) return;
       if (b.note !== TUNE[step]) return; // any ornament plays; only the glowing one moves the tune on
       step++;
-      if (step === 1) say.textContent = "Follow the glow";
+      if (step === 1) say.textContent = shape === "phone" && sound ? "Volume up, follow the glow" : "Follow the glow";
       if (step === 7) say.textContent = "You're playing Jingle Bells!";
       if (step >= TUNE.length) { busy = true; mark(); say.textContent = "Beautifully played"; setTimeout(done, 650); return; }
       mark();
