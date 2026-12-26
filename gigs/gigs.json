@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-26T21:39:52Z",
- "next": "2026-12-27T01:39:52Z",
+ "updated": "2026-12-26T22:40:49Z",
+ "next": "2026-12-27T02:40:49Z",
  "checked": {
-  "mercor": "2026-12-26T21:39:52Z",
-  "micro1": "2026-12-26T21:39:52Z",
-  "turing": "2026-12-26T21:39:52Z",
-  "alignerr": "2026-12-26T21:39:52Z",
-  "toloka": "2026-12-26T21:39:52Z",
-  "handshake": "2026-12-26T21:39:52Z",
-  "afterquery": "2026-12-26T21:39:52Z",
-  "scale": "2026-12-26T21:39:52Z"
+  "mercor": "2026-12-26T22:40:49Z",
+  "micro1": "2026-12-26T22:40:49Z",
+  "turing": "2026-12-26T22:40:49Z",
+  "alignerr": "2026-12-26T22:40:49Z",
+  "toloka": "2026-12-26T22:40:49Z",
+  "handshake": "2026-12-26T22:40:49Z",
+  "afterquery": "2026-12-26T22:40:49Z",
+  "scale": "2026-12-26T22:40:49Z"
  },
  "socials": {
   "x": "https://x.com/get_xolutions",
@@ -167,7 +167,7 @@
    "type": "gig",
    "posted": "2026-12-23",
    "pay": "",
-   "url": "https://work.turing.com/jobs?jobId=125237",
+   "url": "https://work.turing.com/r/ptISRY8WSo",
    "countries": [],
    "exclude": []
   },
@@ -4819,22 +4819,6 @@
    "posted": "2026-12-10",
    "pay": "$70/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABomJQ9ep0RTbr6S1DbKbJ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABomJQ4L0QF0ON48dNloRj",
-   "platform": "mercor",
-   "title": "Health Coach Annotator",
-   "team": "",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "$70/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABomJQ4L0QF0ON48dNloRj&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [
