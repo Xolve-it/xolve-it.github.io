@@ -34,3 +34,9 @@ jobs:
           git add gigs/gigs.json
           git commit -m "Update AI gigs"
           git push
+      # Fails on purpose when a board has gone quiet, so GitHub emails us. Once a day, not on every run.
+      - name: Is every board fresh?
+        run: |
+          H=$((10#$(date -u +%H)))
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ $H -lt 9 ] || [ $H -ge 14 ]; }; then echo "Checked once a day"; exit 0; fi
+          python scripts/turing.py check
