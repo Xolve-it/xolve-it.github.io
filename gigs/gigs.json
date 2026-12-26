@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T14:54:36Z",
- "next": "2026-12-26T22:54:36Z",
+ "updated": "2026-12-26T20:07:47Z",
+ "next": "2026-12-27T04:07:47Z",
  "socials": {
   "x": "https://x.com/get_xolutions",
   "instagram": "https://www.instagram.com/get.xolutions/",
@@ -134,20 +134,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoqLxX8GZrDM_g49LGYLN&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "micro1-7c7f7361-b824-4201-82b6-db147f9d140e",
-   "platform": "micro1",
-   "title": "Senior Accounting Expert (CPA/EA)",
-   "team": "Other",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-23",
-   "pay": "$35–$60/hr",
-   "url": "https://jobs.micro1.ai/post/7c7f7361-b824-4201-82b6-db147f9d140e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "alignerr-d8736bf0-e287-4122-af7a-1431994c290a",
    "platform": "alignerr",
    "title": "Chip Design Engineer",
@@ -186,6 +172,20 @@
    "posted": "2026-12-23",
    "pay": "$90-120/hr",
    "url": "https://www.alignerr.com/jobs/e3cd2b88-e79c-4175-bb5f-3b85f50cba4d",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-7c7f7361-b824-4201-82b6-db147f9d140e",
+   "platform": "micro1",
+   "title": "Senior Accounting Expert (CPA/EA)",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-23",
+   "pay": "$35–$60/hr",
+   "url": "https://jobs.micro1.ai/post/7c7f7361-b824-4201-82b6-db147f9d140e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -950,6 +950,20 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABonL9bUE2YohNvK9KkZCZ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "alignerr-16fac03f-f7fc-4ac6-9533-686a7f342db7",
+   "platform": "alignerr",
+   "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-14",
+   "pay": "$75-250/hr",
+   "url": "https://www.alignerr.com/jobs/16fac03f-f7fc-4ac6-9533-686a7f342db7",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-0e31c42e-5173-40d6-8953-5d53ca13bf82",
    "platform": "micro1",
    "title": "Cryptanalysis Expert",
@@ -1058,20 +1072,6 @@
    "posted": "2026-12-14",
    "pay": "$80–$130/hr",
    "url": "https://jobs.micro1.ai/post/c4f3a7d0-2f70-489a-b7d8-e4a4bb7afc14?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-16fac03f-f7fc-4ac6-9533-686a7f342db7",
-   "platform": "alignerr",
-   "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review",
-   "team": "Software",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-14",
-   "pay": "$75-250/hr",
-   "url": "https://www.alignerr.com/jobs/16fac03f-f7fc-4ac6-9533-686a7f342db7",
    "countries": [],
    "exclude": []
   },
@@ -2236,6 +2236,48 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABolkis8fvSQ5YadlDJL9A&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "alignerr-4d4019a5-754b-4240-8e77-24fb99887195",
+   "platform": "alignerr",
+   "title": "Quantitative Finance Expert: AI Trading and Derivatives Review",
+   "team": "Business",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-09",
+   "pay": "$75-150/hr",
+   "url": "https://www.alignerr.com/jobs/4d4019a5-754b-4240-8e77-24fb99887195",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-00aeba1d-0b8b-42a6-8e88-cca08802d340",
+   "platform": "alignerr",
+   "title": "Financial Crime and AML Expert: AI Compliance Review",
+   "team": "Business",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-09",
+   "pay": "$75-95/hr",
+   "url": "https://www.alignerr.com/jobs/00aeba1d-0b8b-42a6-8e88-cca08802d340",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-90dba2dd-e87c-4d15-bab6-c53b77677e95",
+   "platform": "alignerr",
+   "title": "Commodities Finance Expert: AI Markets and Trading Review",
+   "team": "Business",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-09",
+   "pay": "$75-95/hr",
+   "url": "https://www.alignerr.com/jobs/90dba2dd-e87c-4d15-bab6-c53b77677e95",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-1ced5129-9994-4722-bfb7-44752ea7106e",
    "platform": "micro1",
    "title": "Neurologist",
@@ -2386,48 +2428,6 @@
    "posted": "2026-12-09",
    "pay": "$80–$115/hr",
    "url": "https://jobs.micro1.ai/post/56b0953a-d269-4efb-9c9e-2e2d2e6d3650?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-4d4019a5-754b-4240-8e77-24fb99887195",
-   "platform": "alignerr",
-   "title": "Quantitative Finance Expert: AI Trading and Derivatives Review",
-   "team": "Business",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-09",
-   "pay": "$75-150/hr",
-   "url": "https://www.alignerr.com/jobs/4d4019a5-754b-4240-8e77-24fb99887195",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-00aeba1d-0b8b-42a6-8e88-cca08802d340",
-   "platform": "alignerr",
-   "title": "Financial Crime and AML Expert: AI Compliance Review",
-   "team": "Business",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-09",
-   "pay": "$75-95/hr",
-   "url": "https://www.alignerr.com/jobs/00aeba1d-0b8b-42a6-8e88-cca08802d340",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-90dba2dd-e87c-4d15-bab6-c53b77677e95",
-   "platform": "alignerr",
-   "title": "Commodities Finance Expert: AI Markets and Trading Review",
-   "team": "Business",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-09",
-   "pay": "$75-95/hr",
-   "url": "https://www.alignerr.com/jobs/90dba2dd-e87c-4d15-bab6-c53b77677e95",
    "countries": [],
    "exclude": []
   },
@@ -3174,6 +3174,21 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABojpFe6G80y4H_-lPTrhv&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "handshake-e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
+   "platform": "handshake",
+   "title": "Support Specialist, Contract",
+   "team": "Careers",
+   "location": "Remote (USA)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-03",
+   "url": "https://jobs.ashbyhq.com/handshake/e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "micro1-823d82cc-fdf0-4c6d-9c21-d14241c38f2e",
    "platform": "micro1",
    "title": "Materials Science Expert",
@@ -3311,21 +3326,6 @@
    "pay": "$20–$70/hr",
    "url": "https://jobs.micro1.ai/post/ff24bfd0-7ba8-431a-851a-3b7ae37c54dc?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "handshake-e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
-   "platform": "handshake",
-   "title": "Support Specialist, Contract",
-   "team": "Careers",
-   "location": "Remote (USA)",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-03",
-   "url": "https://jobs.ashbyhq.com/handshake/e9507060-81b9-44e2-b98e-c6dcf4c4c77b",
-   "countries": [
-    "US"
-   ],
    "exclude": []
   },
   {
@@ -4023,6 +4023,34 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABoi-m3Y5GOIkDvptDlaSc&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
+   "id": "alignerr-cd7f6540-02a7-4074-8951-435e11772626",
+   "platform": "alignerr",
+   "title": "STEM Domain Expert: AI Scientific Reasoning Review",
+   "team": "Engineering",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-01",
+   "pay": "$75-90/hr",
+   "url": "https://www.alignerr.com/jobs/cd7f6540-02a7-4074-8951-435e11772626",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-aa32c0ee-2f2a-41cd-b3ee-96ebccce8ff1",
+   "platform": "alignerr",
+   "title": "Health Domain Expert: AI Clinical Evaluation",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-01",
+   "pay": "$75-90/hr",
+   "url": "https://www.alignerr.com/jobs/aa32c0ee-2f2a-41cd-b3ee-96ebccce8ff1",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "micro1-c7a39a1c-3daf-4d73-991d-e5da6f6fd9ec",
    "platform": "micro1",
    "title": "Grocery Store Associate",
@@ -4205,34 +4233,6 @@
    "posted": "2026-12-01",
    "pay": "$7–$8/hr",
    "url": "https://jobs.micro1.ai/post/3435630c-08e4-41f2-ac8f-303bf7235f37?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-cd7f6540-02a7-4074-8951-435e11772626",
-   "platform": "alignerr",
-   "title": "STEM Domain Expert: AI Scientific Reasoning Review",
-   "team": "Engineering",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-01",
-   "pay": "$75-90/hr",
-   "url": "https://www.alignerr.com/jobs/cd7f6540-02a7-4074-8951-435e11772626",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-aa32c0ee-2f2a-41cd-b3ee-96ebccce8ff1",
-   "platform": "alignerr",
-   "title": "Health Domain Expert: AI Clinical Evaluation",
-   "team": "Medicine",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-01",
-   "pay": "$75-90/hr",
-   "url": "https://www.alignerr.com/jobs/aa32c0ee-2f2a-41cd-b3ee-96ebccce8ff1",
    "countries": [],
    "exclude": []
   },
@@ -6145,6 +6145,47 @@
    "exclude": []
   },
   {
+   "id": "toloka-5035830101",
+   "platform": "toloka",
+   "title": "Freelance ML Researcher (Part-Time)",
+   "team": "",
+   "location": "European Union",
+   "remote": false,
+   "type": "gig",
+   "posted": "2026-11-16",
+   "url": "https://toloka.ai/careers/info?jid=5035830101&gh_jid=5035830101",
+   "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+   ],
+   "exclude": []
+  },
+  {
    "id": "micro1-cf351411-3ea6-400b-ae57-369d9b2884c5",
    "platform": "micro1",
    "title": "ML Engineer",
@@ -6184,47 +6225,6 @@
    "pay": "$60–$120/hr",
    "url": "https://jobs.micro1.ai/post/539bd8bc-374f-4c75-bf03-0648c3b9c47d?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "toloka-5035830101",
-   "platform": "toloka",
-   "title": "Freelance ML Researcher (Part-Time)",
-   "team": "",
-   "location": "European Union",
-   "remote": false,
-   "type": "gig",
-   "posted": "2026-11-16",
-   "url": "https://toloka.ai/careers/info?jid=5035830101&gh_jid=5035830101",
-   "countries": [
-    "AT",
-    "BE",
-    "BG",
-    "CY",
-    "CZ",
-    "DE",
-    "DK",
-    "EE",
-    "ES",
-    "FI",
-    "FR",
-    "GR",
-    "HR",
-    "HU",
-    "IE",
-    "IT",
-    "LT",
-    "LU",
-    "LV",
-    "MT",
-    "NL",
-    "PL",
-    "PT",
-    "RO",
-    "SE",
-    "SI",
-    "SK"
-   ],
    "exclude": []
   },
   {
@@ -7651,20 +7651,6 @@
    "exclude": []
   },
   {
-   "id": "micro1-5f5427be-b8f2-4046-b89b-b5987f345812",
-   "platform": "micro1",
-   "title": "Strategic Project Lead, AI Coding & Evaluations",
-   "team": "Other",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-06",
-   "pay": "$80–$90/hr",
-   "url": "https://jobs.micro1.ai/post/5f5427be-b8f2-4046-b89b-b5987f345812?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "alignerr-fa462b49-dc8d-4511-8a49-f4d5e8925ccf",
    "platform": "alignerr",
    "title": "Legal Expert: AI Legal Reasoning Review",
@@ -7675,6 +7661,20 @@
    "posted": "2026-11-06",
    "pay": "$60-80/hr",
    "url": "https://www.alignerr.com/jobs/fa462b49-dc8d-4511-8a49-f4d5e8925ccf",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-5f5427be-b8f2-4046-b89b-b5987f345812",
+   "platform": "micro1",
+   "title": "Strategic Project Lead, AI Coding & Evaluations",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-06",
+   "pay": "$80–$90/hr",
+   "url": "https://jobs.micro1.ai/post/5f5427be-b8f2-4046-b89b-b5987f345812?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
@@ -10960,20 +10960,6 @@
    "url": "https://work.mercor.com/explore?listingId=list_AAABn8s_5pBqtFNJEKBJyrdM&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
-   "id": "micro1-07d29f55-367b-48a5-a5d8-6f993006d4be",
-   "platform": "micro1",
-   "title": "AI Training Data Contributor (College Students)",
-   "team": "Robotics",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-08-03",
-   "pay": "$10–$15/hr",
-   "url": "https://jobs.micro1.ai/post/07d29f55-367b-48a5-a5d8-6f993006d4be?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
    "id": "scale-4720975005",
    "platform": "scale",
    "title": "Growth Recruiter, High Volume - Contract",
@@ -11001,6 +10987,20 @@
    "countries": [
     "US"
    ],
+   "exclude": []
+  },
+  {
+   "id": "micro1-07d29f55-367b-48a5-a5d8-6f993006d4be",
+   "platform": "micro1",
+   "title": "AI Training Data Contributor (College Students)",
+   "team": "Robotics",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-08-03",
+   "pay": "$10–$15/hr",
+   "url": "https://jobs.micro1.ai/post/07d29f55-367b-48a5-a5d8-6f993006d4be?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
    "exclude": []
   },
   {
@@ -18502,5 +18502,8 @@
    "exclude": []
   }
  ],
- "errors": []
+ "errors": [
+  "micro1 (micro1_referral:referral): HTTP Error 403: Forbidden",
+  "kept 337 listings from the last good run for: micro1"
+ ]
 }
