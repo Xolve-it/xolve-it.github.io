@@ -1,7 +1,7 @@
 """Xolve AI Gigs updater.
 
 Reads scripts/gig-sources.json, fetches each platform's public job board,
-and writes gigs/gigs.json for the AI Gigs page. Runs every 8 hours from
+and writes gigs/gigs.json for the AI Gigs page. Runs every 4 hours from
 .github/workflows/update-gigs.yml; you can also run it by hand:
 
     python scripts/update_gigs.py
@@ -25,7 +25,8 @@ OUT = ROOT / "gigs" / "gigs.json"
 # first-posted dates read from job pages, kept between runs (a job's creation date never changes)
 POSTED_CACHE = ROOT / "scripts" / "posted-dates.json"
 MAX_LISTINGS = 1500
-REFRESH_HOURS = 8
+REFRESH_HOURS = 4
+KEEP_DAYS = 3  # when a board refuses us, its last good listings stay up this long and no longer
 
 # a role counts as a "gig" when it is contract / part-time / hourly, or when its title names
 # AI-training work (annotator, evaluator, tutor, red teamer...) and is not a staff role
@@ -91,6 +92,47 @@ def countries_for(location, title):
     if found or re.search(r"\b(prefer\w*|worldwide|global|anywhere)\b", (location or "").lower()):
         return found
     return sorted({c for part in re.findall(r"\(([^)]*)\)", title or "") for c in countries_from_text(part)})
+
+
+# Turing lists where a role is open as country and continent names
+AFRICA = set("AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RW SC SD SL SN SO SS ST SZ TD TG TN TZ UG ZA ZM ZW".split())
+ASIA = set("AE AF AM AZ BD BH BN BT CN CY GE HK ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TR TW UZ VN YE".split())
+NORTH_AMERICA = set("AG BB BS BZ CA CR CU DM DO GD GT HN HT JM KN LC MX NI PA PR SV TT US VC".split())
+SOUTH_AMERICA = set("AR BO BR CL CO EC GY PE PY SR UY VE".split())
+OCEANIA = set("AU FJ FM KI MH NC NR NZ PG PW SB TO TV VU WS".split())
+PLACES = {"africa": AFRICA, "asia": ASIA, "europe": EUROPE, "north america": NORTH_AMERICA, "south america": SOUTH_AMERICA, "oceania": OCEANIA,
+          "croatia (hrvatska)": {"HR"}, "falkland islands (malvinas)": {"FK"}, "micronesia, federated states of": {"FM"},
+          "brunei darussalam": {"BN"}, "cocos (keeling) islands": {"CC"}, "new caledonia": {"NC"},
+          "antigua and barbuda": {"AG"}, "bosnia and herzegovina": {"BA"}, "trinidad and tobago": {"TT"}, "saint lucia": {"LC"},
+          "saint kitts and nevis": {"KN"}, "saint vincent and the grenadines": {"VC"}}
+US_ONLY = re.compile(r"\bUSA?[- ]based\b|\bUSA?\)|\bUS candidates only\b|\bUSA$", re.I)
+
+
+def countries_from_places(places, title):
+    found = set()
+    for p in places:
+        key = p.strip().lower()
+        found |= PLACES.get(key) or ({_names[key]} if key in _names else set())
+    # "United States; North America" on a role whose own title says US-based means the US
+    if "US" in found and US_ONLY.search(title) and not re.search(r"canada", title, re.I):
+        return ["US"]
+    return sorted(found)
+
+
+def tidy_turing_title(title):
+    """"Trainer · SWE Bench Engineer · English · Hourly" -> "Trainer: SWE Bench Engineer (English)"."""
+    parts = [p.strip() for p in title.split(" · ")]
+    if len(parts) == 1:
+        return title
+    parts = [p for p in parts if p.lower() not in ("hourly", "pay per task")]
+    kind, rest = parts[0], parts[1:]
+    if not rest:
+        return kind
+    name = rest[0]
+    for extra in rest[1:]:
+        if extra.lower() not in name.lower():
+            name += f" ({extra})"
+    return name if kind.lower() in name.lower() else f"{kind}: {name}"
 
 
 def iso2_list(codes):
@@ -360,6 +402,7 @@ def from_turing_snapshot(platform):
         pay = j.get("pay") or (m.group(1).replace(" ", "").replace("–", "-").replace("hour", "hr") if m else "")
         if m:
             title = (title[:m.start()] + title[m.end():]).strip(" -–")
+        title = tidy_turing_title(title)
         loc = {"remote": "Remote", "on-site": "On-site"}.get(j.get("locationType") or "", "")
         out.append({
             "id": f"{platform}-{j['id']}",
@@ -373,6 +416,8 @@ def from_turing_snapshot(platform):
             "pay": pay,
             "url": j["link"],
         })
+        if j.get("places"):
+            out[-1]["countries"] = countries_from_places(j["places"], title)
     return out
 
 
@@ -387,7 +432,7 @@ def from_feed(feed, platform):
     if t == "alignerr":
         return from_alignerr(platform)
     out = READERS[t](feed["board"], platform)
-    if feed.get("all_gigs"):  # boards that only post gig work (e.g. Remotasks, Toloka)
+    if feed.get("all_gigs"):  # boards that only post gig work (e.g. Toloka)
         for g in out:
             g["type"] = "gig"
     return out
@@ -407,12 +452,25 @@ def main():
                 errors.append(f"{p['name']} ({feed['type']}:{feed.get('board') or 'referral'}): {e}")
                 failed.add((p["id"], feed["type"]))
 
-    # if a feed refused us this time, keep its listings from the last good run instead of dropping them
+    # if a feed refused us this time, keep its listings from the last good run instead of dropping them,
+    # but only for KEEP_DAYS: after that they are too old to show as open
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    stamp = now.isoformat().replace("+00:00", "Z")
+    refused = {pid for pid, _ in failed}
+    checked = {p["id"]: stamp for p in src["platforms"] if p.get("feeds") and p["id"] not in refused}
     if failed and OUT.exists():
         try:
-            prev = json.loads(OUT.read_text(encoding="utf-8")).get("gigs", [])
+            before = json.loads(OUT.read_text(encoding="utf-8"))
+            prev = before.get("gigs", [])
             fresh_ids = {g["id"] for g in gigs}
-            failed_platforms = {pid for pid, _ in failed}
+            failed_platforms = set()
+            for pid in refused:
+                last = (before.get("checked") or {}).get(pid) or before.get("updated")
+                checked[pid] = last
+                if now - dt.datetime.fromisoformat(last.replace("Z", "+00:00")) <= dt.timedelta(days=KEEP_DAYS):
+                    failed_platforms.add(pid)
+                else:
+                    errors.append(f"{pid} last answered on {last}; its old listings were dropped")
             kept = [g for g in prev if g.get("platform") in failed_platforms and g["id"] not in fresh_ids and not g.get("featured")]
             gigs += kept
             if kept:
@@ -444,10 +502,10 @@ def main():
     unique.sort(key=lambda g: (g["type"] != "gig", g["posted"] == "", "".join(chr(255 - ord(c)) for c in g["posted"])))
     listings = manual + unique[:MAX_LISTINGS]
 
-    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     out = {
-        "updated": now.isoformat().replace("+00:00", "Z"),
+        "updated": stamp,
         "next": (now + dt.timedelta(hours=REFRESH_HOURS)).isoformat().replace("+00:00", "Z"),
+        "checked": checked,  # when each board last answered
         "socials": src.get("socials", {}),
         "platforms": [{k: p.get(k, "") for k in ("id", "name", "site", "referral", "about")} for p in src["platforms"]],
         "gigs": listings,
