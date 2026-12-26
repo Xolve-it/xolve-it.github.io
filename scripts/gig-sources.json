@@ -47,7 +47,7 @@
       "about": "Remote AI training and engineering work with leading AI labs. Our Turing links are referral links.",
       "feeds": [
         {
-          "type": "turing_snapshot"
+          "type": "turing_live"
         },
         {
           "type": "greenhouse",

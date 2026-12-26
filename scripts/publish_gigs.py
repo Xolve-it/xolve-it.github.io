@@ -6,6 +6,7 @@ runs this script from a dedicated copy of the site
 (Documents\\Cl C\\xolve-gigs-refresh; not under AppData, which the Claude
 app's packaged processes see redirected): it syncs that copy with GitHub, runs
 update_gigs.py for every platform, and pushes gigs/gigs.json if anything changed.
+New Turing referral links come from the Chrome add-on's report (see turing.py).
 Cloudflare Pages then republishes the site.
 
 The copy is reset to GitHub's main branch on every run, so the script refuses to
@@ -22,7 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT.parent / "refresh.log"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-FILES = ["gigs/gigs.json", "scripts/posted-dates.json"]
+FILES = ["gigs/gigs.json", "scripts/posted-dates.json", "scripts/turing-links.json"]
+REPORT = Path.home() / "Downloads" / "xolve-turing" / "report.json"
 
 
 def log(msg):
@@ -54,7 +56,9 @@ def main():
         try:
             run("git", "fetch", "-q", "origin", "main")
             run("git", "reset", "-q", "--hard", "origin/main")
-            out = run(sys.executable, "scripts/update_gigs.py").stdout.strip()
+            taken = REPORT.stat().st_mtime if REPORT.exists() else None
+            links = run(sys.executable, "-c", "import sys; sys.path.insert(0, 'scripts'); import turing; print(turing.take_links())").stdout.strip()
+            out = "\n".join(x for x in (run(sys.executable, "scripts/update_gigs.py").stdout.strip(), links) if x)
             run("git", "add", *FILES)
             if run("git", "diff", "--cached", "--quiet", check=False).returncode == 0:
                 log(f"no change. {out.splitlines()[0] if out else ''}")
@@ -62,6 +66,8 @@ def main():
             run("git", "commit", "-q", "-m", "Update AI gigs (all platforms, local refresh)")
             push = run("git", "push", "-q", "origin", "HEAD:main", check=False)
             if push.returncode == 0:
+                if taken and REPORT.exists() and REPORT.stat().st_mtime == taken:  # published, so done with it
+                    REPORT.unlink()
                 log(f"published. {' | '.join(out.splitlines())}")
                 return 0
             log(f"push rejected (attempt {attempt}), retrying: {push.stderr.strip()[-200:]}")
