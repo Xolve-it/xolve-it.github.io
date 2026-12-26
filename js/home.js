@@ -118,7 +118,7 @@
     const KEY = new Set(["numbers", "technology"]);
     wrapWords(stmt, (word) => {
       const s = document.createElement("span");
-      s.className = "sw" + (KEY.has(word.replace(/[^a-z]/gi, "").toLowerCase()) ? " key" : "");
+      s.className = "sw" + (KEY.has(word.replace(/[^a-z(]/gi, "").toLowerCase()) ? " key" : "");
       s.textContent = word;
       return s;
     });
