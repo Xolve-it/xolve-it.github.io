@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-27T00:42:45Z",
- "next": "2026-12-27T04:42:45Z",
+ "updated": "2026-12-27T07:09:51Z",
+ "next": "2026-12-27T11:09:51Z",
  "checked": {
-  "mercor": "2026-12-27T00:42:45Z",
-  "turing": "2026-12-27T00:42:45Z",
-  "alignerr": "2026-12-27T00:42:45Z",
-  "toloka": "2026-12-27T00:42:45Z",
-  "handshake": "2026-12-27T00:42:45Z",
-  "afterquery": "2026-12-27T00:42:45Z",
-  "scale": "2026-12-27T00:42:45Z",
+  "mercor": "2026-12-27T07:09:51Z",
+  "turing": "2026-12-27T07:09:51Z",
+  "alignerr": "2026-12-27T07:09:51Z",
+  "toloka": "2026-12-27T07:09:51Z",
+  "handshake": "2026-12-27T07:09:51Z",
+  "afterquery": "2026-12-27T07:09:51Z",
+  "scale": "2026-12-27T07:09:51Z",
   "micro1": "2026-12-26T23:00:30Z"
  },
  "socials": {
@@ -21037,6 +21037,81 @@
    "pay": "",
    "url": "https://work.turing.com/r/DuhXJRJp0n",
    "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "scale-4767076005",
+   "platform": "scale",
+   "title": "Strategic Projects Lead, Engineering / Design / Architecture Superintelligence",
+   "team": "",
+   "location": "San Francisco, CA; New York, NY",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-26",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4767076005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4767072005",
+   "platform": "scale",
+   "title": "Strategic Projects Lead, Finance Superintelligence",
+   "team": "",
+   "location": "San Francisco, CA; New York, NY",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-26",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4767072005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4767070005",
+   "platform": "scale",
+   "title": "Strategic Projects Lead, Legal Superintelligence",
+   "team": "",
+   "location": "San Francisco, CA; New York, NY",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-26",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4767070005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4767074005",
+   "platform": "scale",
+   "title": "Strategic Projects Lead, Scientific Superintelligence",
+   "team": "",
+   "location": "San Francisco, CA; New York, NY",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-26",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4767074005",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scale-4767068005",
+   "platform": "scale",
+   "title": "Strategic Projects Lead, Superintelligence",
+   "team": "",
+   "location": "San Francisco, CA; New York, NY",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-26",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4767068005",
+   "countries": [
+    "US"
+   ],
    "exclude": []
   },
   {
