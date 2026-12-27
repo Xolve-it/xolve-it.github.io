@@ -1,5 +1,8 @@
-# Refreshes the AI Gigs list (gigs/gigs.json) twice an hour. GitHub skips a good share of scheduled
-# runs when it's busy, so asking often is what keeps the real gaps short.
+# Refreshes the AI Gigs list (gigs/gigs.json) about every 30 minutes.
+# GitHub skips many scheduled runs, so each run starts the next one: the "next" job waits on the
+# "gigs-timer" environment (Settings > Environments, wait timer; no machine is used while it waits),
+# then starts this workflow again. The schedule below only restarts the chain if it ever breaks.
+# To stop it: Actions > Update AI gigs > "..." > Disable workflow.
 # The page reads the newest list through /gigs/live (functions/gigs/live.js), so most runs only save
 # the list; a full republish of the site happens about every 4 hours, to stay inside Cloudflare's limit.
 # Every board is read here. micro1 refuses some of GitHub's machines and accepts others, so it gets
@@ -12,15 +15,13 @@ on:
     - cron: "7,37 * * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-
-concurrency:
-  group: update-gigs
-  cancel-in-progress: false
-
 jobs:
   update:
+    permissions:
+      contents: write
+    concurrency:
+      group: update-gigs
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -44,6 +45,28 @@ jobs:
       # Fails on purpose when a board has gone quiet, so GitHub emails us. Once a day, not on every run.
       - name: Is every board fresh?
         run: |
-          H=$((10#$(date -u +%H)))
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ $H -lt 9 ] || [ $H -ge 11 ]; }; then echo "Checked once a day"; exit 0; fi
+          if [ "$(date -u +%H)" != "09" ]; then echo "Checked once a day, at 9am UTC"; exit 0; fi
           python scripts/turing.py check
+
+  next:
+    needs: update
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: gigs-timer
+    permissions:
+      actions: write
+    # only one timer at a time: a newer run replaces the one that is waiting
+    concurrency:
+      group: next-gigs-refresh
+      cancel-in-progress: true
+    steps:
+      - name: Start the next refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3 4 5; do
+            gh workflow run update-gigs.yml -R "$GITHUB_REPOSITORY" --ref main && exit 0
+            sleep 20
+          done
+          exit 1
