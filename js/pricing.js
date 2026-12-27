@@ -15,6 +15,8 @@
 
    Use in a page:  <span data-price="website"></span>  ->  "From ~₦35,000~ ₦15,000* Launch offer"
                    <span data-price="care" data-plain></span> -> "₦3,000/month"
+                   <span data-price="budgetPersonal" data-yearly></span> -> "₦10,000/year"
+   How each price is charged (one-time, monthly, yearly) is written beside it on the home page (.xol__bill).
    ===================================================================== */
 (() => {
   // Launch offer: in naira, "now" is what customers pay and "was" is the regular
@@ -78,6 +80,14 @@
     return "From " + amount + "*" + (was ? ` (launch offer, usually ${format(was, cur)}${per})` : "");
   }
 
+  /** The price for a whole year, e.g. "₦10,000/year". Empty if the price has no yearly option. */
+  function yearly(key, cur = currency) {
+    const p = PRICES[key];
+    if (!p || !p.yr || !cur) return "";
+    cur = curFor(p.yr, cur);
+    return format(p.yr[cur], cur) + "/year";
+  }
+
   /** The same price as HTML: the regular price struck through before the offer. */
   function html(key, cur = currency) {
     const p = PRICES[key];
@@ -92,7 +102,8 @@
 
   function paint(root = document) {
     root.querySelectorAll("[data-price]").forEach((el) => {
-      if (el.hasAttribute("data-plain")) el.textContent = label(el.dataset.price, { plain: true });
+      if (el.hasAttribute("data-yearly")) el.textContent = yearly(el.dataset.price);
+      else if (el.hasAttribute("data-plain")) el.textContent = label(el.dataset.price, { plain: true });
       else el.innerHTML = html(el.dataset.price);
     });
     root.querySelectorAll("[data-offer-note]").forEach((el) => {
