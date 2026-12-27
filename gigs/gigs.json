@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-27T16:14:26Z",
- "next": "2026-12-27T20:14:26Z",
+ "updated": "2026-12-27T20:08:12Z",
+ "next": "2026-12-27T21:08:12Z",
  "checked": {
-  "mercor": "2026-12-27T16:14:26Z",
-  "micro1": "2026-12-27T16:14:26Z",
-  "turing": "2026-12-27T16:14:26Z",
-  "alignerr": "2026-12-27T16:14:26Z",
-  "toloka": "2026-12-27T16:14:26Z",
-  "handshake": "2026-12-27T16:14:26Z",
-  "afterquery": "2026-12-27T16:14:26Z",
-  "scale": "2026-12-27T16:14:26Z"
+  "mercor": "2026-12-27T20:08:12Z",
+  "micro1": "2026-12-27T20:08:12Z",
+  "turing": "2026-12-27T20:08:12Z",
+  "alignerr": "2026-12-27T20:08:12Z",
+  "toloka": "2026-12-27T20:08:12Z",
+  "handshake": "2026-12-27T20:08:12Z",
+  "afterquery": "2026-12-27T20:08:12Z",
+  "scale": "2026-12-27T20:08:12Z"
  },
  "socials": {
   "x": "https://x.com/get_xolutions",
@@ -10574,7 +10574,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-11-15",
-   "pay": "$555/hr",
+   "pay": "$555/task",
    "url": "https://work.mercor.com/explore?listingId=list_AAABod-ddE8TIdVeFnNC-5qt&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -10590,7 +10590,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-11-15",
-   "pay": "$450/hr",
+   "pay": "$450/task",
    "url": "https://work.mercor.com/explore?listingId=list_AAABod-dVhq8uhqw5KVE3ZQJ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -10606,7 +10606,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-11-15",
-   "pay": "$380/hr",
+   "pay": "$380/task",
    "url": "https://work.mercor.com/explore?listingId=list_AAABod-dMPPOOMe1VJBKc7YT&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -10622,7 +10622,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-11-15",
-   "pay": "$450/hr",
+   "pay": "$450/task",
    "url": "https://work.mercor.com/explore?listingId=list_AAABod-dElqtLbA4E_dJTov0&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -10654,7 +10654,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-11-15",
-   "pay": "$380/hr",
+   "pay": "$380/task",
    "url": "https://work.mercor.com/explore?listingId=list_AAABod-ca4v5KkTthCZGF5LM&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -10670,7 +10670,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-11-15",
-   "pay": "$380/hr",
+   "pay": "$380/task",
    "url": "https://work.mercor.com/explore?listingId=list_AAABod-cG2BzHQBcUBVBZ73W&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -10684,7 +10684,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-11-15",
-   "pay": "$400/hr",
+   "pay": "$400/task",
    "url": "https://work.mercor.com/explore?listingId=list_AAABod-XpCFXW1KhVe9F8pnR&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -12181,7 +12181,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-11-03",
-   "pay": "$50/hr",
+   "pay": "$50 one-time",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoaOWz1A9HHs5C2VDcas_&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -12996,7 +12996,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-10-23",
-   "pay": "$400/hr",
+   "pay": "$400/task",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoWsjEohggV1F8gdLEoVO&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -13108,7 +13108,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-10-23",
-   "pay": "$100–$120/hr",
+   "pay": "$100–$120 one-time",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoWa5lPEq7jlqhxZNLqEJ&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -13847,7 +13847,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-09-29",
-   "pay": "$150/hr",
+   "pay": "$150 one-time",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoO9-ZN2SY-OreZ1K5oxH&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -13863,7 +13863,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-09-29",
-   "pay": "$175/hr",
+   "pay": "$175 one-time",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoO94SrBCWFrRmM1A07Rq&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -14038,7 +14038,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-09-22",
-   "pay": "$100/hr",
+   "pay": "$100 one-time",
    "url": "https://work.mercor.com/explore?listingId=list_AAABoMpfJwEz6JAEUZZPMo7Q&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -15880,7 +15880,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-08-06",
-   "pay": "$140/hr",
+   "pay": "$140 one-time",
    "url": "https://work.mercor.com/explore?listingId=list_AAABn9frMRn_uyjbOmxIjp8i&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -16780,7 +16780,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-07-28",
-   "pay": "$110/hr",
+   "pay": "$110 one-time",
    "url": "https://work.mercor.com/explore?listingId=list_AAABn6i483EoSNpFPh1PSKFO&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -16936,7 +16936,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-07-06",
-   "pay": "$5/hr",
+   "pay": "$4.56/task",
    "url": "https://work.mercor.com/explore?listingId=list_AAABnzh0-n7dhIrcl7ZCpq5r&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
@@ -17346,7 +17346,7 @@
    "remote": true,
    "type": "gig",
    "posted": "2026-05-23",
-   "pay": "$90/hr",
+   "pay": "$90 one-time",
    "url": "https://work.mercor.com/explore?listingId=list_AAABnlNc5vKNKKMWYLxGQ7NX&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {

@@ -48,8 +48,8 @@ def main():
         log(f"refused: {ROOT} is not the gigs bot copy (no .gigs-bot file)")
         return 2
     # The office connection (VPN over a phone hotspot) drops out for a minute or two at a time,
-    # so spread the attempts over ~10 minutes instead of retrying within the same second.
-    waits = [0, 60, 120, 180, 240]
+    # or longer, so keep trying for ~25 minutes (Windows stops the task at 30).
+    waits = [0, 60, 120, 180, 240, 300, 300, 300]
     for attempt, wait in enumerate(waits, start=1):
         if wait:
             time.sleep(wait)
@@ -63,7 +63,7 @@ def main():
             if run("git", "diff", "--cached", "--quiet", check=False).returncode == 0:
                 log(f"no change. {out.splitlines()[0] if out else ''}")
                 return 0
-            run("git", "commit", "-q", "-m", "Update AI gigs (all platforms, local refresh)")
+            run("git", "commit", "-q", "-m", "Update AI gigs (all platforms, local refresh)")  # a full publish, unlike GitHub's in-between ones
             push = run("git", "push", "-q", "origin", "HEAD:main", check=False)
             if push.returncode == 0:
                 if taken and REPORT.exists() and REPORT.stat().st_mtime == taken:  # published, so done with it

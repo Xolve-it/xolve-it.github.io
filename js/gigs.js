@@ -91,8 +91,9 @@
       (!fit.length || score(g) > 0) &&
       words.every((w) => `${g.title} ${g.team} ${g.location} ${platName(g.platform)} ${g.remote ? "remote" : ""} ${countriesOf(g).map(cname).join(" ")}`.toLowerCase().includes(w)));
     if (fit.length) return rows.sort((a, b) => score(b) - score(a));
-    // in the country tab, roles that name the country come first, then the ones open worldwide
-    return scope === "country" ? rows.filter((g) => specificTo(g, cc)).concat(rows.filter((g) => !specificTo(g, cc))) : rows;
+    // newest first everywhere. Within the same day, roles that name the visitor's country come first.
+    const mine = (g) => (scope === "country" && specificTo(g, cc) ? 1 : 0);
+    return rows.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.posted || "").localeCompare(a.posted || "") || mine(b) - mine(a));
   }
 
   function renderHead() {
@@ -122,6 +123,14 @@
     document.querySelectorAll(".tab").forEach((b) => { const on = b.dataset.scope === scope; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", String(on)); });
   }
 
+  // "Mercor checked 12 minutes ago", when one platform is picked
+  function checkedNote() {
+    const t = plat !== "all" && data.checked && data.checked[plat];
+    if (!t) return "";
+    const m = Math.max(1, Math.round((Date.now() - new Date(t)) / 6e4)), h = Math.round(m / 60);
+    return ` · ${platName(plat)} checked ${m < 60 ? `${m} minute${m === 1 ? "" : "s"}` : h < 48 ? `${h} hour${h === 1 ? "" : "s"}` : `${Math.round(h / 24)} days`} ago`;
+  }
+
   function render() {
     renderHead();
     // platform chip counts follow the open tab
@@ -130,7 +139,7 @@
     document.querySelectorAll(".pchip[data-plat] i").forEach((i) => { i.textContent = per[i.parentElement.dataset.plat] || 0; });
     const rows = filtered();
     count.textContent = rows.length
-      ? `${rows.length} ${rows.length === 1 ? "role" : "roles"}${kind === "gig" ? " (gigs & contract)" : ""}`
+      ? `${rows.length} ${rows.length === 1 ? "role" : "roles"}${kind === "gig" ? " (gigs & contract)" : ""}${checkedNote()}`
       : "";
     list.innerHTML = rows.slice(0, shown).map(card).join("");
     if (!rows.length) {
@@ -237,8 +246,9 @@
 
   /* ---------- load ---------- */
   const country = detectCountry();
-  fetch("/gigs/gigs.json", { cache: "no-cache" })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  // /gigs/live is the list as last refreshed; /gigs/gigs.json is the copy from the last full publish.
+  const load = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  load("/gigs/live").catch(() => load("/gigs/gigs.json"))
     .then(async (d) => {
       data = d;
       const gigs = d.gigs.filter((g) => g.type === "gig").length;

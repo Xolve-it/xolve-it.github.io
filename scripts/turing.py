@@ -101,9 +101,9 @@ def check():
     """For the GitHub Action: fail (so GitHub sends an email) when a board has gone quiet."""
     now, late = dt.datetime.now(dt.timezone.utc), []
     for board, when in json.loads((ROOT / "gigs" / "gigs.json").read_text(encoding="utf-8")).get("checked", {}).items():
-        days = (now - dt.datetime.fromisoformat(when.replace("Z", "+00:00"))).total_seconds() / 86400
-        if days > 2:
-            late.append(f"{board} last answered {days:.0f} days ago. Its roles come off the page after 3 days.")
+        hours = (now - dt.datetime.fromisoformat(when.replace("Z", "+00:00"))).total_seconds() / 3600
+        if hours > 24:
+            late.append(f"{board} last answered {hours:.0f} hours ago. Its roles come off the page after 3 days.")
     for x in late:
         print(f"::error title=AI Gigs is going out of date::{x}")
     if not late:

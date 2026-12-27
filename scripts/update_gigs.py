@@ -1,7 +1,7 @@
 """Xolve AI Gigs updater.
 
 Reads scripts/gig-sources.json, fetches each platform's public job board,
-and writes gigs/gigs.json for the AI Gigs page. Runs every 4 hours from
+and writes gigs/gigs.json for the AI Gigs page. Runs through the day from
 .github/workflows/update-gigs.yml; you can also run it by hand:
 
     python scripts/update_gigs.py
@@ -27,7 +27,7 @@ OUT = ROOT / "gigs" / "gigs.json"
 # first-posted dates read from job pages, kept between runs (a job's creation date never changes)
 POSTED_CACHE = ROOT / "scripts" / "posted-dates.json"
 MAX_LISTINGS = 1500
-REFRESH_HOURS = 4
+REFRESH_HOURS = 1
 KEEP_DAYS = 3  # when a board refuses us, its last good listings stay up this long and no longer
 
 # a role counts as a "gig" when it is contract / part-time / hourly, or when its title names
@@ -232,10 +232,11 @@ def money(lo, hi, unit="hr"):
         return ""
     if lo is None and hi is None:
         return ""
-    f = lambda v: f"${v:,.0f}"
+    f = lambda v: f"${v:,.0f}" if v == int(v) else f"${v:,.2f}"
+    per = " one-time" if unit == "one-time" else f"/{unit}"
     if lo is not None and hi is not None and lo != hi:
-        return f"{f(lo)}–{f(hi)}/{unit}"
-    return f"{f(lo if lo is not None else hi)}/{unit}"
+        return f"{f(lo)}–{f(hi)}{per}"
+    return f"{f(lo if lo is not None else hi)}{per}"
 
 
 def from_mercor_market(code, platform):
@@ -246,7 +247,7 @@ def from_mercor_market(code, platform):
         if j.get("status") != "active" or j.get("isPrivate") or j.get("disableApplications"):
             continue
         lid = j.get("listingId")
-        unit = {"hourly": "hr", "weekly": "wk", "monthly": "mo", "yearly": "yr"}.get((j.get("payRateFrequency") or "hourly").lower(), "hr")
+        unit = {"hourly": "hr", "weekly": "wk", "monthly": "mo", "yearly": "yr", "per-task": "task", "one-time": "one-time"}.get((j.get("payRateFrequency") or "hourly").lower(), "hr")
         url = f"https://work.mercor.com/explore?listingId={lid}"
         if code:
             url += f"&referralCode={code}&utm_source=referral&utm_medium=direct&utm_campaign=platform"

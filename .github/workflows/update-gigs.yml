@@ -1,11 +1,13 @@
-# Refreshes the AI Gigs page (gigs/gigs.json) every 4 hours.
-# Cloudflare Pages and GitHub Pages republish automatically after the commit.
+# Refreshes the AI Gigs list (gigs/gigs.json) twice an hour. GitHub skips a good share of scheduled
+# runs when it's busy, so asking often is what keeps the real gaps short.
+# The page reads the newest list through /gigs/live (functions/gigs/live.js), so most runs only save
+# the list; a full republish of the site happens about every 4 hours, to stay inside Cloudflare's limit.
 # Run it by hand from GitHub: Actions → "Update AI gigs" → Run workflow.
 name: Update AI gigs
 
 on:
   schedule:
-    - cron: "17 1-23/4 * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,11 +34,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gigs/gigs.json
-          git commit -m "Update AI gigs"
-          git push
+          SKIP="[CF-Pages-Skip] "
+          LAST=$(curl -fsS --max-time 20 https://xolve-it.pages.dev/gigs/gigs.json | python -c "import json,sys; print(json.load(sys.stdin)['updated'])" || echo 2000-01-01T00:00:00Z)
+          if [ $(( $(date +%s) - $(date -d "$LAST" +%s) )) -ge 13500 ]; then SKIP=""; fi
+          git commit -m "${SKIP}Update AI gigs"
+          git push || echo "Another refresh was saved first; the next run will catch up"
       # Fails on purpose when a board has gone quiet, so GitHub emails us. Once a day, not on every run.
       - name: Is every board fresh?
         run: |
           H=$((10#$(date -u +%H)))
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ $H -lt 9 ] || [ $H -ge 14 ]; }; then echo "Checked once a day"; exit 0; fi
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ $H -lt 9 ] || [ $H -ge 11 ]; }; then echo "Checked once a day"; exit 0; fi
           python scripts/turing.py check
