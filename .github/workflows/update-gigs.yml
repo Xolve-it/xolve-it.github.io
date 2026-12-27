@@ -2,6 +2,8 @@
 # runs when it's busy, so asking often is what keeps the real gaps short.
 # The page reads the newest list through /gigs/live (functions/gigs/live.js), so most runs only save
 # the list; a full republish of the site happens about every 4 hours, to stay inside Cloudflare's limit.
+# Every board is read here. micro1 refuses some of GitHub's machines and accepts others, so it gets
+# through on a few runs a day; its last good list is kept in between. JP's computer is only a bonus.
 # Run it by hand from GitHub: Actions → "Update AI gigs" → Run workflow.
 name: Update AI gigs
 
@@ -33,7 +35,7 @@ jobs:
           if git diff --quiet -- gigs/gigs.json; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add gigs/gigs.json
+          git add gigs/gigs.json scripts/posted-dates.json
           SKIP="[CF-Pages-Skip] "
           LAST=$(curl -fsS --max-time 20 https://xolve-it.pages.dev/gigs/gigs.json | python -c "import json,sys; print(json.load(sys.stdin)['updated'])" || echo 2000-01-01T00:00:00Z)
           if [ $(( $(date +%s) - $(date -d "$LAST" +%s) )) -ge 13500 ]; then SKIP=""; fi

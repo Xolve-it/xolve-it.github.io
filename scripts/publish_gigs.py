@@ -1,7 +1,7 @@
 """Refresh AI Gigs from this computer and publish the result.
 
-Some boards (micro1) refuse GitHub's servers, so the GitHub Action alone can't
-keep every platform fresh. The Windows scheduled task "Xolve AI Gigs refresh"
+A bonus on top of the GitHub Action, which refreshes every platform by itself:
+micro1 refuses some of GitHub's machines, so a run from here keeps it fresher. The Windows scheduled task "Xolve AI Gigs refresh"
 runs this script from a dedicated copy of the site
 (Documents\\Cl C\\xolve-gigs-refresh; not under AppData, which the Claude
 app's packaged processes see redirected): it syncs that copy with GitHub, runs
