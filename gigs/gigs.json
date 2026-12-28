@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-28T16:28:41Z",
- "next": "2026-12-28T17:28:41Z",
+ "updated": "2026-12-28T16:59:14Z",
+ "next": "2026-12-28T17:59:14Z",
  "checked": {
-  "mercor": "2026-12-28T16:28:41Z",
-  "turing": "2026-12-28T16:28:41Z",
-  "alignerr": "2026-12-28T16:28:41Z",
-  "toloka": "2026-12-28T16:28:41Z",
-  "handshake": "2026-12-28T16:28:41Z",
-  "afterquery": "2026-12-28T16:28:41Z",
-  "scale": "2026-12-28T16:28:41Z",
+  "mercor": "2026-12-28T16:59:14Z",
+  "turing": "2026-12-28T16:59:14Z",
+  "alignerr": "2026-12-28T16:59:14Z",
+  "toloka": "2026-12-28T16:59:14Z",
+  "handshake": "2026-12-28T16:59:14Z",
+  "afterquery": "2026-12-28T16:59:14Z",
+  "scale": "2026-12-28T16:59:14Z",
   "micro1": "2026-12-28T15:58:01Z"
  },
  "socials": {
@@ -199,6 +199,20 @@
     "XK",
     "YE"
    ],
+   "exclude": []
+  },
+  {
+   "id": "turing-125451",
+   "platform": "turing",
+   "title": "Research Contributor / Pod Lead - Mathematics",
+   "team": "Science",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-28",
+   "pay": "",
+   "url": "https://work.turing.com/jobs?jobId=125451",
+   "countries": [],
    "exclude": []
   },
   {
