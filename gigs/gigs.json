@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-28T17:29:43Z",
- "next": "2026-12-28T18:29:43Z",
+ "updated": "2026-12-28T18:00:14Z",
+ "next": "2026-12-28T19:00:14Z",
  "checked": {
-  "mercor": "2026-12-28T17:29:43Z",
-  "turing": "2026-12-28T17:29:43Z",
-  "alignerr": "2026-12-28T17:29:43Z",
-  "toloka": "2026-12-28T17:29:43Z",
-  "handshake": "2026-12-28T17:29:43Z",
-  "afterquery": "2026-12-28T17:29:43Z",
-  "scale": "2026-12-28T17:29:43Z",
+  "mercor": "2026-12-28T18:00:14Z",
+  "turing": "2026-12-28T18:00:14Z",
+  "alignerr": "2026-12-28T18:00:14Z",
+  "toloka": "2026-12-28T18:00:14Z",
+  "handshake": "2026-12-28T18:00:14Z",
+  "afterquery": "2026-12-28T18:00:14Z",
+  "scale": "2026-12-28T18:00:14Z",
   "micro1": "2026-12-28T15:58:01Z"
  },
  "socials": {
@@ -1678,6 +1678,20 @@
     "XK",
     "YE"
    ],
+   "exclude": []
+  },
+  {
+   "id": "turing-125235",
+   "platform": "turing",
+   "title": "Science Search Eval",
+   "team": "Other",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-23",
+   "pay": "",
+   "url": "https://work.turing.com/jobs?jobId=125235",
+   "countries": [],
    "exclude": []
   },
   {
