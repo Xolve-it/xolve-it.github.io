@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-28T19:37:40Z",
- "next": "2026-12-28T20:37:40Z",
+ "updated": "2026-12-28T20:08:10Z",
+ "next": "2026-12-28T21:08:10Z",
  "checked": {
-  "mercor": "2026-12-28T19:37:40Z",
-  "turing": "2026-12-28T19:37:40Z",
-  "alignerr": "2026-12-28T19:37:40Z",
-  "toloka": "2026-12-28T19:37:40Z",
-  "handshake": "2026-12-28T19:37:40Z",
-  "afterquery": "2026-12-28T19:37:40Z",
-  "scale": "2026-12-28T19:37:40Z",
+  "mercor": "2026-12-28T20:08:10Z",
+  "turing": "2026-12-28T20:08:10Z",
+  "alignerr": "2026-12-28T20:08:10Z",
+  "toloka": "2026-12-28T20:08:10Z",
+  "handshake": "2026-12-28T20:08:10Z",
+  "afterquery": "2026-12-28T20:08:10Z",
+  "scale": "2026-12-28T20:08:10Z",
   "micro1": "2026-12-28T19:01:01Z"
  },
  "socials": {
@@ -27875,7 +27875,7 @@
    "id": "mercor-60552b99-bf5a-4ccd-ad64-99fd51a83732",
    "platform": "mercor",
    "title": "Recruiting Coordinator",
-   "team": "Engineering",
+   "team": "Talent",
    "location": "San Francisco",
    "remote": false,
    "type": "job",
