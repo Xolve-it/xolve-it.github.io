@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-28T20:38:41Z",
- "next": "2026-12-28T21:38:41Z",
+ "updated": "2026-12-28T21:09:09Z",
+ "next": "2026-12-28T22:09:09Z",
  "checked": {
-  "mercor": "2026-12-28T20:38:41Z",
-  "turing": "2026-12-28T20:38:41Z",
-  "alignerr": "2026-12-28T20:38:41Z",
-  "toloka": "2026-12-28T20:38:41Z",
-  "handshake": "2026-12-28T20:38:41Z",
-  "afterquery": "2026-12-28T20:38:41Z",
-  "scale": "2026-12-28T20:38:41Z",
+  "mercor": "2026-12-28T21:09:09Z",
+  "turing": "2026-12-28T21:09:09Z",
+  "alignerr": "2026-12-28T21:09:09Z",
+  "toloka": "2026-12-28T21:09:09Z",
+  "handshake": "2026-12-28T21:09:09Z",
+  "afterquery": "2026-12-28T21:09:09Z",
+  "scale": "2026-12-28T21:09:09Z",
   "micro1": "2026-12-28T19:01:01Z"
  },
  "socials": {
@@ -92,6 +92,34 @@
   }
  ],
  "gigs": [
+  {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABor46Zn0PcUotLWtBr5Qx",
+   "platform": "mercor",
+   "title": "Nursing & Allied Health: Healthcare Data Review",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-28",
+   "pay": "$60–$110/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABor46Zn0PcUotLWtBr5Qx&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [],
+   "exclude": [],
+   "id": "mercor-list_AAABor46AYRjYpZRLsxDz6ly",
+   "platform": "mercor",
+   "title": "Physicians: Healthcare Data Review",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-28",
+   "pay": "$150–$300/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABor46AYRjYpZRLsxDz6ly&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
   {
    "id": "turing-125411",
    "platform": "turing",
@@ -1611,6 +1639,22 @@
     "ZA",
     "ZM",
     "ZW"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-125389",
+   "platform": "turing",
+   "title": "Personal Account Raters - Japanese",
+   "team": "Analyst",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-28",
+   "pay": "",
+   "url": "https://work.turing.com/jobs?jobId=125389",
+   "countries": [
+    "JP"
    ],
    "exclude": []
   },
