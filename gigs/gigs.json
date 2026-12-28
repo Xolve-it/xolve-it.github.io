@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-28T21:09:09Z",
- "next": "2026-12-28T22:09:09Z",
+ "updated": "2026-12-28T21:39:52Z",
+ "next": "2026-12-28T22:39:52Z",
  "checked": {
-  "mercor": "2026-12-28T21:09:09Z",
-  "turing": "2026-12-28T21:09:09Z",
-  "alignerr": "2026-12-28T21:09:09Z",
-  "toloka": "2026-12-28T21:09:09Z",
-  "handshake": "2026-12-28T21:09:09Z",
-  "afterquery": "2026-12-28T21:09:09Z",
-  "scale": "2026-12-28T21:09:09Z",
+  "mercor": "2026-12-28T21:39:52Z",
+  "turing": "2026-12-28T21:39:52Z",
+  "alignerr": "2026-12-28T21:39:52Z",
+  "toloka": "2026-12-28T21:39:52Z",
+  "handshake": "2026-12-28T21:39:52Z",
+  "afterquery": "2026-12-28T21:39:52Z",
+  "scale": "2026-12-28T21:39:52Z",
   "micro1": "2026-12-28T19:01:01Z"
  },
  "socials": {
@@ -851,6 +851,22 @@
     "VN",
     "XK",
     "YE"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-125414",
+   "platform": "turing",
+   "title": "Personal Account Raters - Korean",
+   "team": "Analyst",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-28",
+   "pay": "",
+   "url": "https://work.turing.com/jobs?jobId=125414",
+   "countries": [
+    "KR"
    ],
    "exclude": []
   },
