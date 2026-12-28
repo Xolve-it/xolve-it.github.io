@@ -327,10 +327,11 @@
     openSite("/start/finance/?from=budget#order");
   }
   // ----- E-invoicing and tax: when it reaches this business, from its own sales -----
-  // Nigeria only, so only for naira business budgets. The same dates are in js/tax.js: change both together.
+  // Nigeria only, so only for naira business budgets. The same dates are in js/tax.js and /start/tax/: change all three together.
   const TAX_DATES = {
-    large: ["2025-11-01", "November 2025", "April 2026"], medium: ["2026-07-01", "1 July 2026", "January 2027"], small: ["2027-07-01", "1 July 2027", "January 2028"],
+    large: ["2025-11-01", "November 2025", "January to March 2027"], medium: ["2027-04-01", "April to June 2027", "October to December 2027"], small: ["2027-04-01", "April to June 2027", "October to December 2027"],
   };
+  const taxWhen = (d) => (d.includes(" to ") ? "between " + d.replace(" to ", " and ") : "in " + d);
   const isTaxPot = (c) => c.type === "pot" && /\btax|\bvat\b|lev(y|ies)/i.test(c.name);
   function taxInfo() {
     if (!S || book().kind !== "business" || cur() !== "NGN") return null;
@@ -338,12 +339,12 @@
     if (!month1) return null;
     const year = month1 * 12, [iso, start, enforced] = TAX_DATES[year > 5e9 ? "large" : year >= 1e9 ? "medium" : "small"];
     const pot = bookCats().find(isTaxPot), row = pot && compute(thisMonth()).rows[pot.id];
-    return { sales: month1, year, start, enforced, live: todayStr() >= iso, small: year <= 1e8, pot, saved: row ? Math.max(0, row.avail) : 0, plan: row ? num(row.plan) : 0 };
+    return { sales: month1, year, start, enforced, final: year > 5e9, live: todayStr() >= iso, small: year <= 1e8, pot, saved: row ? Math.max(0, row.avail) : 0, plan: row ? num(row.plan) : 0 };
   }
   function taxCard(where) {
     const t = taxInfo(); if (!t) return "";
-    return `<div class="bcard2 btaxcard"><h3>🧾 E-invoicing ${t.live ? "is already your turn" : `reaches you on ${t.start}`}</h3>
-      <p class="bmuted">Your sales come to about <b>${money(t.year)}</b> a year. ${t.live ? `Businesses your size started on ${t.start}` : "That's when businesses your size start"}, and enforcement begins in ${t.enforced}. ${t.pot ? (t.saved > 0 ? `You have <b>${money(t.saved)}</b> put aside for tax.` : "Your tax pot is empty so far.") : "You don't have a tax pot yet."}</p>
+    return `<div class="bcard2 btaxcard"><h3>🧾 E-invoicing ${t.live ? "is already your turn" : `reaches you ${taxWhen(t.start)}`}</h3>
+      <p class="bmuted">Your sales come to about <b>${money(t.year)}</b> a year. ${t.live ? `Businesses your size started ${taxWhen(t.start)}` : "That's when businesses your size start"}, and checks are due ${taxWhen(t.enforced)}. ${t.final ? "" : "The final timetable is still to come. "}${t.pot ? (t.saved > 0 ? `You have <b>${money(t.saved)}</b> put aside for tax.` : "Your tax pot is empty so far.") : "You don't have a tax pot yet."}</p>
       <div class="bbtns"><button class="bbtn bbtn--ink" type="button" data-tax="${where}">Get tax-ready with Xolve →</button><button class="bbtn" type="button" data-do="taxpot">${t.pot ? "Open my tax pot" : "Start a tax pot"}</button></div></div>`;
   }
   // Take the sales figures to the E-Invoicing and Tax page. Sent only if they order and leave the box ticked.
@@ -353,7 +354,7 @@
     if (!t) return openSite("/start/tax/");
     const brief = { made: new Date().toISOString(), revenue: t.sales, text: [
       `XOLVE BUDGET FIGURES FOR TAX SET-UP (${book().name.toUpperCase()}, NGN)`,
-      `Sales per month: ${money(t.sales)}`, `About ${money(t.year)} a year`, `E-invoicing starts: ${t.start}`,
+      `Sales per month: ${money(t.sales)}`, `About ${money(t.year)} a year`, `E-invoicing starts: ${t.start}${t.final ? "" : " (final timetable still to come)"}`,
       `Put aside for tax: ${money(t.saved)}${t.plan ? ` (planning ${money(t.plan)} this month)` : ""}`, `Months recorded: ${monthsTracked()}`].join("\n") };
     if (IS_DESKTOP) return openSite("/start/tax/?from=budget#tax=" + b64url(JSON.stringify(brief)));
     try { localStorage.setItem("xolve-tax-brief", JSON.stringify(brief)); } catch (e) { /* storage blocked */ }
@@ -2180,7 +2181,7 @@
             </label>
           </div>
           ${p && p.left > 0 ? `<p class="bmuted" style="margin-top:10px">Save <b>${money(p.monthly)}</b> a month for ${p.monthsLeft} month${p.monthsLeft === 1 ? "" : "s"}${p.due ? " to be ready by " + mLabel(p.due, true) : ""}.</p>` : p ? `<p class="bmuted" style="margin-top:10px">✓ Ready.</p>` : ""}
-          ${isTaxPot(c) && taxInfo() ? `<p class="bsmall" style="margin-top:8px">🧾 E-invoicing ${taxInfo().live ? "is already your turn" : `reaches you on ${taxInfo().start}`}. <button type="button" class="blink" data-tax="pots">Get ready →</button></p>` : ""}
+          ${isTaxPot(c) && taxInfo() ? `<p class="bsmall" style="margin-top:8px">🧾 E-invoicing ${taxInfo().live ? "is already your turn" : `reaches you ${taxWhen(taxInfo().start)}`}. <button type="button" class="blink" data-tax="pots">Get ready →</button></p>` : ""}
           <div class="bbtns"><button class="bbtn bbtn--sm bbtn--ink" type="submit">Save</button>${p && p.monthly ? `<button class="bbtn bbtn--sm" type="button" data-fund="${c.id}" data-amt="${p.monthly}">Plan ${money(p.monthly)} this month</button>` : ""}</div>
         </form>`;
       }).join("")}

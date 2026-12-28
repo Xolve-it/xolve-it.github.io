@@ -4,7 +4,8 @@
    Figures come from (1) what's typed here, (2) the planner's "Get tax-ready" button, which leaves a
    summary in this browser (the apps pass it after "#", which never reaches a server), or (3) a
    business budget already saved in this browser, only when the visitor taps to use it.
-   The dates are also in js/budget.js (TAX_DATES): change both together. */
+   The dates are also in js/budget.js (TAX_DATES) and the table on the page: change all three together.
+   Last checked 28 December 2026: NRS statement reported 14 December 2026, detailed timetable still to be published. */
 (() => {
   const $ = (id) => document.getElementById(id);
   const sales = $("txSales"), form = $("txForm"), out = $("txOut"), fill = $("txFill");
@@ -32,10 +33,11 @@
   const since = (iso) => today >= new Date(iso + "T00:00:00");
   const bandOf = (year) => (year > 5e9 ? "large" : year >= 1e9 ? "medium" : "small");
   const DATES = {
-    large: ["2025-11-01", "November 2025", "2026-04-01", "April 2026"],
-    medium: ["2026-07-01", "1 July 2026", "2027-01-01", "January 2027"],
-    small: ["2027-07-01", "1 July 2027", "2028-01-01", "January 2028"],
+    large: ["2025-11-01", "November 2025", "2027-01-01", "January to March 2027"],
+    medium: ["2027-04-01", "April to June 2027", "2027-10-01", "October to December 2027"],
+    small: ["2027-04-01", "April to June 2027", "2027-10-01", "October to December 2027"],
   };
+  const when = (d) => (d.includes(" to ") ? "between " + d.replace(" to ", " and ") : "in " + d);
 
   function paint() {
     const month = num(sales.value), year = month * 12, pro = form.elements.pro.value === "yes";
@@ -43,8 +45,8 @@
     document.querySelectorAll("[data-band]").forEach((tr) => tr.classList.toggle("is-you", !!month && tr.dataset.band === band));
     if (!month) { out.innerHTML = ""; return; }
     const [startIso, start, enfIso, enf] = DATES[band];
-    const head = since(startIso) ? "It's already your turn." : `Your turn starts ${start}.`;
-    const why = `That's about ${about(year)} a year. ` + (since(startIso) ? `E-invoicing for businesses your size started ${band === "medium" ? "on " : "in "}${start}, and enforcement ${since(enfIso) ? "began" : "begins"} in ${enf}.` : `Enforcement follows in ${enf}, so there's time to do it calmly.`);
+    const head = since(startIso) ? "It's already your turn." : `Your turn comes ${when(start)}.`;
+    const why = `That's about ${about(year)} a year. ` + (since(startIso) ? `E-invoicing for businesses your size started ${when(start)}, and checks on who has joined ${since(enfIso) ? "were due to start" : "are due to start"} ${when(enf)}.` : `Enforcement follows ${when(enf)}, so there's time to do it calmly.`) + (band === "large" ? "" : " The final timetable is still to come, so we'll check it again with you.");
     const vat = year > 1e8 ? "" : pro
       ? "Small businesses can be exempt from VAT, but that doesn't cover professional services, so check your VAT position first."
       : "At this size you may be exempt from VAT, if your fixed assets are ₦250 million or less. A Readiness Check tells you what still applies.";
@@ -68,7 +70,7 @@
     if (!month || (fresh(have) && have.source !== "tax")) return;
     write(MODEL_KEY, {
       made: new Date().toISOString(), source: "tax", currency: "NGN", kind: "business", revenue: Math.round(month), costs: 0,
-      text: `SALES FIGURES FROM THE E-INVOICING PAGE\nSales per month: ${naira(month)}\nAbout ${naira(month * 12)} a year\nE-invoicing starts: ${DATES[bandOf(month * 12)][1]}`,
+      text: `SALES FIGURES FROM THE E-INVOICING PAGE\nSales per month: ${naira(month)}\nAbout ${naira(month * 12)} a year\nE-invoicing starts: ${DATES[bandOf(month * 12)][1]}${bandOf(month * 12) === "large" ? "" : " (final timetable still to come)"}`,
     });
   });
 
