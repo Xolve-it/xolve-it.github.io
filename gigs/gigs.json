@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-28T04:14:57Z",
- "next": "2026-12-28T05:14:57Z",
+ "updated": "2026-12-28T04:45:26Z",
+ "next": "2026-12-28T05:45:26Z",
  "checked": {
-  "mercor": "2026-12-28T04:14:57Z",
-  "turing": "2026-12-28T04:14:57Z",
-  "alignerr": "2026-12-28T04:14:57Z",
-  "toloka": "2026-12-28T04:14:57Z",
-  "handshake": "2026-12-28T04:14:57Z",
-  "afterquery": "2026-12-28T04:14:57Z",
-  "scale": "2026-12-28T04:14:57Z",
+  "mercor": "2026-12-28T04:45:26Z",
+  "turing": "2026-12-28T04:45:26Z",
+  "alignerr": "2026-12-28T04:45:26Z",
+  "toloka": "2026-12-28T04:45:26Z",
+  "handshake": "2026-12-28T04:45:26Z",
+  "afterquery": "2026-12-28T04:45:26Z",
+  "scale": "2026-12-28T04:45:26Z",
   "micro1": "2026-12-27T23:00:39Z"
  },
  "socials": {
@@ -20925,6 +20925,21 @@
    "pay": "",
    "url": "https://work.turing.com/r/DuhXJRJp0n",
    "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "scale-4766925005",
+   "platform": "scale",
+   "title": "Head of Commercial Operations",
+   "team": "",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-26",
+   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4766925005",
+   "countries": [
+    "US"
+   ],
    "exclude": []
   },
   {
