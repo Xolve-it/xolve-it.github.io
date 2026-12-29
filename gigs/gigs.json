@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-29T19:06:52Z",
- "next": "2026-12-29T20:06:52Z",
+ "updated": "2026-12-29T19:32:45Z",
+ "next": "2026-12-29T20:32:45Z",
  "checked": {
-  "mercor": "2026-12-29T19:06:52Z",
-  "micro1": "2026-12-29T19:06:52Z",
-  "turing": "2026-12-29T19:06:52Z",
-  "toloka": "2026-12-29T19:06:52Z",
-  "handshake": "2026-12-29T19:06:52Z",
-  "afterquery": "2026-12-29T19:06:52Z",
-  "scale": "2026-12-29T19:06:52Z",
-  "alignerr": "2026-12-29T19:01:44Z"
+  "mercor": "2026-12-29T19:32:45Z",
+  "micro1": "2026-12-29T19:32:45Z",
+  "turing": "2026-12-29T19:32:45Z",
+  "alignerr": "2026-12-29T19:32:45Z",
+  "toloka": "2026-12-29T19:32:45Z",
+  "handshake": "2026-12-29T19:32:45Z",
+  "afterquery": "2026-12-29T19:32:45Z",
+  "scale": "2026-12-29T19:32:45Z"
  },
  "socials": {
   "x": "https://x.com/get_xolutions",
@@ -160,6 +160,76 @@
     "PK",
     "TR"
    ],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-20fade01-b2a9-40b4-8432-6d9f5fb9a8d7",
+   "platform": "alignerr",
+   "title": "Software Engineer – AI-Assisted Coding Project",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-29",
+   "pay": "$60-100/hr",
+   "url": "https://www.alignerr.com/jobs/20fade01-b2a9-40b4-8432-6d9f5fb9a8d7",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-ca05349f-5528-49c4-b39d-71cdb87057df",
+   "platform": "alignerr",
+   "title": "Software Engineer – AI-Assisted Development (Contrato Remoto)",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-29",
+   "pay": "$60-100/hr",
+   "url": "https://www.alignerr.com/jobs/ca05349f-5528-49c4-b39d-71cdb87057df",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-c10e2db5-c2d1-4cf7-b609-e1e4dcc86474",
+   "platform": "alignerr",
+   "title": "Software Engineer – AI Coding Project",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-29",
+   "pay": "$60-100/hr",
+   "url": "https://www.alignerr.com/jobs/c10e2db5-c2d1-4cf7-b609-e1e4dcc86474",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-514bf38d-90f5-45e4-89f0-7b8f61775b21",
+   "platform": "alignerr",
+   "title": "Software Engineer – AI-Assisted Coding",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-29",
+   "pay": "$60-100/hr",
+   "url": "https://www.alignerr.com/jobs/514bf38d-90f5-45e4-89f0-7b8f61775b21",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "alignerr-dbc93d4e-9d80-4f84-a834-9a5dcb47f0c2",
+   "platform": "alignerr",
+   "title": "Software Engineer – AI-Assisted Development",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-29",
+   "pay": "$60-100/hr",
+   "url": "https://www.alignerr.com/jobs/dbc93d4e-9d80-4f84-a834-9a5dcb47f0c2",
+   "countries": [],
    "exclude": []
   },
   {
@@ -19222,6 +19292,20 @@
    "exclude": []
   },
   {
+   "id": "alignerr-952ca34f-ddf2-4cbf-8ac2-bdc3750f628c",
+   "platform": "alignerr",
+   "title": "Senior Software Engineer — AI Evaluation & Benchmarks",
+   "team": "Software",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-05-13",
+   "pay": "$80-100/hr",
+   "url": "https://www.alignerr.com/jobs/952ca34f-ddf2-4cbf-8ac2-bdc3750f628c",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "toloka-4854394101",
    "platform": "toloka",
    "title": "Freelance Technical Consultant (LatAm)",
@@ -19253,20 +19337,6 @@
     "UY",
     "VE"
    ],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-952ca34f-ddf2-4cbf-8ac2-bdc3750f628c",
-   "platform": "alignerr",
-   "title": "Senior Software Engineer — AI Evaluation & Benchmarks",
-   "team": "Software",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-05-13",
-   "pay": "$80-100/hr",
-   "url": "https://www.alignerr.com/jobs/952ca34f-ddf2-4cbf-8ac2-bdc3750f628c",
-   "countries": [],
    "exclude": []
   },
   {
@@ -19370,6 +19440,20 @@
    "exclude": []
   },
   {
+   "id": "alignerr-568ee49c-18fd-48bc-b518-1e1f7069e666",
+   "platform": "alignerr",
+   "title": "Finance Expert — AI Model Reviewer",
+   "team": "Business",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-04-27",
+   "pay": "$60-100/hr",
+   "url": "https://www.alignerr.com/jobs/568ee49c-18fd-48bc-b518-1e1f7069e666",
+   "countries": [],
+   "exclude": []
+  },
+  {
    "id": "toloka-4802651101",
    "platform": "toloka",
    "title": "Freelance Technical Consultant",
@@ -19382,20 +19466,6 @@
    "countries": [
     "US"
    ],
-   "exclude": []
-  },
-  {
-   "id": "alignerr-568ee49c-18fd-48bc-b518-1e1f7069e666",
-   "platform": "alignerr",
-   "title": "Finance Expert — AI Model Reviewer",
-   "team": "Business",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-04-27",
-   "pay": "$60-100/hr",
-   "url": "https://www.alignerr.com/jobs/568ee49c-18fd-48bc-b518-1e1f7069e666",
-   "countries": [],
    "exclude": []
   },
   {
@@ -28882,8 +28952,5 @@
    "exclude": []
   }
  ],
- "errors": [
-  "Alignerr (alignerr:referral): <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>",
-  "kept 44 listings from the last good run for: alignerr"
- ]
+ "errors": []
 }
