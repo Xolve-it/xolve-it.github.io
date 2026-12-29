@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-29T21:35:27Z",
- "next": "2026-12-29T22:35:27Z",
+ "updated": "2026-12-29T22:06:36Z",
+ "next": "2026-12-29T23:06:36Z",
  "checked": {
-  "mercor": "2026-12-29T21:35:27Z",
-  "micro1": "2026-12-29T21:35:27Z",
-  "turing": "2026-12-29T21:35:27Z",
-  "alignerr": "2026-12-29T21:35:27Z",
-  "toloka": "2026-12-29T21:35:27Z",
-  "handshake": "2026-12-29T21:35:27Z",
-  "afterquery": "2026-12-29T21:35:27Z",
-  "scale": "2026-12-29T21:35:27Z"
+  "mercor": "2026-12-29T22:06:36Z",
+  "micro1": "2026-12-29T22:06:36Z",
+  "turing": "2026-12-29T22:06:36Z",
+  "alignerr": "2026-12-29T22:06:36Z",
+  "toloka": "2026-12-29T22:06:36Z",
+  "handshake": "2026-12-29T22:06:36Z",
+  "afterquery": "2026-12-29T22:06:36Z",
+  "scale": "2026-12-29T22:06:36Z"
  },
  "socials": {
   "x": "https://x.com/get_xolutions",
@@ -11128,6 +11128,20 @@
    "posted": "2026-11-24",
    "pay": "$90–$155/hr",
    "url": "https://jobs.micro1.ai/post/fa161b1d-6445-4a93-8f54-4b0cdd2771ca?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+   "countries": [],
+   "exclude": []
+  },
+  {
+   "id": "micro1-bdeb1240-b3ea-46b8-b190-423e1390333e",
+   "platform": "micro1",
+   "title": "Psychiatrist",
+   "team": "Medicine",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-11-23",
+   "pay": "$80–$100/hr",
+   "url": "https://jobs.micro1.ai/post/bdeb1240-b3ea-46b8-b190-423e1390333e?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
