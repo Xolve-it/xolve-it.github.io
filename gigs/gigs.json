@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-29T07:55:12Z",
- "next": "2026-12-29T08:55:12Z",
+ "updated": "2026-12-29T08:48:35Z",
+ "next": "2026-12-29T09:48:35Z",
  "checked": {
-  "mercor": "2026-12-29T07:55:12Z",
-  "turing": "2026-12-29T07:55:12Z",
-  "alignerr": "2026-12-29T07:55:12Z",
-  "toloka": "2026-12-29T07:55:12Z",
-  "handshake": "2026-12-29T07:55:12Z",
-  "afterquery": "2026-12-29T07:55:12Z",
-  "scale": "2026-12-29T07:55:12Z",
+  "mercor": "2026-12-29T08:48:35Z",
+  "turing": "2026-12-29T08:48:35Z",
+  "alignerr": "2026-12-29T08:48:35Z",
+  "toloka": "2026-12-29T08:48:35Z",
+  "handshake": "2026-12-29T08:48:35Z",
+  "afterquery": "2026-12-29T08:48:35Z",
+  "scale": "2026-12-29T08:48:35Z",
   "micro1": "2026-12-29T05:52:33Z"
  },
  "socials": {
@@ -7773,26 +7773,6 @@
    "url": "https://jobs.micro1.ai/post/214bb4e7-e5e4-40a6-b1fa-857ca9ecc4cc?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
-  },
-  {
-   "countries": [
-    "AU",
-    "CA",
-    "GB",
-    "NZ",
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABolIOBRxsjrbK1uFLzqXr",
-   "platform": "mercor",
-   "title": "Encoded UT Weld Data Expert (PAUT / TOFD, Level II / III)",
-   "team": "",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-07",
-   "pay": "$85/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABolIOBRxsjrbK1uFLzqXr&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "id": "turing-122504",
@@ -26429,6 +26409,21 @@
    "url": "https://job-boards.greenhouse.io/scaleai/jobs/4732365005",
    "countries": [
     "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-ba86755b-c182-41a5-91de-497988a395b3",
+   "platform": "handshake",
+   "title": "Senior Lead, Growth and Supply Operations (India)",
+   "team": "Handshake AI",
+   "location": "India",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-09-05",
+   "url": "https://jobs.ashbyhq.com/handshake/ba86755b-c182-41a5-91de-497988a395b3",
+   "countries": [
+    "IN"
    ],
    "exclude": []
   },
