@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-29T15:37:19Z",
- "next": "2026-12-29T16:37:19Z",
+ "updated": "2026-12-29T16:07:47Z",
+ "next": "2026-12-29T17:07:47Z",
  "checked": {
-  "mercor": "2026-12-29T15:37:19Z",
-  "turing": "2026-12-29T15:37:19Z",
-  "alignerr": "2026-12-29T15:37:19Z",
-  "toloka": "2026-12-29T15:37:19Z",
-  "handshake": "2026-12-29T15:37:19Z",
-  "afterquery": "2026-12-29T15:37:19Z",
-  "scale": "2026-12-29T15:37:19Z",
+  "mercor": "2026-12-29T16:07:47Z",
+  "turing": "2026-12-29T16:07:47Z",
+  "alignerr": "2026-12-29T16:07:47Z",
+  "toloka": "2026-12-29T16:07:47Z",
+  "handshake": "2026-12-29T16:07:47Z",
+  "afterquery": "2026-12-29T16:07:47Z",
+  "scale": "2026-12-29T16:07:47Z",
   "micro1": "2026-12-29T14:36:05Z"
  },
  "socials": {
@@ -6790,22 +6790,6 @@
    "posted": "2026-12-10",
    "pay": "$90–$150/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABomJQymz9a66E9gZLZp4Z&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABomJQty7Xv2lfRaJP_5r-",
-   "platform": "mercor",
-   "title": "Nutrition & Dietary Habits Annotator",
-   "team": "",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-10",
-   "pay": "$70/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABomJQty7Xv2lfRaJP_5r-&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "countries": [
@@ -24371,21 +24355,6 @@
    "type": "job",
    "posted": "2026-11-20",
    "url": "https://jobs.ashbyhq.com/handshake/e268b973-f9b3-46b8-afe8-31254a430451",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "handshake-56bb7e39-5346-4e79-b922-c7db18c7f72b",
-   "platform": "handshake",
-   "title": "GRC Manager",
-   "team": "Careers",
-   "location": "San Francisco, CA",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-11-20",
-   "url": "https://jobs.ashbyhq.com/handshake/56bb7e39-5346-4e79-b922-c7db18c7f72b",
    "countries": [
     "US"
    ],
