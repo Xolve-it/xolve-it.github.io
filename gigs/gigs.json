@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-29T17:09:07Z",
- "next": "2026-12-29T18:09:07Z",
+ "updated": "2026-12-29T17:30:05Z",
+ "next": "2026-12-29T18:30:05Z",
  "checked": {
-  "mercor": "2026-12-29T17:09:07Z",
-  "micro1": "2026-12-29T17:09:07Z",
-  "turing": "2026-12-29T17:09:07Z",
-  "alignerr": "2026-12-29T17:09:07Z",
-  "toloka": "2026-12-29T17:09:07Z",
-  "handshake": "2026-12-29T17:09:07Z",
-  "afterquery": "2026-12-29T17:09:07Z",
-  "scale": "2026-12-29T17:09:07Z"
+  "mercor": "2026-12-29T17:30:05Z",
+  "micro1": "2026-12-29T17:30:05Z",
+  "turing": "2026-12-29T17:30:05Z",
+  "alignerr": "2026-12-29T17:30:05Z",
+  "toloka": "2026-12-29T17:30:05Z",
+  "handshake": "2026-12-29T17:30:05Z",
+  "afterquery": "2026-12-29T17:30:05Z",
+  "scale": "2026-12-29T17:30:05Z"
  },
  "socials": {
   "x": "https://x.com/get_xolutions",
@@ -4444,20 +4444,6 @@
    "posted": "2026-12-11",
    "pay": "$80–$250/hr",
    "url": "https://jobs.micro1.ai/post/db51ec5c-7c9c-4cff-9d49-b17f1cf111ec?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
-   "countries": [],
-   "exclude": []
-  },
-  {
-   "id": "micro1-10fde824-3183-472a-b5e7-e226b783bece",
-   "platform": "micro1",
-   "title": "Management Consultant",
-   "team": "Business Operations",
-   "location": "Remote",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-12-11",
-   "pay": "$245–$280/hr",
-   "url": "https://jobs.micro1.ai/post/10fde824-3183-472a-b5e7-e226b783bece?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
   },
