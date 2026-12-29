@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-28T23:41:49Z",
- "next": "2026-12-29T00:41:49Z",
+ "updated": "2026-12-29T00:12:22Z",
+ "next": "2026-12-29T01:12:22Z",
  "checked": {
-  "mercor": "2026-12-28T23:41:49Z",
-  "turing": "2026-12-28T23:41:49Z",
-  "alignerr": "2026-12-28T23:41:49Z",
-  "toloka": "2026-12-28T23:41:49Z",
-  "handshake": "2026-12-28T23:41:49Z",
-  "afterquery": "2026-12-28T23:41:49Z",
-  "scale": "2026-12-28T23:41:49Z",
+  "mercor": "2026-12-29T00:12:22Z",
+  "turing": "2026-12-29T00:12:22Z",
+  "alignerr": "2026-12-29T00:12:22Z",
+  "toloka": "2026-12-29T00:12:22Z",
+  "handshake": "2026-12-29T00:12:22Z",
+  "afterquery": "2026-12-29T00:12:22Z",
+  "scale": "2026-12-29T00:12:22Z",
   "micro1": "2026-12-28T23:00:56Z"
  },
  "socials": {
@@ -119,6 +119,26 @@
    "posted": "2026-12-28",
    "pay": "$150–$300/hr",
    "url": "https://work.mercor.com/explore?listingId=list_AAABor46AYRjYpZRLsxDz6ly&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
+  {
+   "countries": [
+    "AU",
+    "CA",
+    "GB",
+    "NZ",
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABor4PByZWsafMgIBNf4Cs",
+   "platform": "mercor",
+   "title": "Legal Expert - White Collar and Government Enforcement",
+   "team": "",
+   "location": "Remote",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-28",
+   "pay": "$130/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABor4PByZWsafMgIBNf4Cs&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "id": "turing-125411",
