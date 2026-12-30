@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-30T18:18:47Z",
- "next": "2026-12-30T19:18:47Z",
+ "updated": "2026-12-30T18:41:16Z",
+ "next": "2026-12-30T19:41:16Z",
  "checked": {
-  "mercor": "2026-12-30T18:18:47Z",
-  "turing": "2026-12-30T18:18:47Z",
-  "alignerr": "2026-12-30T18:18:47Z",
-  "toloka": "2026-12-30T18:18:47Z",
-  "handshake": "2026-12-30T18:18:47Z",
-  "afterquery": "2026-12-30T18:18:47Z",
-  "scale": "2026-12-30T18:18:47Z",
+  "mercor": "2026-12-30T18:41:16Z",
+  "turing": "2026-12-30T18:41:16Z",
+  "alignerr": "2026-12-30T18:41:16Z",
+  "toloka": "2026-12-30T18:41:16Z",
+  "handshake": "2026-12-30T18:41:16Z",
+  "afterquery": "2026-12-30T18:41:16Z",
+  "scale": "2026-12-30T18:41:16Z",
   "micro1": "2026-12-30T16:47:14Z"
  },
  "socials": {
@@ -22617,6 +22617,36 @@
    "exclude": []
   },
   {
+   "id": "handshake-b458f537-5380-43c0-9aba-dd65c89421ab",
+   "platform": "handshake",
+   "title": "Senior Executive Assistant",
+   "team": "Careers",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-30",
+   "url": "https://jobs.ashbyhq.com/handshake/b458f537-5380-43c0-9aba-dd65c89421ab",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "handshake-0815b656-598c-4e76-83e9-88cfc0405030",
+   "platform": "handshake",
+   "title": "Executive Business Partner",
+   "team": "Careers",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "type": "job",
+   "posted": "2026-12-30",
+   "url": "https://jobs.ashbyhq.com/handshake/0815b656-598c-4e76-83e9-88cfc0405030",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "mercor-a495c527-42e9-4390-b41b-2aed292adf9c",
    "platform": "mercor",
    "title": "Sales Enablement Lead",
@@ -24113,21 +24143,6 @@
    "url": "https://jobs.ashbyhq.com/handshake/c57961b2-fdfa-4537-84b0-6416c42de9e4",
    "countries": [
     "IN"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "afterquery-2ab942af-da3d-461b-811f-5d568a666b03",
-   "platform": "afterquery",
-   "title": "Strategic Finance Lead",
-   "team": "Internal Ops",
-   "location": "San Francisco",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-11-24",
-   "url": "https://jobs.ashbyhq.com/AfterQuery/2ab942af-da3d-461b-811f-5d568a666b03",
-   "countries": [
-    "US"
    ],
    "exclude": []
   },
