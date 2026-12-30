@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-30T15:15:13Z",
- "next": "2026-12-30T16:15:13Z",
+ "updated": "2026-12-30T15:46:00Z",
+ "next": "2026-12-30T16:46:00Z",
  "checked": {
-  "mercor": "2026-12-30T15:15:13Z",
-  "turing": "2026-12-30T15:15:13Z",
-  "alignerr": "2026-12-30T15:15:13Z",
-  "toloka": "2026-12-30T15:15:13Z",
-  "handshake": "2026-12-30T15:15:13Z",
-  "afterquery": "2026-12-30T15:15:13Z",
-  "scale": "2026-12-30T15:15:13Z",
+  "mercor": "2026-12-30T15:46:00Z",
+  "turing": "2026-12-30T15:46:00Z",
+  "alignerr": "2026-12-30T15:46:00Z",
+  "toloka": "2026-12-30T15:46:00Z",
+  "handshake": "2026-12-30T15:46:00Z",
+  "afterquery": "2026-12-30T15:46:00Z",
+  "scale": "2026-12-30T15:46:00Z",
   "micro1": "2026-12-30T15:00:43Z"
  },
  "socials": {
@@ -3208,7 +3208,7 @@
   {
    "id": "turing-123775",
    "platform": "turing",
-   "title": "Image Editing QA",
+   "title": "Image Editing Quality Analyst",
    "team": "Design",
    "location": "Remote",
    "remote": true,
