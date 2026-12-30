@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-30T17:17:46Z",
- "next": "2026-12-30T18:17:46Z",
+ "updated": "2026-12-30T17:48:14Z",
+ "next": "2026-12-30T18:48:14Z",
  "checked": {
-  "mercor": "2026-12-30T17:17:46Z",
-  "turing": "2026-12-30T17:17:46Z",
-  "alignerr": "2026-12-30T17:17:46Z",
-  "toloka": "2026-12-30T17:17:46Z",
-  "handshake": "2026-12-30T17:17:46Z",
-  "afterquery": "2026-12-30T17:17:46Z",
-  "scale": "2026-12-30T17:17:46Z",
+  "mercor": "2026-12-30T17:48:14Z",
+  "turing": "2026-12-30T17:48:14Z",
+  "alignerr": "2026-12-30T17:48:14Z",
+  "toloka": "2026-12-30T17:48:14Z",
+  "handshake": "2026-12-30T17:48:14Z",
+  "afterquery": "2026-12-30T17:48:14Z",
+  "scale": "2026-12-30T17:48:14Z",
   "micro1": "2026-12-30T16:47:14Z"
  },
  "socials": {
@@ -23811,21 +23811,6 @@
    "type": "job",
    "posted": "2026-12-04",
    "url": "https://job-boards.greenhouse.io/turing/jobs/6276383004",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "turing-6279248004",
-   "platform": "turing",
-   "title": "Associate Research Partner, Frontier AI",
-   "team": "",
-   "location": "San Francisco, California, United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-12-03",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6279248004",
    "countries": [
     "US"
    ],
