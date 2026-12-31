@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-31T01:26:14Z",
- "next": "2026-12-31T02:26:14Z",
+ "updated": "2026-12-31T01:56:37Z",
+ "next": "2026-12-31T02:56:37Z",
  "checked": {
-  "mercor": "2026-12-31T01:26:14Z",
-  "turing": "2026-12-31T01:26:14Z",
-  "alignerr": "2026-12-31T01:26:14Z",
-  "toloka": "2026-12-31T01:26:14Z",
-  "handshake": "2026-12-31T01:26:14Z",
-  "afterquery": "2026-12-31T01:26:14Z",
-  "scale": "2026-12-31T01:26:14Z",
+  "mercor": "2026-12-31T01:56:37Z",
+  "turing": "2026-12-31T01:56:37Z",
+  "alignerr": "2026-12-31T01:56:37Z",
+  "toloka": "2026-12-31T01:56:37Z",
+  "handshake": "2026-12-31T01:56:37Z",
+  "afterquery": "2026-12-31T01:56:37Z",
+  "scale": "2026-12-31T01:56:37Z",
   "micro1": "2026-12-30T22:46:14Z"
  },
  "socials": {
@@ -94,16 +94,18 @@
  "gigs": [
   {
    "countries": [
+    "AU",
     "CA",
     "GB",
+    "NZ",
     "US"
    ],
    "exclude": [],
    "id": "mercor-list_AAABosmwihmVv3RO5FBBq4OD",
    "platform": "mercor",
-   "title": "Web & Visual Design Expert (AI Evaluation)",
+   "title": "Web & Visual Design Expert",
    "team": "",
-   "location": "Remote (United States, United Kingdom, Canada)",
+   "location": "Remote (United States, United Kingdom, Canada, Australia, New Zealand)",
    "remote": true,
    "type": "gig",
    "posted": "2026-12-31",
