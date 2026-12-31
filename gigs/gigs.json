@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-31T00:55:47Z",
- "next": "2026-12-31T01:55:47Z",
+ "updated": "2026-12-31T01:26:14Z",
+ "next": "2026-12-31T02:26:14Z",
  "checked": {
-  "mercor": "2026-12-31T00:55:47Z",
-  "turing": "2026-12-31T00:55:47Z",
-  "alignerr": "2026-12-31T00:55:47Z",
-  "toloka": "2026-12-31T00:55:47Z",
-  "handshake": "2026-12-31T00:55:47Z",
-  "afterquery": "2026-12-31T00:55:47Z",
-  "scale": "2026-12-31T00:55:47Z",
+  "mercor": "2026-12-31T01:26:14Z",
+  "turing": "2026-12-31T01:26:14Z",
+  "alignerr": "2026-12-31T01:26:14Z",
+  "toloka": "2026-12-31T01:26:14Z",
+  "handshake": "2026-12-31T01:26:14Z",
+  "afterquery": "2026-12-31T01:26:14Z",
+  "scale": "2026-12-31T01:26:14Z",
   "micro1": "2026-12-30T22:46:14Z"
  },
  "socials": {
@@ -92,6 +92,24 @@
   }
  ],
  "gigs": [
+  {
+   "countries": [
+    "CA",
+    "GB",
+    "US"
+   ],
+   "exclude": [],
+   "id": "mercor-list_AAABosmwihmVv3RO5FBBq4OD",
+   "platform": "mercor",
+   "title": "Web & Visual Design Expert (AI Evaluation)",
+   "team": "",
+   "location": "Remote (United States, United Kingdom, Canada)",
+   "remote": true,
+   "type": "gig",
+   "posted": "2026-12-31",
+   "pay": "$100–$150/hr",
+   "url": "https://work.mercor.com/explore?listingId=list_AAABosmwihmVv3RO5FBBq4OD&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
+  },
   {
    "id": "turing-125581",
    "platform": "turing",
