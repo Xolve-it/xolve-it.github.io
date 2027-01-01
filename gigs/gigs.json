@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T12:42:19Z",
- "next": "2027-01-01T13:42:19Z",
+ "updated": "2027-01-01T13:12:43Z",
+ "next": "2027-01-01T14:12:43Z",
  "checked": {
-  "mercor": "2027-01-01T12:42:19Z",
-  "turing": "2027-01-01T12:42:19Z",
-  "alignerr": "2027-01-01T12:42:19Z",
-  "toloka": "2027-01-01T12:42:19Z",
-  "handshake": "2027-01-01T12:42:19Z",
-  "afterquery": "2027-01-01T12:42:19Z",
-  "scale": "2027-01-01T12:42:19Z",
+  "mercor": "2027-01-01T13:12:43Z",
+  "turing": "2027-01-01T13:12:43Z",
+  "alignerr": "2027-01-01T13:12:43Z",
+  "toloka": "2027-01-01T13:12:43Z",
+  "handshake": "2027-01-01T13:12:43Z",
+  "afterquery": "2027-01-01T13:12:43Z",
+  "scale": "2027-01-01T13:12:43Z",
   "micro1": "2027-01-01T11:00:43Z"
  },
  "socials": {
@@ -21835,6 +21835,36 @@
    "exclude": []
   },
   {
+   "id": "turing-6306839004",
+   "platform": "turing",
+   "title": "Principal AI Engineer",
+   "team": "",
+   "location": "New York, New York, United States",
+   "remote": false,
+   "type": "job",
+   "posted": "2027-01-01",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6306839004",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "turing-6306840004",
+   "platform": "turing",
+   "title": "Staff Forward Deployed Engineer",
+   "team": "",
+   "location": "New York, New York, United States",
+   "remote": false,
+   "type": "job",
+   "posted": "2027-01-01",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6306840004",
+   "countries": [
+    "US"
+   ],
+   "exclude": []
+  },
+  {
    "id": "handshake-b458f537-5380-43c0-9aba-dd65c89421ab",
    "platform": "handshake",
    "title": "Senior Executive Assistant",
@@ -22315,21 +22345,6 @@
    "exclude": []
   },
   {
-   "id": "turing-6301629004",
-   "platform": "turing",
-   "title": "Forward Deployed Engineer",
-   "team": "",
-   "location": "Gurugram, Haryana, India",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-12-18",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6301629004",
-   "countries": [
-    "IN"
-   ],
-   "exclude": []
-  },
-  {
    "id": "turing-6301666004",
    "platform": "turing",
    "title": "Forward Deployed Engineer",
@@ -22345,17 +22360,17 @@
    "exclude": []
   },
   {
-   "id": "turing-6299969004",
+   "id": "turing-6301629004",
    "platform": "turing",
-   "title": "Principal AI Engineer",
+   "title": "Forward Deployed Engineer",
    "team": "",
-   "location": "New York, New York, United States",
+   "location": "Gurugram, Haryana, India",
    "remote": false,
    "type": "job",
    "posted": "2026-12-18",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6299969004",
+   "url": "https://job-boards.greenhouse.io/turing/jobs/6301629004",
    "countries": [
-    "US"
+    "IN"
    ],
    "exclude": []
   },
@@ -22474,21 +22489,6 @@
    "type": "job",
    "posted": "2026-12-17",
    "url": "https://jobs.ashbyhq.com/mercor/da3f6d36-022d-4b64-a2cc-bbf1a424cc70",
-   "countries": [
-    "US"
-   ],
-   "exclude": []
-  },
-  {
-   "id": "turing-6299525004",
-   "platform": "turing",
-   "title": "Staff Forward Deployed Engineer",
-   "team": "",
-   "location": "New York, New York, United States",
-   "remote": false,
-   "type": "job",
-   "posted": "2026-12-17",
-   "url": "https://job-boards.greenhouse.io/turing/jobs/6299525004",
    "countries": [
     "US"
    ],
