@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T07:52:37Z",
- "next": "2027-01-02T08:52:37Z",
+ "updated": "2027-01-02T08:22:59Z",
+ "next": "2027-01-02T09:22:59Z",
  "checked": {
-  "mercor": "2027-01-02T07:52:37Z",
-  "turing": "2027-01-02T07:52:37Z",
-  "alignerr": "2027-01-02T07:52:37Z",
-  "toloka": "2027-01-02T07:52:37Z",
-  "handshake": "2027-01-02T07:52:37Z",
-  "afterquery": "2027-01-02T07:52:37Z",
-  "scale": "2027-01-02T07:52:37Z",
+  "mercor": "2027-01-02T08:22:59Z",
+  "turing": "2027-01-02T08:22:59Z",
+  "alignerr": "2027-01-02T08:22:59Z",
+  "toloka": "2027-01-02T08:22:59Z",
+  "handshake": "2027-01-02T08:22:59Z",
+  "afterquery": "2027-01-02T08:22:59Z",
+  "scale": "2027-01-02T08:22:59Z",
   "micro1": "2027-01-02T02:03:50Z"
  },
  "socials": {
@@ -10223,38 +10223,6 @@
    "url": "https://jobs.micro1.ai/post/396c070a-ef59-40a1-a540-267475b605f3?referralCode=b99257c6-5311-4c29-8b68-b8a22325cb6e&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
    "countries": [],
    "exclude": []
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABohP5LZ6aNkRjkl1FMIMu",
-   "platform": "mercor",
-   "title": "Senior Game Designer (AI Prototyping)",
-   "team": "Arts & Design",
-   "location": "United States",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-25",
-   "pay": "$80–$110/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABohP5LZ6aNkRjkl1FMIMu&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
-  },
-  {
-   "countries": [
-    "US"
-   ],
-   "exclude": [],
-   "id": "mercor-list_AAABohP5Jqaj1-rfqpJFXrRD",
-   "platform": "mercor",
-   "title": "Senior 3D Creative Technologist (Real-time 3D and Web)",
-   "team": "Arts & Design",
-   "location": "United States",
-   "remote": true,
-   "type": "gig",
-   "posted": "2026-11-25",
-   "pay": "$80–$110/hr",
-   "url": "https://work.mercor.com/explore?listingId=list_AAABohP5Jqaj1-rfqpJFXrRD&referralCode=3e69e7cf-edba-25be-5027-25cc33b23a52&utm_source=referral&utm_medium=direct&utm_campaign=platform"
   },
   {
    "id": "micro1-313ccd2b-f8ef-4b33-a51b-6aed0715e19e",
